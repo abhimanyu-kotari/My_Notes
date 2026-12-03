@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial 2 — Binomial &amp; Poisson Distributions | BSc 5th Sem Notes</title>
+  <meta name="description" content="Learn discrete probability distributions (Binomial and Poisson), PMFs, complement shortcuts, and interval scaling through 8 worked exercises (6.1 to 6.8) and short theory questions.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- KaTeX for crisp mathematical equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --acad-bg-main: #0A0A0A;
+      --acad-bg-card: #141414;
+      --acad-bg-elevated: #1A1A1A;
+      --acad-bg-inset: #101012;
+      --acad-border: #262626;
+      --acad-border-hover: #3F3F46;
+      --acad-text-primary: #F5F5F5;
+      --acad-text-secondary: #A1A1AA;
+      --acad-text-muted: #71717A;
+      --acad-accent: #38BDF8;
+      --acad-accent-hover: #7DD3FC;
+      --acad-accent-subtle: rgba(56, 189, 248, 0.08);
+      --acad-accent-border: rgba(56, 189, 248, 0.28);
+    }
+
+    [data-theme="light"] {
+      --acad-bg-main: #FAFAFA;
+      --acad-bg-card: #FFFFFF;
+      --acad-bg-elevated: #F4F4F5;
+      --acad-bg-inset: #F8FAFC;
+      --acad-border: #E4E4E7;
+      --acad-border-hover: #D4D4D8;
+      --acad-text-primary: #18181B;
+      --acad-text-secondary: #52525B;
+      --acad-text-muted: #71717A;
+      --acad-accent: #0284C7;
+      --acad-accent-hover: #0369A1;
+      --acad-accent-subtle: rgba(2, 132, 199, 0.08);
+      --acad-accent-border: rgba(2, 132, 199, 0.28);
+    }
+
+    body {
+      background-color: var(--acad-bg-main) !important;
+      color: var(--acad-text-primary) !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.65;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(10, 10, 10, 0.9) !important;
+      border-bottom: 1px solid var(--acad-border) !important;
+      backdrop-filter: blur(12px);
+    }
+    [data-theme="light"] .navbar {
+      background: rgba(255, 255, 255, 0.92) !important;
+    }
+
+    /* Layout & Sidebar */
+    .docs-layout {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+      display: flex;
+      gap: 2.5rem;
+      align-items: flex-start;
+      width: 100%;
+    }
+    .sidebar {
+      background: var(--acad-bg-main) !important;
+      border-right: 1px solid var(--acad-border) !important;
+      width: 274px;
+      min-width: 274px;
+      position: sticky;
+      top: 4.75rem;
+      max-height: calc(100vh - 5.75rem);
+      overflow-y: auto;
+      padding: 0 1.25rem 1.5rem 0 !important;
+    }
+    .sidebar-header {
+      border-bottom: 1px solid var(--acad-border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--acad-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .sidebar-nav {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar-nav li {
+      margin-bottom: 0.18rem;
+    }
+    .sidebar-link {
+      display: block;
+      padding: 0.42rem 0.7rem;
+      color: var(--acad-text-secondary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+      border-left: 2px solid transparent;
+    }
+    .sidebar-link:hover {
+      color: var(--acad-text-primary);
+      background: var(--acad-bg-elevated);
+      text-decoration: none;
+    }
+    .sidebar-link.active {
+      color: var(--acad-text-primary);
+      background: var(--acad-bg-elevated);
+      border-left-color: var(--acad-accent);
+      font-weight: 600;
+    }
+    .sidebar-group-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acad-text-muted);
+      padding: 0.75rem 0.7rem 0.25rem;
+    }
+
+    .docs-content {
+      flex: 1;
+      min-width: 0;
+      max-width: 900px;
+    }
+
+    /* Top Header Card */
+    .tutorial-hero {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem 2.25rem 2rem;
+      margin-bottom: 1.75rem;
+    }
+    .acad-breadcrumb {
+      font-size: 0.84rem;
+      color: var(--acad-text-muted);
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .acad-breadcrumb a {
+      color: var(--acad-text-secondary);
+      text-decoration: none;
+    }
+    .acad-breadcrumb a:hover {
+      color: var(--acad-text-primary);
+    }
+    .acad-breadcrumb .current {
+      color: var(--acad-accent);
+      font-weight: 500;
+    }
+
+    .tutorial-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+    .meta-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      color: var(--acad-text-secondary);
+    }
+    .meta-pill.accent {
+      background: var(--acad-accent-subtle);
+      border-color: var(--acad-accent-border);
+      color: var(--acad-accent);
+    }
+
+    .tutorial-main-title {
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      margin: 0 0 0.75rem;
+    }
+    .tutorial-lead {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--acad-text-secondary);
+      margin: 0;
+      max-width: 760px;
+    }
+
+    /* Quick Jump Tutorial Navigation */
+    .quick-jump-card {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .quick-jump-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-text-muted);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .quick-jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .jump-pill {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--acad-text-secondary);
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      padding: 0.32rem 0.68rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .jump-pill:hover {
+      border-color: var(--acad-accent-border);
+      color: var(--acad-accent);
+      text-decoration: none;
+    }
+
+    /* Major Part Sections */
+    .note-section.content-section {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      margin-bottom: 2.25rem;
+      scroll-margin-top: 5.25rem;
+    }
+    .part-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acad-accent);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .note-section h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .note-section h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--acad-text-primary);
+      margin: 1.75rem 0 0.75rem;
+    }
+    .note-section h4 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--acad-text-primary);
+      margin: 1.35rem 0 0.55rem;
+    }
+    .note-section p, .note-section li {
+      color: var(--acad-text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.72;
+    }
+    .note-section strong {
+      color: var(--acad-text-primary);
+      font-weight: 600;
+    }
+
+    /* Highlight / Callout */
+    .key-idea-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-left: 3px solid var(--acad-accent);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      color: var(--acad-text-primary);
+      font-size: 0.96rem;
+    }
+
+    .ideas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.15rem 0 0;
+    }
+    .idea-card {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 1.1rem 1.2rem;
+    }
+    .idea-card-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--acad-text-primary);
+      margin-bottom: 0.4rem;
+    }
+    .idea-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .notation-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 1.5rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .notation-list li {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 7px;
+      padding: 0.65rem 1rem;
+      margin: 0;
+      font-size: 0.93rem;
+    }
+
+    /* Formula Cards */
+    .formula-card {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.35rem 1.5rem;
+      margin: 1.25rem 0;
+    }
+    .formula-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .formula-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0;
+    }
+    .formula-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--acad-accent);
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .math-block {
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .formula-when {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--acad-border);
+      font-size: 0.89rem;
+      color: var(--acad-text-secondary);
+    }
+    .formula-when strong {
+      color: var(--acad-accent);
+    }
+
+    /* Exercise Cards */
+    .exercise-section {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      scroll-margin-top: 5.25rem;
+    }
+    .exercise-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .exercise-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--acad-accent);
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      padding: 0.24rem 0.65rem;
+      border-radius: 5px;
+      display: inline-block;
+      margin-bottom: 0.45rem;
+    }
+    .exercise-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .exercise-subblock {
+      margin-bottom: 1.5rem;
+    }
+    .subblock-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-text-muted);
+      margin-bottom: 0.55rem;
+      display: block;
+    }
+    .original-question-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-left: 3px solid var(--acad-accent);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+    }
+    .original-question-box p {
+      color: var(--acad-text-primary);
+      margin-bottom: 0.6rem;
+      font-size: 0.96rem;
+    }
+    .original-question-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .understanding-box {
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+    }
+    .understanding-box p:last-child,
+    .understanding-box ul:last-child,
+    .understanding-box ol:last-child {
+      margin-bottom: 0;
+    }
+
+    .solution-steps {
+      border-top: 1px solid var(--acad-border);
+      padding-top: 1.35rem;
+      margin-top: 1.35rem;
+    }
+    .step-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .step-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+    }
+    .step-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0 0 0.65rem;
+    }
+
+    .final-answer-box {
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      margin-top: 1.35rem;
+    }
+    .final-answer-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-accent);
+      margin: 0 0 0.55rem;
+    }
+    .final-answer-box p,
+    .final-answer-box li {
+      color: var(--acad-text-primary);
+    }
+    .final-answer-box p:last-child,
+    .final-answer-box ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .exam-tip-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      color: var(--acad-text-secondary);
+    }
+    .exam-tip-box strong {
+      color: var(--acad-text-primary);
+    }
+
+    /* Theory Question Cards (Part E) */
+    .theory-card {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.4rem 1.5rem;
+      margin: 1.25rem 0;
+    }
+    .theory-q {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--acad-text-primary);
+      margin: 0 0 0.9rem;
+      line-height: 1.6;
+    }
+    .theory-a {
+      border-top: 1px solid var(--acad-border);
+      padding-top: 0.9rem;
+      font-size: 0.94rem;
+      color: var(--acad-text-secondary);
+    }
+    .theory-a ul:last-child,
+    .theory-a p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Tables */
+    .revision-table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0 1.75rem;
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+    }
+    .revision-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .revision-table th,
+    .revision-table td {
+      padding: 0.78rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .revision-table th {
+      background: var(--acad-bg-elevated);
+      color: var(--acad-text-primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .revision-table td {
+      color: var(--acad-text-secondary);
+    }
+    .revision-table tr:last-child td {
+      border-bottom: none;
+    }
+    .revision-table td:last-child {
+      color: var(--acad-accent);
+      font-weight: 500;
+    }
+
+    /* KaTeX Polish */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.35rem 0;
+      margin: 0.65rem 0;
+    }
+    .katex .fbox,
+    .katex .boxed {
+      border-color: var(--acad-accent-border) !important;
+    }
+
+    /* Bottom Navigation */
+    .tutorial-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--acad-border);
+    }
+    .btn-acad-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      color: var(--acad-text-secondary) !important;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-acad-ghost:hover {
+      border-color: var(--acad-border-hover);
+      color: var(--acad-text-primary) !important;
+    }
+    .btn-acad-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--acad-accent);
+      color: #0A0A0A !important;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: background 0.15s ease;
+    }
+    .btn-acad-primary:hover {
+      background: var(--acad-accent-hover);
+    }
+
+    .acad-footer {
+      border-top: 1px solid var(--acad-border);
+      padding: 2rem 1.5rem;
+      color: var(--acad-text-muted);
+      font-size: 0.84rem;
+    }
+    .acad-footer-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 992px) {
+      .docs-layout {
+        display: block;
+        padding: 1.25rem 1rem 4rem;
+      }
+      .docs-content {
+        max-width: 100%;
+      }
+      .tutorial-hero,
+      .note-section.content-section,
+      .exercise-section {
+        padding: 1.5rem 1.25rem;
+      }
+      .tutorial-main-title {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </div>
+        <span>Tech Notes</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="probability-bsc-5th-sem.html" class="nav-link" style="font-size: 0.88rem; margin-right: 0.25rem;">&larr; BSc 5th Sem</a>
+        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Tutorial Navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+          <span class="sidebar-btn-text">Contents</span>
+        </button>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="docs-layout">
+
+    <!-- Sticky Tutorial Navigation Sidebar -->
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          Tutorial 2 Index
+        </div>
+        <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-group-label">Foundations</li>
+        <li><a href="#concept-intro" class="sidebar-link">1. Concept Introduction</a></li>
+        <li><a href="#important-formulas" class="sidebar-link">2. Important Formulas</a></li>
+
+        <li class="sidebar-group-label">Worked Exercises (8)</li>
+        <li><a href="#ex-6-1" class="sidebar-link">Exercise 6.1 (Ice Cream)</a></li>
+        <li><a href="#ex-6-2" class="sidebar-link">Exercise 6.2 (Drug Study)</a></li>
+        <li><a href="#ex-6-3" class="sidebar-link">Exercise 6.3 (Desks)</a></li>
+        <li><a href="#ex-6-4" class="sidebar-link">Exercise 6.4 (Replacement)</a></li>
+        <li><a href="#ex-6-5" class="sidebar-link">Exercise 6.5 (Book Typos)</a></li>
+        <li><a href="#ex-6-6" class="sidebar-link">Exercise 6.6 (Car Crashes)</a></li>
+        <li><a href="#ex-6-7" class="sidebar-link">Exercise 6.7 (Burglaries)</a></li>
+        <li><a href="#ex-6-8" class="sidebar-link">Exercise 6.8 (Shipyard)</a></li>
+
+        <li class="sidebar-group-label">Exam Review</li>
+        <li><a href="#quick-revision" class="sidebar-link">Quick Revision</a></li>
+        <li><a href="#expected-theory" class="sidebar-link">Short Theory Questions</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Tutorial Content -->
+    <main class="docs-content">
+
+      <!-- Top Section -->
+      <header class="tutorial-hero">
+        <nav class="acad-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="probability-bsc-5th-sem.html">Tutorials</a>
+          <span>/</span>
+          <span class="current">Tutorial 2</span>
+        </nav>
+
+        <div class="tutorial-meta-row">
+          <span class="meta-pill accent">Tutorial 2</span>
+          <span class="meta-pill">Estimated Reading Time: ~25 min</span>
+          <span class="meta-pill">8 Worked Exercises</span>
+          <span class="meta-pill">5 Core Formulas</span>
+          <span class="meta-pill">2 Theory Questions</span>
+        </div>
+
+        <h1 class="tutorial-main-title">Tutorial 2 &mdash; Binomial &amp; Poisson Distributions</h1>
+        <p class="tutorial-lead">
+          Master discrete counting distributions (Binomial and Poisson), cumulative range probabilities, complement shortcuts, and interval scaling through 8 worked exercises and expected short theory questions.
+        </p>
+      </header>
+
+      <!-- Convenient Quick-Jump Navigation -->
+      <nav class="quick-jump-card" aria-label="Tutorial Navigation">
+        <div class="quick-jump-label">
+          <span>Jump to Section</span>
+          <a href="tutorial-1-conditional-probability.html" style="color: var(--acad-accent); text-decoration: none; text-transform: none; letter-spacing: 0;">&larr; Tutorial 1</a>
+        </div>
+        <div class="quick-jump-links">
+          <a href="#concept-intro" class="jump-pill">Concept Introduction</a>
+          <a href="#important-formulas" class="jump-pill">Important Formulas</a>
+          <a href="#ex-6-1" class="jump-pill">Exercise 6.1</a>
+          <a href="#ex-6-2" class="jump-pill">Exercise 6.2</a>
+          <a href="#ex-6-3" class="jump-pill">Exercise 6.3</a>
+          <a href="#ex-6-4" class="jump-pill">Exercise 6.4</a>
+          <a href="#ex-6-5" class="jump-pill">Exercise 6.5</a>
+          <a href="#ex-6-6" class="jump-pill">Exercise 6.6</a>
+          <a href="#ex-6-7" class="jump-pill">Exercise 6.7</a>
+          <a href="#ex-6-8" class="jump-pill">Exercise 6.8</a>
+          <a href="#quick-revision" class="jump-pill">Quick Revision</a>
+          <a href="#expected-theory" class="jump-pill">Theory Questions</a>
+        </div>
+      </nav>
+
+      <!-- ================================================================== -->
+      <!-- PART A — CONCEPT INTRODUCTION -->
+      <!-- ================================================================== -->
+      <section id="concept-intro" class="note-section content-section">
+        <span class="part-eyebrow">Part A</span>
+        <h2>Concept Introduction</h2>
+
+        <h3>What are Discrete Probability Distributions (Binomial &amp; Poisson)?</h3>
+        <p>Tutorial 2 focuses on two foundational discrete probability distributions used to count how many times an event happens: the <strong>Binomial Distribution</strong> and the <strong>Poisson Distribution</strong>.</p>
+
+        <div class="key-idea-box">
+          <strong>Binomial Distribution:</strong> Used when you repeat an experiment a fixed number of times (\(n\)), each trial is independent, each trial has only two outcomes (success or failure), and the probability of success (\(p\)) stays constant on every trial.<br>
+          <span style="color: var(--acad-text-secondary); font-size: 0.92rem;"><strong>Examples:</strong> Guessing answers on a 10-question true/false test, counting how many patients out of 6 recover from a drug, or drawing balls with replacement.</span>
+        </div>
+
+        <div class="key-idea-box">
+          <strong>Poisson Distribution:</strong> Used when you count how many times a random event occurs within a fixed interval of time, space, or area (such as a page, a week, or a month), given a known average rate (\(\lambda\)), where there is no fixed upper limit \(n\) on the count.<br>
+          <span style="color: var(--acad-text-secondary); font-size: 0.92rem;"><strong>Examples:</strong> Number of typos on a book page, monthly car crashes in a town, weekly burglaries in a city, or weekly shipyard accidents.</span>
+        </div>
+
+        <h3>Important Mathematical Notation</h3>
+        <ul class="notation-list">
+          <li>\(X\): Discrete random variable representing the count of successes or events.</li>
+          <li>\(n\): Fixed number of independent trials (Binomial).</li>
+          <li>\(p\): Probability of success on a single trial; \(q = 1 - p\): Probability of failure on a single trial.</li>
+          <li>\(\binom{n}{k}\) or \({}^nC_k\): Number of ways to choose \(k\) successes out of \(n\) trials, equal to \(\frac{n!}{k!(n-k)!}\).</li>
+          <li>\(\lambda\): Average (expected) number of events in a given interval (Poisson).</li>
+          <li>\(e\): Euler's number (\(\approx 2.71828\)).</li>
+        </ul>
+
+        <h3>Three Important Ideas to Remember</h3>
+        <div class="ideas-grid">
+          <div class="idea-card">
+            <div class="idea-card-title">1. Binomial vs. Poisson</div>
+            <p>If the problem gives a fixed number of trials \(n\) and a probability \(p\), use <strong>Binomial</strong>. If it gives an average rate \(\lambda\) per interval (per page, per week, per month), use <strong>Poisson</strong>.</p>
+          </div>
+          <div class="idea-card">
+            <div class="idea-card-title">2. With Replacement = Binomial</div>
+            <p>Drawing balls with replacement keeps \(p\) constant across every draw, making trials independent and Binomial.</p>
+          </div>
+          <div class="idea-card">
+            <div class="idea-card-title">3. Complement Shortcut for &ldquo;At Least&rdquo;</div>
+            <p>Calculating \(P(X \ge 2)\) directly requires summing infinitely many terms in Poisson (or many terms in Binomial). Always flip it using \(P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)]\).</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART B — IMPORTANT FORMULAS -->
+      <!-- ================================================================== -->
+      <section id="important-formulas" class="note-section content-section">
+        <span class="part-eyebrow">Part B</span>
+        <h2>Important Formulas</h2>
+        <p>All formulas required across the 8 exercises in Tutorial 2.</p>
+
+        <!-- Formula 1 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 1: Binomial Probability Mass Function (PMF)</h3>
+            <span class="formula-num">Formula 01</span>
+          </div>
+          <div class="math-block">
+            \[
+            P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}, \quad k = 0, 1, 2, \dots, n
+            \]
+          </div>
+          <p style="margin-bottom: 0;">where \(\binom{n}{k} = \frac{n!}{k!(n-k)!}\).</p>
+          <div class="formula-when">
+            <strong>When to use:</strong> When counting the exact number of successes \(k\) in \(n\) independent trials with constant success probability \(p\).
+          </div>
+        </div>
+
+        <!-- Formula 2 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 2: Binomial Cumulative / Range Probability</h3>
+            <span class="formula-num">Formula 02</span>
+          </div>
+          <div class="math-block">
+            \[
+            P(a \le X \le b) = \sum_{k=a}^{b} \binom{n}{k} p^k (1 - p)^{n - k}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When the question asks for a range of successes (e.g., between \(2\) and \(5\) left-handed students).
+          </div>
+        </div>
+
+        <!-- Formula 3 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 3: Complement Rule for &ldquo;At Least \(k\)&rdquo;</h3>
+            <span class="formula-num">Formula 03</span>
+          </div>
+          <div class="math-block">
+            \[
+            P(X \ge k) = 1 - P(X \le k - 1) = 1 - \sum_{i=0}^{k-1} P(X = i)
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> Whenever a Binomial or Poisson question asks for &ldquo;at least \(2\)&rdquo; or &ldquo;at least \(3\)&rdquo;.
+          </div>
+        </div>
+
+        <!-- Formula 4 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 4: Poisson Probability Mass Function (PMF)</h3>
+            <span class="formula-num">Formula 04</span>
+          </div>
+          <div class="math-block">
+            \[
+            P(X = k) = \frac{e^{-\lambda} \lambda^k}{k!}, \quad k = 0, 1, 2, \dots
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When counting the exact number of events \(k\) in a fixed interval with average rate \(\lambda\).
+          </div>
+        </div>
+
+        <!-- Formula 5 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 5: Poisson Interval Scaling Property</h3>
+            <span class="formula-num">Formula 05</span>
+          </div>
+          <p>If events occur at an average rate of \(\lambda\) per unit interval, then over \(t\) unit intervals the new mean is:</p>
+          <div class="math-block">
+            \[
+            \lambda_{\text{new}} = \lambda \times t
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When the given rate is per week, but the question asks about a 2-week or 4-week (monthly) period.
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART C — TUTORIAL 2: STEP-BY-STEP SOLUTIONS (8 EXERCISES) -->
+      <!-- ================================================================== -->
+
+      <!-- EXERCISE 6.1 -->
+      <article id="ex-6-1" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 6.1</span>
+            <h2 class="exercise-title">Ice Cream Taste Test</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A UConn student claims that she can distinguish Dairy Bar ice cream from Friendly's ice cream. As a test, she is given ten samples of ice cream (each sample is either from the Dairy Bar or Friendly's) and asked to identify each one. She is right eight times. What is the probability that she would be right exactly eight times if she guessed randomly for each sample?</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>There are \(10\) independent samples. If the student is guessing randomly between two brands, each guess has a \(50\%\) chance of being right. We want the probability of getting exactly \(8\) right out of \(10\). This is a Binomial distribution problem.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify the parameters</h3>
+            <ul>
+              <li>Let \(X = \text{number of correct guesses out of } 10\).</li>
+              <li>Number of trials: \(n = 10\).</li>
+              <li>Probability of guessing correctly: \(p = \frac{1}{2} = 0.5\).</li>
+              <li>Probability of guessing incorrectly: \(1 - p = 0.5\).</li>
+              <li>Thus, \(X \sim \text{Binomial}(10, 0.5)\).</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Apply the Binomial PMF for \(k = 8\)</h3>
+            \[
+            P(X = 8) = \binom{10}{8} (0.5)^8 (0.5)^{10-8}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Compute and simplify</h3>
+            \[
+            \binom{10}{8} = \frac{10 \times 9}{2 \times 1} = 45
+            \]
+            \[
+            P(X = 8) = 45 \times (0.5)^{10} = \frac{45}{1024} \approx 0.04395
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \mathbf{\frac{45}{1024} \approx 0.0439 \text{ (or } 4.39\%\text{)}}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> &ldquo;Guessed randomly&rdquo; between two options automatically sets \(p = 0.5\).
+        </div>
+      </article>
+
+      <!-- EXERCISE 6.2 -->
+      <article id="ex-6-2" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 6.2</span>
+            <h2 class="exercise-title">Pharmaceutical Drug Study</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A Pharmaceutical company conducted a study on a new drug that is supposed to treat patients suffering from a certain disease. The study concluded that the drug did not help 25% of those who participated in the study. What is the probability that of 6 randomly selected patients, 4 will recover?</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>Watch the wording carefully: the drug did not help \(25\%\), which means it did help (recovery) \(75\%\) of patients. We select \(6\) patients independently and want the probability that exactly \(4\) recover.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify the parameters</h3>
+            <ul>
+              <li>Let \(X = \text{number of patients who recover out of } 6\).</li>
+              <li>Number of trials: \(n = 6\).</li>
+              <li>Probability of not helping (failure): \(1 - p = 0.25\).</li>
+              <li>Probability of recovering (success): \(p = 1 - 0.25 = 0.75 = \frac{3}{4}\).</li>
+              <li>Thus, \(X \sim \text{Binomial}(6, 0.75)\).</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Apply the Binomial PMF for \(k = 4\)</h3>
+            \[
+            P(X = 4) = \binom{6}{4} (0.75)^4 (0.25)^{6-4}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Compute and simplify</h3>
+            \[
+            \binom{6}{4} = \frac{6 \times 5}{2 \times 1} = 15
+            \]
+            \[
+            P(X = 4) = 15 \times \left(\frac{3}{4}\right)^4 \left(\frac{1}{4}\right)^2 = 15 \times \frac{81}{256} \times \frac{1}{16} = \frac{1215}{4096} \approx 0.2966
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \mathbf{\frac{1215}{4096} \approx 0.2966 \text{ (or } 29.66\%\text{)}}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Always match \(p\) to what the question asks for. Here, the question gives the failure rate (\(25\%\)), so you must take \(1 - 0.25 = 0.75\) for recovery.
+        </div>
+      </article>
+
+      <!-- EXERCISE 6.3 -->
+      <article id="ex-6-3" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 6.3</span>
+            <h2 class="exercise-title">Left-Handed and Right-Handed Desks</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>20% of all students are left-handed. A class of size 20 meets in a room with 18 right-handed desks and 5 left-handed desks. What is the probability that every student will have a suitable desk?</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>There are \(20\) students in total. For every student to have a suitable desk, two conditions must hold simultaneously:</p>
+            <ul>
+              <li>The number of left-handed students (\(X\)) cannot exceed the \(5\) left-handed desks: \(X \le 5\).</li>
+              <li>The number of right-handed students (\(20 - X\)) cannot exceed the \(18\) right-handed desks: \(20 - X \le 18 \implies X \ge 2\).</li>
+            </ul>
+            <p>Combining both conditions gives \(2 \le X \le 5\).</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Define the random variable and range</h3>
+            <p>Let \(X = \text{number of left-handed students in the class of } 20\).</p>
+            <p>\(n = 20\), \(p = 0.20\), \(1 - p = 0.80\), so \(X \sim \text{Binomial}(20, 0.20)\).</p>
+            <p>Suitable desks for everyone \(\iff 2 \le X \le 5\):</p>
+            \[
+            P(2 \le X \le 5) = P(X = 2) + P(X = 3) + P(X = 4) + P(X = 5)
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Calculate each Binomial probability</h3>
+            \[
+            P(X = 2) = \binom{20}{2} (0.2)^2 (0.8)^{18} = 190 \times 0.04 \times 0.018014 = 0.1369
+            \]
+            \[
+            P(X = 3) = \binom{20}{3} (0.2)^3 (0.8)^{17} = 1140 \times 0.008 \times 0.022518 = 0.2054
+            \]
+            \[
+            P(X = 4) = \binom{20}{4} (0.2)^4 (0.8)^{16} = 4845 \times 0.0016 \times 0.028147 = 0.2182
+            \]
+            \[
+            P(X = 5) = \binom{20}{5} (0.2)^5 (0.8)^{15} = 15504 \times 0.00032 \times 0.035184 = 0.1746
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Sum the probabilities</h3>
+            \[
+            P(2 \le X \le 5) = 0.1369 + 0.2054 + 0.2182 + 0.1746 = 0.7351 \approx 0.7350
+            \]
+            <p>(Using unrounded intermediate values gives \(0.73503 \approx 73.50\%\).)</p>
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \mathbf{0.7350 \text{ (or } 73.50\%\text{)}}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Do not forget the lower bound! If \(X = 0\) or \(X = 1\), there are \(20\) or \(19\) right-handed students, which exceeds the \(18\) right-handed desks.
+        </div>
+      </article>
+
+      <!-- EXERCISE 6.4 -->
+      <article id="ex-6-4" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 6.4</span>
+            <h2 class="exercise-title">Drawing Balls With Replacement</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A ball is drawn from an urn containing 4 blue and 5 red balls. After the ball is drawn, it is replaced and another ball is drawn. Suppose this process is done 7 times.</p>
+            <p>(a) What is the probability that exactly 2 red balls were drawn in the 7 draws?</p>
+            <p>(b) What is the probability that at least 3 blue balls were drawn in the 7 draws?</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>Because each ball is replaced after being drawn, the urn always contains \(9\) balls (\(4\) blue, \(5\) red). Thus, all \(7\) draws are independent Bernoulli trials, so we use the Binomial distribution.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">(a) Probability of exactly 2 red balls</h3>
+            <p>Let \(R = \text{number of red balls drawn}\).</p>
+            <p>\(n = 7\), \(p = \frac{5}{9}\), \(1 - p = \frac{4}{9}\).</p>
+            \[
+            P(R = 2) = \binom{7}{2} \left(\frac{5}{9}\right)^2 \left(\frac{4}{9}\right)^5
+            \]
+            \[
+            \binom{7}{2} = \frac{7 \times 6}{2} = 21
+            \]
+            \[
+            P(R = 2) = 21 \times \frac{25}{81} \times \frac{1024}{59049} = \frac{537,600}{4,782,969} = \frac{179,200}{1,594,323} \approx 0.1124
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(b) Probability of at least 3 blue balls</h3>
+            <p>Let \(B = \text{number of blue balls drawn}\).</p>
+            <p>\(n = 7\), \(p = \frac{4}{9}\), \(1 - p = \frac{5}{9}\).</p>
+            <p>Use the complement rule to avoid computing 5 terms (\(B = 3, 4, 5, 6, 7\)):</p>
+            \[
+            P(B \ge 3) = 1 - [P(B = 0) + P(B = 1) + P(B = 2)]
+            \]
+            <p>Calculate the three terms (denominator \(9^7 = 4,782,969\)):</p>
+            \[
+            P(B = 0) = \binom{7}{0} \left(\frac{4}{9}\right)^0 \left(\frac{5}{9}\right)^7 = 1 \times \frac{78,125}{4,782,969} \approx 0.01633
+            \]
+            \[
+            P(B = 1) = \binom{7}{1} \left(\frac{4}{9}\right)^1 \left(\frac{5}{9}\right)^6 = 7 \times \frac{4 \times 15,625}{4,782,969} = \frac{437,500}{4,782,969} \approx 0.09147
+            \]
+            \[
+            P(B = 2) = \binom{7}{2} \left(\frac{4}{9}\right)^2 \left(\frac{5}{9}\right)^5 = 21 \times \frac{16 \times 3,125}{4,782,969} = \frac{1,050,000}{4,782,969} \approx 0.21953
+            \]
+            <p>Sum and subtract from \(1\):</p>
+            \[
+            P(B \le 2) = \frac{78,125 + 437,500 + 1,050,000}{4,782,969} = \frac{1,565,625}{4,782,969} \approx 0.3273
+            \]
+            \[
+            P(B \ge 3) = 1 - 0.3273 = 0.6727
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>(a) \(P(R = 2) = \mathbf{0.1124 \text{ (or } 11.24\%\text{)}}\)</li>
+            <li>(b) \(P(B \ge 3) = \mathbf{0.6727 \text{ (or } 67.27\%\text{)}}\)</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> &ldquo;With replacement&rdquo; signals Binomial; use the complement rule whenever &ldquo;at least&rdquo; would require summing more terms than its complement.
+        </div>
+      </article>
+
+      <!-- EXERCISE 6.5 -->
+      <article id="ex-6-5" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 6.5</span>
+            <h2 class="exercise-title">Typos in a Book</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>The expected number of typos on a page of the new Harry Potter book is 0.2. What is the probability that the next page you read contains</p>
+            <p>(a) 0 typos?</p>
+            <p>(b) 2 or more typos?</p>
+            <p>(c) Explain what assumptions you used.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are given an average rate of rare events (\(\lambda = 0.2\) typos per page) over a fixed unit (one page). This is a Poisson distribution problem.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Define the distribution</h3>
+            <p>Let \(X = \text{number of typos on a page}\).</p>
+            <p>\(X \sim \text{Poisson}(\lambda = 0.2)\), with PMF \(P(X = k) = \frac{e^{-0.2} (0.2)^k}{k!}\).</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(a) Probability of 0 typos</h3>
+            \[
+            P(X = 0) = \frac{e^{-0.2} (0.2)^0}{0!} = e^{-0.2} \approx 0.8187
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(b) Probability of 2 or more typos</h3>
+            <p>Use the complement rule:</p>
+            \[
+            P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)]
+            \]
+            <p>First find \(P(X = 1)\):</p>
+            \[
+            P(X = 1) = \frac{e^{-0.2} (0.2)^1}{1!} = 0.2 e^{-0.2} \approx 0.2 \times 0.81873 = 0.16375
+            \]
+            <p>Substitute into the complement formula:</p>
+            \[
+            P(X \ge 2) = 1 - (0.81873 + 0.16375) = 1 - 0.98248 = 0.01752
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(c) Assumptions used</h3>
+            <ul>
+              <li><strong>Independence:</strong> Typos occur independently of each other across the page.</li>
+              <li><strong>Constant rate:</strong> The average rate of \(\lambda = 0.2\) typos per page is the same for every page.</li>
+              <li><strong>No simultaneous occurrences:</strong> Two typos cannot occur at the exact same character position (and there are many words/characters per page, each with a very small chance of being mistyped).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>(a) \(P(X = 0) = \mathbf{0.8187 \text{ (or } 81.87\%\text{)}}\)</li>
+            <li>(b) \(P(X \ge 2) = \mathbf{0.0175 \text{ (or } 1.75\%\text{)}}\)</li>
+            <li>(c) Independence, constant average rate per page, and non-simultaneous rare occurrences.</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> For any Poisson problem, \(P(X = 0)\) is always simply \(e^{-\lambda}\), and \(P(X = 1)\) is always \(\lambda e^{-\lambda}\).
+        </div>
+      </article>
+
+      <!-- EXERCISE 6.6 -->
+      <article id="ex-6-6" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 6.6</span>
+            <h2 class="exercise-title">Monthly Car Crashes</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>The monthly average number of car crashes in Storrs, CT is 3.5. What is the probability that there will be</p>
+            <p>(a) at least 2 accidents in the next month?</p>
+            <p>(b) at most 1 accident in the next month?</p>
+            <p>(c) Explain what assumptions you used.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We have a monthly average rate \(\lambda = 3.5\) for random events over a fixed time interval (1 month). Notice that &ldquo;at least 2&rdquo; and &ldquo;at most 1&rdquo; are exact complements of each other!</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Define the distribution</h3>
+            <p>Let \(X = \text{number of car crashes next month}\).</p>
+            <p>\(X \sim \text{Poisson}(\lambda = 3.5)\).</p>
+            <p>Value of \(e^{-3.5} \approx 0.03020\).</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Calculate \(P(X = 0)\) and \(P(X = 1)\)</h3>
+            \[
+            P(X = 0) = \frac{e^{-3.5} (3.5)^0}{0!} = e^{-3.5} \approx 0.03020
+            \]
+            \[
+            P(X = 1) = \frac{e^{-3.5} (3.5)^1}{1!} = 3.5 e^{-3.5} \approx 3.5 \times 0.03020 = 0.10569
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(a) At least 2 accidents, \(P(X \ge 2)\)</h3>
+            \[
+            P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)]
+            \]
+            \[
+            P(X \ge 2) = 1 - (0.03020 + 0.10569) = 1 - 0.13589 = 0.86411
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(b) At most 1 accident, \(P(X \le 1)\)</h3>
+            \[
+            P(X \le 1) = P(X = 0) + P(X = 1) = 0.03020 + 0.10569 = 0.13589
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(c) Assumptions used</h3>
+            <ul>
+              <li><strong>Independence:</strong> Car crashes happen independently of one another.</li>
+              <li><strong>Constant rate:</strong> The average rate of \(3.5\) crashes per month stays constant throughout the year (no seasonal weather or holiday spikes).</li>
+              <li><strong>No simultaneous events:</strong> Two separate crashes do not occur at the exact same instant.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>(a) \(P(X \ge 2) = \mathbf{0.8641 \text{ (or } 86.41\%\text{)}}\)</li>
+            <li>(b) \(P(X \le 1) = \mathbf{0.1359 \text{ (or } 13.59\%\text{)}}\)</li>
+            <li>(c) Independence, constant monthly rate, and no simultaneous crashes.</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Always check if two sub-parts are complements: \(P(X \ge 2) + P(X \le 1) = 1\).
+        </div>
+      </article>
+
+      <!-- EXERCISE 6.7 -->
+      <article id="ex-6-7" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 6.7</span>
+            <h2 class="exercise-title">Weekly Burglaries in New York City</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Suppose that, some time in a distant future, the average number of burglaries in New York City in a week is 2.2. Approximate the probability that there will be</p>
+            <p>(a) no burglaries in the next week;</p>
+            <p>(b) at least 2 burglaries in the next week.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are given a weekly average rate \(\lambda = 2.2\) for rare, independent events in a large population, which is modeled by a Poisson distribution.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Define the distribution</h3>
+            <p>Let \(X = \text{number of burglaries next week}\).</p>
+            <p>\(X \sim \text{Poisson}(\lambda = 2.2)\), with \(e^{-2.2} \approx 0.11080\).</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(a) No burglaries, \(P(X = 0)\)</h3>
+            \[
+            P(X = 0) = \frac{e^{-2.2} (2.2)^0}{0!} = e^{-2.2} \approx 0.1108
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(b) At least 2 burglaries, \(P(X \ge 2)\)</h3>
+            <p>First calculate \(P(X = 1)\):</p>
+            \[
+            P(X = 1) = \frac{e^{-2.2} (2.2)^1}{1!} = 2.2 e^{-2.2} \approx 2.2 \times 0.11080 = 0.24377
+            \]
+            <p>Use the complement rule:</p>
+            \[
+            P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)] = 1 - (0.11080 + 0.24377) = 1 - 0.35457 = 0.64543
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>(a) \(P(X = 0) = \mathbf{0.1108 \text{ (or } 11.08\%\text{)}}\)</li>
+            <li>(b) \(P(X \ge 2) = \mathbf{0.6454 \text{ (or } 64.54\%\text{)}}\)</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> A Poisson model approximates the Binomial count of rare events across a very large population (like all homes in NYC).
+        </div>
+      </article>
+
+      <!-- EXERCISE 6.8 -->
+      <article id="ex-6-8" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 6.8</span>
+            <h2 class="exercise-title">Shipyard Accidents Over Different Time Periods</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>The number of accidents per working week in a particular shipyard is Poisson distributed with mean 0.5. Find the probability that:</p>
+            <p>(a) In a particular week there will be at least 2 accidents.</p>
+            <p>(b) In a particular two week period there will be exactly 5 accidents.</p>
+            <p>(c) In a particular month (i.e. 4 week period) there will be exactly 2 accidents.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>This problem tests the Poisson scaling property. The base rate is \(\lambda = 0.5\) per week, so for a 2-week period we multiply \(\lambda\) by \(2\), and for a 4-week period we multiply \(\lambda\) by \(4\).</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">(a) 1-week period, at least 2 accidents</h3>
+            <p>Let \(X \sim \text{Poisson}(\lambda = 0.5)\), with \(e^{-0.5} \approx 0.60653\).</p>
+            <p>\(P(X = 0) = e^{-0.5} \approx 0.60653\).</p>
+            <p>\(P(X = 1) = 0.5 e^{-0.5} \approx 0.30327\).</p>
+            \[
+            P(X \ge 2) = 1 - (0.60653 + 0.30327) = 1 - 0.90980 = 0.0902
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(b) 2-week period, exactly 5 accidents</h3>
+            <p>Scale the mean: \(\lambda_2 = 2 \times 0.5 = 1.0\).</p>
+            <p>Let \(Y \sim \text{Poisson}(1.0)\), with \(e^{-1} \approx 0.36788\).</p>
+            \[
+            P(Y = 5) = \frac{e^{-1} (1)^5}{5!} = \frac{0.36788}{120} \approx 0.00307
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(c) 4-week period (1 month), exactly 2 accidents</h3>
+            <p>Scale the mean: \(\lambda_4 = 4 \times 0.5 = 2.0\).</p>
+            <p>Let \(Z \sim \text{Poisson}(2.0)\), with \(e^{-2} \approx 0.13534\).</p>
+            \[
+            P(Z = 2) = \frac{e^{-2} (2)^2}{2!} = \frac{4 e^{-2}}{2} = 2 e^{-2} \approx 2 \times 0.13534 = 0.27067
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>(a) \(P(X \ge 2) = \mathbf{0.0902 \text{ (or } 9.02\%\text{)}}\)</li>
+            <li>(b) \(P(Y = 5) = \mathbf{0.0031 \text{ (or } 0.31\%\text{)}}\)</li>
+            <li>(c) \(P(Z = 2) = \mathbf{0.2707 \text{ (or } 27.07\%\text{)}}\)</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Always check if the time interval in the question matches the time interval of the given \(\lambda\). Scale \(\lambda_{\text{new}} = \lambda \times t\) before plugging into the Poisson PMF.
+        </div>
+      </article>
+
+      <!-- ================================================================== -->
+      <!-- PART D — QUICK REVISION BEFORE THE EXAM -->
+      <!-- ================================================================== -->
+      <section id="quick-revision" class="note-section content-section">
+        <span class="part-eyebrow">Part D</span>
+        <h2>Quick Revision &mdash; How to Identify the Correct Formula</h2>
+
+        <div class="revision-table-wrap">
+          <table class="revision-table">
+            <thead>
+              <tr>
+                <th>Question Pattern</th>
+                <th>Formula / Method</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Fixed \(n\) independent trials, constant \(p\), exact \(k\) successes</td>
+                <td>Binomial PMF: \(P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}\)</td>
+              </tr>
+              <tr>
+                <td>Drawing balls with replacement \(n\) times</td>
+                <td>Binomial PMF (\(p\) stays constant)</td>
+              </tr>
+              <tr>
+                <td>&ldquo;Between \(a\) and \(b\)&rdquo; or &ldquo;everyone gets a suitable desk&rdquo;</td>
+                <td>Sum of Binomial PMF terms over \([a, b]\)</td>
+              </tr>
+              <tr>
+                <td>Average rate \(\lambda\) per page/week/month, exact \(k\) events</td>
+                <td>Poisson PMF: \(P(X = k) = \frac{e^{-\lambda}\lambda^k}{k!}\)</td>
+              </tr>
+              <tr>
+                <td>Rate given per week, question asks about 2 or 4 weeks</td>
+                <td>Scale mean first: \(\lambda_{\text{new}} = \lambda \times t\)</td>
+              </tr>
+              <tr>
+                <td>&ldquo;At least 2&rdquo; or &ldquo;2 or more&rdquo;</td>
+                <td>Complement Rule: \(1 - [P(X = 0) + P(X = 1)]\)</td>
+              </tr>
+              <tr>
+                <td>&ldquo;At most 1&rdquo;</td>
+                <td>Direct sum: \(P(X = 0) + P(X = 1)\)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Key Exam Reminders</h3>
+        <ul>
+          <li>Check whether the given percentage is success (\(p\)) or failure (\(1 - p\)) (like Exercise 6.2).</li>
+          <li>Memorize \(0! = 1\), \(P(X = 0) = e^{-\lambda}\), and \(P(X = 1) = \lambda e^{-\lambda}\) for Poisson.</li>
+          <li>Whenever a Poisson question changes the time/space interval, scale \(\lambda\) linearly before calculating.</li>
+        </ul>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART E — TWO EXPECTED SHORT THEORY QUESTIONS (TUTORIAL 2) -->
+      <!-- ================================================================== -->
+      <section id="expected-theory" class="note-section content-section">
+        <span class="part-eyebrow">Part E</span>
+        <h2>Two Expected Short Theory Questions (Tutorial 2)</h2>
+
+        <div class="theory-card">
+          <p class="theory-q"><strong>Theory Question 1:</strong> State the four conditions (assumptions) required for a random variable \(X\) to follow a Binomial distribution.</p>
+          <div class="theory-a">
+            <p><strong>Answer:</strong></p>
+            <ul>
+              <li>There is a fixed number of trials, \(n\).</li>
+              <li>Each trial has only two mutually exclusive outcomes: success or failure.</li>
+              <li>All trials are statistically independent of one another.</li>
+              <li>The probability of success, \(p\), remains constant from trial to trial.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="theory-card">
+          <p class="theory-q"><strong>Theory Question 2:</strong> State the key assumptions of a Poisson process and state the condition under which a Binomial distribution can be approximated by a Poisson distribution.</p>
+          <div class="theory-a">
+            <p><strong>Answer:</strong> A Poisson process assumes that events occur independently, at a constant average rate \(\lambda\) per unit interval, and that two events cannot occur simultaneously. A Binomial distribution \(\text{Binomial}(n, p)\) is well approximated by \(\text{Poisson}(\lambda = np)\) when \(n\) is large (\(n \to \infty\)) and \(p\) is very small (\(p \to 0\)) such that \(np = \lambda\) remains moderate and finite.</p>
+          </div>
+        </div>
+
+        <div class="tutorial-bottom-nav">
+          <a href="tutorial-1-conditional-probability.html" class="btn-acad-ghost">
+            &larr; Previous: Tutorial 1 (Conditional Probability)
+          </a>
+          <a href="probability-bsc-5th-sem.html" class="btn-acad-primary">
+            Back to Probability BSc 5th Sem &rarr;
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="acad-footer">
+    <div class="acad-footer-inner">
+      <span><strong style="color: var(--acad-text-primary);">Tech Notes</strong> &mdash; Tutorial 2: Binomial &amp; Poisson Distributions</span>
+      <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+        <a href="index.html" style="color: var(--acad-text-secondary); text-decoration: none;">Home</a>
+        <a href="probability-bsc-5th-sem.html" style="color: var(--acad-text-secondary); text-decoration: none;">Tutorials</a>
+        <a href="#concept-intro" style="color: var(--acad-accent); text-decoration: none;">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function() {
+      var katexOptions = {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\(', right: '\\)', display: false},
+          {left: '\\[', right: '\\]', display: true}
+        ],
+        throwOnError: false,
+        errorColor: '#cc0000',
+        strict: false
+      };
+
+      function renderTutorialMath() {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, katexOptions);
+        } else {
+          setTimeout(renderTutorialMath, 60);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', renderTutorialMath);
+      window.addEventListener('load', renderTutorialMath);
+    })();
+  </script>
+</body>
+</html>
