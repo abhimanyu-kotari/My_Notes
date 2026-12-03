@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial 3 — Continuous Probability Distributions | BSc 5th Sem Notes</title>
+  <meta name="description" content="Learn continuous probability distributions, PDF, CDF, expected value, variance, and uniform distributions through 9 worked exercises (7.1 to 7.9).">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- KaTeX for crisp mathematical equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --acad-bg-main: #0A0A0A;
+      --acad-bg-card: #141414;
+      --acad-bg-elevated: #1A1A1A;
+      --acad-bg-inset: #101012;
+      --acad-border: #262626;
+      --acad-border-hover: #3F3F46;
+      --acad-text-primary: #F5F5F5;
+      --acad-text-secondary: #A1A1AA;
+      --acad-text-muted: #71717A;
+      --acad-accent: #38BDF8;
+      --acad-accent-hover: #7DD3FC;
+      --acad-accent-subtle: rgba(56, 189, 248, 0.08);
+      --acad-accent-border: rgba(56, 189, 248, 0.28);
+    }
+
+    [data-theme="light"] {
+      --acad-bg-main: #FAFAFA;
+      --acad-bg-card: #FFFFFF;
+      --acad-bg-elevated: #F4F4F5;
+      --acad-bg-inset: #F8FAFC;
+      --acad-border: #E4E4E7;
+      --acad-border-hover: #D4D4D8;
+      --acad-text-primary: #18181B;
+      --acad-text-secondary: #52525B;
+      --acad-text-muted: #71717A;
+      --acad-accent: #0284C7;
+      --acad-accent-hover: #0369A1;
+      --acad-accent-subtle: rgba(2, 132, 199, 0.08);
+      --acad-accent-border: rgba(2, 132, 199, 0.28);
+    }
+
+    body {
+      background-color: var(--acad-bg-main) !important;
+      color: var(--acad-text-primary) !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.65;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(10, 10, 10, 0.9) !important;
+      border-bottom: 1px solid var(--acad-border) !important;
+      backdrop-filter: blur(12px);
+    }
+    [data-theme="light"] .navbar {
+      background: rgba(255, 255, 255, 0.92) !important;
+    }
+
+    /* Layout & Sidebar */
+    .docs-layout {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+      display: flex;
+      gap: 2.5rem;
+      align-items: flex-start;
+      width: 100%;
+    }
+    .sidebar {
+      background: var(--acad-bg-main) !important;
+      border-right: 1px solid var(--acad-border) !important;
+      width: 274px;
+      min-width: 274px;
+      position: sticky;
+      top: 4.75rem;
+      max-height: calc(100vh - 5.75rem);
+      overflow-y: auto;
+      padding: 0 1.25rem 1.5rem 0 !important;
+    }
+    .sidebar-header {
+      border-bottom: 1px solid var(--acad-border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--acad-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .sidebar-nav {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar-nav li {
+      margin-bottom: 0.18rem;
+    }
+    .sidebar-link {
+      display: block;
+      padding: 0.42rem 0.7rem;
+      color: var(--acad-text-secondary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+      border-left: 2px solid transparent;
+    }
+    .sidebar-link:hover {
+      color: var(--acad-text-primary);
+      background: var(--acad-bg-elevated);
+      text-decoration: none;
+    }
+    .sidebar-link.active {
+      color: var(--acad-text-primary);
+      background: var(--acad-bg-elevated);
+      border-left-color: var(--acad-accent);
+      font-weight: 600;
+    }
+    .sidebar-group-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acad-text-muted);
+      padding: 0.75rem 0.7rem 0.25rem;
+    }
+
+    .docs-content {
+      flex: 1;
+      min-width: 0;
+      max-width: 900px;
+    }
+
+    /* Top Header Card */
+    .tutorial-hero {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem 2.25rem 2rem;
+      margin-bottom: 1.75rem;
+    }
+    .acad-breadcrumb {
+      font-size: 0.84rem;
+      color: var(--acad-text-muted);
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .acad-breadcrumb a {
+      color: var(--acad-text-secondary);
+      text-decoration: none;
+    }
+    .acad-breadcrumb a:hover {
+      color: var(--acad-text-primary);
+    }
+    .acad-breadcrumb .current {
+      color: var(--acad-accent);
+      font-weight: 500;
+    }
+
+    .tutorial-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+    .meta-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      color: var(--acad-text-secondary);
+    }
+    .meta-pill.accent {
+      background: var(--acad-accent-subtle);
+      border-color: var(--acad-accent-border);
+      color: var(--acad-accent);
+    }
+
+    .tutorial-main-title {
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      margin: 0 0 0.75rem;
+    }
+    .tutorial-lead {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--acad-text-secondary);
+      margin: 0;
+      max-width: 760px;
+    }
+
+    /* Quick Jump Tutorial Navigation */
+    .quick-jump-card {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .quick-jump-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-text-muted);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .quick-jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .jump-pill {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--acad-text-secondary);
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      padding: 0.32rem 0.68rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .jump-pill:hover {
+      border-color: var(--acad-accent-border);
+      color: var(--acad-accent);
+      text-decoration: none;
+    }
+
+    /* Major Part Sections */
+    .note-section.content-section {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      margin-bottom: 2.25rem;
+      scroll-margin-top: 5.25rem;
+    }
+    .part-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acad-accent);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .note-section h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .note-section h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--acad-text-primary);
+      margin: 1.75rem 0 0.75rem;
+    }
+    .note-section h4 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--acad-text-primary);
+      margin: 1.35rem 0 0.55rem;
+    }
+    .note-section p, .note-section li {
+      color: var(--acad-text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.72;
+    }
+    .note-section strong {
+      color: var(--acad-text-primary);
+      font-weight: 600;
+    }
+
+    /* Highlight / Callout */
+    .key-idea-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-left: 3px solid var(--acad-accent);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      color: var(--acad-text-primary);
+      font-size: 0.96rem;
+    }
+
+    .concept-block {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.1rem 0;
+    }
+    .concept-block h3 {
+      margin-top: 0;
+    }
+    .concept-block p:last-child,
+    .concept-block ul:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Formula Cards */
+    .formula-card {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.35rem 1.5rem;
+      margin: 1.25rem 0;
+    }
+    .formula-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .formula-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0;
+    }
+    .formula-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--acad-accent);
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .math-block {
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .formula-when {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--acad-border);
+      font-size: 0.89rem;
+      color: var(--acad-text-secondary);
+    }
+    .formula-when strong {
+      color: var(--acad-accent);
+    }
+
+    /* Exercise Cards */
+    .exercise-section {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      scroll-margin-top: 5.25rem;
+    }
+    .exercise-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .exercise-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--acad-accent);
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      padding: 0.24rem 0.65rem;
+      border-radius: 5px;
+      display: inline-block;
+      margin-bottom: 0.45rem;
+    }
+    .exercise-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .exercise-subblock {
+      margin-bottom: 1.5rem;
+    }
+    .subblock-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-text-muted);
+      margin-bottom: 0.55rem;
+      display: block;
+    }
+    .original-question-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-left: 3px solid var(--acad-accent);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+    }
+    .original-question-box p {
+      color: var(--acad-text-primary);
+      margin-bottom: 0.6rem;
+      font-size: 0.96rem;
+    }
+    .original-question-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .understanding-box {
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+    }
+    .understanding-box p:last-child,
+    .understanding-box ul:last-child,
+    .understanding-box ol:last-child {
+      margin-bottom: 0;
+    }
+
+    .solution-steps {
+      border-top: 1px solid var(--acad-border);
+      padding-top: 1.35rem;
+      margin-top: 1.35rem;
+    }
+    .step-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .step-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+    }
+    .step-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0 0 0.65rem;
+    }
+
+    .final-answer-box {
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      margin-top: 1.35rem;
+    }
+    .final-answer-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-accent);
+      margin: 0 0 0.55rem;
+    }
+    .final-answer-box p,
+    .final-answer-box li {
+      color: var(--acad-text-primary);
+    }
+    .final-answer-box p:last-child,
+    .final-answer-box ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .exam-tip-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      color: var(--acad-text-secondary);
+    }
+    .exam-tip-box strong {
+      color: var(--acad-text-primary);
+    }
+
+    /* Tables */
+    .revision-table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0 1.75rem;
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+    }
+    .revision-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .revision-table th,
+    .revision-table td {
+      padding: 0.78rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .revision-table th {
+      background: var(--acad-bg-elevated);
+      color: var(--acad-text-primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .revision-table td {
+      color: var(--acad-text-secondary);
+    }
+    .revision-table tr:last-child td {
+      border-bottom: none;
+    }
+    .revision-table td:last-child {
+      color: var(--acad-accent);
+      font-weight: 500;
+    }
+
+    /* KaTeX Polish */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.35rem 0;
+      margin: 0.65rem 0;
+    }
+    .katex .fbox,
+    .katex .boxed {
+      border-color: var(--acad-accent-border) !important;
+    }
+
+    /* Bottom Navigation */
+    .tutorial-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--acad-border);
+    }
+    .btn-acad-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      color: var(--acad-text-secondary) !important;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-acad-ghost:hover {
+      border-color: var(--acad-border-hover);
+      color: var(--acad-text-primary) !important;
+    }
+    .btn-acad-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--acad-accent);
+      color: #0A0A0A !important;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: background 0.15s ease;
+    }
+    .btn-acad-primary:hover {
+      background: var(--acad-accent-hover);
+    }
+
+    .acad-footer {
+      border-top: 1px solid var(--acad-border);
+      padding: 2rem 1.5rem;
+      color: var(--acad-text-muted);
+      font-size: 0.84rem;
+    }
+    .acad-footer-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 992px) {
+      .docs-layout {
+        display: block;
+        padding: 1.25rem 1rem 4rem;
+      }
+      .docs-content {
+        max-width: 100%;
+      }
+      .tutorial-hero,
+      .note-section.content-section,
+      .exercise-section {
+        padding: 1.5rem 1.25rem;
+      }
+      .tutorial-main-title {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </div>
+        <span>Tech Notes</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="probability-bsc-5th-sem.html" class="nav-link" style="font-size: 0.88rem; margin-right: 0.25rem;">&larr; BSc 5th Sem</a>
+        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Tutorial Navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+          <span class="sidebar-btn-text">Contents</span>
+        </button>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="docs-layout">
+
+    <!-- Sticky Tutorial Navigation Sidebar -->
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          Tutorial 3 Index
+        </div>
+        <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-group-label">Foundations</li>
+        <li><a href="#concept-intro" class="sidebar-link">1. Concept Introduction</a></li>
+        <li><a href="#important-formulas" class="sidebar-link">2. Important Formulas</a></li>
+
+        <li class="sidebar-group-label">Worked Exercises (9)</li>
+        <li><a href="#ex-7-1" class="sidebar-link">Exercise 7.1 (PDF, CDF, Mean, Var)</a></li>
+        <li><a href="#ex-7-2" class="sidebar-link">Exercise 7.2 (U-Phone Lifetime)</a></li>
+        <li><a href="#ex-7-3" class="sidebar-link">Exercise 7.3 (Infinite Mean)</a></li>
+        <li><a href="#ex-7-4" class="sidebar-link">Exercise 7.4 (Conditional PDF)</a></li>
+        <li><a href="#ex-7-5" class="sidebar-link">Exercise 7.5 (Unknown Constants)</a></li>
+        <li><a href="#ex-7-6" class="sidebar-link">Exercise 7.6 (Mean &amp; Variance)</a></li>
+        <li><a href="#ex-7-7" class="sidebar-link">Exercise 7.7 (Pizza Wait Time)</a></li>
+        <li><a href="#ex-7-8" class="sidebar-link">Exercise 7.8 (Machine Repair)</a></li>
+        <li><a href="#ex-7-9" class="sidebar-link">Exercise 7.9 (Bus Wait Time)</a></li>
+
+        <li class="sidebar-group-label">Exam Review</li>
+        <li><a href="#quick-revision" class="sidebar-link">Quick Revision</a></li>
+        <li><a href="#important-concepts" class="sidebar-link">Important Concepts</a></li>
+        <li><a href="#answer-sheet" class="sidebar-link">Final Answer Sheet</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Tutorial Content -->
+    <main class="docs-content">
+
+      <!-- Top Section -->
+      <header class="tutorial-hero">
+        <nav class="acad-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="probability-bsc-5th-sem.html">Tutorials</a>
+          <span>/</span>
+          <span class="current">Tutorial 3</span>
+        </nav>
+
+        <div class="tutorial-meta-row">
+          <span class="meta-pill accent">Tutorial 3</span>
+          <span class="meta-pill">Estimated Reading Time: ~35 min</span>
+          <span class="meta-pill">9 Worked Exercises</span>
+          <span class="meta-pill">9 Core Formulas</span>
+          <span class="meta-pill">5 Key Concepts</span>
+        </div>
+
+        <h1 class="tutorial-main-title">Tutorial 3 &mdash; Continuous Probability Distributions</h1>
+        <p class="tutorial-lead">
+          Learn continuous probability distributions, Probability Density Functions (PDF), Cumulative Distribution Functions (CDF), expected value, variance, and uniform distributions through 9 worked exercises (7.1 to 7.9).
+        </p>
+      </header>
+
+      <!-- Convenient Quick-Jump Navigation -->
+      <nav class="quick-jump-card" aria-label="Tutorial Navigation">
+        <div class="quick-jump-label">
+          <span>Jump to Section</span>
+          <a href="tutorial-2-binomial-poisson.html" style="color: var(--acad-accent); text-decoration: none; text-transform: none; letter-spacing: 0;">&larr; Tutorial 2</a>
+        </div>
+        <div class="quick-jump-links">
+          <a href="#concept-intro" class="jump-pill">Concept Introduction</a>
+          <a href="#important-formulas" class="jump-pill">Important Formulas</a>
+          <a href="#ex-7-1" class="jump-pill">Exercise 7.1</a>
+          <a href="#ex-7-2" class="jump-pill">Exercise 7.2</a>
+          <a href="#ex-7-3" class="jump-pill">Exercise 7.3</a>
+          <a href="#ex-7-4" class="jump-pill">Exercise 7.4</a>
+          <a href="#ex-7-5" class="jump-pill">Exercise 7.5</a>
+          <a href="#ex-7-6" class="jump-pill">Exercise 7.6</a>
+          <a href="#ex-7-7" class="jump-pill">Exercise 7.7</a>
+          <a href="#ex-7-8" class="jump-pill">Exercise 7.8</a>
+          <a href="#ex-7-9" class="jump-pill">Exercise 7.9</a>
+          <a href="#quick-revision" class="jump-pill">Quick Revision</a>
+          <a href="#important-concepts" class="jump-pill">Important Concepts</a>
+          <a href="#answer-sheet" class="jump-pill">Answer Sheet</a>
+        </div>
+      </nav>
+
+      <!-- ================================================================== -->
+      <!-- PART A — CONCEPT INTRODUCTION -->
+      <!-- ================================================================== -->
+      <section id="concept-intro" class="note-section content-section">
+        <span class="part-eyebrow">Part A</span>
+        <h2>Concept Introduction</h2>
+
+        <div class="concept-block">
+          <h3>1. What are Continuous Probability Distributions?</h3>
+          <p>A continuous probability distribution describes a random variable that can take any value within a particular range.</p>
+          <p>For example:</p>
+          <ul>
+            <li>Height of a student.</li>
+            <li>Lifetime of a machine.</li>
+            <li>Time taken for a pizza to arrive.</li>
+            <li>Weight of a product.</li>
+            <li>Waiting time for a bus.</li>
+          </ul>
+          <p>Unlike discrete random variables, continuous random variables can take infinitely many possible values within an interval.</p>
+          <p><strong>Example:</strong> Suppose the waiting time for a bus is between 0 and 20 minutes. The waiting time could be 5 minutes, 5.5 minutes, 5.55 minutes, etc.</p>
+        </div>
+
+        <div class="concept-block">
+          <h3>2. Probability Density Function (PDF)</h3>
+          <p>A Probability Density Function (PDF), represented by \(f(x)\), describes how probability is distributed over the possible values of a continuous random variable.</p>
+          <p>A valid PDF must satisfy two conditions:</p>
+          <p><strong>Condition 1: Non-negative</strong></p>
+          \[
+          f(x)\geq 0
+          \]
+          <p><strong>Condition 2: Total area equals 1</strong></p>
+          \[
+          \int_{-\infty}^{\infty}f(x)\,dx=1
+          \]
+          <p>This means the total probability over all possible values must equal 1.</p>
+        </div>
+
+        <div class="concept-block">
+          <h3>3. Cumulative Distribution Function (CDF)</h3>
+          <p>The Cumulative Distribution Function gives the probability that a random variable is less than or equal to a particular value.</p>
+          \[
+          F_X(x)=P(X\leq x)
+          \]
+          <p>It is calculated by integrating the PDF:</p>
+          \[
+          F_X(x)=\int_{-\infty}^{x}f(t)\,dt
+          \]
+        </div>
+
+        <div class="concept-block">
+          <h3>4. Expected Value (Mean)</h3>
+          <p>Expected value represents the average or mean value of a continuous random variable.</p>
+          \[
+          E[X]=\int_{-\infty}^{\infty}xf(x)\,dx
+          \]
+        </div>
+
+        <div class="concept-block">
+          <h3>5. Variance</h3>
+          <p>Variance measures how much the values of a random variable are spread around its mean.</p>
+          \[
+          \operatorname{Var}(X)=E[X^2]-(E[X])^2
+          \]
+          <p>Where:</p>
+          \[
+          E[X^2]=\int_{-\infty}^{\infty}x^2f(x)\,dx
+          \]
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART B — IMPORTANT FORMULAS -->
+      <!-- ================================================================== -->
+      <section id="important-formulas" class="note-section content-section">
+        <span class="part-eyebrow">Part B</span>
+        <h2>Important Formulas</h2>
+        <p>These are the main formulas required for Tutorial 3.</p>
+
+        <!-- Formula 1 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 1: Total Probability of a PDF</h3>
+            <span class="formula-num">Formula 01</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{\int_{-\infty}^{\infty}f(x)\,dx=1}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When finding an unknown constant in a probability density function.
+          </div>
+        </div>
+
+        <!-- Formula 2 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 2: Cumulative Distribution Function</h3>
+            <span class="formula-num">Formula 02</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{F_X(x)=\int_{-\infty}^{x}f(t)\,dt}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When the question asks you to find the CDF.
+          </div>
+        </div>
+
+        <!-- Formula 3 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 3: Probability Between Two Values</h3>
+            <span class="formula-num">Formula 03</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{P(a\leq X\leq b)=F(b)-F(a)}
+            \]
+          </div>
+          <p>Alternatively:</p>
+          <div class="math-block">
+            \[
+            P(a\leq X\leq b)=\int_a^b f(x)\,dx
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When calculating probability within a given interval.
+          </div>
+        </div>
+
+        <!-- Formula 4 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 4: Complement Rule</h3>
+            <span class="formula-num">Formula 04</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{P(X\gt a)=1-F(a)}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When the question asks for the probability that a value exceeds a particular number.
+          </div>
+        </div>
+
+        <!-- Formula 5 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 5: Expected Value</h3>
+            <span class="formula-num">Formula 05</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{E[X]=\int_{-\infty}^{\infty}xf(x)\,dx}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When finding the mean or expected value.
+          </div>
+        </div>
+
+        <!-- Formula 6 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 6: Second Moment</h3>
+            <span class="formula-num">Formula 06</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{E[X^2]=\int_{-\infty}^{\infty}x^2f(x)\,dx}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When calculating variance.
+          </div>
+        </div>
+
+        <!-- Formula 7 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 7: Variance</h3>
+            <span class="formula-num">Formula 07</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{\operatorname{Var}(X)=E[X^2]-(E[X])^2}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When finding the variance of a continuous random variable.
+          </div>
+        </div>
+
+        <!-- Formula 8 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 8: Expected Value of a Function</h3>
+            <span class="formula-num">Formula 08</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{E[g(X)]=\int_{-\infty}^{\infty}g(x)f(x)\,dx}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When a new random variable is defined using a function of \(X\), such as \(Y=3X^2\).
+          </div>
+        </div>
+
+        <!-- Formula 9 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 9: Uniform Distribution</h3>
+            <span class="formula-num">Formula 09</span>
+          </div>
+          <p>For a uniform random variable over the interval \((a,b)\):</p>
+          <div class="math-block">
+            \[
+            f(x)=\frac{1}{b-a}
+            \]
+          </div>
+          <p>Mean:</p>
+          <div class="math-block">
+            \[
+            E[X]=\frac{a+b}{2}
+            \]
+          </div>
+          <p>Variance:</p>
+          <div class="math-block">
+            \[
+            \operatorname{Var}(X)=\frac{(b-a)^2}{12}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When values are equally likely within a specified interval.
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART C — DETAILED QUESTIONS WITH STEP-BY-STEP SOLUTIONS (9 EXERCISES) -->
+      <!-- ================================================================== -->
+
+      <!-- EXERCISE 7.1 -->
+      <article id="ex-7-1" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 7.1 &bull; PDF Page 25</span>
+            <h2 class="exercise-title">Probability Density Function, CDF, Mean and Variance</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Let \(X\) be a random variable with probability density function:</p>
+            \[
+            f(x)=
+            \begin{cases}
+            c(5-x), & 0\leq x\leq5\\
+            0, & \text{otherwise}
+            \end{cases}
+            \]
+            <p>Find:</p>
+            <p>(A) The value of \(c\).</p>
+            <p>(B) The cumulative distribution function of \(X\).</p>
+            <p>(C) Using part (B), find \(P(2\leq X\leq3)\).</p>
+            <p>(D) Find \(E[X]\).</p>
+            <p>(E) Find \(\operatorname{Var}(X)\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are given a probability density function containing an unknown constant \(c\). We need to find the constant first. Then we use it to calculate the CDF, probability, expected value and variance. This question tests five important concepts of continuous probability distributions.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">(A) Find the value of \(c\)</h3>
+            <p><strong>Step 1:</strong> Apply the total probability formula.</p>
+            \[
+            \int_0^5 f(x)\,dx=1
+            \]
+            <p>Substitute the given function and take \(c\) outside the integral:</p>
+            \[
+            \int_0^5c(5-x)\,dx=1 \implies c\int_0^5(5-x)\,dx=1
+            \]
+            <p><strong>Step 2:</strong> Integrate and substitute limits.</p>
+            \[
+            c\left[5x-\frac{x^2}{2}\right]_0^5=1
+            \]
+            \[
+            c\left[25-\frac{25}{2}\right]=1 \implies c\left[\frac{25}{2}\right]=1
+            \]
+            <p>Therefore:</p>
+            \[
+            \boxed{c=\frac{2}{25}}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(B) Find the cumulative distribution function</h3>
+            <p><strong>Step 1:</strong> Write the CDF formula.</p>
+            \[
+            F_X(x)=\int_{-\infty}^{x}f(t)\,dt
+            \]
+            <p>Since the density is zero outside the interval from 0 to 5, we consider three cases.</p>
+            <p>For \(x\lt 0\):</p>
+            \[
+            F_X(x)=0
+            \]
+            <p>For \(0\leq x\leq5\):</p>
+            \[
+            F_X(x)=\int_0^x\frac{2}{25}(5-t)\,dt = \frac{2}{25}\int_0^x(5-t)\,dt
+            \]
+            <p>Integrate and substitute the limits:</p>
+            \[
+            F_X(x)=\frac{2}{25}\left[5t-\frac{t^2}{2}\right]_0^x = \frac{2}{25}\left(5x-\frac{x^2}{2}\right) = \frac{10x-x^2}{25}
+            \]
+            <p>For \(x\gt 5\), the entire probability has accumulated:</p>
+            \[
+            F_X(x)=1
+            \]
+            <p>Final CDF:</p>
+            \[
+            \boxed{
+            F_X(x)=
+            \begin{cases}
+            0, & x\lt 0\\
+            \dfrac{10x-x^2}{25}, & 0\leq x\leq5\\
+            1, & x\gt 5
+            \end{cases}
+            }
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(C) Find \(P(2\leq X\leq3)\)</h3>
+            <p><strong>Step 1:</strong> Apply the CDF interval formula.</p>
+            \[
+            P(2\leq X\leq3)=F(3)-F(2)
+            \]
+            <p><strong>Step 2:</strong> Calculate \(F(3)\) and \(F(2)\).</p>
+            \[
+            F(3)=\frac{10(3)-3^2}{25}=\frac{30-9}{25}=\frac{21}{25}
+            \]
+            \[
+            F(2)=\frac{10(2)-2^2}{25}=\frac{20-4}{25}=\frac{16}{25}
+            \]
+            <p><strong>Step 3:</strong> Subtract.</p>
+            \[
+            P(2\leq X\leq3)=\frac{21}{25}-\frac{16}{25}
+            \]
+            \[
+            \boxed{P(2\leq X\leq3)=\frac15=0.20}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(D) Find the expected value \(E[X]\)</h3>
+            <p><strong>Step 1:</strong> Apply the expectation formula.</p>
+            \[
+            E[X]=\int_0^5xf(x)\,dx = \int_0^5x\frac{2}{25}(5-x)\,dx = \frac{2}{25}\int_0^5(5x-x^2)\,dx
+            \]
+            <p><strong>Step 2:</strong> Integrate and take LCM 6.</p>
+            \[
+            E[X]=\frac{2}{25}\left[\frac{5x^2}{2}-\frac{x^3}{3}\right]_0^5 = \frac{2}{25}\left[\frac{125}{2}-\frac{125}{3}\right]
+            \]
+            \[
+            E[X]=\frac{2}{25}\left(\frac{375-250}{6}\right) = \frac{2}{25}\times\frac{125}{6}
+            \]
+            \[
+            \boxed{E[X]=\frac53}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(E) Find the variance</h3>
+            <p><strong>Step 1:</strong> Apply the second moment formula.</p>
+            \[
+            E[X^2]=\int_0^5x^2f(x)\,dx = \frac{2}{25}\int_0^5(5x^2-x^3)\,dx
+            \]
+            <p><strong>Step 2:</strong> Integrate and take LCM 12.</p>
+            \[
+            E[X^2]=\frac{2}{25}\left[\frac{5x^3}{3}-\frac{x^4}{4}\right]_0^5 = \frac{2}{25}\left[\frac{625}{3}-\frac{625}{4}\right] = \frac{2}{25}\times\frac{625}{12} = \frac{25}{6}
+            \]
+            <p><strong>Step 3:</strong> Apply the variance formula.</p>
+            \[
+            \operatorname{Var}(X)=E[X^2]-(E[X])^2 = \frac{25}{6}-\left(\frac53\right)^2 = \frac{25}{6}-\frac{25}{9} = \frac{75-50}{18}
+            \]
+            \[
+            \boxed{\operatorname{Var}(X)=\frac{25}{18}}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <div class="revision-table-wrap" style="margin: 0.5rem 0 0;">
+            <table class="revision-table">
+              <thead>
+                <tr><th>Part</th><th>Answer</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>(A)</td><td>\(c=\frac{2}{25}\)</td></tr>
+                <tr><td>(B)</td><td>\(F_X(x)=\frac{10x-x^2}{25}\) for \(0\leq x\leq5\) (0 for \(x\lt 0\), 1 for \(x\gt 5\))</td></tr>
+                <tr><td>(C)</td><td>\(P(2\leq X\leq3)=\frac15\)</td></tr>
+                <tr><td>(D)</td><td>\(E[X]=\frac53\)</td></tr>
+                <tr><td>(E)</td><td>\(\operatorname{Var}(X)=\frac{25}{18}\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> First normalize the PDF to find the unknown constant. Use the resulting PDF for every subsequent calculation.
+        </div>
+      </article>
+
+      <!-- EXERCISE 7.2 -->
+      <article id="ex-7-2" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 7.2 &bull; PDF Page 26</span>
+            <h2 class="exercise-title">Lifetime of a U-Phone</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>UConn students have designed a new U-phone. They have determined that the lifetime of a U-phone is given by the random variable \(X\), measured in hours, with probability density function:</p>
+            \[
+            f(x)=
+            \begin{cases}
+            \dfrac{10}{x^2}, & x\geq10\\
+            0, & x\lt 10
+            \end{cases}
+            \]
+            <p>Find:</p>
+            <p>(A) The probability that the U-phone lasts more than 20 hours.</p>
+            <p>(B) The cumulative distribution function of \(X\).</p>
+            <p>(C) Using part (B), find \(P(X\gt 35)\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are given the probability density function of a mobile phone's lifetime. The phone can last at least 10 hours. We need to calculate the probability of surviving beyond a particular time and find its CDF.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">(A) Find the probability that the phone lasts more than 20 hours</h3>
+            <p><strong>Step 1:</strong> Apply the probability formula.</p>
+            \[
+            P(X\gt 20)=\int_{20}^{\infty}f(x)\,dx = \int_{20}^{\infty}\frac{10}{x^2}\,dx
+            \]
+            <p><strong>Step 2:</strong> Rewrite using powers and integrate.</p>
+            \[
+            =10\int_{20}^{\infty}x^{-2}\,dx = 10\left[-\frac1x\right]_{20}^{\infty} = 10\left(0+\frac1{20}\right)
+            \]
+            \[
+            \boxed{P(X\gt 20)=\frac12=0.5}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(B) Find the CDF</h3>
+            <p><strong>Step 1:</strong> Apply the CDF formula.</p>
+            \[
+            F_X(x)=\int_{-\infty}^{x}f(t)\,dt
+            \]
+            <p>For \(x\lt 10\): \(F_X(x)=0\).</p>
+            <p>For \(x\geq10\):</p>
+            \[
+            F_X(x)=\int_{10}^{x}\frac{10}{t^2}\,dt = 10\left[-\frac1t\right]_{10}^{x} = 10\left(-\frac1x+\frac1{10}\right) = 1-\frac{10}{x}
+            \]
+            <p>Final CDF:</p>
+            \[
+            \boxed{
+            F_X(x)=
+            \begin{cases}
+            0, & x\lt 10\\
+            1-\dfrac{10}{x}, & x\geq10
+            \end{cases}
+            }
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(C) Find \(P(X\gt 35)\)</h3>
+            <p><strong>Step 1:</strong> Apply the complement rule.</p>
+            \[
+            P(X\gt 35)=1-F_X(35) = 1-\left(1-\frac{10}{35}\right) = \frac{10}{35}
+            \]
+            <p>Simplify:</p>
+            \[
+            \boxed{P(X\gt 35)=\frac27\approx0.2857}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>(A) \(P(X\gt 20)=0.5\)</li>
+            <li>(B) \(F_X(x)=1-\frac{10}{x}\), for \(x\geq10\)</li>
+            <li>(C) \(P(X\gt 35)=\frac27\approx0.2857\)</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> When the question asks for more than a particular value, use the complement rule: \(P(X\gt a)=1-F(a)\).
+        </div>
+      </article>
+
+      <!-- EXERCISE 7.3 -->
+      <article id="ex-7-3" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 7.3 &bull; PDF Page 27</span>
+            <h2 class="exercise-title">Expected Value of a Continuous Random Variable</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Suppose the random variable \(X\) has a density function:</p>
+            \[
+            f(x)=
+            \begin{cases}
+            \dfrac{2}{x^2}, & x\gt 2\\
+            0, & x\leq2
+            \end{cases}
+            \]
+            <p>Compute \(E[X]\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are given a probability density function and asked to calculate its expected value. This question specifically tests the expectation formula for a continuous random variable.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Write the expectation formula</h3>
+            \[
+            E[X]=\int_{-\infty}^{\infty}xf(x)\,dx
+            \]
+            <p>Since the PDF is non-zero only for \(x\gt 2\):</p>
+            \[
+            E[X]=\int_2^\infty xf(x)\,dx
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Substitute the PDF and simplify</h3>
+            \[
+            E[X]=\int_2^\infty x\left(\frac{2}{x^2}\right)dx = 2\int_2^\infty\frac1x\,dx
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Integrate</h3>
+            \[
+            E[X]=2[\ln x]_2^\infty = 2(\infty-\ln2)
+            \]
+            <p>Therefore:</p>
+            \[
+            \boxed{E[X]=\infty}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{E[X]=\infty}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Even though the PDF is valid and its total probability equals 1, the expected value does not always have to be finite. Here, the integral diverges because \(\ln x\) approaches infinity as \(x\) approaches infinity.
+        </div>
+      </article>
+
+      <!-- EXERCISE 7.4 -->
+      <article id="ex-7-4" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 7.4 &bull; PDF Page 29</span>
+            <h2 class="exercise-title">Conditional Probability Using a PDF</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>An insurance company insures a large number of homes. The insured value \(X\) of a randomly selected home follows a distribution with density function:</p>
+            \[
+            f(x)=
+            \begin{cases}
+            \dfrac{3}{x^4}, & x\gt 1\\
+            0, & \text{otherwise}
+            \end{cases}
+            \]
+            <p>Given that a randomly selected home is insured for at least 1.5, calculate the probability that it is insured for less than 2.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>This is a conditional probability problem involving a continuous distribution. We already know that the insured value is at least 1.5, and we need to calculate the probability that the insured value is less than 2 under this condition:</p>
+            \[
+            P(X\lt 2\mid X\geq1.5)
+            \]
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Write the conditional probability formula</h3>
+            \[
+            P(A\mid B)=\frac{P(A\cap B)}{P(B)}
+            \]
+            <p>Here \(A\) = insured value is less than 2, and \(B\) = insured value is at least 1.5. Therefore:</p>
+            \[
+            P(X\lt 2\mid X\geq1.5)=\frac{P(1.5\leq X\lt 2)}{P(X\geq1.5)}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Calculate the numerator</h3>
+            \[
+            P(1.5\leq X\lt 2)=\int_{1.5}^{2}\frac3{x^4}\,dx = 3\int_{1.5}^{2}x^{-4}\,dx = \left[-\frac1{x^3}\right]_{1.5}^{2}
+            \]
+            \[
+            =\frac1{(1.5)^3}-\frac18
+            \]
+            <p>Since \((1.5)^3=\frac{27}{8}\), we get:</p>
+            \[
+            =\frac8{27}-\frac18 = \frac{64-27}{216} = \frac{37}{216}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Calculate the denominator</h3>
+            \[
+            P(X\geq1.5)=\int_{1.5}^{\infty}\frac3{x^4}\,dx = \left[-\frac1{x^3}\right]_{1.5}^{\infty} = \frac1{(1.5)^3} = \frac8{27}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 4: Apply the conditional probability formula</h3>
+            \[
+            P(X\lt 2\mid X\geq1.5)=\frac{37/216}{8/27} = \frac{37}{216}\times\frac{27}{8}
+            \]
+            \[
+            \boxed{P(X\lt 2\mid X\geq1.5)=\frac{37}{64}=0.578125}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{\frac{37}{64}=57.8125\%}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> For conditional probability with a continuous PDF, divide the probability of the restricted interval by the probability of the given condition.
+        </div>
+      </article>
+
+      <!-- EXERCISE 7.5 -->
+      <article id="ex-7-5" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 7.5 &bull; PDF Page 30</span>
+            <h2 class="exercise-title">Finding Unknown Constants in a PDF</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>The density function of \(X\) is given by:</p>
+            \[
+            f(x)=
+            \begin{cases}
+            a+bx^2, & 0\leq x\leq1\\
+            0, & \text{otherwise}
+            \end{cases}
+            \]
+            <p>If \(E[X]=\frac7{10}\), find the values of \(a\) and \(b\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are given a PDF containing two unknown constants, \(a\) and \(b\). We need to determine both constants using two conditions:</p>
+            <ol>
+              <li>The total probability must equal 1.</li>
+              <li>The expected value is given as \(7/10\).</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Apply the total probability condition</h3>
+            \[
+            \int_0^1f(x)\,dx=1 \implies \int_0^1(a+bx^2)\,dx=1
+            \]
+            \[
+            \left[ax+\frac{bx^3}{3}\right]_0^1=1 \implies \boxed{a+\frac b3=1} \quad \text{--- Equation (1)}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Apply the expected value formula</h3>
+            \[
+            E[X]=\int_0^1xf(x)\,dx = \frac7{10}
+            \]
+            \[
+            \int_0^1x(a+bx^2)\,dx=\frac7{10} \implies \int_0^1(ax+bx^3)\,dx=\frac7{10}
+            \]
+            \[
+            \left[\frac{ax^2}{2}+\frac{bx^4}{4}\right]_0^1=\frac7{10} \implies \boxed{\frac a2+\frac b4=\frac7{10}} \quad \text{--- Equation (2)}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Solve the two equations</h3>
+            <p>From Equation (1), \(a=1-\frac b3\). Substitute into Equation (2):</p>
+            \[
+            \frac12\left(1-\frac b3\right)+\frac b4=\frac7{10} \implies \frac12-\frac b6+\frac b4=\frac7{10}
+            \]
+            <p>Take LCM 12 on the \(b\) terms:</p>
+            \[
+            \frac12+\frac b{12}=\frac7{10} \implies \frac b{12}=\frac7{10}-\frac12 = \frac{7-5}{10}=\frac15
+            \]
+            \[
+            \boxed{b=\frac{12}{5}}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 4: Find \(a\)</h3>
+            <p>Substitute \(b\) into Equation (1):</p>
+            \[
+            a+\frac13\left(\frac{12}{5}\right)=1 \implies a+\frac45=1 \implies \boxed{a=\frac15}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          \[
+          \boxed{a=\frac15,\qquad b=\frac{12}{5}}
+          \]
+          <p style="margin-top: 0.65rem; font-size: 0.9rem;"><strong>Verification:</strong> Total probability: \(\frac15+\frac13\left(\frac{12}{5}\right)=1\). Expected value: \(\frac1{10}+\frac{12}{20}=\frac7{10}\). Both conditions are satisfied.</p>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> When two constants are unknown, use two independent conditions: total probability and the given expected value.
+        </div>
+      </article>
+
+      <!-- EXERCISE 7.6 -->
+      <article id="ex-7-6" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 7.6 &bull; PDF Page 32</span>
+            <h2 class="exercise-title">Finding the Parameter Using Mean and Variance</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Let \(X\) be a random variable with density function:</p>
+            \[
+            f(x)=
+            \begin{cases}
+            \dfrac1{a-1}, & 1\lt x\lt a\\
+            0, & \text{otherwise}
+            \end{cases}
+            \]
+            <p>Suppose that:</p>
+            \[
+            E[X]=6\operatorname{Var}(X)
+            \]
+            <p>Find the value of \(a\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are given a uniform probability distribution between \(1\) and \(a\). The expected value and variance of a uniform distribution are known. We need to substitute these formulas into the given equation and solve for \(a\).</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify the uniform distribution formulas</h3>
+            <p>For a uniform distribution between \(1\) and \(a\):</p>
+            \[
+            E[X]=\frac{1+a}{2}, \qquad \operatorname{Var}(X)=\frac{(a-1)^2}{12}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Apply the given condition</h3>
+            \[
+            E[X]=6\operatorname{Var}(X) \implies \frac{a+1}{2}=6\left(\frac{(a-1)^2}{12}\right)
+            \]
+            \[
+            \frac{a+1}{2}=\frac{(a-1)^2}{2} \implies a+1=(a-1)^2
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Expand and solve</h3>
+            \[
+            a+1=a^2-2a+1 \implies a^2-3a=0 \implies a(a-3)=0
+            \]
+            <p>Therefore, \(a=0\) or \(a=3\).</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 4: Select the valid answer</h3>
+            <p>The distribution is defined over \(1\lt x\lt a\), so \(a\) must be greater than \(1\). The value \(0\) is invalid. Hence:</p>
+            \[
+            \boxed{a=3}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{a=3}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Recognize a uniform distribution from its constant PDF and use the standard mean and variance formulas.
+        </div>
+      </article>
+
+      <!-- EXERCISE 7.7 -->
+      <article id="ex-7-7" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 7.7 &bull; PDF Page 33</span>
+            <h2 class="exercise-title">Uniform Distribution: Pizza Waiting Time</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Suppose you order a pizza from your favourite pizzeria at 7:00 pm, knowing that the time it takes for your pizza to be ready is uniformly distributed between 7:00 pm and 7:30 pm.</p>
+            <p>(A) What is the probability that you will have to wait longer than 10 minutes for your pizza?</p>
+            <p>(B) At 7:15 pm, the pizza has not yet arrived. What is the probability that you will have to wait at least an additional 10 minutes?</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>The pizza arrival time follows a uniform distribution between 7:00 pm and 7:30 pm. Every possible arrival time within those 30 minutes is equally likely. Let \(X\) represent the waiting time in minutes after 7:00 pm: \(X\sim U(0,30)\).</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">(A) Probability of waiting longer than 10 minutes</h3>
+            <p><strong>Step 1:</strong> Write the uniform distribution formula.</p>
+            \[
+            P(X\gt 10)=\frac{\text{Favourable interval}}{\text{Total interval}}
+            \]
+            <p>Total interval: \(30-0=30\). Favourable interval: \(30-10=20\).</p>
+            <p><strong>Step 2:</strong> Substitute and simplify.</p>
+            \[
+            P(X\gt 10)=\frac{20}{30} \implies \boxed{P(X\gt 10)=\frac23}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(B) Probability of waiting at least 10 additional minutes given it has not arrived by 7:15 pm</h3>
+            <p><strong>Step 1:</strong> Understand the condition. At 7:15 pm, the pizza has still not arrived, so \(X\gt 15\). We need the probability that it arrives at or after 7:25 pm (\(X\geq25\)).</p>
+            <p><strong>Step 2:</strong> Apply conditional probability using interval lengths.</p>
+            <p>Remaining interval after 7:15 pm: \(30-15=15\). Favourable interval after 7:25 pm: \(30-25=5\).</p>
+            \[
+            P(X\geq25\mid X\gt 15)=\frac{5}{15} \implies \boxed{P(X\geq25\mid X\gt 15)=\frac13}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>(A) \(\frac23\approx66.67\%\)</li>
+            <li>(B) \(\frac13\approx33.33\%\)</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> When a uniform distribution question includes a condition about an event not having occurred yet, calculate using only the remaining interval.
+        </div>
+      </article>
+
+      <!-- EXERCISE 7.8 -->
+      <article id="ex-7-8" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 7.8 &bull; PDF Page 34</span>
+            <h2 class="exercise-title">Expected Cost of Machine Repair</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>The grade of deterioration \(X\) of a machine part has a continuous distribution on the interval \((0,10)\) with probability density function \(f_X(x)\), where \(f_X(x)\) is proportional to \(x/5\) on the interval.</p>
+            <p>The reparation costs of this part are modelled by a random variable \(Y\) given by:</p>
+            \[
+            Y=3X^2
+            \]
+            <p>Compute the expected cost of reparation of the machine part.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>This problem involves two important concepts:</p>
+            <ol>
+              <li>Finding the probability density function using normalization.</li>
+              <li>Finding the expected value of a function of a random variable (\(Y=3X^2\)).</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Write the density function</h3>
+            <p>The PDF is proportional to \(x/5\), so introduce a constant \(k\):</p>
+            \[
+            f_X(x)=k\frac{x}{5}, \quad 0\lt x\lt 10
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Find the constant \(k\)</h3>
+            \[
+            \int_0^{10}f_X(x)\,dx=1 \implies \frac{k}{5}\int_0^{10}x\,dx=1
+            \]
+            \[
+            \frac{k}{5}\left[\frac{x^2}{2}\right]_0^{10}=1 \implies \frac{k}{5}\times\frac{100}{2}=1 \implies 10k=1 \implies \boxed{k=\frac1{10}}
+            \]
+            <p>The PDF becomes:</p>
+            \[
+            \boxed{f_X(x)=\frac{x}{50}}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Apply the expected value formula</h3>
+            \[
+            E[Y]=E[3X^2]=3E[X^2]=3\int_0^{10}x^2f_X(x)\,dx
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 4: Substitute the PDF and integrate</h3>
+            \[
+            E[Y]=3\int_0^{10}x^2\frac{x}{50}\,dx = \frac3{50}\int_0^{10}x^3\,dx
+            \]
+            \[
+            E[Y]=\frac3{50}\left[\frac{x^4}{4}\right]_0^{10} = \frac3{50}\times\frac{10000}{4} = \frac3{50}\times2500
+            \]
+            \[
+            \boxed{E[Y]=150}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{\text{Expected repair cost}=150}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> When a question defines a new variable such as \(Y=3X^2\), use the expected value of a function: \(E[Y]=\int g(x)f(x)\,dx\).
+        </div>
+      </article>
+
+      <!-- EXERCISE 7.9 -->
+      <article id="ex-7-9" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 7.9 &bull; PDF Page 35</span>
+            <h2 class="exercise-title">Uniform Distribution: Bus Waiting Time</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A bus arrives at some random time uniformly distributed between 10:00 and 10:20, and you arrive at a bus stop at 10:05.</p>
+            <p>(A) What is the probability that you have to wait at least 5 minutes until the bus comes?</p>
+            <p>(B) What is the probability that you have to wait at least 5 minutes, given that when you arrive at the station, the bus has not arrived yet?</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>The bus arrival time is uniformly distributed between 10:00 and 10:20, and we arrive at 10:05. Let \(X\) represent the bus arrival time in minutes after 10:00: \(X\sim U(0,20)\).</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">(A) Probability of waiting at least 5 minutes</h3>
+            <p>We arrive at 10:05, so to wait at least 5 minutes the bus must arrive at or after 10:10 (\(X\geq10\)).</p>
+            <p>Total interval: \(20-0=20\text{ minutes}\). Favourable interval (10:10 to 10:20): \(20-10=10\text{ minutes}\).</p>
+            \[
+            P(X\geq10)=\frac{10}{20} \implies \boxed{P(X\geq10)=\frac12}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(B) Conditional probability that you wait at least 5 minutes</h3>
+            <p>We already know that the bus has not arrived by 10:05 (\(X\gt 5\)). We want \(P(X\geq10\mid X\gt 5)\).</p>
+            <p>Remaining interval (10:05 to 10:20): \(20-5=15\text{ minutes}\). Favourable interval (10:10 to 10:20): \(20-10=10\text{ minutes}\).</p>
+            \[
+            P(X\geq10\mid X\gt 5)=\frac{10}{15} \implies \boxed{P(X\geq10\mid X\gt 5)=\frac23}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>(A) \(\frac12=50\%\)</li>
+            <li>(B) \(\frac23\approx66.67\%\)</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> In conditional uniform distribution questions, the given condition changes the interval over which the probability is calculated.
+        </div>
+      </article>
+
+      <!-- ================================================================== -->
+      <!-- PART D — QUICK REVISION BEFORE THE EXAM -->
+      <!-- ================================================================== -->
+      <section id="quick-revision" class="note-section content-section">
+        <span class="part-eyebrow">Part D</span>
+        <h2>Quick Revision &mdash; How to Identify the Correct Formula</h2>
+
+        <div class="revision-table-wrap">
+          <table class="revision-table">
+            <thead>
+              <tr>
+                <th>Question Pattern</th>
+                <th>Formula / Method</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Find an unknown constant in a PDF</td>
+                <td>\(\int f(x)\,dx=1\)</td>
+              </tr>
+              <tr>
+                <td>Find the cumulative distribution function</td>
+                <td>\(F(x)=\int_{-\infty}^{x}f(t)\,dt\)</td>
+              </tr>
+              <tr>
+                <td>Find probability between two values</td>
+                <td>\(F(b)-F(a)\)</td>
+              </tr>
+              <tr>
+                <td>Probability greater than a value</td>
+                <td>\(1-F(a)\)</td>
+              </tr>
+              <tr>
+                <td>Calculate expected value</td>
+                <td>\(E[X]=\int xf(x)\,dx\)</td>
+              </tr>
+              <tr>
+                <td>Calculate second moment</td>
+                <td>\(E[X^2]=\int x^2f(x)\,dx\)</td>
+              </tr>
+              <tr>
+                <td>Calculate variance</td>
+                <td>\(E[X^2]-(E[X])^2\)</td>
+              </tr>
+              <tr>
+                <td>Find expected value of a function</td>
+                <td>\(E[g(X)]=\int g(x)f(x)\,dx\)</td>
+              </tr>
+              <tr>
+                <td>Equal probability over an interval</td>
+                <td>Uniform distribution</td>
+              </tr>
+              <tr>
+                <td>Probability with a given condition</td>
+                <td>Conditional probability</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Key Exam Reminders</h3>
+        <ol>
+          <li>Always verify that the total integral of a PDF equals 1.</li>
+          <li>Never forget to include the integration limits.</li>
+          <li>For CDF questions, consider the different intervals separately.</li>
+          <li>Remember that \(P(X\gt a)=1-F(a)\).</li>
+          <li>Calculate \(E[X^2]\) separately before finding variance.</li>
+          <li>In conditional probability, use only the outcomes satisfying the given condition.</li>
+          <li>For uniform distributions, probability is calculated using interval lengths.</li>
+          <li>An expectation can be infinite even when the PDF is valid, as demonstrated in Exercise 7.3.</li>
+        </ol>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART E — IMPORTANT CONCEPTS TO REMEMBER -->
+      <!-- ================================================================== -->
+      <section id="important-concepts" class="note-section content-section">
+        <span class="part-eyebrow">Part E</span>
+        <h2>Important Concepts to Remember</h2>
+        <p>Before solving Tutorial 3 in your examination, make sure you understand these concepts.</p>
+
+        <div class="concept-block">
+          <h3>1. What is a Probability Density Function?</h3>
+          <p>A PDF describes the probability distribution of a continuous random variable. It must be non-negative, and its total integral over the entire sample space must equal 1.</p>
+        </div>
+
+        <div class="concept-block">
+          <h3>2. What is a Cumulative Distribution Function?</h3>
+          <p>A CDF gives the probability that a random variable is less than or equal to a particular value:</p>
+          \[
+          F_X(x)=P(X\leq x)
+          \]
+        </div>
+
+        <div class="concept-block">
+          <h3>3. What is Expected Value?</h3>
+          <p>Expected value is the theoretical average value of a random variable, calculated using the PDF and integration.</p>
+        </div>
+
+        <div class="concept-block">
+          <h3>4. What is Variance?</h3>
+          <p>Variance measures the spread of values around the expected value:</p>
+          \[
+          \operatorname{Var}(X)=E[X^2]-(E[X])^2
+          \]
+        </div>
+
+        <div class="concept-block">
+          <h3>5. What is a Uniform Distribution?</h3>
+          <p>A uniform distribution is a probability distribution in which every value over a specified interval has the same probability density.</p>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- FINAL TUTORIAL 3 ANSWER SHEET -->
+      <!-- ================================================================== -->
+      <section id="answer-sheet" class="note-section content-section">
+        <span class="part-eyebrow">Quick Reference</span>
+        <h2>Final Tutorial 3 Answer Sheet &mdash; All 9 Exercises at a Glance</h2>
+
+        <div class="revision-table-wrap">
+          <table class="revision-table">
+            <thead>
+              <tr>
+                <th>Exercise</th>
+                <th>Main Concept</th>
+                <th>Final Answer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>7.1 (A)</td><td>Normalization</td><td>\(c=2/25\)</td></tr>
+              <tr><td>7.1 (B)</td><td>CDF</td><td>\((10x-x^2)/25\)</td></tr>
+              <tr><td>7.1 (C)</td><td>Interval probability</td><td>\(1/5\)</td></tr>
+              <tr><td>7.1 (D)</td><td>Expected value</td><td>\(5/3\)</td></tr>
+              <tr><td>7.1 (E)</td><td>Variance</td><td>\(25/18\)</td></tr>
+              <tr><td>7.2 (A)</td><td>Tail probability</td><td>\(1/2\)</td></tr>
+              <tr><td>7.2 (B)</td><td>CDF</td><td>\(1-10/x\)</td></tr>
+              <tr><td>7.2 (C)</td><td>Complement rule</td><td>\(2/7\)</td></tr>
+              <tr><td>7.3</td><td>Expected value</td><td>\(\infty\)</td></tr>
+              <tr><td>7.4</td><td>Conditional probability</td><td>\(37/64\)</td></tr>
+              <tr><td>7.5</td><td>Finding constants</td><td>\(a=1/5,\ b=12/5\)</td></tr>
+              <tr><td>7.6</td><td>Uniform distribution</td><td>\(a=3\)</td></tr>
+              <tr><td>7.7 (A)</td><td>Uniform probability</td><td>\(2/3\)</td></tr>
+              <tr><td>7.7 (B)</td><td>Conditional probability</td><td>\(1/3\)</td></tr>
+              <tr><td>7.8</td><td>Expected cost</td><td>\(150\)</td></tr>
+              <tr><td>7.9 (A)</td><td>Uniform probability</td><td>\(1/2\)</td></tr>
+              <tr><td>7.9 (B)</td><td>Conditional probability</td><td>\(2/3\)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="key-idea-box" style="margin-bottom: 0;">
+          <strong>Recommended for revision:</strong> Give extra attention to Exercises <strong>7.1</strong>, <strong>7.4</strong>, <strong>7.5</strong>, <strong>7.6</strong> and <strong>7.8</strong>. They involve multiple steps and combine several important formulas.
+        </div>
+
+        <div class="tutorial-bottom-nav">
+          <a href="tutorial-2-binomial-poisson.html" class="btn-acad-ghost">
+            &larr; Previous: Tutorial 2 (Binomial &amp; Poisson)
+          </a>
+          <a href="probability-bsc-5th-sem.html" class="btn-acad-primary">
+            Back to Probability BSc 5th Sem &rarr;
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="acad-footer">
+    <div class="acad-footer-inner">
+      <span><strong style="color: var(--acad-text-primary);">Tech Notes</strong> &mdash; Tutorial 3: Continuous Probability Distributions</span>
+      <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+        <a href="index.html" style="color: var(--acad-text-secondary); text-decoration: none;">Home</a>
+        <a href="probability-bsc-5th-sem.html" style="color: var(--acad-text-secondary); text-decoration: none;">Tutorials</a>
+        <a href="#concept-intro" style="color: var(--acad-accent); text-decoration: none;">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function() {
+      var katexOptions = {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\(', right: '\\)', display: false},
+          {left: '\\[', right: '\\]', display: true}
+        ],
+        throwOnError: false,
+        errorColor: '#cc0000',
+        strict: false
+      };
+
+      function renderTutorialMath() {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, katexOptions);
+        } else {
+          setTimeout(renderTutorialMath, 60);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', renderTutorialMath);
+      window.addEventListener('load', renderTutorialMath);
+    })();
+  </script>
+</body>
+</html>
