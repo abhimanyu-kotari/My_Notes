@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial 4 — Geometric Distribution | BSc 5th Sem Notes</title>
+  <meta name="description" content="Master the Geometric Probability Distribution (PDF pages 61–71) through 5 core formulas, 4 worked problems, and a complete exam revision sheet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- KaTeX for crisp mathematical equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --acad-bg-main: #0A0A0A;
+      --acad-bg-card: #141414;
+      --acad-bg-elevated: #1A1A1A;
+      --acad-bg-inset: #101012;
+      --acad-border: #262626;
+      --acad-border-hover: #3F3F46;
+      --acad-text-primary: #F5F5F5;
+      --acad-text-secondary: #A1A1AA;
+      --acad-text-muted: #71717A;
+      --acad-accent: #38BDF8;
+      --acad-accent-hover: #7DD3FC;
+      --acad-accent-subtle: rgba(56, 189, 248, 0.08);
+      --acad-accent-border: rgba(56, 189, 248, 0.28);
+    }
+
+    [data-theme="light"] {
+      --acad-bg-main: #FAFAFA;
+      --acad-bg-card: #FFFFFF;
+      --acad-bg-elevated: #F4F4F5;
+      --acad-bg-inset: #F8FAFC;
+      --acad-border: #E4E4E7;
+      --acad-border-hover: #D4D4D8;
+      --acad-text-primary: #18181B;
+      --acad-text-secondary: #52525B;
+      --acad-text-muted: #71717A;
+      --acad-accent: #0284C7;
+      --acad-accent-hover: #0369A1;
+      --acad-accent-subtle: rgba(2, 132, 199, 0.08);
+      --acad-accent-border: rgba(2, 132, 199, 0.28);
+    }
+
+    body {
+      background-color: var(--acad-bg-main) !important;
+      color: var(--acad-text-primary) !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.65;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(10, 10, 10, 0.9) !important;
+      border-bottom: 1px solid var(--acad-border) !important;
+      backdrop-filter: blur(12px);
+    }
+    [data-theme="light"] .navbar {
+      background: rgba(255, 255, 255, 0.92) !important;
+    }
+
+    /* Layout & Sidebar */
+    .docs-layout {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+      display: flex;
+      gap: 2.5rem;
+      align-items: flex-start;
+      width: 100%;
+    }
+    .sidebar {
+      background: var(--acad-bg-main) !important;
+      border-right: 1px solid var(--acad-border) !important;
+      width: 274px;
+      min-width: 274px;
+      position: sticky;
+      top: 4.75rem;
+      max-height: calc(100vh - 5.75rem);
+      overflow-y: auto;
+      padding: 0 1.25rem 1.5rem 0 !important;
+    }
+    .sidebar-header {
+      border-bottom: 1px solid var(--acad-border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--acad-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .sidebar-nav {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar-nav li {
+      margin-bottom: 0.18rem;
+    }
+    .sidebar-link {
+      display: block;
+      padding: 0.42rem 0.7rem;
+      color: var(--acad-text-secondary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+      border-left: 2px solid transparent;
+    }
+    .sidebar-link:hover {
+      color: var(--acad-text-primary);
+      background: var(--acad-bg-elevated);
+      text-decoration: none;
+    }
+    .sidebar-link.active {
+      color: var(--acad-text-primary);
+      background: var(--acad-bg-elevated);
+      border-left-color: var(--acad-accent);
+      font-weight: 600;
+    }
+    .sidebar-group-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acad-text-muted);
+      padding: 0.75rem 0.7rem 0.25rem;
+    }
+
+    .docs-content {
+      flex: 1;
+      min-width: 0;
+      max-width: 900px;
+    }
+
+    /* Top Header Card */
+    .tutorial-hero {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem 2.25rem 2rem;
+      margin-bottom: 1.75rem;
+    }
+    .acad-breadcrumb {
+      font-size: 0.84rem;
+      color: var(--acad-text-muted);
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .acad-breadcrumb a {
+      color: var(--acad-text-secondary);
+      text-decoration: none;
+    }
+    .acad-breadcrumb a:hover {
+      color: var(--acad-text-primary);
+    }
+    .acad-breadcrumb .current {
+      color: var(--acad-accent);
+      font-weight: 500;
+    }
+
+    .tutorial-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+    .meta-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      color: var(--acad-text-secondary);
+    }
+    .meta-pill.accent {
+      background: var(--acad-accent-subtle);
+      border-color: var(--acad-accent-border);
+      color: var(--acad-accent);
+    }
+
+    .tutorial-main-title {
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      margin: 0 0 0.75rem;
+    }
+    .tutorial-lead {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--acad-text-secondary);
+      margin: 0;
+      max-width: 760px;
+    }
+
+    /* Quick Jump Tutorial Navigation */
+    .quick-jump-card {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .quick-jump-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-text-muted);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .quick-jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .jump-pill {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--acad-text-secondary);
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      padding: 0.32rem 0.68rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .jump-pill:hover {
+      border-color: var(--acad-accent-border);
+      color: var(--acad-accent);
+      text-decoration: none;
+    }
+
+    /* Major Part Sections */
+    .note-section.content-section {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      margin-bottom: 2.25rem;
+      scroll-margin-top: 5.25rem;
+    }
+    .part-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acad-accent);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .note-section h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .note-section h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--acad-text-primary);
+      margin: 1.75rem 0 0.75rem;
+    }
+    .note-section h4 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--acad-text-primary);
+      margin: 1.35rem 0 0.55rem;
+    }
+    .note-section p, .note-section li {
+      color: var(--acad-text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.72;
+    }
+    .note-section strong {
+      color: var(--acad-text-primary);
+      font-weight: 600;
+    }
+
+    /* Highlight / Callout */
+    .key-idea-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-left: 3px solid var(--acad-accent);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      color: var(--acad-text-primary);
+      font-size: 0.96rem;
+    }
+
+    .concept-block {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.1rem 0;
+    }
+    .concept-block h3 {
+      margin-top: 0;
+    }
+    .concept-block p:last-child,
+    .concept-block ul:last-child,
+    .concept-block ol:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Formula Cards */
+    .formula-card {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.35rem 1.5rem;
+      margin: 1.25rem 0;
+    }
+    .formula-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .formula-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0;
+    }
+    .formula-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--acad-accent);
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .math-block {
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .formula-when {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--acad-border);
+      font-size: 0.89rem;
+      color: var(--acad-text-secondary);
+    }
+    .formula-when strong {
+      color: var(--acad-accent);
+    }
+
+    /* Exercise Cards */
+    .exercise-section {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      scroll-margin-top: 5.25rem;
+    }
+    .exercise-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .exercise-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--acad-accent);
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      padding: 0.24rem 0.65rem;
+      border-radius: 5px;
+      display: inline-block;
+      margin-bottom: 0.45rem;
+    }
+    .exercise-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .exercise-subblock {
+      margin-bottom: 1.5rem;
+    }
+    .subblock-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-text-muted);
+      margin-bottom: 0.55rem;
+      display: block;
+    }
+    .original-question-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-left: 3px solid var(--acad-accent);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+    }
+    .original-question-box p {
+      color: var(--acad-text-primary);
+      margin-bottom: 0.6rem;
+      font-size: 0.96rem;
+    }
+    .original-question-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .understanding-box {
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+    }
+    .understanding-box p:last-child,
+    .understanding-box ul:last-child,
+    .understanding-box ol:last-child {
+      margin-bottom: 0;
+    }
+
+    .solution-steps {
+      border-top: 1px solid var(--acad-border);
+      padding-top: 1.35rem;
+      margin-top: 1.35rem;
+    }
+    .step-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .step-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+    }
+    .step-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0 0 0.65rem;
+    }
+
+    .final-answer-box {
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      margin-top: 1.35rem;
+    }
+    .final-answer-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-accent);
+      margin: 0 0 0.55rem;
+    }
+    .final-answer-box p,
+    .final-answer-box li {
+      color: var(--acad-text-primary);
+    }
+    .final-answer-box p:last-child,
+    .final-answer-box ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .exam-tip-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      color: var(--acad-text-secondary);
+    }
+    .exam-tip-box strong {
+      color: var(--acad-text-primary);
+    }
+
+    /* Tables */
+    .revision-table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0 1.75rem;
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+    }
+    .revision-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .revision-table th,
+    .revision-table td {
+      padding: 0.78rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .revision-table th {
+      background: var(--acad-bg-elevated);
+      color: var(--acad-text-primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .revision-table td {
+      color: var(--acad-text-secondary);
+    }
+    .revision-table tr:last-child td {
+      border-bottom: none;
+    }
+    .revision-table td:last-child {
+      color: var(--acad-accent);
+      font-weight: 500;
+    }
+
+    /* KaTeX Polish */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.35rem 0;
+      margin: 0.65rem 0;
+    }
+    .katex .fbox,
+    .katex .boxed {
+      border-color: var(--acad-accent-border) !important;
+    }
+
+    /* Bottom Navigation */
+    .tutorial-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--acad-border);
+    }
+    .btn-acad-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      color: var(--acad-text-secondary) !important;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-acad-ghost:hover {
+      border-color: var(--acad-border-hover);
+      color: var(--acad-text-primary) !important;
+    }
+    .btn-acad-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--acad-accent);
+      color: #0A0A0A !important;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: background 0.15s ease;
+    }
+    .btn-acad-primary:hover {
+      background: var(--acad-accent-hover);
+    }
+
+    .acad-footer {
+      border-top: 1px solid var(--acad-border);
+      padding: 2rem 1.5rem;
+      color: var(--acad-text-muted);
+      font-size: 0.84rem;
+    }
+    .acad-footer-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 992px) {
+      .docs-layout {
+        display: block;
+        padding: 1.25rem 1rem 4rem;
+      }
+      .docs-content {
+        max-width: 100%;
+      }
+      .tutorial-hero,
+      .note-section.content-section,
+      .exercise-section {
+        padding: 1.5rem 1.25rem;
+      }
+      .tutorial-main-title {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </div>
+        <span>Tech Notes</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="probability-bsc-5th-sem.html" class="nav-link" style="font-size: 0.88rem; margin-right: 0.25rem;">&larr; BSc 5th Sem</a>
+        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Tutorial Navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+          <span class="sidebar-btn-text">Contents</span>
+        </button>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="docs-layout">
+
+    <!-- Sticky Tutorial Navigation Sidebar -->
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          Tutorial 4 Index
+        </div>
+        <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-group-label">Foundations</li>
+        <li><a href="#concept-intro" class="sidebar-link">1. Concept Introduction</a></li>
+        <li><a href="#important-formulas" class="sidebar-link">2. Important Formulas</a></li>
+
+        <li class="sidebar-group-label">Worked Problems (4)</li>
+        <li><a href="#prob-1" class="sidebar-link">Problem 1 (Blood Donors)</a></li>
+        <li><a href="#prob-2" class="sidebar-link">Problem 2 (Darts Bullseye)</a></li>
+        <li><a href="#prob-3" class="sidebar-link">Problem 3 (Defective Bulb)</a></li>
+        <li><a href="#prob-4" class="sidebar-link">Problem 4 (Var &amp; Std Dev)</a></li>
+
+        <li class="sidebar-group-label">Exam Review</li>
+        <li><a href="#quick-revision" class="sidebar-link">Quick Revision</a></li>
+        <li><a href="#answer-sheet" class="sidebar-link">Final Answer Sheet</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Tutorial Content -->
+    <main class="docs-content">
+
+      <!-- Top Section -->
+      <header class="tutorial-hero">
+        <nav class="acad-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="probability-bsc-5th-sem.html">Tutorials</a>
+          <span>/</span>
+          <span class="current">Tutorial 4</span>
+        </nav>
+
+        <div class="tutorial-meta-row">
+          <span class="meta-pill accent">Tutorial 4</span>
+          <span class="meta-pill">Estimated Reading Time: ~20 min</span>
+          <span class="meta-pill">4 Worked Problems</span>
+          <span class="meta-pill">5 Core Formulas</span>
+          <span class="meta-pill">RV University &bull; PDF pp. 61&ndash;71</span>
+        </div>
+
+        <h1 class="tutorial-main-title">Tutorial 4 &mdash; Geometric Distribution</h1>
+        <p class="tutorial-lead">
+          Master the Geometric Probability Distribution through 5 core formulas, 4 worked problems (PDF pages 61&ndash;71), and a complete exam revision summary.
+        </p>
+      </header>
+
+      <!-- Convenient Quick-Jump Navigation -->
+      <nav class="quick-jump-card" aria-label="Tutorial Navigation">
+        <div class="quick-jump-label">
+          <span>Jump to Section</span>
+          <a href="tutorial-3-continuous-distributions.html" style="color: var(--acad-accent); text-decoration: none; text-transform: none; letter-spacing: 0;">&larr; Tutorial 3</a>
+        </div>
+        <div class="quick-jump-links">
+          <a href="#concept-intro" class="jump-pill">Concept Introduction</a>
+          <a href="#important-formulas" class="jump-pill">Important Formulas</a>
+          <a href="#prob-1" class="jump-pill">Problem 1</a>
+          <a href="#prob-2" class="jump-pill">Problem 2</a>
+          <a href="#prob-3" class="jump-pill">Problem 3</a>
+          <a href="#prob-4" class="jump-pill">Problem 4</a>
+          <a href="#quick-revision" class="jump-pill">Quick Revision</a>
+          <a href="#answer-sheet" class="jump-pill">Answer Sheet</a>
+        </div>
+      </nav>
+
+      <!-- ================================================================== -->
+      <!-- PART A — CONCEPT INTRODUCTION -->
+      <!-- ================================================================== -->
+      <section id="concept-intro" class="note-section content-section">
+        <span class="part-eyebrow">Part A</span>
+        <h2>Concept Introduction</h2>
+
+        <div class="concept-block">
+          <h3>1. What is a Geometric Distribution?</h3>
+          <p>A <strong>Geometric Distribution</strong> is a discrete probability distribution that calculates the probability that the <em>first success</em> occurs on a particular trial in a sequence of independent trials.</p>
+          <p>For example, imagine tossing a coin repeatedly:</p>
+          <ul>
+            <li>Getting heads = <strong>Success</strong>.</li>
+            <li>Getting tails = <strong>Failure</strong>.</li>
+          </ul>
+          <p>Suppose we want to find the probability that the first head appears on the fourth toss. This is a Geometric Distribution problem.</p>
+        </div>
+
+        <div class="concept-block">
+          <h3>2. Important Assumptions</h3>
+          <p>A Geometric Distribution is based on three important assumptions:</p>
+          <ol>
+            <li>All trials are independent of each other.</li>
+            <li>Each trial has only two possible outcomes: success or failure.</li>
+            <li>The probability of success (\(p\)) remains constant across all trials.</li>
+          </ol>
+        </div>
+
+        <div class="concept-block">
+          <h3>3. Important Terms</h3>
+          <div class="revision-table-wrap" style="margin-bottom: 1rem;">
+            <table class="revision-table">
+              <thead>
+                <tr><th>Symbol</th><th>Meaning</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>\(X\)</td><td>Number of trials until first success</td></tr>
+                <tr><td>\(p\)</td><td>Probability of success</td></tr>
+                <tr><td>\(q\)</td><td>Probability of failure</td></tr>
+                <tr><td>\(q = 1 - p\)</td><td>Failure probability</td></tr>
+                <tr><td>\(x\)</td><td>Trial number on which first success occurs</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Example:</strong> Suppose the probability of success is \(0.4\). Then:</p>
+          \[
+          p=0.4, \qquad q=1-0.4=0.6
+          \]
+          <p>The probability of failure is \(0.6\).</p>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART B — IMPORTANT FORMULAS -->
+      <!-- ================================================================== -->
+      <section id="important-formulas" class="note-section content-section">
+        <span class="part-eyebrow">Part B</span>
+        <h2>Important Formulas</h2>
+        <p>These are the formulas given in your Tutorial 4 slides (PDF pages 64&ndash;68).</p>
+
+        <!-- Formula 1 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 1: Probability Mass Function (PMF)</h3>
+            <span class="formula-num">Formula 01</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{P(X=x)=(1-p)^{x-1}p} \qquad \text{or} \qquad \boxed{P(X=x)=q^{x-1}p}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When finding the probability that the first success occurs on the \(x\)-th trial.
+          </div>
+        </div>
+
+        <!-- Formula 2 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 2: Cumulative Distribution Function (CDF)</h3>
+            <span class="formula-num">Formula 02</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{P(X\leq x)=1-(1-p)^x} \qquad \text{or} \qquad \boxed{P(X\leq x)=1-q^x}
+            \]
+          </div>
+          <p style="margin-bottom: 0;">Here, \(x\) is a positive integer.</p>
+          <div class="formula-when">
+            <strong>When to use:</strong> When finding the probability that the first success occurs within the first \(x\) trials.
+          </div>
+        </div>
+
+        <!-- Formula 3 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 3: Expected Value (Mean)</h3>
+            <span class="formula-num">Formula 03</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{E[X]=\frac1p}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When finding the expected number of trials required to achieve the first success.
+          </div>
+        </div>
+
+        <!-- Formula 4 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 4: Variance</h3>
+            <span class="formula-num">Formula 04</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{\operatorname{Var}(X)=\frac{1-p}{p^2}} \qquad \text{or} \qquad \boxed{\operatorname{Var}(X)=\frac q{p^2}}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When measuring the spread of the number of trials around its expected value.
+          </div>
+        </div>
+
+        <!-- Formula 5 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 5: Standard Deviation</h3>
+            <span class="formula-num">Formula 05</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{\sigma=\sqrt{\operatorname{Var}(X)}} \qquad \Longrightarrow \qquad \boxed{\sigma=\frac{\sqrt{1-p}}p}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When finding the standard deviation of a geometric distribution.
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART C — DETAILED QUESTIONS WITH STEP-BY-STEP SOLUTIONS (4 PROBLEMS) -->
+      <!-- ================================================================== -->
+
+      <!-- PROBLEM 1 -->
+      <article id="prob-1" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Problem 1 &bull; PDF Page 68</span>
+            <h2 class="exercise-title">Expected Number of Blood Donors</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>If a patient is waiting for a suitable blood donor and the probability that the selected donor will be a match is 0.2, find the expected number of donors who will be tested till a match is found, including the matched donor.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>A patient needs a suitable blood donor. Each donor has a probability of \(0.2\) of being a match. We need to calculate the expected number of donors that must be tested before finding the first successful match. This is a Geometric Distribution problem because we are finding the number of trials required for the first success.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify the given values</h3>
+            \[
+            p=0.2, \qquad q=1-p=1-0.2=0.8
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Apply the expected value formula</h3>
+            \[
+            E[X]=\frac1p
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Substitute the value</h3>
+            \[
+            E[X]=\frac1{0.2} \implies \boxed{E[X]=5}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{\text{Expected number of donors}=5}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> When a question asks for the expected number of attempts or trials until the first success, use \(E[X]=1/p\).
+        </div>
+      </article>
+
+      <!-- PROBLEM 2 -->
+      <article id="prob-2" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Problem 2 &bull; PDF Page 69</span>
+            <h2 class="exercise-title">Probability of Hitting the Bullseye on the Third Try</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Suppose you are playing a game of darts. The probability of success is 0.4. What is the probability that you will hit the bullseye on the third try?</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>A person is playing darts, and the probability of hitting the bullseye is \(0.4\) on every attempt. We need to find the probability that the first successful hit happens exactly on the third attempt:</p>
+            <ul>
+              <li>First attempt: Failure.</li>
+              <li>Second attempt: Failure.</li>
+              <li>Third attempt: Success.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify the given values</h3>
+            \[
+            p=0.4, \qquad q=1-p=1-0.4=0.6, \qquad x=3
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Apply the geometric PMF formula</h3>
+            \[
+            P(X=x)=q^{x-1}p
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Substitute the values</h3>
+            \[
+            P(X=3)=(0.6)^{3-1}(0.4) = (0.6)^2(0.4) = 0.36\times0.4
+            \]
+            \[
+            \boxed{P(X=3)=0.144}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P(X=3)=0.144=14.4\%}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> When the question asks for success on the third attempt, the first two attempts must be failures and the third must be successful.
+        </div>
+      </article>
+
+      <!-- PROBLEM 3 -->
+      <article id="prob-3" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Problem 3 &bull; PDF Page 70</span>
+            <h2 class="exercise-title">First Defective Light Bulb</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A light bulb manufacturing factory finds 3 in every 60 light bulbs defective. What is the probability that the first defective light bulb will be found when the sixth one is tested?</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>A factory manufactures light bulbs. Out of every 60 bulbs, 3 are defective. We need to calculate the probability that the first defective bulb is found on the sixth test. This is another Geometric Distribution problem.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Calculate the probability of success</h3>
+            <p>Here, success means finding a defective bulb:</p>
+            \[
+            p=\frac3{60} \implies \boxed{p=0.05}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Calculate the probability of failure</h3>
+            \[
+            q=1-p=1-0.05 \implies \boxed{q=0.95}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Identify the number of trials</h3>
+            <p>The first defective bulb must be found on the sixth test, so \(x=6\).</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 4: Apply the geometric distribution formula</h3>
+            \[
+            P(X=x)=q^{x-1}p
+            \]
+            \[
+            P(X=6)=(0.95)^{6-1}(0.05) = (0.95)^5(0.05) = 0.7737809375\times0.05
+            \]
+            \[
+            \boxed{P(X=6)=0.038689}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P(X=6)\approx0.0387=3.87\%}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> When a question gives the number of defective products out of a total, first calculate the probability of selecting a defective product. Then apply the geometric PMF.
+        </div>
+      </article>
+
+      <!-- PROBLEM 4 -->
+      <article id="prob-4" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Problem 4 &bull; PDF Page 71</span>
+            <h2 class="exercise-title">Variance and Standard Deviation of Geometric Distribution</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>If the probability of breaking the pot in the pool is 0.4, find the number of breaks before success and the corresponding variance and standard deviation.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are given the probability of success as \(0.4\). We need to calculate:</p>
+            <ol>
+              <li>Expected number of attempts.</li>
+              <li>Variance.</li>
+              <li>Standard deviation.</li>
+            </ol>
+            <p>This question tests three important formulas of the Geometric Distribution.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify the given values</h3>
+            \[
+            p=0.4, \qquad q=1-p=1-0.4=0.6
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Calculate the expected number of trials</h3>
+            \[
+            E[X]=\frac1p=\frac1{0.4} \implies \boxed{E[X]=2.5}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Calculate the variance</h3>
+            \[
+            \operatorname{Var}(X)=\frac{1-p}{p^2} = \frac{0.6}{(0.4)^2} = \frac{0.6}{0.16} \implies \boxed{\operatorname{Var}(X)=3.75}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 4: Calculate the standard deviation</h3>
+            \[
+            \sigma=\sqrt{\operatorname{Var}(X)}=\sqrt{3.75} \implies \boxed{\sigma\approx1.94}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <div class="revision-table-wrap" style="margin: 0.5rem 0 0;">
+            <table class="revision-table">
+              <thead>
+                <tr><th>Quantity</th><th>Answer</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Expected number of trials</td><td>\(2.5\)</td></tr>
+                <tr><td>Variance</td><td>\(3.75\)</td></tr>
+                <tr><td>Standard deviation</td><td>\(1.94\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important clarification:</strong> The PDF uses the convention that \(X\) counts all attempts, including the successful one. Therefore, its expected value is \(2.5\). Literally counting only unsuccessful attempts before success would give an expected value of \(1.5\), but the variance and standard deviation remain the same.
+        </div>
+      </article>
+
+      <!-- ================================================================== -->
+      <!-- PART D — QUICK REVISION -->
+      <!-- ================================================================== -->
+      <section id="quick-revision" class="note-section content-section">
+        <span class="part-eyebrow">Part D</span>
+        <h2>Quick Revision &mdash; How to Identify the Correct Formula</h2>
+
+        <div class="revision-table-wrap" style="margin-bottom: 0;">
+          <table class="revision-table">
+            <thead>
+              <tr>
+                <th>Question Wording</th>
+                <th>Formula</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>First success on third attempt</td><td>\(P(X=3)=q^2p\)</td></tr>
+              <tr><td>First success on sixth attempt</td><td>\(P(X=6)=q^5p\)</td></tr>
+              <tr><td>First success within 5 trials</td><td>\(P(X\leq5)=1-q^5\)</td></tr>
+              <tr><td>Expected number of trials</td><td>\(E[X]=1/p\)</td></tr>
+              <tr><td>Calculate variance</td><td>\(\operatorname{Var}(X)=q/p^2\)</td></tr>
+              <tr><td>Calculate standard deviation</td><td>\(\sigma=\sqrt q/p\)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART E — ALL FOUR PROBLEMS: FINAL ANSWER SHEET -->
+      <!-- ================================================================== -->
+      <section id="answer-sheet" class="note-section content-section">
+        <span class="part-eyebrow">Part E</span>
+        <h2>All Four Problems &mdash; Final Answer Sheet</h2>
+
+        <div class="revision-table-wrap">
+          <table class="revision-table">
+            <thead>
+              <tr>
+                <th>Problem</th>
+                <th>Concept</th>
+                <th>Final Answer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Expected number of donors</td><td>\(5\)</td></tr>
+              <tr><td>2</td><td>First success on third try</td><td>\(0.144\)</td></tr>
+              <tr><td>3</td><td>First defect on sixth test</td><td>\(0.0387\)</td></tr>
+              <tr><td>4</td><td>Expected number of trials</td><td>\(2.5\)</td></tr>
+              <tr><td>4</td><td>Variance</td><td>\(3.75\)</td></tr>
+              <tr><td>4</td><td>Standard deviation</td><td>\(1.94\)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Important Exam Reminders</h3>
+        <ol>
+          <li>Always identify the probability of success (\(p\)).</li>
+          <li>Calculate failure probability using \(q=1-p\).</li>
+          <li>Remember that the first \(x-1\) attempts must be failures when finding the first success on attempt \(x\).</li>
+          <li>Use the CDF formula for questions asking within a specified number of attempts.</li>
+          <li>Use \(E[X]=1/p\) for the expected number of trials.</li>
+          <li>Remember the difference between variance and standard deviation.</li>
+        </ol>
+
+        <div class="key-idea-box" style="margin-bottom: 0;">
+          <strong>Revision recommendation:</strong> Tutorial 4 has only one main distribution, so concentrate on understanding how the same formula is applied to different scenarios. Make sure you practise all four problems, especially <strong>Problems 3 and 4</strong>.
+        </div>
+
+        <div class="tutorial-bottom-nav">
+          <a href="tutorial-3-continuous-distributions.html" class="btn-acad-ghost">
+            &larr; Previous: Tutorial 3 (Continuous Distributions)
+          </a>
+          <a href="probability-bsc-5th-sem.html" class="btn-acad-primary">
+            Back to Probability BSc 5th Sem &rarr;
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="acad-footer">
+    <div class="acad-footer-inner">
+      <span><strong style="color: var(--acad-text-primary);">Tech Notes</strong> &mdash; Tutorial 4: Geometric Distribution</span>
+      <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+        <a href="index.html" style="color: var(--acad-text-secondary); text-decoration: none;">Home</a>
+        <a href="probability-bsc-5th-sem.html" style="color: var(--acad-text-secondary); text-decoration: none;">Tutorials</a>
+        <a href="#concept-intro" style="color: var(--acad-accent); text-decoration: none;">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function() {
+      var katexOptions = {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\(', right: '\\)', display: false},
+          {left: '\\[', right: '\\]', display: true}
+        ],
+        throwOnError: false,
+        errorColor: '#cc0000',
+        strict: false
+      };
+
+      function renderTutorialMath() {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, katexOptions);
+        } else {
+          setTimeout(renderTutorialMath, 60);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', renderTutorialMath);
+      window.addEventListener('load', renderTutorialMath);
+    })();
+  </script>
+</body>
+</html>
