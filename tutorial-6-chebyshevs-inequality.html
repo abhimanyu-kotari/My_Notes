@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial 6 — Chebyshev's Inequality | BSc 5th Sem Notes</title>
+  <meta name="description" content="Master Chebyshev's Inequality (PDF pages 89–105) through 5 core formulas, 15 worked questions (Examples, Exercises 1–2, and Practice Questions 1–10), and a complete exam revision sheet.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- KaTeX for crisp mathematical equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --acad-bg-main: #0A0A0A;
+      --acad-bg-card: #141414;
+      --acad-bg-elevated: #1A1A1A;
+      --acad-bg-inset: #101012;
+      --acad-border: #262626;
+      --acad-border-hover: #3F3F46;
+      --acad-text-primary: #F5F5F5;
+      --acad-text-secondary: #A1A1AA;
+      --acad-text-muted: #71717A;
+      --acad-accent: #38BDF8;
+      --acad-accent-hover: #7DD3FC;
+      --acad-accent-subtle: rgba(56, 189, 248, 0.08);
+      --acad-accent-border: rgba(56, 189, 248, 0.28);
+    }
+
+    [data-theme="light"] {
+      --acad-bg-main: #FAFAFA;
+      --acad-bg-card: #FFFFFF;
+      --acad-bg-elevated: #F4F4F5;
+      --acad-bg-inset: #F8FAFC;
+      --acad-border: #E4E4E7;
+      --acad-border-hover: #D4D4D8;
+      --acad-text-primary: #18181B;
+      --acad-text-secondary: #52525B;
+      --acad-text-muted: #71717A;
+      --acad-accent: #0284C7;
+      --acad-accent-hover: #0369A1;
+      --acad-accent-subtle: rgba(2, 132, 199, 0.08);
+      --acad-accent-border: rgba(2, 132, 199, 0.28);
+    }
+
+    body {
+      background-color: var(--acad-bg-main) !important;
+      color: var(--acad-text-primary) !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.65;
+    }
+
+    .navbar {
+      background: rgba(10, 10, 10, 0.9) !important;
+      border-bottom: 1px solid var(--acad-border) !important;
+      backdrop-filter: blur(12px);
+    }
+    [data-theme="light"] .navbar {
+      background: rgba(255, 255, 255, 0.92) !important;
+    }
+
+    .docs-layout {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+      display: flex;
+      gap: 2.5rem;
+      align-items: flex-start;
+      width: 100%;
+    }
+    .sidebar {
+      background: var(--acad-bg-main) !important;
+      border-right: 1px solid var(--acad-border) !important;
+      width: 274px;
+      min-width: 274px;
+      position: sticky;
+      top: 4.75rem;
+      max-height: calc(100vh - 5.75rem);
+      overflow-y: auto;
+      padding: 0 1.25rem 1.5rem 0 !important;
+    }
+    .sidebar-header {
+      border-bottom: 1px solid var(--acad-border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--acad-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .sidebar-nav {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar-nav li {
+      margin-bottom: 0.18rem;
+    }
+    .sidebar-link {
+      display: block;
+      padding: 0.42rem 0.7rem;
+      color: var(--acad-text-secondary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+      border-left: 2px solid transparent;
+    }
+    .sidebar-link:hover {
+      color: var(--acad-text-primary);
+      background: var(--acad-bg-elevated);
+      text-decoration: none;
+    }
+    .sidebar-link.active {
+      color: var(--acad-text-primary);
+      background: var(--acad-bg-elevated);
+      border-left-color: var(--acad-accent);
+      font-weight: 600;
+    }
+    .sidebar-group-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acad-text-muted);
+      padding: 0.75rem 0.7rem 0.25rem;
+    }
+
+    .docs-content {
+      flex: 1;
+      min-width: 0;
+      max-width: 900px;
+    }
+
+    .tutorial-hero {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem 2.25rem 2rem;
+      margin-bottom: 1.75rem;
+    }
+    .acad-breadcrumb {
+      font-size: 0.84rem;
+      color: var(--acad-text-muted);
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .acad-breadcrumb a {
+      color: var(--acad-text-secondary);
+      text-decoration: none;
+    }
+    .acad-breadcrumb a:hover {
+      color: var(--acad-text-primary);
+    }
+    .acad-breadcrumb .current {
+      color: var(--acad-accent);
+      font-weight: 500;
+    }
+
+    .tutorial-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+    .meta-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      color: var(--acad-text-secondary);
+    }
+    .meta-pill.accent {
+      background: var(--acad-accent-subtle);
+      border-color: var(--acad-accent-border);
+      color: var(--acad-accent);
+    }
+
+    .tutorial-main-title {
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      margin: 0 0 0.75rem;
+    }
+    .tutorial-lead {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--acad-text-secondary);
+      margin: 0;
+      max-width: 760px;
+    }
+
+    .quick-jump-card {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .quick-jump-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-text-muted);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .quick-jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .jump-pill {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--acad-text-secondary);
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      padding: 0.32rem 0.68rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .jump-pill:hover {
+      border-color: var(--acad-accent-border);
+      color: var(--acad-accent);
+      text-decoration: none;
+    }
+
+    .note-section.content-section {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      margin-bottom: 2.25rem;
+      scroll-margin-top: 5.25rem;
+    }
+    .part-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acad-accent);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .note-section h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .note-section h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--acad-text-primary);
+      margin: 1.75rem 0 0.75rem;
+    }
+    .note-section h4 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--acad-text-primary);
+      margin: 1.35rem 0 0.55rem;
+    }
+    .note-section p, .note-section li {
+      color: var(--acad-text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.72;
+    }
+    .note-section strong {
+      color: var(--acad-text-primary);
+      font-weight: 600;
+    }
+
+    .key-idea-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-left: 3px solid var(--acad-accent);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      color: var(--acad-text-primary);
+      font-size: 0.96rem;
+    }
+
+    .concept-block {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.1rem 0;
+    }
+    .concept-block h3 {
+      margin-top: 0;
+    }
+    .concept-block p:last-child,
+    .concept-block ul:last-child,
+    .concept-block ol:last-child {
+      margin-bottom: 0;
+    }
+
+    .formula-card {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.35rem 1.5rem;
+      margin: 1.25rem 0;
+    }
+    .formula-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .formula-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0;
+    }
+    .formula-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--acad-accent);
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .math-block {
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+    .formula-when {
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--acad-border);
+      font-size: 0.89rem;
+      color: var(--acad-text-secondary);
+    }
+    .formula-when strong {
+      color: var(--acad-accent);
+    }
+
+    .exercise-section {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      scroll-margin-top: 5.25rem;
+    }
+    .exercise-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .exercise-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--acad-accent);
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      padding: 0.24rem 0.65rem;
+      border-radius: 5px;
+      display: inline-block;
+      margin-bottom: 0.45rem;
+    }
+    .exercise-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .exercise-subblock {
+      margin-bottom: 1.5rem;
+    }
+    .subblock-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-text-muted);
+      margin-bottom: 0.55rem;
+      display: block;
+    }
+    .original-question-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-left: 3px solid var(--acad-accent);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+    }
+    .original-question-box p {
+      color: var(--acad-text-primary);
+      margin-bottom: 0.6rem;
+      font-size: 0.96rem;
+    }
+    .original-question-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .understanding-box {
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+    }
+    .understanding-box p:last-child,
+    .understanding-box ul:last-child,
+    .understanding-box ol:last-child {
+      margin-bottom: 0;
+    }
+
+    .solution-steps {
+      border-top: 1px solid var(--acad-border);
+      padding-top: 1.35rem;
+      margin-top: 1.35rem;
+    }
+    .step-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .step-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+    }
+    .step-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0 0 0.65rem;
+    }
+
+    .final-answer-box {
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      margin-top: 1.35rem;
+    }
+    .final-answer-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-accent);
+      margin: 0 0 0.55rem;
+    }
+    .final-answer-box p,
+    .final-answer-box li {
+      color: var(--acad-text-primary);
+    }
+    .final-answer-box p:last-child,
+    .final-answer-box ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .exam-tip-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      color: var(--acad-text-secondary);
+    }
+    .exam-tip-box strong {
+      color: var(--acad-text-primary);
+    }
+
+    .revision-table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.35rem;
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+    }
+    .revision-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .revision-table th,
+    .revision-table td {
+      padding: 0.72rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .revision-table th {
+      background: var(--acad-bg-elevated);
+      color: var(--acad-text-primary);
+      font-weight: 600;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .revision-table td {
+      color: var(--acad-text-secondary);
+    }
+    .revision-table tr:last-child td {
+      border-bottom: none;
+    }
+    .revision-table td:last-child {
+      color: var(--acad-accent);
+      font-weight: 500;
+    }
+
+    .checklist-grid {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 0.55rem;
+    }
+    .checklist-grid li {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 7px;
+      padding: 0.6rem 0.95rem;
+      margin: 0;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .checklist-grid input[type="checkbox"] {
+      accent-color: var(--acad-accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.35rem 0;
+      margin: 0.65rem 0;
+    }
+    .katex .fbox,
+    .katex .boxed {
+      border-color: var(--acad-accent-border) !important;
+    }
+
+    .tutorial-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--acad-border);
+    }
+    .btn-acad-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      color: var(--acad-text-secondary) !important;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-acad-ghost:hover {
+      border-color: var(--acad-border-hover);
+      color: var(--acad-text-primary) !important;
+    }
+    .btn-acad-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--acad-accent);
+      color: #0A0A0A !important;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: background 0.15s ease;
+    }
+    .btn-acad-primary:hover {
+      background: var(--acad-accent-hover);
+    }
+
+    .acad-footer {
+      border-top: 1px solid var(--acad-border);
+      padding: 2rem 1.5rem;
+      color: var(--acad-text-muted);
+      font-size: 0.84rem;
+    }
+    .acad-footer-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 992px) {
+      .docs-layout {
+        display: block;
+        padding: 1.25rem 1rem 4rem;
+      }
+      .docs-content {
+        max-width: 100%;
+      }
+      .tutorial-hero,
+      .note-section.content-section,
+      .exercise-section {
+        padding: 1.5rem 1.25rem;
+      }
+      .tutorial-main-title {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </div>
+        <span>Tech Notes</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="probability-bsc-5th-sem.html" class="nav-link" style="font-size: 0.88rem; margin-right: 0.25rem;">&larr; BSc 5th Sem</a>
+        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Tutorial Navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+          <span class="sidebar-btn-text">Contents</span>
+        </button>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="docs-layout">
+
+    <!-- Sticky Tutorial Navigation Sidebar -->
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          Tutorial 6 Index
+        </div>
+        <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-group-label">Foundations</li>
+        <li><a href="#part-a" class="sidebar-link">A. Concept Introduction</a></li>
+        <li><a href="#part-b" class="sidebar-link">B. Important Formulas</a></li>
+
+        <li class="sidebar-group-label">Core Questions (5)</li>
+        <li><a href="#ex-1" class="sidebar-link">Example 1 (Income)</a></li>
+        <li><a href="#exer-1" class="sidebar-link">Exercise 1 (Variance Bound)</a></li>
+        <li><a href="#exer-2" class="sidebar-link">Exercise 2 (Upper Bound)</a></li>
+        <li><a href="#ex-3" class="sidebar-link">Example 3 (2nd Graders)</a></li>
+        <li><a href="#ex-4" class="sidebar-link">Example 4 (Interval Bound)</a></li>
+
+        <li class="sidebar-group-label">Practice Questions (1&ndash;10)</li>
+        <li><a href="#part-d" class="sidebar-link">D. Practice Q1&ndash;Q4 (pp. 96&ndash;99)</a></li>
+        <li><a href="#part-e" class="sidebar-link">E. Practice Q5&ndash;Q10 (pp. 100&ndash;105)</a></li>
+
+        <li class="sidebar-group-label">Exam Review</li>
+        <li><a href="#part-f" class="sidebar-link">F. Quick Revision</a></li>
+        <li><a href="#part-g" class="sidebar-link">G. Final Answer Sheet</a></li>
+        <li><a href="#part-h" class="sidebar-link">H. Exam Reminders &amp; Checklist</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Tutorial Content -->
+    <main class="docs-content">
+
+      <!-- Top Section -->
+      <header class="tutorial-hero">
+        <nav class="acad-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="probability-bsc-5th-sem.html">Tutorials</a>
+          <span>/</span>
+          <span class="current">Tutorial 6</span>
+        </nav>
+
+        <div class="tutorial-meta-row">
+          <span class="meta-pill accent">Tutorial 6</span>
+          <span class="meta-pill">Estimated Reading Time: ~30 min</span>
+          <span class="meta-pill">15 Worked Questions</span>
+          <span class="meta-pill">5 Core Formulas</span>
+          <span class="meta-pill">RV University &bull; PDF pp. 89&ndash;105</span>
+        </div>
+
+        <h1 class="tutorial-main-title">Tutorial 6 &mdash; Chebyshev's Inequality</h1>
+        <p class="tutorial-lead">
+          Master Chebyshev's Inequality across 5 core formulas and all 15 worked questions (Examples, Exercises 1&ndash;2, and Practice Questions 1&ndash;10 from PDF pages 89&ndash;105).
+        </p>
+      </header>
+
+      <!-- Convenient Quick-Jump Navigation -->
+      <nav class="quick-jump-card" aria-label="Tutorial Navigation">
+        <div class="quick-jump-label">
+          <span>Jump to Section</span>
+          <a href="tutorial-5-joint-distributions.html" style="color: var(--acad-accent); text-decoration: none; text-transform: none; letter-spacing: 0;">&larr; Tutorial 5</a>
+        </div>
+        <div class="quick-jump-links">
+          <a href="#part-a" class="jump-pill">Concept Intro</a>
+          <a href="#part-b" class="jump-pill">Formulas</a>
+          <a href="#ex-1" class="jump-pill">Example 1</a>
+          <a href="#exer-1" class="jump-pill">Exercise 1</a>
+          <a href="#exer-2" class="jump-pill">Exercise 2</a>
+          <a href="#ex-3" class="jump-pill">Example 3</a>
+          <a href="#ex-4" class="jump-pill">Example 4</a>
+          <a href="#part-d" class="jump-pill">Practice 1&ndash;4</a>
+          <a href="#part-e" class="jump-pill">Practice 5&ndash;10</a>
+          <a href="#part-f" class="jump-pill">Quick Revision</a>
+          <a href="#part-g" class="jump-pill">Answer Sheet</a>
+          <a href="#part-h" class="jump-pill">Checklist</a>
+        </div>
+      </nav>
+
+      <!-- ================================================================== -->
+      <!-- PART A — CONCEPT INTRODUCTION -->
+      <!-- ================================================================== -->
+      <section id="part-a" class="note-section content-section">
+        <span class="part-eyebrow">Part A</span>
+        <h2>Concept Introduction</h2>
+
+        <div class="concept-block">
+          <h3>1. What is Chebyshev's Inequality?</h3>
+          <p><strong>Chebyshev's Inequality</strong> is a mathematical rule used in probability and statistics to find an upper or lower bound on the probability that a random variable lies a certain distance away from its mean.</p>
+          <p>In simple words, it tells us how much of the data must lie within a particular distance from the average, or how much can lie outside that distance.</p>
+          <p><strong>Example:</strong> Suppose the average marks of students in a class are 70, and the standard deviation is 5. We can use Chebyshev's Inequality to estimate the minimum percentage of students whose marks lie between 60 and 80. An important advantage is that <strong>we do not need to know whether the data follows a normal distribution</strong>.</p>
+        </div>
+
+        <div class="concept-block">
+          <h3>2. Important Terms</h3>
+          <div class="revision-table-wrap" style="margin-bottom: 1rem;">
+            <table class="revision-table">
+              <thead>
+                <tr><th>Symbol</th><th>Meaning</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>\(X\)</td><td>Random variable</td></tr>
+                <tr><td>\(\mu\)</td><td>Mean or expected value</td></tr>
+                <tr><td>\(\sigma^2\)</td><td>Variance</td></tr>
+                <tr><td>\(\sigma\)</td><td>Standard deviation</td></tr>
+                <tr><td>\(k\)</td><td>Number of standard deviations</td></tr>
+                <tr><td>\(a\)</td><td>Distance from the mean</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Remember:</strong> \(\boxed{\sigma=\sqrt{\operatorname{Var}(X)}}\). For example, if the variance is \(25\), then \(\sigma=\sqrt{25}=5\).</p>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART B — IMPORTANT FORMULAS -->
+      <!-- ================================================================== -->
+      <section id="part-b" class="note-section content-section">
+        <span class="part-eyebrow">Part B</span>
+        <h2>Important Formulas</h2>
+        <p>These are the main formulas given in your Tutorial 6 slides.</p>
+
+        <!-- Formula 1 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 1: Chebyshev's Inequality &mdash; Upper Bound</h3>
+            <span class="formula-num">Formula 01</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{P(|X-\mu|\geq k)\leq\frac{\sigma^2}{k^2}}
+            \]
+          </div>
+          <p style="margin-bottom: 0;">Here, \(k\) is the absolute distance from the mean.</p>
+          <div class="formula-when">
+            <strong>When to use:</strong> When the question asks for an upper bound on the probability of being outside a particular interval.
+          </div>
+        </div>
+
+        <!-- Formula 2 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 2: Chebyshev's Inequality &mdash; Standard Deviation Form</h3>
+            <span class="formula-num">Formula 02</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{P(|X-\mu|\geq k\sigma)\leq\frac1{k^2}}
+            \]
+          </div>
+          <p style="margin-bottom: 0;">Here, \(k\) represents the number of standard deviations.</p>
+          <div class="formula-when">
+            <strong>When to use:</strong> When the question specifies how many standard deviations away from the mean the value lies.
+          </div>
+        </div>
+
+        <!-- Formula 3 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 3: Lower Bound</h3>
+            <span class="formula-num">Formula 03</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{P(|X-\mu|\lt k\sigma)\geq1-\frac1{k^2}}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When the question asks for the minimum probability or minimum percentage within a specified interval around the mean.
+          </div>
+        </div>
+
+        <!-- Formula 4 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 4: Lower Bound Using Variance</h3>
+            <span class="formula-num">Formula 04</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{P(|X-\mu|\lt a)\geq1-\frac{\sigma^2}{a^2}}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When the question directly gives the variance and asks for a lower bound within a particular distance from the mean.
+          </div>
+        </div>
+
+        <!-- Formula 5 -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Formula 5: Upper Bound Using Variance</h3>
+            <span class="formula-num">Formula 05</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{P(|X-\mu|\geq a)\leq\frac{\sigma^2}{a^2}}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>When to use:</strong> When the question asks for the maximum probability outside a specified distance from the mean.
+          </div>
+        </div>
+
+        <div class="key-idea-box" style="margin-bottom: 0;">
+          <strong>Remember these two important differences:</strong><br>
+          &bull; Outside the interval &rarr; <strong>Upper bound</strong>.<br>
+          &bull; Inside the interval &rarr; <strong>Lower bound</strong>.
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART C — DETAILED QUESTIONS WITH STEP-BY-STEP SOLUTIONS -->
+      <!-- ================================================================== -->
+
+      <!-- EXAMPLE 1 -->
+      <article id="ex-1" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Example 1 &bull; PDF Page 91</span>
+            <h2 class="exercise-title">Individual Income Distribution</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Suppose we extract an individual at random from a population whose members have an average income of $40,000, with a standard deviation of $20,000.</p>
+            <p>What is the probability of extracting an individual whose income is either less than $10,000 or greater than $70,000?</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>Average income = $40,000, standard deviation = $20,000, and the required income range is $10,000 to $70,000. We need an upper bound for the probability that an individual's income lies outside this range.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify the given values</h3>
+            \[
+            \mu=40,000, \qquad \sigma=20,000 \implies \sigma^2=(20,000)^2=400,000,000
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Calculate the distance from the mean</h3>
+            <p>Lower limit: \(40,000-10,000=30,000\). Upper limit: \(70,000-40,000=30,000\). Therefore \(k=30,000\).</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Apply Chebyshev's Inequality</h3>
+            \[
+            P(|X-\mu|\geq k)\leq\frac{\sigma^2}{k^2}
+            \]
+            \[
+            P(|X-40,000|\geq30,000)\leq\frac{400,000,000}{(30,000)^2}=\frac{400,000,000}{900,000,000}=\boxed{\frac49}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P\leq0.4444}
+          \]
+          <p>The probability is at most approximately \(44.44\%\).</p>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> When the question asks for income below the lower limit or above the upper limit, calculate the distance from the mean and use the upper-bound formula.
+        </div>
+      </article>
+
+      <!-- EXERCISE 1 -->
+      <article id="exer-1" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 1 &bull; PDF Page 92</span>
+            <h2 class="exercise-title">Finding a Lower Bound for Variance</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Let \(X\) be a random variable such that:</p>
+            \[
+            E[X]=0, \qquad P(-3\lt X\lt 2)=\frac12
+            \]
+            <p>Find a lower bound to its variance.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are given \(E[X]=0\) and \(P(-3\lt X\lt 2)=\frac12\). We need to find the minimum possible value of the variance by rearranging Chebyshev's Inequality.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify the given values</h3>
+            \[
+            \mu=E[X]=0, \qquad P(-3\lt X\lt 2)=\frac12
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Find the probability outside the interval</h3>
+            \[
+            P(X\leq-3\text{ or }X\geq2)=1-\frac12=\frac12
+            \]
+            <p>Since all outcomes outside \((-3,2)\) satisfy \(|X|\geq2\):</p>
+            \[
+            P(|X|\geq2)\geq\frac12
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Apply Chebyshev's Inequality</h3>
+            \[
+            P(|X-\mu|\geq k)\leq\frac{\operatorname{Var}(X)}{k^2}
+            \]
+            <p>With \(\mu=0\) and \(k=2\):</p>
+            \[
+            P(|X|\geq2)\leq\frac{\operatorname{Var}(X)}4
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 4: Combine the inequalities</h3>
+            \[
+            \frac12\leq\frac{\operatorname{Var}(X)}4 \implies 2\leq\operatorname{Var}(X)
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{\operatorname{Var}(X)\geq2}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> This question gives a probability and asks for a lower bound on variance. Rearrange Chebyshev's inequality instead of calculating an upper bound.
+        </div>
+      </article>
+
+      <!-- EXERCISE 2 -->
+      <article id="exer-2" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 2 &bull; PDF Page 93</span>
+            <h2 class="exercise-title">Finding an Upper Bound</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Let \(X\) be a random variable such that \(E[X]=1\) and \(\operatorname{Var}(X)=1\). Find an upper bound to the probability \(P(X\geq3)\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are given \(\mu=1\) and \(\sigma^2=1\), and need an upper bound for the one-sided event \(X\geq3\).</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify the given values</h3>
+            \[
+            \mu=1, \qquad \sigma^2=1
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Convert the event into absolute deviation</h3>
+            <p>Given \(X\geq3\), subtract the mean from both sides: \(X-1\geq2\), which implies \(|X-1|\geq2\).</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Apply Chebyshev's Inequality</h3>
+            \[
+            P(X\geq3)\leq P(|X-1|\geq2)\leq\frac{1}{2^2}=\frac14
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P(X\geq3)\leq0.25}
+          \]
+          <p>The upper bound is \(25\%\).</p>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> When the question gives a one-sided event such as \(X\geq3\), express it as an event outside a symmetric interval around the mean before applying Chebyshev's inequality.
+        </div>
+      </article>
+
+      <!-- EXAMPLE 3 -->
+      <article id="ex-3" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Example 3 &bull; PDF Page 94</span>
+            <h2 class="exercise-title">Heights of Second-Grade Students</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A class of second graders has a mean height of five feet with a standard deviation of one inch. At least what percentage of the class must be between 4 feet 10 inches and 5 feet 2 inches?</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>Mean height = 5 feet, standard deviation = 1 inch, and required interval = 4 feet 10 inches to 5 feet 2 inches. We need the minimum percentage of students within this interval.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Convert all measurements into inches</h3>
+            \[
+            \mu=5\text{ feet}=60\text{ inches}, \quad 4\text{ ft }10\text{ in}=58\text{ inches}, \quad 5\text{ ft }2\text{ in}=62\text{ inches}, \quad \sigma=1
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Calculate the distance from the mean</h3>
+            \[
+            k\sigma=60-58=2 \implies k=\frac21=2
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Apply the lower-bound formula</h3>
+            \[
+            P(|X-60|\lt 2)\geq1-\frac1{2^2}=1-\frac14=\frac34 \implies \frac34\times100=75\%
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{\text{At least }75\%}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Always convert measurements into the same unit before applying Chebyshev's Inequality.
+        </div>
+      </article>
+
+      <!-- EXAMPLE 4 -->
+      <article id="ex-4" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Example 4 &bull; PDF Page 95</span>
+            <h2 class="exercise-title">Finding a Lower Bound for Probability</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Suppose that \(X\) is a random variable such that \(E(X)=13\) and \(\operatorname{Var}(X)=25\). Using Chebyshev's Inequality, give a bound on \(P(5\lt X\lt 21)\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are given \(\mu=13\) and \(\sigma^2=25\), and need a lower bound for the probability that \(X\) lies within \((5,21)\).</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify the mean and standard deviation</h3>
+            \[
+            \mu=13, \qquad \sigma^2=25 \implies \sigma=\sqrt{25}=5
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Calculate the distance from the mean</h3>
+            <p>Lower distance: \(13-5=8\). Upper distance: \(21-13=8\). Therefore \(k\sigma=8 \implies k=\frac85=1.6\).</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Apply Chebyshev's Inequality</h3>
+            \[
+            P(5\lt X\lt 21)\geq1-\frac1{(1.6)^2}=1-\frac1{2.56}=1-0.390625=0.609375
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P(5\lt X\lt 21)\geq0.609375} \qquad \text{or} \qquad \boxed{60.9375\%}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> If the question asks for a lower bound within a given interval, use \(1-1/k^2\), not \(1/k^2\).
+        </div>
+      </article>
+
+      <!-- ================================================================== -->
+      <!-- PART D — ADDITIONAL PRACTICE QUESTIONS (PDF PAGES 96–99) -->
+      <!-- ================================================================== -->
+      <section id="part-d" class="note-section content-section">
+        <span class="part-eyebrow">Part D &bull; PDF Pages 96&ndash;99</span>
+        <h2>Additional Practice Questions (Practice 1&ndash;4)</h2>
+
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Practice Question 1 &mdash; Upper Bound Using Variance</h3>
+            <span class="formula-num">PDF Page 96</span>
+          </div>
+          <div class="original-question-box">
+            <p>A random variable \(X\) has a mean \(\mu=50\) and variance \(\sigma^2=9\). Using Chebyshev's Inequality, what is the upper bound for \(P(|X-50|\geq6)\)?</p>
+          </div>
+          <p style="margin-top: 0.85rem;"><strong>Step 1:</strong> \(\mu=50,\; \sigma^2=9,\; k=6\).</p>
+          <p><strong>Step 2:</strong> Apply the upper-bound formula:</p>
+          \[
+          P(|X-50|\geq6)\leq\frac{9}{6^2}=\frac{9}{36}=\frac14 \implies \boxed{P(|X-50|\geq6)\leq0.25}
+          \]
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Practice Question 2 &mdash; Lower Bound Using Standard Deviation</h3>
+            <span class="formula-num">PDF Page 97</span>
+          </div>
+          <div class="original-question-box">
+            <p>If a random variable \(X\) has mean \(\mu=10\) and standard deviation \(\sigma=2\), what is the lower bound for the probability \(P(|X-10|\lt 4)\) according to Chebyshev's Inequality?</p>
+          </div>
+          <p style="margin-top: 0.85rem;"><strong>Step 1:</strong> \(\mu=10,\; \sigma=2,\; k\sigma=4 \implies k=\frac42=2\).</p>
+          <p><strong>Step 2:</strong> Apply the lower-bound formula:</p>
+          \[
+          P(|X-10|\lt 4)\geq1-\frac1{2^2}=1-\frac14=\frac34 \implies \boxed{P(|X-10|\lt 4)\geq0.75} \text{ (or } 75\%\text{)}
+          \]
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Practice Question 3 &mdash; Upper Bound for Lifetime Values</h3>
+            <span class="formula-num">PDF Page 98</span>
+          </div>
+          <div class="original-question-box">
+            <p>A random variable has mean 100 and standard deviation 8. Find an upper bound for \(P(|X-100|\geq24)\).</p>
+          </div>
+          <p style="margin-top: 0.85rem;"><strong>Step 1:</strong> \(\mu=100,\; \sigma=8,\; k\sigma=24 \implies k=\frac{24}{8}=3\).</p>
+          <p><strong>Step 2:</strong> Apply Chebyshev's Inequality:</p>
+          \[
+          P(|X-100|\geq24)\leq\frac1{3^2}=\frac19=0.1111 \implies \boxed{P(|X-100|\geq24)\leq0.1111} \text{ (approx. } 11.11\%\text{)}
+          \]
+        </div>
+
+        <div class="formula-card" style="margin-bottom: 0;">
+          <div class="formula-header">
+            <h3 class="formula-name">Practice Question 4 &mdash; Upper Bound for a Random Variable</h3>
+            <span class="formula-num">PDF Page 99</span>
+          </div>
+          <div class="original-question-box">
+            <p>A random variable \(X\) has mean \(\mu=50\) and standard deviation \(\sigma=5\). Use Chebyshev's Inequality to find an upper bound for \(P(|X-50|\geq10)\).</p>
+          </div>
+          <p style="margin-top: 0.85rem;"><strong>Step 1:</strong> \(\mu=50,\; \sigma=5,\; k\sigma=10 \implies k=\frac{10}{5}=2\).</p>
+          <p><strong>Step 2:</strong> Apply the upper-bound formula:</p>
+          \[
+          P(|X-50|\geq10)\leq\frac1{2^2}=\frac14 \implies \boxed{P(|X-50|\geq10)\leq0.25} \text{ (or } 25\%\text{)}
+          \]
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART E — MORE PRACTICE QUESTIONS (PDF PAGES 100–105) -->
+      <!-- ================================================================== -->
+      <section id="part-e" class="note-section content-section">
+        <span class="part-eyebrow">Part E &bull; PDF Pages 100&ndash;105</span>
+        <h2>More Practice Questions (Practice 5&ndash;10)</h2>
+        <p>These six questions appear on PDF pages 100&ndash;105 and provide additional practice using the same Chebyshev formulas.</p>
+
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Practice Question 5 &mdash; Mean and Variance Given</h3>
+            <span class="formula-num">PDF Page 100</span>
+          </div>
+          <div class="original-question-box">
+            <p>Suppose that \(X\) is a random variable such that \(E(X)=20\) and \(\operatorname{Var}(X)=16\). Using Chebyshev's Inequality, give a lower bound on \(P(12\lt X\lt 28)\).</p>
+          </div>
+          <p style="margin-top: 0.85rem;"><strong>Solution:</strong> \(\mu=20,\; \sigma^2=16 \implies \sigma=\sqrt{16}=4\). Distance from mean: \(20-12=8\) and \(28-20=8\), so \(k=\frac84=2\).</p>
+          \[
+          P(12\lt X\lt 28)\geq1-\frac1{2^2}=1-\frac14=\frac34 \implies \boxed{P(12\lt X\lt 28)\geq0.75} \text{ (or } 75\%\text{)}
+          \]
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Practice Question 6 &mdash; Finding a Lower Bound</h3>
+            <span class="formula-num">PDF Page 101</span>
+          </div>
+          <div class="original-question-box">
+            <p>Suppose that \(X\) is a random variable such that \(E(X)=50\) and \(\operatorname{Var}(X)=25\). Using Chebyshev's Inequality, give a lower bound on \(P(40\lt X\lt 60)\).</p>
+          </div>
+          <p style="margin-top: 0.85rem;"><strong>Solution:</strong> \(\mu=50,\; \sigma^2=25 \implies \sigma=\sqrt{25}=5\). Distance from mean: \(50-40=10\) and \(60-50=10\), so \(k=\frac{10}{5}=2\).</p>
+          \[
+          P(40\lt X\lt 60)\geq1-\frac1{2^2}=1-\frac14=\frac34 \implies \boxed{P(40\lt X\lt 60)\geq0.75} \text{ (or } 75\%\text{)}
+          \]
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Practice Question 7 &mdash; Mean and Variance of a Random Variable</h3>
+            <span class="formula-num">PDF Page 102</span>
+          </div>
+          <div class="original-question-box">
+            <p>Suppose that \(X\) is a random variable such that \(E(X)=100\) and \(\operatorname{Var}(X)=36\). Using Chebyshev's Inequality, give a lower bound on \(P(88\lt X\lt 112)\).</p>
+          </div>
+          <p style="margin-top: 0.85rem;"><strong>Solution:</strong> \(\mu=100,\; \sigma^2=36 \implies \sigma=\sqrt{36}=6\). Distance from mean: \(100-88=12\) and \(112-100=12\), so \(k=\frac{12}{6}=2\).</p>
+          \[
+          P(88\lt X\lt 112)\geq1-\frac1{2^2}=1-\frac14=\frac34 \implies \boxed{P(88\lt X\lt 112)\geq0.75} \text{ (or } 75\%\text{)}
+          \]
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Practice Question 8 &mdash; Another Lower-Bound Problem</h3>
+            <span class="formula-num">PDF Page 103</span>
+          </div>
+          <div class="original-question-box">
+            <p>Suppose that \(X\) is a random variable such that \(E(X)=30\) and \(\operatorname{Var}(X)=49\). Using Chebyshev's Inequality, give a lower bound on \(P(16\lt X\lt 44)\).</p>
+          </div>
+          <p style="margin-top: 0.85rem;"><strong>Solution:</strong> \(\mu=30,\; \sigma^2=49 \implies \sigma=\sqrt{49}=7\). Distance from mean: \(30-16=14\) and \(44-30=14\), so \(k=\frac{14}{7}=2\).</p>
+          \[
+          P(16\lt X\lt 44)\geq1-\frac1{2^2}=1-\frac14=\frac34 \implies \boxed{P(16\lt X\lt 44)\geq0.75} \text{ (or } 75\%\text{)}
+          \]
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Practice Question 9 &mdash; Student Data Distribution</h3>
+            <span class="formula-num">PDF Page 104</span>
+          </div>
+          <div class="original-question-box">
+            <p>A dataset has a mean of 50 and a standard deviation of 8. What is the minimum probability that a randomly selected data point lies within 34 and 66?</p>
+          </div>
+          <p style="margin-top: 0.85rem;"><strong>Solution:</strong> \(\mu=50,\; \sigma=8\). Distance from mean: \(50-34=16\) and \(66-50=16\), so \(k=\frac{16}{8}=2\).</p>
+          \[
+          P(34\lt X\lt 66)\geq1-\frac1{2^2}=1-\frac14=\frac34 \implies \boxed{P(34\lt X\lt 66)\geq0.75} \text{ (or } 75\%\text{)}
+          \]
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Practice Question 10 &mdash; Height of Students</h3>
+            <span class="formula-num">PDF Page 105</span>
+          </div>
+          <div class="original-question-box">
+            <p>Suppose the mean height of a group of students is 170 cm with a standard deviation of 5 cm. Use Chebyshev's Inequality to find the probability that a student's height is between 160 cm and 180 cm.</p>
+          </div>
+          <p style="margin-top: 0.85rem;"><strong>Solution:</strong> \(\mu=170,\; \sigma=5\). Distance from mean: \(170-160=10\) and \(180-170=10\), so \(k=\frac{10}{5}=2\).</p>
+          \[
+          P(160\lt X\lt 180)\geq1-\frac1{2^2}=1-\frac14=\frac34 \implies \boxed{P(160\lt X\lt 180)\geq0.75} \text{ (or } 75\%\text{)}
+          \]
+        </div>
+
+        <div class="exam-tip-box" style="margin-bottom: 0;">
+          <strong>Important exam understanding:</strong> Questions 5&ndash;10 all follow the same method. Identify the mean, calculate standard deviation if necessary, find the distance from the mean, calculate \(k\) and substitute into Chebyshev's formula.
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART F — QUICK REVISION -->
+      <!-- ================================================================== -->
+      <section id="part-f" class="note-section content-section">
+        <span class="part-eyebrow">Part F</span>
+        <h2>Quick Revision &mdash; How to Identify the Correct Formula</h2>
+
+        <div class="revision-table-wrap">
+          <table class="revision-table">
+            <thead>
+              <tr><th>Question Wording</th><th>Formula</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Upper bound outside an interval</td><td>\(\frac{\sigma^2}{a^2}\)</td></tr>
+              <tr><td>Lower bound inside an interval</td><td>\(1-\frac{\sigma^2}{a^2}\)</td></tr>
+              <tr><td>Given standard deviations (inside)</td><td>\(1-\frac1{k^2}\)</td></tr>
+              <tr><td>Upper bound in standard deviations</td><td>\(\frac1{k^2}\)</td></tr>
+              <tr><td>Find standard deviation</td><td>\(\sigma=\sqrt{\text{Variance}}\)</td></tr>
+              <tr><td>Find lower bound for variance</td><td>Rearrange Chebyshev's inequality</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>How to Solve Any Chebyshev Question (5 Steps)</h3>
+        <ol style="margin-bottom: 0;">
+          <li>Identify the given mean \(\mu\) and variance \(\sigma^2\).</li>
+          <li>If variance is given, calculate standard deviation using the square root.</li>
+          <li>Calculate the distance between the mean and either interval boundary.</li>
+          <li>Calculate \(k=\frac{\text{Distance}}{\sigma}\).</li>
+          <li>Choose the correct upper-bound or lower-bound formula and substitute.</li>
+        </ol>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART G — FINAL TUTORIAL 6 ANSWER SHEET -->
+      <!-- ================================================================== -->
+      <section id="part-g" class="note-section content-section">
+        <span class="part-eyebrow">Part G</span>
+        <h2>Final Tutorial 6 Answer Sheet &mdash; All 15 Questions</h2>
+
+        <div class="revision-table-wrap" style="margin-bottom: 0;">
+          <table class="revision-table">
+            <thead>
+              <tr><th>Question</th><th>Final Answer</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Example 1 &ndash; Income</td><td>Upper bound = \(4/9\)</td></tr>
+              <tr><td>Exercise 1 &ndash; Variance</td><td>\(\text{Variance}\geq2\)</td></tr>
+              <tr><td>Exercise 2 &ndash; Upper bound</td><td>\(1/4\)</td></tr>
+              <tr><td>Example 3 &ndash; Student height</td><td>At least \(75\%\)</td></tr>
+              <tr><td>Example 4 &ndash; Probability interval</td><td>At least \(0.609375\)</td></tr>
+              <tr><td>Practice 1 &ndash; Page 96</td><td>At most \(0.25\)</td></tr>
+              <tr><td>Practice 2 &ndash; Page 97</td><td>At least \(0.75\)</td></tr>
+              <tr><td>Practice 3 &ndash; Page 98</td><td>At most \(1/9\)</td></tr>
+              <tr><td>Practice 4 &ndash; Page 99</td><td>At most \(0.25\)</td></tr>
+              <tr><td>Practice 5 &ndash; Page 100</td><td>At least \(0.75\)</td></tr>
+              <tr><td>Practice 6 &ndash; Page 101</td><td>At least \(0.75\)</td></tr>
+              <tr><td>Practice 7 &ndash; Page 102</td><td>At least \(0.75\)</td></tr>
+              <tr><td>Practice 8 &ndash; Page 103</td><td>At least \(0.75\)</td></tr>
+              <tr><td>Practice 9 &ndash; Page 104</td><td>At least \(0.75\)</td></tr>
+              <tr><td>Practice 10 &ndash; Page 105</td><td>At least \(0.75\)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART H — IMPORTANT EXAM REMINDERS & CHECKLIST -->
+      <!-- ================================================================== -->
+      <section id="part-h" class="note-section content-section">
+        <span class="part-eyebrow">Part H</span>
+        <h2>Important Exam Reminders &amp; Completion Checklist</h2>
+
+        <ol>
+          <li>Chebyshev's Inequality does not require a normal distribution.</li>
+          <li>Always distinguish between variance and standard deviation.</li>
+          <li>Convert all units before applying the formula.</li>
+          <li>For probabilities outside an interval, use the upper-bound formula.</li>
+          <li>For probabilities inside an interval, use the lower-bound formula.</li>
+          <li>Remember that Chebyshev gives a bound, not necessarily the exact probability.</li>
+          <li>When the interval is symmetric around the mean, calculate the distance from either boundary.</li>
+          <li>Always square the distance in the denominator.</li>
+        </ol>
+
+        <h3>Tutorial 6 Completion Checklist</h3>
+        <ul class="checklist-grid">
+          <li><input type="checkbox"> <span>Concept of Chebyshev's Inequality</span></li>
+          <li><input type="checkbox"> <span>Upper-bound formula</span></li>
+          <li><input type="checkbox"> <span>Lower-bound formula</span></li>
+          <li><input type="checkbox"> <span>Variance and standard deviation conversion</span></li>
+          <li><input type="checkbox"> <span>Example 1 &ndash; Income</span></li>
+          <li><input type="checkbox"> <span>Exercise 1 &ndash; Lower bound for variance</span></li>
+          <li><input type="checkbox"> <span>Exercise 2 &ndash; Upper bound</span></li>
+          <li><input type="checkbox"> <span>Example 3 &ndash; Student heights</span></li>
+          <li><input type="checkbox"> <span>Example 4 &ndash; Probability interval</span></li>
+          <li><input type="checkbox"> <span>Practice questions &ndash; PDF pages 96&ndash;99</span></li>
+          <li><input type="checkbox"> <span>More practice questions &ndash; PDF pages 100&ndash;105</span></li>
+        </ul>
+
+        <div class="key-idea-box" style="margin-bottom: 0;">
+          <strong>Revision recommendation:</strong> Practise identifying whether the question asks for an upper bound or lower bound. Several additional questions give \(k=2\) standard deviations (giving \(75\%\)), so don't just memorize \(75\%\)&mdash;make sure you know how to calculate \(k\) when the examination changes the numbers.
+        </div>
+
+        <div class="tutorial-bottom-nav">
+          <a href="tutorial-5-joint-distributions.html" class="btn-acad-ghost">
+            &larr; Previous: Tutorial 5 (Joint Probability Distribution)
+          </a>
+          <a href="probability-bsc-5th-sem.html" class="btn-acad-primary">
+            Back to Probability BSc 5th Sem &rarr;
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="acad-footer">
+    <div class="acad-footer-inner">
+      <span><strong style="color: var(--acad-text-primary);">Tech Notes</strong> &mdash; Tutorial 6: Chebyshev's Inequality</span>
+      <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+        <a href="index.html" style="color: var(--acad-text-secondary); text-decoration: none;">Home</a>
+        <a href="probability-bsc-5th-sem.html" style="color: var(--acad-text-secondary); text-decoration: none;">Tutorials</a>
+        <a href="#part-a" style="color: var(--acad-accent); text-decoration: none;">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function() {
+      var katexOptions = {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\(', right: '\\)', display: false},
+          {left: '\\[', right: '\\]', display: true}
+        ],
+        throwOnError: false,
+        errorColor: '#cc0000',
+        strict: false
+      };
+
+      function renderTutorialMath() {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, katexOptions);
+        } else {
+          setTimeout(renderTutorialMath, 60);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', renderTutorialMath);
+      window.addEventListener('load', renderTutorialMath);
+    })();
+  </script>
+</body>
+</html>
