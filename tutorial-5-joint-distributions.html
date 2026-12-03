@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial 5 — Joint Probability Distribution | BSc 5th Sem Notes</title>
+  <meta name="description" content="Master discrete and continuous Joint Probability Distributions (PDF pages 72–88) including marginal PMFs/PDFs, conditional probability, independence, expectation, and 7 worked examples.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- KaTeX for crisp mathematical equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --acad-bg-main: #0A0A0A;
+      --acad-bg-card: #141414;
+      --acad-bg-elevated: #1A1A1A;
+      --acad-bg-inset: #101012;
+      --acad-border: #262626;
+      --acad-border-hover: #3F3F46;
+      --acad-text-primary: #F5F5F5;
+      --acad-text-secondary: #A1A1AA;
+      --acad-text-muted: #71717A;
+      --acad-accent: #38BDF8;
+      --acad-accent-hover: #7DD3FC;
+      --acad-accent-subtle: rgba(56, 189, 248, 0.08);
+      --acad-accent-border: rgba(56, 189, 248, 0.28);
+    }
+
+    [data-theme="light"] {
+      --acad-bg-main: #FAFAFA;
+      --acad-bg-card: #FFFFFF;
+      --acad-bg-elevated: #F4F4F5;
+      --acad-bg-inset: #F8FAFC;
+      --acad-border: #E4E4E7;
+      --acad-border-hover: #D4D4D8;
+      --acad-text-primary: #18181B;
+      --acad-text-secondary: #52525B;
+      --acad-text-muted: #71717A;
+      --acad-accent: #0284C7;
+      --acad-accent-hover: #0369A1;
+      --acad-accent-subtle: rgba(2, 132, 199, 0.08);
+      --acad-accent-border: rgba(2, 132, 199, 0.28);
+    }
+
+    body {
+      background-color: var(--acad-bg-main) !important;
+      color: var(--acad-text-primary) !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.65;
+    }
+
+    .navbar {
+      background: rgba(10, 10, 10, 0.9) !important;
+      border-bottom: 1px solid var(--acad-border) !important;
+      backdrop-filter: blur(12px);
+    }
+    [data-theme="light"] .navbar {
+      background: rgba(255, 255, 255, 0.92) !important;
+    }
+
+    .docs-layout {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+      display: flex;
+      gap: 2.5rem;
+      align-items: flex-start;
+      width: 100%;
+    }
+    .sidebar {
+      background: var(--acad-bg-main) !important;
+      border-right: 1px solid var(--acad-border) !important;
+      width: 274px;
+      min-width: 274px;
+      position: sticky;
+      top: 4.75rem;
+      max-height: calc(100vh - 5.75rem);
+      overflow-y: auto;
+      padding: 0 1.25rem 1.5rem 0 !important;
+    }
+    .sidebar-header {
+      border-bottom: 1px solid var(--acad-border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--acad-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .sidebar-nav {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar-nav li {
+      margin-bottom: 0.18rem;
+    }
+    .sidebar-link {
+      display: block;
+      padding: 0.42rem 0.7rem;
+      color: var(--acad-text-secondary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+      border-left: 2px solid transparent;
+    }
+    .sidebar-link:hover {
+      color: var(--acad-text-primary);
+      background: var(--acad-bg-elevated);
+      text-decoration: none;
+    }
+    .sidebar-link.active {
+      color: var(--acad-text-primary);
+      background: var(--acad-bg-elevated);
+      border-left-color: var(--acad-accent);
+      font-weight: 600;
+    }
+    .sidebar-group-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acad-text-muted);
+      padding: 0.75rem 0.7rem 0.25rem;
+    }
+
+    .docs-content {
+      flex: 1;
+      min-width: 0;
+      max-width: 900px;
+    }
+
+    .tutorial-hero {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem 2.25rem 2rem;
+      margin-bottom: 1.75rem;
+    }
+    .acad-breadcrumb {
+      font-size: 0.84rem;
+      color: var(--acad-text-muted);
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .acad-breadcrumb a {
+      color: var(--acad-text-secondary);
+      text-decoration: none;
+    }
+    .acad-breadcrumb a:hover {
+      color: var(--acad-text-primary);
+    }
+    .acad-breadcrumb .current {
+      color: var(--acad-accent);
+      font-weight: 500;
+    }
+
+    .tutorial-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+    .meta-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      color: var(--acad-text-secondary);
+    }
+    .meta-pill.accent {
+      background: var(--acad-accent-subtle);
+      border-color: var(--acad-accent-border);
+      color: var(--acad-accent);
+    }
+
+    .tutorial-main-title {
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      margin: 0 0 0.75rem;
+    }
+    .tutorial-lead {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--acad-text-secondary);
+      margin: 0;
+      max-width: 760px;
+    }
+
+    .quick-jump-card {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .quick-jump-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-text-muted);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .quick-jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .jump-pill {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--acad-text-secondary);
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      padding: 0.32rem 0.68rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .jump-pill:hover {
+      border-color: var(--acad-accent-border);
+      color: var(--acad-accent);
+      text-decoration: none;
+    }
+
+    .note-section.content-section {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      margin-bottom: 2.25rem;
+      scroll-margin-top: 5.25rem;
+    }
+    .part-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acad-accent);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .note-section h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .note-section h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--acad-text-primary);
+      margin: 1.75rem 0 0.75rem;
+    }
+    .note-section h4 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--acad-text-primary);
+      margin: 1.35rem 0 0.55rem;
+    }
+    .note-section p, .note-section li {
+      color: var(--acad-text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.72;
+    }
+    .note-section strong {
+      color: var(--acad-text-primary);
+      font-weight: 600;
+    }
+
+    .key-idea-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-left: 3px solid var(--acad-accent);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      color: var(--acad-text-primary);
+      font-size: 0.96rem;
+    }
+
+    .concept-block {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.1rem 0;
+    }
+    .concept-block h3 {
+      margin-top: 0;
+    }
+    .concept-block p:last-child,
+    .concept-block ul:last-child,
+    .concept-block ol:last-child {
+      margin-bottom: 0;
+    }
+
+    .formula-card {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.35rem 1.5rem;
+      margin: 1.25rem 0;
+    }
+    .formula-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .formula-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0;
+    }
+    .formula-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--acad-accent);
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .math-block {
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    .exercise-section {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      scroll-margin-top: 5.25rem;
+    }
+    .exercise-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .exercise-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--acad-accent);
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      padding: 0.24rem 0.65rem;
+      border-radius: 5px;
+      display: inline-block;
+      margin-bottom: 0.45rem;
+    }
+    .exercise-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .exercise-subblock {
+      margin-bottom: 1.5rem;
+    }
+    .subblock-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-text-muted);
+      margin-bottom: 0.55rem;
+      display: block;
+    }
+    .original-question-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-left: 3px solid var(--acad-accent);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+    }
+    .original-question-box p {
+      color: var(--acad-text-primary);
+      margin-bottom: 0.6rem;
+      font-size: 0.96rem;
+    }
+    .original-question-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .understanding-box {
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+    }
+    .understanding-box p:last-child,
+    .understanding-box ul:last-child,
+    .understanding-box ol:last-child {
+      margin-bottom: 0;
+    }
+
+    .solution-steps {
+      border-top: 1px solid var(--acad-border);
+      padding-top: 1.35rem;
+      margin-top: 1.35rem;
+    }
+    .step-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .step-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+    }
+    .step-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0 0 0.65rem;
+    }
+
+    .final-answer-box {
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      margin-top: 1.35rem;
+    }
+    .final-answer-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-accent);
+      margin: 0 0 0.55rem;
+    }
+    .final-answer-box p,
+    .final-answer-box li {
+      color: var(--acad-text-primary);
+    }
+    .final-answer-box p:last-child,
+    .final-answer-box ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .exam-tip-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      color: var(--acad-text-secondary);
+    }
+    .exam-tip-box strong {
+      color: var(--acad-text-primary);
+    }
+
+    /* Tables */
+    .revision-table-wrap {
+      overflow-x: auto;
+      margin: 1rem 0 1.35rem;
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+    }
+    .revision-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .revision-table th,
+    .revision-table td {
+      padding: 0.72rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .revision-table th {
+      background: var(--acad-bg-elevated);
+      color: var(--acad-text-primary);
+      font-weight: 600;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .revision-table td {
+      color: var(--acad-text-secondary);
+    }
+    .revision-table tr:last-child td {
+      border-bottom: none;
+    }
+    .revision-table td:last-child {
+      color: var(--acad-accent);
+      font-weight: 500;
+    }
+
+    /* Dual Table Grid for Marginal PMFs */
+    .dual-table-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin: 0.75rem 0 1rem;
+    }
+
+    /* Checklist */
+    .checklist-grid {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 0.55rem;
+    }
+    .checklist-grid li {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 7px;
+      padding: 0.6rem 0.95rem;
+      margin: 0;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .checklist-grid input[type="checkbox"] {
+      accent-color: var(--acad-accent);
+      width: 16px;
+      height: 16px;
+      cursor: pointer;
+    }
+
+    /* KaTeX Polish */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.35rem 0;
+      margin: 0.65rem 0;
+    }
+    .katex .fbox,
+    .katex .boxed {
+      border-color: var(--acad-accent-border) !important;
+    }
+
+    /* Bottom Navigation */
+    .tutorial-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--acad-border);
+    }
+    .btn-acad-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      color: var(--acad-text-secondary) !important;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-acad-ghost:hover {
+      border-color: var(--acad-border-hover);
+      color: var(--acad-text-primary) !important;
+    }
+    .btn-acad-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--acad-accent);
+      color: #0A0A0A !important;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: background 0.15s ease;
+    }
+    .btn-acad-primary:hover {
+      background: var(--acad-accent-hover);
+    }
+
+    .acad-footer {
+      border-top: 1px solid var(--acad-border);
+      padding: 2rem 1.5rem;
+      color: var(--acad-text-muted);
+      font-size: 0.84rem;
+    }
+    .acad-footer-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 992px) {
+      .docs-layout {
+        display: block;
+        padding: 1.25rem 1rem 4rem;
+      }
+      .docs-content {
+        max-width: 100%;
+      }
+      .tutorial-hero,
+      .note-section.content-section,
+      .exercise-section {
+        padding: 1.5rem 1.25rem;
+      }
+      .tutorial-main-title {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </div>
+        <span>Tech Notes</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="probability-bsc-5th-sem.html" class="nav-link" style="font-size: 0.88rem; margin-right: 0.25rem;">&larr; BSc 5th Sem</a>
+        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Tutorial Navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+          <span class="sidebar-btn-text">Contents</span>
+        </button>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="docs-layout">
+
+    <!-- Sticky Tutorial Navigation Sidebar -->
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          Tutorial 5 Index
+        </div>
+        <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-group-label">Discrete Foundations</li>
+        <li><a href="#part-a" class="sidebar-link">A. Concept Introduction</a></li>
+        <li><a href="#part-b" class="sidebar-link">B. Joint PMF &amp; Marginals</a></li>
+        <li><a href="#part-c" class="sidebar-link">C. Important Formulas</a></li>
+
+        <li class="sidebar-group-label">Discrete Examples (1&ndash;4)</li>
+        <li><a href="#ex-1" class="sidebar-link">Example 1 (Joint PMF)</a></li>
+        <li><a href="#ex-2" class="sidebar-link">Example 2 (Conditional PMF)</a></li>
+        <li><a href="#ex-3" class="sidebar-link">Example 3 (Traffic Signal)</a></li>
+        <li><a href="#ex-4" class="sidebar-link">Example 4 (Solve Yourself)</a></li>
+
+        <li class="sidebar-group-label">Continuous Joint PDF</li>
+        <li><a href="#part-e" class="sidebar-link">E. Bivariate Continuous</a></li>
+        <li><a href="#ex-5" class="sidebar-link">Example 5 (Double Integral)</a></li>
+        <li><a href="#ex-6" class="sidebar-link">Example 6 (3 Variables)</a></li>
+        <li><a href="#ex-7" class="sidebar-link">Example 7 (Solve Yourself)</a></li>
+
+        <li class="sidebar-group-label">Exam Review</li>
+        <li><a href="#part-g" class="sidebar-link">G. Quick Revision</a></li>
+        <li><a href="#part-h" class="sidebar-link">H. Final Answer Sheet</a></li>
+        <li><a href="#part-i" class="sidebar-link">I. Exam Reminders &amp; Checklist</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Tutorial Content -->
+    <main class="docs-content">
+
+      <!-- Top Section -->
+      <header class="tutorial-hero">
+        <nav class="acad-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="probability-bsc-5th-sem.html">Tutorials</a>
+          <span>/</span>
+          <span class="current">Tutorial 5</span>
+        </nav>
+
+        <div class="tutorial-meta-row">
+          <span class="meta-pill accent">Tutorial 5</span>
+          <span class="meta-pill">Estimated Reading Time: ~40 min</span>
+          <span class="meta-pill">7 Worked Examples</span>
+          <span class="meta-pill">9 Core Formulas</span>
+          <span class="meta-pill">RV University &bull; PDF pp. 72&ndash;88</span>
+        </div>
+
+        <h1 class="tutorial-main-title">Tutorial 5 &mdash; Joint Probability Distribution</h1>
+        <p class="tutorial-lead">
+          Study two or more random variables simultaneously across discrete Joint PMFs, marginal distributions, conditional probability, independence, expected values, and bivariate continuous Joint PDFs (PDF pages 72&ndash;88).
+        </p>
+      </header>
+
+      <!-- Convenient Quick-Jump Navigation -->
+      <nav class="quick-jump-card" aria-label="Tutorial Navigation">
+        <div class="quick-jump-label">
+          <span>Jump to Section</span>
+          <a href="tutorial-4-geometric-distribution.html" style="color: var(--acad-accent); text-decoration: none; text-transform: none; letter-spacing: 0;">&larr; Tutorial 4</a>
+        </div>
+        <div class="quick-jump-links">
+          <a href="#part-a" class="jump-pill">Concept Intro</a>
+          <a href="#part-b" class="jump-pill">Joint PMF</a>
+          <a href="#part-c" class="jump-pill">Formulas</a>
+          <a href="#ex-1" class="jump-pill">Example 1</a>
+          <a href="#ex-2" class="jump-pill">Example 2</a>
+          <a href="#ex-3" class="jump-pill">Example 3</a>
+          <a href="#ex-4" class="jump-pill">Example 4</a>
+          <a href="#part-e" class="jump-pill">Continuous Joint</a>
+          <a href="#ex-5" class="jump-pill">Example 5</a>
+          <a href="#ex-6" class="jump-pill">Example 6</a>
+          <a href="#ex-7" class="jump-pill">Example 7</a>
+          <a href="#part-g" class="jump-pill">Quick Revision</a>
+          <a href="#part-h" class="jump-pill">Answer Sheet</a>
+          <a href="#part-i" class="jump-pill">Checklist</a>
+        </div>
+      </nav>
+
+      <!-- ================================================================== -->
+      <!-- PART A — CONCEPT INTRODUCTION -->
+      <!-- ================================================================== -->
+      <section id="part-a" class="note-section content-section">
+        <span class="part-eyebrow">Part A</span>
+        <h2>Concept Introduction</h2>
+
+        <div class="concept-block">
+          <h3>1. What is a Joint Probability Distribution?</h3>
+          <p>A <strong>Joint Probability Distribution</strong> describes the probability distribution of two or more random variables considered together. In previous tutorials, we studied one random variable at a time (e.g., \(X\) = number of students in a class, \(Y\) = number of students who passed). Now we study both variables simultaneously.</p>
+          <p><strong>Real-life examples:</strong></p>
+          <ul>
+            <li>Number of cars and buses passing through a traffic signal.</li>
+            <li>Number of boys and girls in a classroom.</li>
+            <li>Age and income of a family.</li>
+            <li>Number of defective products from different machines.</li>
+          </ul>
+        </div>
+
+        <div class="concept-block">
+          <h3>2. Types of Joint Probability Distributions</h3>
+          <div class="revision-table-wrap" style="margin-bottom: 0;">
+            <table class="revision-table">
+              <thead>
+                <tr><th>Type</th><th>When Used</th><th>Example</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>1. Discrete Joint Probability Distribution</strong></td>
+                  <td>When random variables take countable values</td>
+                  <td>Number of cars and buses passing through a traffic signal</td>
+                </tr>
+                <tr>
+                  <td><strong>2. Continuous Joint Probability Distribution</strong></td>
+                  <td>When random variables take any value within a given interval</td>
+                  <td>Height and weight of students</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART B — JOINT PROBABILITY MASS FUNCTION (PMF) -->
+      <!-- ================================================================== -->
+      <section id="part-b" class="note-section content-section">
+        <span class="part-eyebrow">Part B</span>
+        <h2>Joint Probability Mass Function (PMF)</h2>
+
+        <div class="concept-block">
+          <h3>1. What is a Joint PMF?</h3>
+          <p>For two discrete random variables \(X\) and \(Y\), the Joint Probability Mass Function is defined as:</p>
+          \[
+          \boxed{P_{XY}(x,y)=P(X=x,Y=y)}
+          \]
+          <p>It calculates the probability that \(X\) takes a particular value \(x\) and \(Y\) takes a particular value \(y\) simultaneously.</p>
+          <p><strong>Condition 1: Non-negative probability</strong></p>
+          \[
+          P_{XY}(x,y)\geq0
+          \]
+          <p><strong>Condition 2: Sum of all probabilities must equal 1</strong></p>
+          \[
+          \boxed{\sum_x\sum_y P_{XY}(x,y)=1}
+          \]
+        </div>
+
+        <div class="concept-block">
+          <h3>2. Marginal Probability Distribution</h3>
+          <p>A marginal probability distribution gives the probability distribution of one variable independently of the other variable.</p>
+          <ul>
+            <li><strong>Marginal PMF of \(X\):</strong> Add all the probabilities across each row: \(\boxed{P_X(x)=\sum_y P_{XY}(x,y)}\)</li>
+            <li><strong>Marginal PMF of \(Y\):</strong> Add all the probabilities down each column: \(\boxed{P_Y(y)=\sum_x P_{XY}(x,y)}\)</li>
+          </ul>
+          <p><strong>Remember:</strong> \(X \rightarrow\) Add row values. \(Y \rightarrow\) Add column values.</p>
+        </div>
+
+        <div class="concept-block">
+          <h3>3. Conditional Probability Distribution</h3>
+          <p>Conditional probability calculates the probability of one variable taking a particular value when the value of another variable is already known:</p>
+          \[
+          \boxed{P(Y=y\mid X=x)=\frac{P(X=x,Y=y)}{P_X(x)}}, \qquad \boxed{P(X=x\mid Y=y)=\frac{P(X=x,Y=y)}{P_Y(y)}}
+          \]
+        </div>
+
+        <div class="concept-block">
+          <h3>4. Independence of Two Random Variables</h3>
+          <p>Two random variables \(X\) and \(Y\) are independent if the occurrence of one does not affect the probability distribution of the other:</p>
+          \[
+          \boxed{P(X=x,Y=y)=P_X(x)\times P_Y(y)}
+          \]
+          <p>This condition must hold for every possible combination of \(x\) and \(y\). Alternatively, independence implies \(P(Y=y\mid X=x)=P(Y=y)\), provided the conditioning event has positive probability.</p>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART C — IMPORTANT FORMULAS -->
+      <!-- ================================================================== -->
+      <section id="part-c" class="note-section content-section">
+        <span class="part-eyebrow">Part C</span>
+        <h2>Important Formulas</h2>
+        <p>These are the main formulas required for Tutorial 5.</p>
+
+        <div class="revision-table-wrap">
+          <table class="revision-table">
+            <thead>
+              <tr>
+                <th>No.</th>
+                <th>Concept</th>
+                <th>Formula</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Joint PMF</td><td>\(P_{XY}(x,y)=P(X=x,Y=y)\)</td></tr>
+              <tr><td>2</td><td>Total probability</td><td>\(\sum_x\sum_y P_{XY}(x,y)=1\)</td></tr>
+              <tr><td>3</td><td>Marginal PMF of \(X\)</td><td>\(P_X(x)=\sum_y P_{XY}(x,y)\)</td></tr>
+              <tr><td>4</td><td>Marginal PMF of \(Y\)</td><td>\(P_Y(y)=\sum_x P_{XY}(x,y)\)</td></tr>
+              <tr><td>5</td><td>Conditional probability</td><td>\(P(Y=y\mid X=x)=\frac{P_{XY}(x,y)}{P_X(x)}\)</td></tr>
+              <tr><td>6</td><td>Independence</td><td>\(P_{XY}(x,y)=P_X(x)P_Y(y)\)</td></tr>
+              <tr><td>7</td><td>Expected value of \(X\)</td><td>\(E[X]=\sum_x x P_X(x)\)</td></tr>
+              <tr><td>8</td><td>Expected value of \(Y\)</td><td>\(E[Y]=\sum_y y P_Y(y)\)</td></tr>
+              <tr><td>9</td><td>Expected value of a function</td><td>\(E[h(X,Y)]=\sum_x\sum_y h(x,y)P_{XY}(x,y)\)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="formula-card" style="margin-bottom: 0;">
+          <div class="formula-header">
+            <h3 class="formula-name">Additional Formula: Expected Value of a Linear Function</h3>
+            <span class="formula-num">Linearity</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{E(X+3Y)=E(X)+3E(Y)} \qquad \text{More generally:} \qquad \boxed{E(aX+bY)=aE(X)+bE(Y)}
+            \]
+          </div>
+          <p style="margin-bottom: 0;">This property is useful for questions involving combined random variables.</p>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART D — DETAILED DISCRETE EXAMPLES (1–4) -->
+      <!-- ================================================================== -->
+
+      <!-- EXAMPLE 1 -->
+      <article id="ex-1" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Example 1 &bull; PDF Pages 78&ndash;79</span>
+            <h2 class="exercise-title">Joint PMF, Marginal PMF and Independence</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Consider two random variables \(X\) and \(Y\) with joint PMF given in the following table:</p>
+            <div class="revision-table-wrap" style="margin: 0.75rem 0;">
+              <table class="revision-table">
+                <thead>
+                  <tr><th>\(X \backslash Y\)</th><th>\(Y = 0\)</th><th>\(Y = 1\)</th><th>\(Y = 2\)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>\(X = 0\)</td><td>\(1/6\)</td><td>\(1/4\)</td><td>\(1/8\)</td></tr>
+                  <tr><td>\(X = 1\)</td><td>\(1/8\)</td><td>\(1/6\)</td><td>\(1/6\)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Find: (a) \(P(X=0,Y\leq1)\), (b) the marginal PMFs of \(X\) and \(Y\), (c) \(P(Y=1\mid X=0)\), (d) Are \(X\) and \(Y\) independent?</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are given a joint probability table containing the possible combinations of \(X\) and \(Y\). We need to calculate joint probability, marginal probabilities of \(X\) and \(Y\), conditional probability, and check independence.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">(a) Find \(P(X=0,Y\leq1)\)</h3>
+            <p>We need \(X=0,\; Y\leq1\), which corresponds to \((0,0)\) and \((0,1)\):</p>
+            \[
+            P(X=0,Y=0)=\frac16, \qquad P(X=0,Y=1)=\frac14
+            \]
+            \[
+            P(X=0,Y\leq1)=\frac16+\frac14=\frac2{12}+\frac3{12}=\boxed{\frac5{12}}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(b) Find the marginal PMFs of \(X\) and \(Y\)</h3>
+            <p><strong>Marginal PMF of \(X\) (add rows):</strong></p>
+            \[
+            P_X(0)=\frac16+\frac14+\frac18=\frac4{24}+\frac6{24}+\frac3{24}=\boxed{\frac{13}{24}}
+            \]
+            \[
+            P_X(1)=\frac18+\frac16+\frac16=\frac3{24}+\frac4{24}+\frac4{24}=\boxed{\frac{11}{24}}
+            \]
+            <p><strong>Marginal PMF of \(Y\) (add columns):</strong></p>
+            \[
+            P_Y(0)=\frac16+\frac18=\frac4{24}+\frac3{24}=\boxed{\frac7{24}}, \quad
+            P_Y(1)=\frac14+\frac16=\frac6{24}+\frac4{24}=\boxed{\frac5{12}}, \quad
+            P_Y(2)=\frac18+\frac16=\frac3{24}+\frac4{24}=\boxed{\frac7{24}}
+            \]
+            <div class="revision-table-wrap">
+              <table class="revision-table">
+                <thead>
+                  <tr><th>Variable</th><th>Value</th><th>Probability</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>\(X\)</td><td>\(0\)</td><td>\(13/24\)</td></tr>
+                  <tr><td>\(X\)</td><td>\(1\)</td><td>\(11/24\)</td></tr>
+                  <tr><td>\(Y\)</td><td>\(0\)</td><td>\(7/24\)</td></tr>
+                  <tr><td>\(Y\)</td><td>\(1\)</td><td>\(5/12\)</td></tr>
+                  <tr><td>\(Y\)</td><td>\(2\)</td><td>\(7/24\)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(c) Find \(P(Y=1\mid X=0)\)</h3>
+            \[
+            P(Y=1\mid X=0)=\frac{P(X=0,Y=1)}{P_X(0)}=\frac{1/4}{13/24}=\frac14\times\frac{24}{13}=\boxed{\frac6{13}}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(d) Are \(X\) and \(Y\) independent?</h3>
+            <p>Check whether \(P(Y=1\mid X=0)=P(Y=1)\):</p>
+            \[
+            P(Y=1\mid X=0)=\frac6{13}, \qquad P(Y=1)=\frac5{12}
+            \]
+            \[
+            \frac6{13}\neq\frac5{12} \implies \boxed{X\text{ and }Y\text{ are not independent.}}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <div class="revision-table-wrap" style="margin: 0.5rem 0 0;">
+            <table class="revision-table">
+              <thead><tr><th>Part</th><th>Answer</th></tr></thead>
+              <tbody>
+                <tr><td>(a)</td><td>\(5/12\)</td></tr>
+                <tr><td>(b)</td><td>\(P_X: \{13/24,\; 11/24\}\); \(P_Y: \{7/24,\; 5/12,\; 7/24\}\)</td></tr>
+                <tr><td>(c)</td><td>\(6/13\)</td></tr>
+                <tr><td>(d)</td><td>Not independent</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> For marginal PMFs, add rows for \(X\) and columns for \(Y\). For independence, one failed combination is sufficient to establish that the variables are dependent.
+        </div>
+      </article>
+
+      <!-- EXAMPLE 2 -->
+      <article id="ex-2" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Example 2 &bull; PDF Pages 80&ndash;81</span>
+            <h2 class="exercise-title">Joint PMF and Conditional Probability</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Consider two random variables \(X\) and \(Y\) with joint PMF given in the following table:</p>
+            <div class="revision-table-wrap" style="margin: 0.75rem 0;">
+              <table class="revision-table">
+                <thead>
+                  <tr><th>\(X \backslash Y\)</th><th>\(Y = 2\)</th><th>\(Y = 4\)</th><th>\(Y = 5\)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>\(X = 1\)</td><td>\(1/12\)</td><td>\(1/24\)</td><td>\(1/24\)</td></tr>
+                  <tr><td>\(X = 2\)</td><td>\(1/6\)</td><td>\(1/12\)</td><td>\(1/8\)</td></tr>
+                  <tr><td>\(X = 3\)</td><td>\(1/4\)</td><td>\(1/8\)</td><td>\(1/12\)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Find: (a) \(P(X\leq2,Y\leq4)\), (b) the marginal PMFs of \(X\) and \(Y\), (c) \(P(Y=2\mid X=1)\), (d) Are \(X\) and \(Y\) independent?</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are given another joint probability table testing probability over a given region, marginal distributions, conditional probability, and independence.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">(a) Find \(P(X\leq2,Y\leq4)\)</h3>
+            <p>\(X\in\{1,2\}\) and \(Y\in\{2,4\}\):</p>
+            \[
+            P(X\leq2,Y\leq4)=P(1,2)+P(1,4)+P(2,2)+P(2,4) = \frac1{12}+\frac1{24}+\frac16+\frac1{12}
+            \]
+            \[
+            =\frac2{24}+\frac1{24}+\frac4{24}+\frac2{24}=\frac9{24}=\boxed{\frac38}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(b) Find marginal PMFs of \(X\) and \(Y\)</h3>
+            <p><strong>Marginal PMF of \(X\):</strong></p>
+            \[
+            P_X(1)=\frac1{12}+\frac1{24}+\frac1{24}=\frac{4}{24}=\boxed{\frac16}
+            \]
+            \[
+            P_X(2)=\frac16+\frac1{12}+\frac18=\frac4{24}+\frac2{24}+\frac3{24}=\boxed{\frac38}
+            \]
+            \[
+            P_X(3)=\frac14+\frac18+\frac1{12}=\frac6{24}+\frac3{24}+\frac2{24}=\boxed{\frac{11}{24}}
+            \]
+            <p><strong>Marginal PMF of \(Y\):</strong></p>
+            \[
+            P_Y(2)=\frac1{12}+\frac16+\frac14=\frac2{12}+\frac2{12}+\frac3{12}=\boxed{\frac12}
+            \]
+            \[
+            P_Y(4)=\frac1{24}+\frac1{12}+\frac18=\frac1{24}+\frac2{24}+\frac3{24}=\boxed{\frac14}
+            \]
+            \[
+            P_Y(5)=\frac1{24}+\frac18+\frac1{12}=\frac1{24}+\frac3{24}+\frac2{24}=\boxed{\frac14}
+            \]
+            <div class="dual-table-grid">
+              <div class="revision-table-wrap" style="margin: 0;">
+                <table class="revision-table">
+                  <thead><tr><th>\(X\)</th><th>Probability</th></tr></thead>
+                  <tbody>
+                    <tr><td>\(1\)</td><td>\(1/6\)</td></tr>
+                    <tr><td>\(2\)</td><td>\(3/8\)</td></tr>
+                    <tr><td>\(3\)</td><td>\(11/24\)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="revision-table-wrap" style="margin: 0;">
+                <table class="revision-table">
+                  <thead><tr><th>\(Y\)</th><th>Probability</th></tr></thead>
+                  <tbody>
+                    <tr><td>\(2\)</td><td>\(1/2\)</td></tr>
+                    <tr><td>\(4\)</td><td>\(1/4\)</td></tr>
+                    <tr><td>\(5\)</td><td>\(1/4\)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(c) Find \(P(Y=2\mid X=1)\)</h3>
+            \[
+            P(Y=2\mid X=1)=\frac{P(X=1,Y=2)}{P_X(1)}=\frac{1/12}{1/6}=\frac1{12}\times6=\boxed{\frac12}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(d) Are \(X\) and \(Y\) independent?</h3>
+            <p>Check \(X=2,\; Y=2\):</p>
+            \[
+            P(X=2,Y=2)=\frac16, \qquad P_X(2)P_Y(2)=\frac38\times\frac12=\frac3{16}
+            \]
+            \[
+            \frac16\neq\frac3{16} \implies \boxed{X\text{ and }Y\text{ are not independent.}}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <div class="revision-table-wrap" style="margin: 0.5rem 0 0;">
+            <table class="revision-table">
+              <thead><tr><th>Part</th><th>Answer</th></tr></thead>
+              <tbody>
+                <tr><td>(a)</td><td>\(3/8\)</td></tr>
+                <tr><td>(b)</td><td>\(P_X: \{1/6,\; 3/8,\; 11/24\}\); \(P_Y: \{1/2,\; 1/4,\; 1/4\}\)</td></tr>
+                <tr><td>(c)</td><td>\(1/2\)</td></tr>
+                <tr><td>(d)</td><td>Not independent</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Identify all combinations satisfying the inequalities before adding their probabilities. Do not accidentally include values outside the given conditions.
+        </div>
+      </article>
+
+      <!-- EXAMPLE 3 -->
+      <article id="ex-3" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Example 3 &bull; PDF Page 82</span>
+            <h2 class="exercise-title">Traffic Signal: Expected Number of Vehicle Spaces</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>The joint distribution \(p(x,y)\) of \(X\) (the number of cars) and \(Y\) (the number of buses) per signal cycle at a traffic signal is given below:</p>
+            <div class="revision-table-wrap" style="margin: 0.75rem 0;">
+              <table class="revision-table">
+                <thead>
+                  <tr><th>\(X \backslash Y\)</th><th>\(Y = 0\)</th><th>\(Y = 1\)</th><th>\(Y = 2\)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>\(X = 0\)</td><td>\(0.025\)</td><td>\(0.015\)</td><td>\(0.010\)</td></tr>
+                  <tr><td>\(X = 1\)</td><td>\(0.050\)</td><td>\(0.030\)</td><td>\(0.020\)</td></tr>
+                  <tr><td>\(X = 2\)</td><td>\(0.125\)</td><td>\(0.075\)</td><td>\(0.050\)</td></tr>
+                  <tr><td>\(X = 3\)</td><td>\(0.150\)</td><td>\(0.090\)</td><td>\(0.060\)</td></tr>
+                  <tr><td>\(X = 4\)</td><td>\(0.100\)</td><td>\(0.060\)</td><td>\(0.040\)</td></tr>
+                  <tr><td>\(X = 5\)</td><td>\(0.050\)</td><td>\(0.030\)</td><td>\(0.020\)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Find: (a) \(P(X=Y)\), (b) the marginal distributions of \(X\) and \(Y\), (c) Suppose a bus occupies three vehicle spaces and a car occupies just one. Find the mean or expected value of \(h(X,Y)=X+3Y\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We need the probability that the number of cars equals the number of buses, the marginal distributions of \(X\) and \(Y\), and the expected number of vehicle spaces occupied.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">(a) Find \(P(X=Y)\)</h3>
+            <p>The possible diagonal combinations are \((0,0),(1,1),(2,2)\):</p>
+            \[
+            P(X=Y)=P(0,0)+P(1,1)+P(2,2)=0.025+0.030+0.050=\boxed{0.105}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(b) Find the marginal distributions of \(X\) and \(Y\)</h3>
+            <p><strong>Marginal distribution of \(X\) (row sums) &amp; \(Y\) (column sums):</strong></p>
+            <div class="dual-table-grid">
+              <div class="revision-table-wrap" style="margin: 0;">
+                <table class="revision-table">
+                  <thead><tr><th>\(X\)</th><th>Marginal Probability</th></tr></thead>
+                  <tbody>
+                    <tr><td>\(0\)</td><td>\(0.05\)</td></tr>
+                    <tr><td>\(1\)</td><td>\(0.10\)</td></tr>
+                    <tr><td>\(2\)</td><td>\(0.25\)</td></tr>
+                    <tr><td>\(3\)</td><td>\(0.30\)</td></tr>
+                    <tr><td>\(4\)</td><td>\(0.20\)</td></tr>
+                    <tr><td>\(5\)</td><td>\(0.10\)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="revision-table-wrap" style="margin: 0;">
+                <table class="revision-table">
+                  <thead><tr><th>\(Y\)</th><th>Marginal Probability</th></tr></thead>
+                  <tbody>
+                    <tr><td>\(0\)</td><td>\(0.50\)</td></tr>
+                    <tr><td>\(1\)</td><td>\(0.30\)</td></tr>
+                    <tr><td>\(2\)</td><td>\(0.20\)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <p><strong>Expected number of cars:</strong></p>
+            \[
+            E[X]=0(0.05)+1(0.10)+2(0.25)+3(0.30)+4(0.20)+5(0.10)=0+0.10+0.50+0.90+0.80+0.50=\boxed{2.8}
+            \]
+            <p><strong>Expected number of buses:</strong></p>
+            \[
+            E[Y]=0(0.50)+1(0.30)+2(0.20)=0+0.30+0.40=\boxed{0.7}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(c) Find \(E(X+3Y)\)</h3>
+            <p>Using linearity of expectation:</p>
+            \[
+            E(X+3Y)=E(X)+3E(Y)=2.8+3(0.7)=2.8+2.1=\boxed{4.9}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <div class="revision-table-wrap" style="margin: 0.5rem 0 0;">
+            <table class="revision-table">
+              <thead><tr><th>Part</th><th>Answer</th></tr></thead>
+              <tbody>
+                <tr><td>(a)</td><td>\(0.105\)</td></tr>
+                <tr><td>(b)</td><td>\(E[X]=2.8,\; E[Y]=0.7\) (marginal tables above)</td></tr>
+                <tr><td>(c)</td><td>\(4.90\) vehicle spaces</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> When the expected value of a function such as \(X+3Y\) is asked, calculate the individual expected values and use the linearity of expectation.
+        </div>
+      </article>
+
+      <!-- EXAMPLE 4 -->
+      <article id="ex-4" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Example 4 &bull; PDF Page 83 (Solve Yourself)</span>
+            <h2 class="exercise-title">Joint PMF and Independence</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Consider two random variables \(X\) and \(Y\) with joint PMF given in the following table:</p>
+            <div class="revision-table-wrap" style="margin: 0.75rem 0;">
+              <table class="revision-table">
+                <thead>
+                  <tr><th>\(X \backslash Y\)</th><th>\(Y = 1\)</th><th>\(Y = 2\)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>\(X = 1\)</td><td>\(1/3\)</td><td>\(1/12\)</td></tr>
+                  <tr><td>\(X = 2\)</td><td>\(1/6\)</td><td>\(0\)</td></tr>
+                  <tr><td>\(X = 4\)</td><td>\(1/12\)</td><td>\(1/3\)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Find: (a) \(P(X\leq2,Y\gt 1)\), (b) the marginal PMFs of \(X\) and \(Y\), (c) \(P(Y=2\mid X=1)\), (d) Are \(X\) and \(Y\) independent?</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>This problem is marked <em>Solve Yourself</em> in the PDF. We solve all four parts step by step.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">(a) Find \(P(X\leq2,Y\gt 1)\)</h3>
+            <p>For \(X\in\{1,2\}\) and \(Y=2\):</p>
+            \[
+            P(X\leq2,Y\gt 1)=P(1,2)+P(2,2)=\frac1{12}+0=\boxed{\frac1{12}}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(b) Find the marginal PMFs of \(X\) and \(Y\)</h3>
+            \[
+            P_X(1)=\frac13+\frac1{12}=\frac5{12}, \quad P_X(2)=\frac16+0=\frac16, \quad P_X(4)=\frac1{12}+\frac13=\frac5{12}
+            \]
+            \[
+            P_Y(1)=\frac13+\frac16+\frac1{12}=\frac7{12}, \quad P_Y(2)=\frac1{12}+0+\frac13=\frac5{12}
+            \]
+            <div class="dual-table-grid">
+              <div class="revision-table-wrap" style="margin: 0;">
+                <table class="revision-table">
+                  <thead><tr><th>\(X\)</th><th>Probability</th></tr></thead>
+                  <tbody>
+                    <tr><td>\(1\)</td><td>\(5/12\)</td></tr>
+                    <tr><td>\(2\)</td><td>\(1/6\)</td></tr>
+                    <tr><td>\(4\)</td><td>\(5/12\)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="revision-table-wrap" style="margin: 0;">
+                <table class="revision-table">
+                  <thead><tr><th>\(Y\)</th><th>Probability</th></tr></thead>
+                  <tbody>
+                    <tr><td>\(1\)</td><td>\(7/12\)</td></tr>
+                    <tr><td>\(2\)</td><td>\(5/12\)</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(c) Find \(P(Y=2\mid X=1)\)</h3>
+            \[
+            P(Y=2\mid X=1)=\frac{P(X=1,Y=2)}{P_X(1)}=\frac{1/12}{5/12}=\frac1{12}\times\frac{12}{5}=\boxed{\frac15}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(d) Are \(X\) and \(Y\) independent?</h3>
+            <p>Check \(X=1,\; Y=1\):</p>
+            \[
+            P(X=1,Y=1)=\frac13, \qquad P_X(1)P_Y(1)=\frac5{12}\times\frac7{12}=\frac{35}{144}
+            \]
+            \[
+            \frac13\neq\frac{35}{144} \implies \boxed{X\text{ and }Y\text{ are not independent.}}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <div class="revision-table-wrap" style="margin: 0.5rem 0 0;">
+            <table class="revision-table">
+              <thead><tr><th>Part</th><th>Answer</th></tr></thead>
+              <tbody>
+                <tr><td>(a)</td><td>\(1/12\)</td></tr>
+                <tr><td>(b)</td><td>\(P_X: \{5/12,\; 1/6,\; 5/12\}\); \(P_Y: \{7/12,\; 5/12\}\)</td></tr>
+                <tr><td>(c)</td><td>\(1/5\)</td></tr>
+                <tr><td>(d)</td><td>Not independent</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Even if one cell in a joint table contains zero, you must still include that cell when calculating marginal probabilities.
+        </div>
+      </article>
+
+      <!-- ================================================================== -->
+      <!-- PART E — CONTINUOUS JOINT PROBABILITY DISTRIBUTION -->
+      <!-- ================================================================== -->
+      <section id="part-e" class="note-section content-section">
+        <span class="part-eyebrow">Part E &bull; PDF Pages 84&ndash;88</span>
+        <h2>Continuous Joint Probability Distribution (Bivariate Continuous)</h2>
+
+        <div class="concept-block">
+          <h3>1. What is a Joint Probability Density Function?</h3>
+          <p>Let \(X\) and \(Y\) be two continuous random variables with joint PDF \(f(x,y)\). A valid joint PDF must satisfy two conditions:</p>
+          <ul>
+            <li><strong>Condition 1 (Non-negative):</strong> \(\boxed{f(x,y)\geq0}\)</li>
+            <li><strong>Condition 2 (Total volume equals 1):</strong> \(\boxed{\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} f(x,y)\,dx\,dy=1}\)</li>
+          </ul>
+        </div>
+
+        <div class="concept-block">
+          <h3>2. Joint Probability Over a Region</h3>
+          <p>To find the probability that \(X\) and \(Y\) fall inside a specified region \(A\), use a double integral:</p>
+          \[
+          \boxed{P((X,Y)\in A)=\iint_A f(x,y)\,dx\,dy}
+          \]
+        </div>
+
+        <div class="concept-block">
+          <h3>3. Marginal Probability Density Functions</h3>
+          \[
+          \boxed{f_X(x)=\int_{-\infty}^{\infty}f(x,y)\,dy}, \qquad \boxed{f_Y(y)=\int_{-\infty}^{\infty}f(x,y)\,dx}
+          \]
+          <p><strong>Remember:</strong> To find \(X\), integrate with respect to \(Y\). To find \(Y\), integrate with respect to \(X\).</p>
+        </div>
+
+        <div class="concept-block">
+          <h3>4. Expected Value of a Function of Two Variables</h3>
+          \[
+          \boxed{E[h(X,Y)]=\iint h(x,y)f(x,y)\,dx\,dy}
+          \]
+          <p>The marginal means are \(\mu_X=E[X]=\int x f_X(x)\,dx\) and \(\mu_Y=E[Y]=\int y f_Y(y)\,dy\).</p>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART F — DETAILED CONTINUOUS EXAMPLES (5–7) -->
+      <!-- ================================================================== -->
+
+      <!-- EXAMPLE 5 -->
+      <article id="ex-5" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Example 5 &bull; PDF Page 86</span>
+            <h2 class="exercise-title">Probability Using a Joint PDF</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Let \(X\) and \(Y\) have joint density:</p>
+            \[
+            f(x,y)=\begin{cases}\frac65(x+y^2),&0\leq x\leq1,\ 0\leq y\leq1\\0,&\text{otherwise}\end{cases}
+            \]
+            <p>Find \(P\left(0\leq X\leq\frac14,\ 0\leq Y\leq\frac14\right)\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We need the probability that \(X\in[0, 1/4]\) and \(Y\in[0, 1/4]\) using a double integral over the given region.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Write the double integral formula</h3>
+            \[
+            P=\int_0^{1/4}\int_0^{1/4}\frac65(x+y^2)\,dx\,dy=\frac65\int_0^{1/4}\int_0^{1/4}(x+y^2)\,dx\,dy
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Integrate with respect to \(x\)</h3>
+            \[
+            P=\frac65\int_0^{1/4}\left[\frac{x^2}{2}+xy^2\right]_0^{1/4}dy = \frac65\int_0^{1/4}\left(\frac1{32}+\frac{y^2}{4}\right)dy
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Integrate with respect to \(y\)</h3>
+            \[
+            P=\frac65\left[\frac{y}{32}+\frac{y^3}{12}\right]_0^{1/4} = \frac65\left(\frac1{128}+\frac1{768}\right) = \frac65\left(\frac6{768}+\frac1{768}\right) = \frac65\times\frac7{768}
+            \]
+            \[
+            \boxed{P=\frac7{640}\approx0.0109}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P\left(0\leq X\leq\frac14,\ 0\leq Y\leq\frac14\right)=\frac7{640}\approx0.0109}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> For a continuous joint distribution, use a double integral over the exact region specified in the question.
+        </div>
+      </article>
+
+      <!-- EXAMPLE 6 -->
+      <article id="ex-6" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Example 6 &bull; PDF Page 87</span>
+            <h2 class="exercise-title">Joint Marginal Density of Three Random Variables</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Let \(X_1,X_2,X_3\) have density:</p>
+            \[
+            f(x_1,x_2,x_3)=\begin{cases}kx_1x_2(1-x_3),&0\leq x_i\leq1,\ x_1+x_2+x_3\leq1\\0,&\text{otherwise}\end{cases}
+            \]
+            <p>Find: (a) Compute the joint marginal density function of \(X_1\) and \(X_3\) alone, (b) Find \(P(X_1+X_3\leq0.5)\), (c) Compute the marginal PDF of \(X_1\) alone.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>This question deals with three continuous random variables. Eliminate unwanted variables through integration: integrate out \(X_2\) to get \(f_{X_1,X_3}\), and integrate out \(X_3\) next to get \(f_{X_1}\).</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">First: Find the normalization constant \(k\)</h3>
+            \[
+            k\int_0^1\int_0^{1-x_1}\int_0^{1-x_1-x_3} x_1x_2(1-x_3)\,dx_2\,dx_3\,dx_1=1 \implies \frac{k}{144}=1 \implies \boxed{k=144}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(a) Find the joint marginal density of \(X_1\) and \(X_3\)</h3>
+            \[
+            f_{X_1,X_3}(x_1,x_3)=\int_0^{1-x_1-x_3}144x_1x_2(1-x_3)\,dx_2 = 144x_1(1-x_3)\left[\frac{x_2^2}{2}\right]_0^{1-x_1-x_3}
+            \]
+            \[
+            \boxed{f_{X_1,X_3}(x_1,x_3)=72x_1(1-x_3)(1-x_1-x_3)^2}
+            \]
+            <p>Valid for \(x_1\geq0,\; x_3\geq0,\; x_1+x_3\leq1\) (otherwise \(0\)).</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(b) Find \(P(X_1+X_3\leq0.5)\)</h3>
+            <p>Limits: \(0\leq x_1\leq0.5\) and \(0\leq x_3\leq0.5-x_1\):</p>
+            \[
+            P=\int_0^{0.5}\int_0^{0.5-x_1}72x_1(1-x_3)(1-x_1-x_3)^2\,dx_3\,dx_1 \implies \boxed{P(X_1+X_3\leq0.5)=0.53125}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(c) Find the marginal PDF of \(X_1\)</h3>
+            \[
+            f_{X_1}(x_1)=\int_0^{1-x_1}72x_1(1-x_3)(1-x_1-x_3)^2\,dx_3
+            \]
+            <p>Expanding \((1-x_3)(1-x_1-x_3)^2=(1-x_1)^2-(3-2x_1)(1-x_1)x_3+(3-2x_1)x_3^2-x_3^3\) and integrating term by term gives:</p>
+            \[
+            \boxed{f_{X_1}(x_1)=18x_1-48x_1^2+36x_1^3-6x_1^5}, \quad 0\leq x_1\leq1 \text{ (otherwise } 0\text{)}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <div class="revision-table-wrap" style="margin: 0.5rem 0 0;">
+            <table class="revision-table">
+              <thead><tr><th>Part</th><th>Answer</th></tr></thead>
+              <tbody>
+                <tr><td>Normalization constant</td><td>\(k=144\)</td></tr>
+                <tr><td>(a)</td><td>\(72x_1(1-x_3)(1-x_1-x_3)^2\)</td></tr>
+                <tr><td>(b)</td><td>\(0.53125\)</td></tr>
+                <tr><td>(c)</td><td>\(18x_1-48x_1^2+36x_1^3-6x_1^5\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> To find a marginal density, integrate out the variable that is not required. Pay close attention to the integration limits because they depend on the given region.
+        </div>
+      </article>
+
+      <!-- EXAMPLE 7 -->
+      <article id="ex-7" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Example 7 &bull; PDF Page 88 (Solve Yourself)</span>
+            <h2 class="exercise-title">Joint Continuous Distribution</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Let \(X\) and \(Y\) be two jointly continuous random variables with joint PDF:</p>
+            \[
+            f_{XY}(x,y)=\begin{cases}\frac12e^{-x}+\frac{cy}{(1+x)^2},&0\leq x,\ 0\leq y\leq1\\0,&\text{otherwise}\end{cases}
+            \]
+            <p>Find: (a) the constant \(c\), (b) \(P(0\leq X\leq1,\ 0\leq Y\leq\tfrac12)\), (c) \(P(0\leq X\leq1)\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>First use the total probability condition over \(0\leq x\lt \infty,\; 0\leq y\leq 1\) to find \(c\), then apply double integration for parts (b) and (c).</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">(a) Find the constant \(c\)</h3>
+            \[
+            \int_0^\infty\int_0^1\left(\frac12e^{-x}+\frac{cy}{(1+x)^2}\right)dy\,dx=1 \implies \int_0^\infty\left[\frac12e^{-x}y+\frac{cy^2}{2(1+x)^2}\right]_0^1dx=1
+            \]
+            \[
+            \frac12\int_0^\infty e^{-x}\,dx + \frac{c}{2}\int_0^\infty\frac{1}{(1+x)^2}\,dx=1 \implies \frac12+\frac c2=1 \implies \boxed{c=1}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(b) Find \(P(0\leq X\leq1,\ 0\leq Y\leq1/2)\)</h3>
+            \[
+            P=\int_0^1\int_0^{1/2}\left(\frac12e^{-x}+\frac{y}{(1+x)^2}\right)dy\,dx = \int_0^1\left(\frac14e^{-x}+\frac1{8(1+x)^2}\right)dx
+            \]
+            \[
+            =\frac14(1-e^{-1})+\frac18\left[-\frac1{1+x}\right]_0^1 = \frac14(1-e^{-1})+\frac1{16} \implies \boxed{P\approx0.22053}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(c) Find \(P(0\leq X\leq1)\)</h3>
+            \[
+            P=\int_0^1\int_0^1\left(\frac12e^{-x}+\frac{y}{(1+x)^2}\right)dy\,dx = \int_0^1\left(\frac12e^{-x}+\frac1{2(1+x)^2}\right)dx
+            \]
+            \[
+            =\frac12(1-e^{-1})+\frac14 \implies \boxed{P\approx0.56606}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <div class="revision-table-wrap" style="margin: 0.5rem 0 0;">
+            <table class="revision-table">
+              <thead><tr><th>Part</th><th>Answer</th></tr></thead>
+              <tbody>
+                <tr><td>(a)</td><td>\(c=1\)</td></tr>
+                <tr><td>(b)</td><td>\(0.22053\)</td></tr>
+                <tr><td>(c)</td><td>\(0.56606\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> When finding a constant in a continuous joint PDF, the double integral over the entire valid region must equal 1.
+        </div>
+      </article>
+
+      <!-- ================================================================== -->
+      <!-- PART G — QUICK REVISION -->
+      <!-- ================================================================== -->
+      <section id="part-g" class="note-section content-section">
+        <span class="part-eyebrow">Part G</span>
+        <h2>Quick Revision &mdash; How to Identify the Correct Formula</h2>
+
+        <div class="revision-table-wrap" style="margin-bottom: 0;">
+          <table class="revision-table">
+            <thead>
+              <tr><th>Question Pattern</th><th>Formula / Method</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Find joint probability</td><td>\(P(X=x,Y=y)\)</td></tr>
+              <tr><td>Check total probability</td><td>Sum of all joint PMFs = 1</td></tr>
+              <tr><td>Find marginal PMF of \(X\)</td><td>Add row values</td></tr>
+              <tr><td>Find marginal PMF of \(Y\)</td><td>Add column values</td></tr>
+              <tr><td>Find conditional probability</td><td>Joint probability / corresponding marginal probability</td></tr>
+              <tr><td>Check independence</td><td>\(P_{XY}=P_X P_Y\) for all pairs</td></tr>
+              <tr><td>Find expected value of \(X\)</td><td>\(\sum x P_X(x)\)</td></tr>
+              <tr><td>Find expected value of \(Y\)</td><td>\(\sum y P_Y(y)\)</td></tr>
+              <tr><td>Find expected value of a function</td><td>\(\sum\sum h(x,y)P_{XY}(x,y)\)</td></tr>
+              <tr><td>Find joint continuous probability</td><td>Double integration</td></tr>
+              <tr><td>Find marginal PDF of \(X\)</td><td>Integrate with respect to \(Y\)</td></tr>
+              <tr><td>Find marginal PDF of \(Y\)</td><td>Integrate with respect to \(X\)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART H — FINAL TUTORIAL 5 ANSWER SHEET -->
+      <!-- ================================================================== -->
+      <section id="part-h" class="note-section content-section">
+        <span class="part-eyebrow">Part H</span>
+        <h2>Final Tutorial 5 Answer Sheet &mdash; All 7 Examples at a Glance</h2>
+
+        <h3>Discrete Joint Distribution (Examples 1&ndash;4)</h3>
+        <div class="revision-table-wrap">
+          <table class="revision-table">
+            <thead>
+              <tr><th>Example</th><th>Question</th><th>Final Answer</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1(a)</td><td>Joint probability</td><td>\(5/12\)</td></tr>
+              <tr><td>1(b)</td><td>Marginal PMFs</td><td>\(13/24, 11/24;\; 7/24, 5/12, 7/24\)</td></tr>
+              <tr><td>1(c)</td><td>Conditional probability</td><td>\(6/13\)</td></tr>
+              <tr><td>1(d)</td><td>Independence</td><td>Not independent</td></tr>
+              <tr><td>2(a)</td><td>Joint probability</td><td>\(3/8\)</td></tr>
+              <tr><td>2(b)</td><td>Marginal PMFs</td><td>\(1/6, 3/8, 11/24;\; 1/2, 1/4, 1/4\)</td></tr>
+              <tr><td>2(c)</td><td>Conditional probability</td><td>\(1/2\)</td></tr>
+              <tr><td>2(d)</td><td>Independence</td><td>Not independent</td></tr>
+              <tr><td>3(a)</td><td>\(P(X = Y)\)</td><td>\(0.105\)</td></tr>
+              <tr><td>3(b)</td><td>Marginal distributions</td><td>\(X\) and \(Y\) calculated above</td></tr>
+              <tr><td>3(c)</td><td>Expected vehicle spaces</td><td>\(4.90\)</td></tr>
+              <tr><td>4(a)</td><td>Joint probability</td><td>\(1/12\)</td></tr>
+              <tr><td>4(b)</td><td>Marginal PMFs</td><td>\(5/12, 1/6, 5/12;\; 7/12, 5/12\)</td></tr>
+              <tr><td>4(c)</td><td>Conditional probability</td><td>\(1/5\)</td></tr>
+              <tr><td>4(d)</td><td>Independence</td><td>Not independent</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Continuous Joint Distribution (Examples 5&ndash;7)</h3>
+        <div class="revision-table-wrap" style="margin-bottom: 0;">
+          <table class="revision-table">
+            <thead>
+              <tr><th>Example</th><th>Question</th><th>Final Answer</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>5</td><td>Probability over a region</td><td>\(7/640\)</td></tr>
+              <tr><td>6(a)</td><td>Joint marginal density</td><td>\(72x_1(1-x_3)(1-x_1-x_3)^2\)</td></tr>
+              <tr><td>6(b)</td><td>Joint probability</td><td>\(0.53125\)</td></tr>
+              <tr><td>6(c)</td><td>Marginal density of \(X_1\)</td><td>\(18x_1-48x_1^2+36x_1^3-6x_1^5\)</td></tr>
+              <tr><td>7(a)</td><td>Find \(c\)</td><td>\(1\)</td></tr>
+              <tr><td>7(b)</td><td>Joint probability</td><td>\(0.22053\)</td></tr>
+              <tr><td>7(c)</td><td>Probability of \(X\) interval</td><td>\(0.56606\)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART I — IMPORTANT EXAM REMINDERS & CHECKLIST -->
+      <!-- ================================================================== -->
+      <section id="part-i" class="note-section content-section">
+        <span class="part-eyebrow">Part I</span>
+        <h2>Important Exam Reminders &amp; Completion Checklist</h2>
+
+        <ol>
+          <li>Learn the difference between joint and marginal probability.</li>
+          <li>For marginal PMFs, remember row addition and column addition.</li>
+          <li>For conditional probabilities, identify the denominator carefully.</li>
+          <li>Independence requires the joint probability to equal the product of marginal probabilities for every combination.</li>
+          <li>For expected values of two variables, remember the linearity property.</li>
+          <li>For continuous distributions, practise double integration.</li>
+          <li>When finding marginal PDFs, integrate out the unwanted variables.</li>
+          <li>Always use the correct integration region and limits.</li>
+        </ol>
+
+        <h3>Tutorial 5 Completion Checklist</h3>
+        <ul class="checklist-grid">
+          <li><input type="checkbox"> <span>Joint probability distribution concept</span></li>
+          <li><input type="checkbox"> <span>Joint PMF and its conditions</span></li>
+          <li><input type="checkbox"> <span>Marginal PMFs</span></li>
+          <li><input type="checkbox"> <span>Conditional probability</span></li>
+          <li><input type="checkbox"> <span>Independence of random variables</span></li>
+          <li><input type="checkbox"> <span>Expected value of a function</span></li>
+          <li><input type="checkbox"> <span>Example 1 &ndash; Joint PMF</span></li>
+          <li><input type="checkbox"> <span>Example 2 &ndash; Marginal &amp; conditional PMF</span></li>
+          <li><input type="checkbox"> <span>Example 3 &ndash; Expected vehicle spaces</span></li>
+          <li><input type="checkbox"> <span>Example 4 &ndash; Solve yourself</span></li>
+          <li><input type="checkbox"> <span>Bivariate continuous distributions</span></li>
+          <li><input type="checkbox"> <span>Example 5 &ndash; Double integration</span></li>
+          <li><input type="checkbox"> <span>Example 6 &ndash; Three-variable marginal density</span></li>
+          <li><input type="checkbox"> <span>Example 7 &ndash; Continuous joint PDF</span></li>
+        </ul>
+
+        <div class="key-idea-box" style="margin-bottom: 0;">
+          <strong>Revision recommendation:</strong> Give extra attention to <strong>Examples 1, 2, 3, 4 and 5</strong>. They cover marginal distributions, conditional probability, independence, expected value and double integration. Then practise <strong>Examples 6 and 7</strong> to become comfortable with continuous joint distributions.
+        </div>
+
+        <div class="tutorial-bottom-nav">
+          <a href="tutorial-4-geometric-distribution.html" class="btn-acad-ghost">
+            &larr; Previous: Tutorial 4 (Geometric Distribution)
+          </a>
+          <a href="probability-bsc-5th-sem.html" class="btn-acad-primary">
+            Back to Probability BSc 5th Sem &rarr;
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="acad-footer">
+    <div class="acad-footer-inner">
+      <span><strong style="color: var(--acad-text-primary);">Tech Notes</strong> &mdash; Tutorial 5: Joint Probability Distribution</span>
+      <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+        <a href="index.html" style="color: var(--acad-text-secondary); text-decoration: none;">Home</a>
+        <a href="probability-bsc-5th-sem.html" style="color: var(--acad-text-secondary); text-decoration: none;">Tutorials</a>
+        <a href="#part-a" style="color: var(--acad-accent); text-decoration: none;">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function() {
+      var katexOptions = {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\(', right: '\\)', display: false},
+          {left: '\\[', right: '\\]', display: true}
+        ],
+        throwOnError: false,
+        errorColor: '#cc0000',
+        strict: false
+      };
+
+      function renderTutorialMath() {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, katexOptions);
+        } else {
+          setTimeout(renderTutorialMath, 60);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', renderTutorialMath);
+      window.addEventListener('load', renderTutorialMath);
+    })();
+  </script>
+</body>
+</html>
