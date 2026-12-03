@@ -722,6 +722,7 @@
         <li><a href="#quick-revision" class="sidebar-link">Quick Revision</a></li>
         <li><a href="#important-concepts" class="sidebar-link">Important Concepts</a></li>
         <li><a href="#answer-sheet" class="sidebar-link">Final Answer Sheet</a></li>
+        <li><a href="#practice-questions" class="sidebar-link">Practice Questions (PDF 37&ndash;44)</a></li>
       </ul>
     </aside>
 
@@ -741,7 +742,7 @@
         <div class="tutorial-meta-row">
           <span class="meta-pill accent">Tutorial 3</span>
           <span class="meta-pill">Estimated Reading Time: ~35 min</span>
-          <span class="meta-pill">9 Worked Exercises</span>
+          <span class="meta-pill">9 Worked Exercises + 8 Practice Qs</span>
           <span class="meta-pill">9 Core Formulas</span>
           <span class="meta-pill">5 Key Concepts</span>
         </div>
@@ -773,6 +774,7 @@
           <a href="#quick-revision" class="jump-pill">Quick Revision</a>
           <a href="#important-concepts" class="jump-pill">Important Concepts</a>
           <a href="#answer-sheet" class="jump-pill">Answer Sheet</a>
+          <a href="#practice-questions" class="jump-pill">Practice Questions</a>
         </div>
       </nav>
 
@@ -2024,6 +2026,340 @@
 
         <div class="key-idea-box" style="margin-bottom: 0;">
           <strong>Recommended for revision:</strong> Give extra attention to Exercises <strong>7.1</strong>, <strong>7.4</strong>, <strong>7.5</strong>, <strong>7.6</strong> and <strong>7.8</strong>. They involve multiple steps and combine several important formulas.
+        </div>
+
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PRACTICE QUESTIONS CARD (PDF PAGES 37–44) -->
+      <!-- ================================================================== -->
+      <section id="practice-questions" class="note-section content-section">
+        <span class="part-eyebrow">Practice Questions &bull; PDF Pages 37&ndash;44</span>
+        <h2>Practice Questions &mdash; Additional Topics &amp; Worked Solutions</h2>
+
+        <h3>1. Practice Questions &mdash; Topic Comparison</h3>
+        <div class="revision-table-wrap">
+          <table class="revision-table">
+            <thead>
+              <tr>
+                <th>PDF Page</th>
+                <th>Practice Question</th>
+                <th>Concept</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>37</td><td>Student answers 8 questions</td><td>Binomial distribution</td><td>New</td></tr>
+              <tr><td>38</td><td>Student answers 10 MCQs</td><td>Binomial distribution</td><td>New</td></tr>
+              <tr><td>39</td><td>Help desk receives requests</td><td>Poisson distribution</td><td>New</td></tr>
+              <tr><td>40</td><td>Help desk receives requests</td><td>Poisson distribution</td><td>New</td></tr>
+              <tr><td>41</td><td>Given a continuous PDF</td><td>Continuous distribution</td><td>Already covered</td></tr>
+              <tr><td>42</td><td>Sensor detects a signal</td><td>Geometric distribution</td><td>New</td></tr>
+              <tr><td>43</td><td>Component lifetime</td><td>Chebyshev's inequality</td><td>New</td></tr>
+              <tr><td>44</td><td>Joint PMF of \(X\) and \(Y\)</td><td>Joint probability distribution</td><td>New</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="key-idea-box">
+          <strong>Conclusion:</strong> Five new topics are added below. The continuous distribution question on PDF page 41 repeats the concepts already studied in Exercises 7.1&ndash;7.5 (and is included with its full solution below for completeness).
+        </div>
+
+        <!-- TOPIC 1: BINOMIAL -->
+        <h3>2. New Topics, Formulas &amp; Practice Question Solutions</h3>
+
+        <div class="formula-card">
+          <div class="formula-header">
+            <h4 class="formula-name" style="margin: 0;">Topic 1: Binomial Probability Distribution (PDF Pages 37&ndash;38)</h4>
+            <span class="formula-num">New Topic 01</span>
+          </div>
+          <p>A <strong>binomial distribution</strong> is used to calculate the probability of getting a specific number of successes in a fixed number of independent trials.</p>
+          <p><strong>Examples:</strong> Probability of answering questions correctly, getting heads in coin tosses, or a machine producing defective products.</p>
+          <p><strong>Important conditions:</strong></p>
+          <ol>
+            <li>Fixed number of trials (\(n\)).</li>
+            <li>Each trial has two possible outcomes: success or failure.</li>
+            <li>Each trial is independent.</li>
+            <li>Probability of success (\(p\)) remains constant.</li>
+          </ol>
+          <div class="math-block">
+            \[
+            \boxed{P(X=x)=\binom nx p^x q^{n-x}}, \qquad \binom nx=\frac{n!}{x!(n-x)!}
+            \]
+          </div>
+          <p>Where \(n\) = total number of trials, \(x\) = number of successes, \(p\) = probability of success, and \(q = 1 - p\) = probability of failure.</p>
+
+          <div class="original-question-box" style="margin-top: 1rem;">
+            <p><strong>Practice Question 1 &mdash; PDF Page 37:</strong> A student answers each question in a quiz correctly with probability 0.3, independently of other questions. If the student answers 8 questions, calculate the probability of answering exactly 3 questions correctly.</p>
+          </div>
+          <div style="margin-top: 0.85rem;">
+            <p><strong>Solution:</strong> Given \(n=8,\; x=3,\; p=0.3\), so \(q=1-0.3=0.7\).</p>
+            \[
+            P(X=3)=\binom83(0.3)^3(0.7)^5 = \frac{8!}{3!5!}(0.3)^3(0.7)^5 = 56(0.027)(0.16807)
+            \]
+            \[
+            \boxed{P(X=3)=0.25412}
+            \]
+            <p><strong>Final answer:</strong> \(0.25412\) or \(25.412\%\).</p>
+          </div>
+
+          <div class="original-question-box" style="margin-top: 1.15rem;">
+            <p><strong>Practice Question 2 &mdash; PDF Page 38:</strong> A student answers each multiple-choice question correctly with probability 0.25, independently of other questions. If the student answers 10 questions, calculate the probability of answering exactly 2 questions correctly.</p>
+          </div>
+          <div style="margin-top: 0.85rem;">
+            <p><strong>Solution:</strong> Given \(n=10,\; x=2,\; p=0.25\), so \(q=1-0.25=0.75\).</p>
+            \[
+            P(X=2)=\binom{10}{2}(0.25)^2(0.75)^8 = 45(0.0625)(0.1001129)
+            \]
+            \[
+            \boxed{P(X=2)=0.28157}
+            \]
+            <p><strong>Final answer:</strong> \(0.28157\) or \(28.157\%\).</p>
+          </div>
+
+          <div class="exam-tip-box" style="margin-bottom: 0;">
+            <strong>Exam tip:</strong> Whenever you see <em>exactly \(x\) successes out of \(n\) independent trials</em>, think of the Binomial Distribution.
+          </div>
+        </div>
+
+        <!-- TOPIC 2: POISSON -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h4 class="formula-name" style="margin: 0;">Topic 2: Poisson Probability Distribution (PDF Pages 39&ndash;40)</h4>
+            <span class="formula-num">New Topic 02</span>
+          </div>
+          <p>A <strong>Poisson distribution</strong> calculates the probability of a specific number of events occurring within a fixed interval of time or space.</p>
+          <p><strong>Examples:</strong> Number of customer requests per hour, accidents per day, phone calls per minute, or website visitors per minute.</p>
+          <div class="math-block">
+            \[
+            \boxed{P(X=x)=\frac{e^{-\lambda}\lambda^x}{x!}}, \qquad \boxed{\lambda=\text{Rate}\times\text{Time}}
+            \]
+          </div>
+          <p>Where \(x\) = number of events, \(\lambda\) = average number of events in the given interval, \(e \approx 2.71828\), and \(x!\) = factorial of \(x\). For example, 2 requests per hour for 1.5 hours gives \(\lambda = 2 \times 1.5 = 3\).</p>
+
+          <div class="original-question-box" style="margin-top: 1rem;">
+            <p><strong>Practice Question 3 &mdash; PDF Page 39:</strong> A help desk receives service requests according to a Poisson process at an average rate of 2 requests per hour. Calculate the probability that at most 2 requests are received in a 1.5-hour period.</p>
+          </div>
+          <div style="margin-top: 0.85rem;">
+            <p><strong>Solution:</strong> Given \(\text{Rate}=2,\; t=1.5\).</p>
+            <p><strong>Step 1:</strong> Calculate lambda: \(\lambda = 2 \times 1.5 = 3\).</p>
+            <p><strong>Step 2:</strong> At most 2 requests means \(P(X\leq2)=P(0)+P(1)+P(2)\).</p>
+            <p><strong>Step 3:</strong> Apply the Poisson formula:</p>
+            \[
+            P(X\leq2)=e^{-3}\left[\frac{3^0}{0!}+\frac{3^1}{1!}+\frac{3^2}{2!}\right] = e^{-3}\left[1+3+\frac92\right] = e^{-3}(8.5)
+            \]
+            \[
+            \boxed{P(X\leq2)=0.42319}
+            \]
+            <p><strong>Final answer:</strong> \(0.42319\) or \(42.319\%\).</p>
+          </div>
+
+          <div class="original-question-box" style="margin-top: 1.15rem;">
+            <p><strong>Practice Question 4 &mdash; PDF Page 40:</strong> A help desk receives service requests according to a Poisson process at an average rate of 1.5 requests per hour. Calculate the probability that at most 3 requests are received in a 2-hour period.</p>
+          </div>
+          <div style="margin-top: 0.85rem;">
+            <p><strong>Solution:</strong> Given \(\text{Rate}=1.5,\; t=2\).</p>
+            <p><strong>Step 1:</strong> Calculate lambda: \(\lambda = 1.5 \times 2 = 3\).</p>
+            <p><strong>Step 2:</strong> At most 3 means \(P(X\leq3)=P(0)+P(1)+P(2)+P(3)\).</p>
+            <p><strong>Step 3:</strong> Apply the formula:</p>
+            \[
+            P(X\leq3)=e^{-3}\left[1+3+\frac{3^2}{2!}+\frac{3^3}{3!}\right] = e^{-3}[1+3+4.5+4.5] = e^{-3}(13)
+            \]
+            \[
+            \boxed{P(X\leq3)=0.64723}
+            \]
+            <p><strong>Final answer:</strong> \(0.64723\) or \(64.723\%\).</p>
+          </div>
+
+          <div class="revision-table-wrap" style="margin: 1rem 0 0;">
+            <table class="revision-table">
+              <thead>
+                <tr><th>Question Wording</th><th>Mathematical Meaning</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>Exactly 3</td><td>\(P(X=3)\)</td></tr>
+                <tr><td>At most 3</td><td>\(P(X\leq3)\)</td></tr>
+                <tr><td>At least 3</td><td>\(P(X\geq3)\)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TOPIC 3: GEOMETRIC -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h4 class="formula-name" style="margin: 0;">Topic 3: Geometric Probability Distribution (PDF Page 42)</h4>
+            <span class="formula-num">New Topic 03</span>
+          </div>
+          <p>A <strong>geometric distribution</strong> calculates the probability that the <em>first success</em> occurs on a particular trial. For example, a sensor attempts to detect a signal repeatedly and we find the probability that the first successful detection happens on the fourth attempt.</p>
+          <div class="math-block">
+            \[
+            \boxed{P(X=x)=(1-p)^{x-1}p}, \qquad \boxed{E[X]=\frac1p}
+            \]
+          </div>
+          <p>Where \(p\) = probability of success, \(1 - p\) = probability of failure, and \(x\) = trial on which the first success occurs.</p>
+
+          <div class="original-question-box" style="margin-top: 1rem;">
+            <p><strong>Practice Question &mdash; PDF Page 42:</strong> A sensor successfully detects a signal with probability 0.25 on each independent attempt. Let \(X\) be the number of attempts required for the first successful detection. Calculate: (i) \(P(X=4)\), (ii) \(E(X)\).</p>
+          </div>
+          <div style="margin-top: 0.85rem;">
+            <p><strong>Solution:</strong> Given \(p=0.25,\; q=1-0.25=0.75\).</p>
+            <p><strong>(i) Calculate \(P(X=4)\):</strong></p>
+            \[
+            P(X=4)=(0.75)^{4-1}(0.25) = (0.75)^3(0.25) = 0.421875\times0.25
+            \]
+            \[
+            \boxed{P(X=4)=0.10546875}
+            \]
+            <p><strong>(ii) Calculate Expected Value:</strong></p>
+            \[
+            E[X]=\frac1{0.25} \implies \boxed{E[X]=4}
+            \]
+            <p><strong>Final answers:</strong> \(P(X=4)=0.10546875\) and \(E(X)=4\) attempts.</p>
+          </div>
+
+          <div class="exam-tip-box" style="margin-bottom: 0;">
+            <strong>Exam tip:</strong> When the question says <em>first success</em>, <em>first detection</em>, or <em>first correct answer</em>, consider the Geometric Distribution.
+          </div>
+        </div>
+
+        <!-- TOPIC 4: CHEBYSHEV -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h4 class="formula-name" style="margin: 0;">Topic 4: Chebyshev's Inequality (PDF Page 43)</h4>
+            <span class="formula-num">New Topic 04</span>
+          </div>
+          <p><strong>Chebyshev's inequality</strong> gives a lower bound on the probability that a random variable lies within a specified distance from its mean. It applies to a wide range of distributions when the mean and finite variance are known.</p>
+          <div class="math-block">
+            \[
+            \boxed{P(|X-\mu|\lt k\sigma)\geq1-\frac1{k^2}}, \qquad \sigma=\sqrt{\operatorname{Var}(X)}
+            \]
+          </div>
+          <p>Where \(\mu\) = mean, \(\sigma\) = standard deviation, and \(k\) = number of standard deviations from the mean.</p>
+
+          <div class="original-question-box" style="margin-top: 1rem;">
+            <p><strong>Practice Question &mdash; PDF Page 43:</strong> The operating lifetime of a component has mean 180 hours and variance 225 hours&sup2;. Using Chebyshev's inequality, determine a lower bound for the probability that its lifetime lies between 150 and 210 hours.</p>
+          </div>
+          <div style="margin-top: 0.85rem;">
+            <p><strong>Solution:</strong> Given \(\mu=180,\; \operatorname{Var}(X)=225\).</p>
+            <p><strong>Step 1:</strong> Calculate standard deviation: \(\sigma=\sqrt{225}=15\).</p>
+            <p><strong>Step 2:</strong> Identify the interval \(150\leq X\leq210\). Distance from the mean is \(180-150=30\) and \(210-180=30\). Therefore \(k\sigma=30 \implies k=\frac{30}{15}=2\).</p>
+            <p><strong>Step 3:</strong> Apply Chebyshev's inequality:</p>
+            \[
+            P(|X-180|\lt 2(15))\geq1-\frac1{2^2} = 1-\frac14 = \frac34
+            \]
+            \[
+            \boxed{P(150\leq X\leq210)\geq0.75}
+            \]
+            <p><strong>Final answer:</strong> Lower bound = \(0.75\) or \(75\%\).</p>
+          </div>
+
+          <div class="exam-tip-box" style="margin-bottom: 0;">
+            <strong>Exam tip:</strong> Whenever a question gives mean, variance and an interval around the mean, consider Chebyshev's inequality.
+          </div>
+        </div>
+
+        <!-- TOPIC 5: JOINT PMF -->
+        <div class="formula-card">
+          <div class="formula-header">
+            <h4 class="formula-name" style="margin: 0;">Topic 5: Joint Probability Mass Function (Joint PMF) (PDF Page 44)</h4>
+            <span class="formula-num">New Topic 05</span>
+          </div>
+          <p>A <strong>Joint Probability Mass Function</strong> represents the probability that two discrete random variables \(X\) and \(Y\) take particular values simultaneously.</p>
+          <div class="math-block">
+            \[
+            \boxed{P_X(x)=\sum_y P(X=x,Y=y)}, \qquad \boxed{P_Y(y)=\sum_x P(X=x,Y=y)}, \qquad \boxed{P(X=x\mid Y=y)=\frac{P(X=x,Y=y)}{P_Y(y)}}
+            \]
+          </div>
+
+          <div class="original-question-box" style="margin-top: 1rem;">
+            <p><strong>Practice Question &mdash; PDF Page 44:</strong> The joint PMF of discrete random variables \(X\) and \(Y\) is given below. Determine the marginal PMFs of \(X\) and \(Y\), and calculate \(P(X=2\mid Y=2)\).</p>
+            <div class="revision-table-wrap" style="margin: 0.75rem 0 0;">
+              <table class="revision-table">
+                <thead>
+                  <tr><th>\(X \backslash Y\)</th><th>\(Y = 1\)</th><th>\(Y = 2\)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>\(X = 0\)</td><td>\(1/10\)</td><td>\(1/5\)</td></tr>
+                  <tr><td>\(X = 1\)</td><td>\(1/5\)</td><td>\(1/10\)</td></tr>
+                  <tr><td>\(X = 2\)</td><td>\(1/10\)</td><td>\(3/10\)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div style="margin-top: 0.85rem;">
+            <p><strong>Step 1: Find the marginal PMF of \(X\)</strong> (add across each row):</p>
+            <ul>
+              <li>\(P_X(0)=\frac1{10}+\frac15=\frac1{10}+\frac2{10}=\frac3{10}=0.3\)</li>
+              <li>\(P_X(1)=\frac15+\frac1{10}=\frac3{10}=0.3\)</li>
+              <li>\(P_X(2)=\frac1{10}+\frac3{10}=\frac4{10}=0.4\)</li>
+            </ul>
+            \[
+            \boxed{P_X(x)=\begin{cases}0.3,&x=0\\0.3,&x=1\\0.4,&x=2\end{cases}}
+            \]
+            <p><strong>Step 2: Find the marginal PMF of \(Y\)</strong> (add down each column):</p>
+            <ul>
+              <li>\(P_Y(1)=\frac1{10}+\frac15+\frac1{10}=\frac4{10}=0.4\)</li>
+              <li>\(P_Y(2)=\frac15+\frac1{10}+\frac3{10}=\frac6{10}=0.6\)</li>
+            </ul>
+            \[
+            \boxed{P_Y(y)=\begin{cases}0.4,&y=1\\0.6,&y=2\end{cases}}
+            \]
+            <p><strong>Step 3: Calculate the conditional probability \(P(X=2\mid Y=2)\):</strong></p>
+            \[
+            P(X=2\mid Y=2)=\frac{P(X=2,Y=2)}{P(Y=2)}=\frac{3/10}{6/10}=\frac36 \implies \boxed{P(X=2\mid Y=2)=0.5}
+            \]
+            <p><strong>Final answers:</strong> Marginal PMF of \(X\): \(0.3, 0.3, 0.4\); Marginal PMF of \(Y\): \(0.4, 0.6\); Conditional probability: \(0.5\).</p>
+          </div>
+        </div>
+
+        <!-- CONTINUOUS PDF PRACTICE QUESTION (PDF PAGE 41) -->
+        <h3>3. Continuous Distribution Practice Question (PDF Page 41 &mdash; Already Covered)</h3>
+        <div class="formula-card">
+          <div class="original-question-box">
+            <p><strong>PDF Page 41:</strong> Given \(f(x)=\begin{cases}cx(3-x),&0\lt x\lt 2\\0,&\text{otherwise}\end{cases}\), find: (i) \(c\), (ii) \(P(1/2\lt X\lt 3/2)\).</p>
+          </div>
+          <div style="margin-top: 0.85rem;">
+            <p>Uses the same formulas as Exercise 7.1 (\(\int_0^2 f(x)\,dx=1\) and \(P(a\lt X\lt b)=\int_a^b f(x)\,dx\)):</p>
+            <p><strong>Step 1: Find \(c\)</strong></p>
+            \[
+            c\int_0^2x(3-x)\,dx=1 \implies c\left[\frac{3x^2}{2}-\frac{x^3}{3}\right]_0^2=1 \implies c\left(6-\frac83\right)=1 \implies c\left(\frac{10}{3}\right)=1 \implies \boxed{c=\frac3{10}}
+            \]
+            <p><strong>Step 2: Find the required probability</strong></p>
+            \[
+            P(1/2\lt X\lt 3/2)=\frac3{10}\int_{1/2}^{3/2}x(3-x)\,dx = \frac3{10}\left[\frac{3x^2}{2}-\frac{x^3}{3}\right]_{1/2}^{3/2} = \frac3{10}\times\frac{23}{12} \implies \boxed{P(1/2\lt X\lt 3/2)=\frac{23}{40}=0.575}
+            \]
+          </div>
+        </div>
+
+        <!-- FINAL FORMULA CHECKLIST -->
+        <h3>4. Final Formula Checklist &mdash; Additional Tutorial 3 Formulas</h3>
+        <ol>
+          <li><strong>Binomial Distribution:</strong> \(P(X=x)=\binom nx p^x(1-p)^{n-x}\)</li>
+          <li><strong>Poisson Distribution:</strong> \(P(X=x)=\frac{e^{-\lambda}\lambda^x}{x!}, \quad \lambda=\text{Rate}\times\text{Time}\)</li>
+          <li><strong>Geometric Distribution:</strong> \(P(X=x)=(1-p)^{x-1}p, \quad E[X]=\frac1p\)</li>
+          <li><strong>Chebyshev's Inequality:</strong> \(P(|X-\mu|\lt k\sigma)\geq1-\frac1{k^2}\)</li>
+          <li><strong>Joint and Marginal PMF:</strong> \(P_X(x)=\sum_y P(X=x,Y=y), \quad P_Y(y)=\sum_x P(X=x,Y=y), \quad P(X=x\mid Y=y)=\frac{P(X=x,Y=y)}{P_Y(y)}\)</li>
+        </ol>
+
+        <!-- RECOMMENDED STRUCTURE -->
+        <h3>5. Recommended Tutorial 3 Notes Structure</h3>
+        <div class="revision-table-wrap" style="margin-bottom: 0;">
+          <table class="revision-table">
+            <thead>
+              <tr><th>Order</th><th>Topic</th><th>Source</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Continuous PDF</td><td>Exercises 7.1&ndash;7.5</td></tr>
+              <tr><td>2</td><td>Uniform Distribution</td><td>Exercises 7.6&ndash;7.7</td></tr>
+              <tr><td>3</td><td>Expected Value of a Function</td><td>Exercise 7.8</td></tr>
+              <tr><td>4</td><td>Uniform Distribution Applications</td><td>Exercise 7.9</td></tr>
+              <tr><td>5</td><td>Binomial Distribution</td><td>Practice Q1&ndash;Q2</td></tr>
+              <tr><td>6</td><td>Poisson Distribution</td><td>Practice Q3&ndash;Q4</td></tr>
+              <tr><td>7</td><td>Geometric Distribution</td><td>Practice Q6</td></tr>
+              <tr><td>8</td><td>Chebyshev's Inequality</td><td>Practice Q7</td></tr>
+              <tr><td>9</td><td>Joint Probability Distribution</td><td>PDF page 44</td></tr>
+            </tbody>
+          </table>
         </div>
 
         <div class="tutorial-bottom-nav">
