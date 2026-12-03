@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tutorial 1 — Conditional Probability | BSc 5th Sem Notes</title>
-  <meta name="description" content="Learn conditional probability, Bayes' theorem, the law of total probability and Gambler's Ruin through 12 worked exercises (4.1 to 4.12).">
+  <meta name="description" content="Learn conditional probability, Bayes' theorem, the law of total probability, without-replacement draws, and Gambler's Ruin through 13 worked exercises and short theory questions.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -78,8 +78,8 @@
     .sidebar {
       background: var(--acad-bg-main) !important;
       border-right: 1px solid var(--acad-border) !important;
-      width: 268px;
-      min-width: 268px;
+      width: 274px;
+      min-width: 274px;
       position: sticky;
       top: 4.75rem;
       max-height: calc(100vh - 5.75rem);
@@ -555,6 +555,32 @@
       color: var(--acad-text-primary);
     }
 
+    /* Theory Question Cards (Part E) */
+    .theory-card {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.4rem 1.5rem;
+      margin: 1.25rem 0;
+    }
+    .theory-q {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--acad-text-primary);
+      margin: 0 0 0.9rem;
+      line-height: 1.6;
+    }
+    .theory-a {
+      border-top: 1px solid var(--acad-border);
+      padding-top: 0.9rem;
+      font-size: 0.94rem;
+      color: var(--acad-text-secondary);
+    }
+    .theory-a ul:last-child,
+    .theory-a p:last-child {
+      margin-bottom: 0;
+    }
+
     /* Tables */
     .revision-table-wrap {
       overflow-x: auto;
@@ -589,7 +615,7 @@
     }
     .revision-table td:last-child {
       color: var(--acad-accent);
-      font-weight: 600;
+      font-weight: 500;
     }
 
     /* KaTeX Polish */
@@ -612,7 +638,7 @@
       flex-wrap: wrap;
       gap: 1rem;
       padding-top: 1.5rem;
-      margin-top: 1rem;
+      margin-top: 1.5rem;
       border-top: 1px solid var(--acad-border);
     }
     .btn-acad-ghost {
@@ -732,9 +758,10 @@
         <li><a href="#concept-intro" class="sidebar-link">1. Concept Introduction</a></li>
         <li><a href="#important-formulas" class="sidebar-link">2. Important Formulas</a></li>
 
-        <li class="sidebar-group-label">Worked Exercises</li>
+        <li class="sidebar-group-label">Worked Exercises (13)</li>
         <li><a href="#ex-4-1" class="sidebar-link">Exercise 4.1</a></li>
         <li><a href="#ex-4-2" class="sidebar-link">Exercise 4.2</a></li>
+        <li><a href="#ex-extra" class="sidebar-link">Extra Exercise (PDF p. 4)</a></li>
         <li><a href="#ex-4-3" class="sidebar-link">Exercise 4.3</a></li>
         <li><a href="#ex-4-4" class="sidebar-link">Exercise 4.4</a></li>
         <li><a href="#ex-4-5" class="sidebar-link">Exercise 4.5</a></li>
@@ -748,6 +775,7 @@
 
         <li class="sidebar-group-label">Exam Review</li>
         <li><a href="#quick-revision" class="sidebar-link">Quick Revision</a></li>
+        <li><a href="#expected-theory" class="sidebar-link">Short Theory Questions</a></li>
       </ul>
     </aside>
 
@@ -767,13 +795,14 @@
         <div class="tutorial-meta-row">
           <span class="meta-pill accent">Tutorial 1</span>
           <span class="meta-pill">Estimated Reading Time: ~35 min</span>
-          <span class="meta-pill">12 Worked Exercises</span>
+          <span class="meta-pill">13 Worked Exercises</span>
           <span class="meta-pill">10 Core Formulas</span>
+          <span class="meta-pill">2 Theory Questions</span>
         </div>
 
         <h1 class="tutorial-main-title">Tutorial 1 &mdash; Conditional Probability</h1>
         <p class="tutorial-lead">
-          Learn conditional probability, Bayes' theorem, the law of total probability and Gambler's Ruin through 12 worked exercises.
+          Learn conditional probability, Bayes' theorem, the law of total probability, without-replacement draws, and Gambler's Ruin through 13 worked exercises and expected short theory questions.
         </p>
       </header>
 
@@ -788,6 +817,7 @@
           <a href="#important-formulas" class="jump-pill">Important Formulas</a>
           <a href="#ex-4-1" class="jump-pill">Exercise 4.1</a>
           <a href="#ex-4-2" class="jump-pill">Exercise 4.2</a>
+          <a href="#ex-extra" class="jump-pill">Extra Ex (PDF p. 4)</a>
           <a href="#ex-4-3" class="jump-pill">Exercise 4.3</a>
           <a href="#ex-4-4" class="jump-pill">Exercise 4.4</a>
           <a href="#ex-4-5" class="jump-pill">Exercise 4.5</a>
@@ -799,6 +829,7 @@
           <a href="#ex-4-11" class="jump-pill">Exercise 4.11</a>
           <a href="#ex-4-12" class="jump-pill">Exercise 4.12</a>
           <a href="#quick-revision" class="jump-pill">Quick Revision</a>
+          <a href="#expected-theory" class="jump-pill">Theory Questions</a>
         </div>
       </nav>
 
@@ -810,14 +841,8 @@
         <h2>Concept Introduction</h2>
 
         <h3>What is Conditional Probability?</h3>
-        <p>In probability, we sometimes want to calculate the probability of an event when we already know that another event has happened.</p>
-        <p>This is called <strong>conditional probability</strong>.</p>
-        <p>For example:</p>
-        <p>Imagine rolling two dice.</p>
-        <p>Normally, we have 36 possible outcomes.</p>
-        <p>But suppose someone tells us that at least one die shows a 1.</p>
-        <p>Now we don't need to consider all 36 outcomes. We only consider the outcomes where at least one die shows a 1.</p>
-        <p>The probability changes because we have received additional information.</p>
+        <p>In probability, we often want to calculate the probability of an event when we already know that another event has occurred. This is called <strong>conditional probability</strong>.</p>
+        <p>For example, imagine rolling two dice. Normally, there are \(36\) equally likely outcomes. If someone tells us that at least one die shows a 1, we no longer consider all \(36\) outcomes&mdash;we restrict our sample space to only the outcomes where at least one die shows a \(1\). Receiving additional information updates the probability.</p>
 
         <div class="key-idea-box">
           That is the main idea behind conditional probability:<br>
@@ -828,34 +853,34 @@
         <ul>
           <li>Probability of rain given that the sky is cloudy.</li>
           <li>Probability of having a disease given that a medical test is positive.</li>
-          <li>Probability that a student knows an answer given that the student answered correctly.</li>
-          <li>Probability that a purchased product came from a particular factory given that the product is defective.</li>
+          <li>Probability that a student knows an answer given that they answered correctly.</li>
+          <li>Probability that a product came from a specific factory given that it is defective.</li>
         </ul>
 
-        <h3>Important mathematical notation</h3>
+        <h3>Important Mathematical Notation</h3>
         <ul class="notation-list">
-          <li>\(P(A)\): Probability of event A.</li>
-          <li>\(P(B)\): Probability of event B.</li>
-          <li>\(P(A\cap B)\): Probability that both A and B happen.</li>
-          <li>\(P(A\cup B)\): Probability that A or B or both happen.</li>
-          <li>\(P(A\mid B)\): Probability of A given that B has happened.</li>
-          <li>\(A^c\): Complement of event A, meaning A does not happen.</li>
-          <li>\(S\): Sample space, containing all possible outcomes.</li>
+          <li>\(P(A)\): Probability of event \(A\).</li>
+          <li>\(P(B)\): Probability of event \(B\).</li>
+          <li>\(P(A \cap B)\): Probability that both \(A\) and \(B\) happen (intersection).</li>
+          <li>\(P(A \cup B)\): Probability that \(A\) or \(B\) or both happen (union).</li>
+          <li>\(P(A \mid B)\): Probability of \(A\) given that \(B\) has happened.</li>
+          <li>\(A^c\): Complement of event \(A\) (meaning \(A\) does not happen).</li>
+          <li>\(S\) (or \(\Omega\)): Sample space containing all possible outcomes.</li>
         </ul>
 
-        <h3>Three important ideas to remember</h3>
+        <h3>Three Important Ideas to Remember</h3>
         <div class="ideas-grid">
           <div class="idea-card">
-            <div class="idea-card-title">1. Intersection</div>
-            <p>\(A\cap B\) means both events happen.</p>
+            <div class="idea-card-title">1. Intersection (\(A \cap B\))</div>
+            <p>Both events happen together.</p>
           </div>
           <div class="idea-card">
-            <div class="idea-card-title">2. Union</div>
-            <p>\(A\cup B\) means at least one of the events happens.</p>
+            <div class="idea-card-title">2. Union (\(A \cup B\))</div>
+            <p>At least one of the events happens.</p>
           </div>
           <div class="idea-card">
-            <div class="idea-card-title">3. Conditional probability</div>
-            <p>\(P(A\mid B)\) means event B has already occurred, and we are calculating the probability of A.</p>
+            <div class="idea-card-title">3. Conditional Probability (\(P(A \mid B)\))</div>
+            <p>Event \(B\) has already occurred, and we calculate the probability of \(A\) inside that restricted world.</p>
           </div>
         </div>
       </section>
@@ -866,7 +891,7 @@
       <section id="important-formulas" class="note-section content-section">
         <span class="part-eyebrow">Part B</span>
         <h2>Important Formulas</h2>
-        <p>A dedicated reference of all formulas required across the 12 exercises.</p>
+        <p>All formulas required across the 13 exercises in Tutorial 1 (including the unnumbered question on drawing balls without replacement from page 4 of the PDF).</p>
 
         <!-- Formula 1 -->
         <div class="formula-card">
@@ -876,36 +901,27 @@
           </div>
           <div class="math-block">
             \[
-            \boxed{P(A\mid B)=\frac{P(A\cap B)}{P(B)}}
+            P(A \mid B) = \frac{P(A \cap B)}{P(B)}, \quad \text{Condition: } P(B) > 0
             \]
           </div>
-          <p>Condition: \(P(B)>0\).</p>
-          <p style="margin-bottom: 0;">Gives the updated probability of \(A\) after restricting the sample space to outcomes where \(B\) has occurred.</p>
           <div class="formula-when">
-            <strong>When to use:</strong> Use this when the question asks for the probability of A given that B has already occurred.
+            <strong>When to use:</strong> When the question asks for the probability of \(A\) given that \(B\) has already occurred.
           </div>
         </div>
 
         <!-- Formula 2 -->
         <div class="formula-card">
           <div class="formula-header">
-            <h3 class="formula-name">Formula 2: Intersection or Joint Probability</h3>
+            <h3 class="formula-name">Formula 2: Intersection / Multiplication Rule</h3>
             <span class="formula-num">Formula 02</span>
           </div>
           <div class="math-block">
             \[
-            \boxed{P(A\cap B)=P(A\mid B)\times P(B)}
+            P(A \cap B) = P(A \mid B) \times P(B) = P(B \mid A) \times P(A)
             \]
           </div>
-          <p>We can also write:</p>
-          <div class="math-block">
-            \[
-            \boxed{P(A\cap B)=P(B\mid A)\times P(A)}
-            \]
-          </div>
-          <p style="margin-bottom: 0;">Multiplies the probability of the conditioning event by the conditional probability of the second event.</p>
           <div class="formula-when">
-            <strong>When to use:</strong> Use this when we know a conditional probability and need to calculate the probability of both events happening.
+            <strong>When to use:</strong> When you know a conditional probability and need the probability of both events happening together.
           </div>
         </div>
 
@@ -917,17 +933,11 @@
           </div>
           <div class="math-block">
             \[
-            \boxed{P(A^c)=1-P(A)}
-            \]
-          </div>
-          <p><strong>Example:</strong> If the probability of an event is 0.60:</p>
-          <div class="math-block">
-            \[
-            P(A^c)=1-0.60=0.40
+            P(A^c) = 1 - P(A)
             \]
           </div>
           <div class="formula-when">
-            <strong>When to use:</strong> Use this when we need the probability that an event does not happen.
+            <strong>When to use:</strong> When you need the probability that an event does not happen.
           </div>
         </div>
 
@@ -939,115 +949,76 @@
           </div>
           <div class="math-block">
             \[
-            \boxed{P(A^c\mid B)=1-P(A\mid B)}
+            P(A^c \mid B) = 1 - P(A \mid B)
             \]
           </div>
-          <p style="margin-bottom: 0;">Inside the restricted world where \(B\) occurs, an event \(A\) and its complement \(A^c\) still add up to 1.</p>
           <div class="formula-when">
-            <strong>When to use:</strong> Use this when we need the probability that A does not occur, given B.
+            <strong>When to use:</strong> When you need the probability that \(A\) does not occur, given \(B\).
           </div>
         </div>
 
         <!-- Formula 5 -->
         <div class="formula-card">
           <div class="formula-header">
-            <h3 class="formula-name">Formula 5: Law of Total Probability &mdash; Two Events</h3>
+            <h3 class="formula-name">Formula 5: Law of Total Probability (Two Events)</h3>
             <span class="formula-num">Formula 05</span>
           </div>
           <div class="math-block">
             \[
-            \boxed{
-            P(A)=P(A\mid B)P(B)+P(A\mid B^c)P(B^c)
-            }
+            P(A) = P(A \mid B)P(B) + P(A \mid B^c)P(B^c)
             \]
           </div>
-          <p style="margin-bottom: 0;">Splits the total probability of event \(A\) into a weighted average across whether \(B\) happens or does not happen.</p>
           <div class="formula-when">
-            <strong>When to use:</strong> Use this when an event can happen through two different, mutually exclusive possibilities.
+            <strong>When to use:</strong> When an event can occur through two mutually exclusive possibilities.
           </div>
         </div>
 
         <!-- Formula 6 -->
         <div class="formula-card">
           <div class="formula-header">
-            <h3 class="formula-name">Formula 6: Law of Total Probability &mdash; Multiple Events</h3>
+            <h3 class="formula-name">Formula 6: Law of Total Probability (Multiple Events)</h3>
             <span class="formula-num">Formula 06</span>
           </div>
-          <p>If the sample space is divided into mutually exclusive and exhaustive events \(B_1,B_2,\ldots,B_n\):</p>
+          <p>If \(B_1, B_2, \dots, B_n\) are mutually exclusive and exhaustive events:</p>
           <div class="math-block">
             \[
-            \boxed{
-            P(A)=\sum_{i=1}^{n}P(A\mid B_i)P(B_i)
-            }
-            \]
-          </div>
-          <p>Expanded form for three possibilities:</p>
-          <div class="math-block">
-            \[
-            \begin{aligned}
-            P(A)={}&P(A\mid B_1)P(B_1)\\
-            &+P(A\mid B_2)P(B_2)\\
-            &+P(A\mid B_3)P(B_3)
-            \end{aligned}
+            P(A) = \sum_{i=1}^{n} P(A \mid B_i)P(B_i)
             \]
           </div>
           <div class="formula-when">
-            <strong>When to use:</strong> Use this when an event can occur through multiple possible sources or conditions.
+            <strong>When to use:</strong> When an event can occur through multiple possible sources or conditions.
           </div>
         </div>
 
         <!-- Formula 7 -->
         <div class="formula-card">
           <div class="formula-header">
-            <h3 class="formula-name">Formula 7: Bayes' Theorem &mdash; Two Events</h3>
+            <h3 class="formula-name">Formula 7: Bayes' Theorem (Two Events)</h3>
             <span class="formula-num">Formula 07</span>
           </div>
           <div class="math-block">
             \[
-            \boxed{
-            P(B\mid A)=
-            \frac{P(A\mid B)P(B)}
-            {P(A\mid B)P(B)+P(A\mid B^c)P(B^c)}
-            }
+            P(B \mid A) = \frac{P(A \mid B)P(B)}{P(A \mid B)P(B) + P(A \mid B^c)P(B^c)}
             \]
           </div>
-          <p style="margin-bottom: 0;">For example: we know the probability of a person having a positive test when the disease is present, and we want the probability of actually having the disease when the test is positive.</p>
           <div class="formula-when">
-            <strong>When to use:</strong> Use Bayes' theorem when the condition is reversed.
+            <strong>When to use:</strong> When the condition is reversed (e.g., finding \(P(\text{Disease} \mid \text{Positive Test})\) from \(P(\text{Positive Test} \mid \text{Disease})\)).
           </div>
         </div>
 
         <!-- Formula 8 -->
         <div class="formula-card">
           <div class="formula-header">
-            <h3 class="formula-name">Formula 8: Generalized Bayes' Theorem</h3>
+            <h3 class="formula-name">Formula 8: Generalized Bayes' Theorem (Multiple Sources)</h3>
             <span class="formula-num">Formula 08</span>
           </div>
-          <p>When there are more than two possible sources:</p>
           <div class="math-block">
             \[
-            \boxed{
-            P(B_j\mid A)=
-            \frac{P(A\mid B_j)P(B_j)}
-            {\sum_{i=1}^{n}P(A\mid B_i)P(B_i)}
-            }
+            P(B_j \mid A) = \frac{P(A \mid B_j)P(B_j)}{\sum_{i=1}^{n} P(A \mid B_i)P(B_i)}
             \]
-          </div>
-          <p>For three possibilities:</p>
-          <div class="math-block">
-            \[
-            \boxed{
-            P(B_1\mid A)=
-            \frac{P(A\mid B_1)P(B_1)}
-            {P(A\mid B_1)P(B_1)+P(A\mid B_2)P(B_2)+P(A\mid B_3)P(B_3)}
-            }
-            \]
-          </div>
-          <div class="key-idea-box" style="margin-bottom: 0;">
-            <strong>Important learning preference:</strong> In Bayes' theorem solutions, expand the entire denominator directly inside Bayes' formula. Do not calculate the overall probability separately before applying Bayes' theorem. Show all denominator terms together, then substitute and simplify.
           </div>
           <div class="formula-when">
-            <strong>When to use:</strong> Use this for questions involving multiple factories, machines, weather conditions or groups.
+            <strong>When to use:</strong> For questions involving three or more factories, machines, weather conditions, or groups. (In all solutions below, the entire denominator is expanded directly inside Bayes' formula before substituting and simplifying.)
           </div>
         </div>
 
@@ -1057,62 +1028,36 @@
             <h3 class="formula-name">Formula 9: Independence of Events</h3>
             <span class="formula-num">Formula 09</span>
           </div>
-          <p>Two events A and B are independent if:</p>
           <div class="math-block">
             \[
-            \boxed{P(A\mid B)=P(A)}
-            \]
-          </div>
-          <p>Equivalently:</p>
-          <div class="math-block">
-            \[
-            \boxed{P(A\cap B)=P(A)P(B)}
+            P(A \mid B) = P(A) \quad \Longleftrightarrow \quad P(A \cap B) = P(A)P(B)
             \]
           </div>
           <div class="formula-when">
-            <strong>When to use:</strong> Use this to check whether the occurrence of one event affects the probability of another event.
+            <strong>When to use:</strong> To test whether the occurrence of one event affects the probability of another.
           </div>
         </div>
 
         <!-- Formula 10 -->
         <div class="formula-card">
           <div class="formula-header">
-            <h3 class="formula-name">Formula 10: Fair Coin &mdash; Gambler's Ruin Recurrence Relation</h3>
+            <h3 class="formula-name">Formula 10: Fair Coin &mdash; Gambler's Ruin</h3>
             <span class="formula-num">Formula 10</span>
           </div>
-          <p>When a player wins $1 with probability \(1/2\) and loses $1 with probability \(1/2\):</p>
           <div class="math-block">
             \[
-            \boxed{
-            y(n)=\frac12y(n+1)+\frac12y(n-1)
-            }
+            y(n) = \frac{1}{2}y(n+1) + \frac{1}{2}y(n-1), \quad y(0) = 0, \quad y(N) = 1 \implies y(n) = \frac{n}{N}
             \]
           </div>
-          <p>Boundary conditions:</p>
-          <div class="math-block">
-            \[
-            \boxed{y(0)=0,\quad y(N)=1}
-            \]
-          </div>
-          <p>For a fair-coin game:</p>
-          <div class="math-block">
-            \[
-            \boxed{y(n)=\frac{n}{N}}
-            \]
-          </div>
-          <ul style="margin-bottom: 0;">
-            <li>\(n\) = Starting money.</li>
-            <li>\(N\) = Target amount.</li>
-            <li>\(y(n)\) = Probability of reaching N before reaching zero.</li>
-          </ul>
+          <p style="margin-bottom: 0;">Where \(n\) = starting money, \(N\) = target amount, and \(y(n)\) = probability of reaching \(N\) before hitting \(0\).</p>
           <div class="formula-when">
-            <strong>When to use:</strong> Use this for the fair-coin Gambler's Ruin problem.
+            <strong>When to use:</strong> For the fair-coin Gambler's Ruin problem.
           </div>
         </div>
       </section>
 
       <!-- ================================================================== -->
-      <!-- PART C — ALL 12 EXERCISES WITH DETAILED SOLUTIONS -->
+      <!-- PART C — TUTORIAL 1: STEP-BY-STEP SOLUTIONS (13 EXERCISES) -->
       <!-- ================================================================== -->
 
       <!-- EXERCISE 4.1 -->
@@ -1127,23 +1072,17 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Original Question</span>
           <div class="original-question-box">
-            <p>Two dice are rolled. Consider the events A = {sum of two dice equals 3}, B = {sum of two dice equals 7 }, and C = {at least one of the dice shows a 1}.</p>
-            <p>(a) What is P(A | C)?</p>
-            <p>(b) What is P(B | C)?</p>
-            <p>(c) Are A and C independent? What about B and C?</p>
+            <p>Two dice are rolled. Consider the events \(A = \{\text{sum of two dice equals } 3\}\), \(B = \{\text{sum of two dice equals } 7\}\), and \(C = \{\text{at least one of the dice shows a } 1\}\).</p>
+            <p>(a) What is \(P(A \mid C)\)?</p>
+            <p>(b) What is \(P(B \mid C)\)?</p>
+            <p>(c) Are \(A\) and \(C\) independent? What about \(B\) and \(C\)?</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>We roll two standard six-sided dice.</p>
-            <p>Each die has six possible outcomes, so there are:</p>
-            \[
-            6\times6=36
-            \]
-            <p>possible ordered outcomes.</p>
-            <p>We need to find conditional probabilities using the condition that at least one die shows 1.</p>
+            <p>We roll two standard 6-sided dice, giving \(6 \times 6 = 36\) equally likely ordered outcomes. We need to find conditional probabilities given that at least one die shows a \(1\), and then check whether the pairs of events are independent.</p>
           </div>
         </div>
 
@@ -1151,158 +1090,53 @@
           <span class="subblock-label">Step-by-Step Solution</span>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 1: Define the events</h3>
-            <ul>
-              <li>A = Sum of the two dice is 3.</li>
-              <li>B = Sum of the two dice is 7.</li>
-              <li>C = At least one die shows 1.</li>
-            </ul>
-            <p>The sample space is:</p>
-            \[
-            S=\{(i,j):i,j\in\{1,2,3,4,5,6\}\}
-            \]
-            \[
-            n(S)=36
-            \]
-            <p>All 36 outcomes are equally likely.</p>
+            <h3 class="step-heading">Step 1: Define the sample space and events</h3>
+            <p>\(S = \{(i,j) : i, j \in \{1, 2, 3, 4, 5, 6\}\}\), so \(n(S) = 36\).</p>
+            <p>\(A = \{(1,2), (2,1)\} \implies P(A) = \frac{2}{36} = \frac{1}{18}\).</p>
+            <p>\(B = \{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\} \implies P(B) = \frac{6}{36} = \frac{1}{6}\).</p>
+            <p>\(C = \{(1,1), (1,2), (1,3), (1,4), (1,5), (1,6), (2,1), (3,1), (4,1), (5,1), (6,1)\} \implies P(C) = \frac{11}{36}\).</p>
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: List the event A</h3>
-            <p>For the sum to equal 3:</p>
-            \[
-            A=\{(1,2),(2,1)\}
-            \]
-            <p>Therefore:</p>
-            \[
-            P(A)=\frac{2}{36}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 3: List the event B</h3>
-            <p>For the sum to equal 7:</p>
-            \[
-            B=\{
-            (1,6),(2,5),(3,4),(4,3),(5,2),(6,1)
-            \}
-            \]
-            <p>Therefore:</p>
-            \[
-            P(B)=\frac{6}{36}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 4: List the event C</h3>
-            <p>At least one die must show 1:</p>
-            \[
-            \begin{aligned}
-            C=\{&
-            (1,1),(1,2),(1,3),(1,4),(1,5),(1,6),\\
-            &(2,1),(3,1),(4,1),(5,1),(6,1)
-            \}
-            \end{aligned}
-            \]
-            <p>Therefore:</p>
-            \[
-            P(C)=\frac{11}{36}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">(a) Calculate \(P(A\mid C)\)</h3>
-            <p>We use conditional probability:</p>
-            \[
-            P(A\mid C)=\frac{P(A\cap C)}{P(C)}
-            \]
-            <p>First, find the intersection:</p>
-            \[
-            A\cap C=\{(1,2),(2,1)\}
-            \]
-            <p>Therefore:</p>
-            \[
-            P(A\cap C)=\frac{2}{36}
-            \]
-            <p>Substitute:</p>
-            \[
-            P(A\mid C)=\frac{2/36}{11/36}
-            \]
-            \[
-            =\frac{2}{36}\times\frac{36}{11}
-            \]
-            \[
-            \boxed{P(A\mid C)=\frac{2}{11}}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">(b) Calculate \(P(B\mid C)\)</h3>
-            <p>Using:</p>
-            \[
-            P(B\mid C)=\frac{P(B\cap C)}{P(C)}
-            \]
+            <h3 class="step-heading">(a) Calculate \(P(A \mid C)\)</h3>
             <p>Find the intersection:</p>
             \[
-            B\cap C=\{(1,6),(6,1)\}
+            A \cap C = \{(1,2), (2,1)\} \implies P(A \cap C) = \frac{2}{36}
             \]
-            <p>Therefore:</p>
+            <p>Apply the conditional probability formula:</p>
             \[
-            P(B\cap C)=\frac{2}{36}
+            P(A \mid C) = \frac{P(A \cap C)}{P(C)} = \frac{2/36}{11/36} = \frac{2}{36} \times \frac{36}{11} = \frac{2}{11}
             \]
-            <p>Substitute:</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(b) Calculate \(P(B \mid C)\)</h3>
+            <p>Find the intersection:</p>
             \[
-            P(B\mid C)=\frac{2/36}{11/36}
+            B \cap C = \{(1,6), (6,1)\} \implies P(B \cap C) = \frac{2}{36}
             \]
+            <p>Apply the conditional probability formula:</p>
             \[
-            =\frac{2}{36}\times\frac{36}{11}
-            \]
-            \[
-            \boxed{P(B\mid C)=\frac{2}{11}}
+            P(B \mid C) = \frac{P(B \cap C)}{P(C)} = \frac{2/36}{11/36} = \frac{2}{36} \times \frac{36}{11} = \frac{2}{11}
             \]
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(c) Check independence</h3>
-            <p>Two events are independent if:</p>
-            \[
-            P(A\mid C)=P(A)
-            \]
-            <p>For A:</p>
-            \[
-            P(A\mid C)=\frac{2}{11}
-            \]
-            <p>But:</p>
-            \[
-            P(A)=\frac{2}{36}=\frac{1}{18}
-            \]
-            <p>Since:</p>
-            \[
-            \frac{2}{11}\neq\frac{1}{18}
-            \]
-            <p>A and C are not independent.</p>
-            <p>For B:</p>
-            \[
-            P(B\mid C)=\frac{2}{11}
-            \]
-            <p>But:</p>
-            \[
-            P(B)=\frac{6}{36}=\frac16
-            \]
-            <p>Since:</p>
-            \[
-            \frac{2}{11}\neq\frac16
-            \]
-            <p>B and C are also not independent.</p>
+            <p>Two events are independent if \(P(A \mid C) = P(A)\):</p>
+            <ul>
+              <li>For \(A\) and \(C\): \(P(A \mid C) = \frac{2}{11}\), while \(P(A) = \frac{1}{18}\). Since \(\frac{2}{11} \ne \frac{1}{18}\), \(A\) and \(C\) are <strong>not independent</strong>.</li>
+              <li>For \(B\) and \(C\): \(P(B \mid C) = \frac{2}{11}\), while \(P(B) = \frac{1}{6}\). Since \(\frac{2}{11} \ne \frac{1}{6}\), \(B\) and \(C\) are <strong>not independent</strong>.</li>
+            </ul>
           </div>
         </div>
 
         <div class="final-answer-box">
           <div class="final-answer-title">Final Answers</div>
           <ul>
-            <li>(a) \(P(A\mid C)=\boxed{2/11}\)</li>
-            <li>(b) \(P(B\mid C)=\boxed{2/11}\)</li>
-            <li>(c) A and C are not independent. B and C are not independent.</li>
+            <li>(a) \(P(A \mid C) = \mathbf{\frac{2}{11}}\)</li>
+            <li>(b) \(P(B \mid C) = \mathbf{\frac{2}{11}}\)</li>
+            <li>(c) \(A\) and \(C\) are not independent; \(B\) and \(C\) are not independent.</li>
           </ul>
         </div>
 
@@ -1330,9 +1164,7 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>We roll two dice.</p>
-            <p>We already know that at least one die shows 6.</p>
-            <p>Now we need to calculate the probability that their sum is at least 9.</p>
+            <p>We roll two dice and already know that at least one die shows a \(6\). Under this condition, we want the probability that the sum of the two dice is \(9, 10, 11,\) or \(12\).</p>
           </div>
         </div>
 
@@ -1341,93 +1173,36 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 1: Define the events</h3>
-            <ul>
-              <li>E = At least one die shows 6.</li>
-              <li>F = Sum of the two dice is at least 9.</li>
-            </ul>
-            <p>Sample space:</p>
+            <p>\(E = \text{At least one die shows } 6\).</p>
+            <p>\(F = \text{Sum of the two dice is at least } 9\).</p>
+            <p>Sample space size: \(n(S) = 36\).</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: List event \(E\)</h3>
             \[
-            S=\{(i,j):i,j\in\{1,2,3,4,5,6\}\}
+            E = \{(1,6), (2,6), (3,6), (4,6), (5,6), (6,6), (6,1), (6,2), (6,3), (6,4), (6,5)\}
             \]
             \[
-            n(S)=36
+            P(E) = \frac{11}{36}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: List event E</h3>
+            <h3 class="step-heading">Step 3: Find the intersection \(E \cap F\)</h3>
+            <p>Select outcomes from \(E\) whose sum is \(\ge 9\):</p>
             \[
-            \begin{aligned}
-            E=\{&
-            (1,6),(2,6),(3,6),(4,6),(5,6),(6,6),\\
-            &(6,1),(6,2),(6,3),(6,4),(6,5)
-            \}
-            \end{aligned}
+            E \cap F = \{(3,6), (4,6), (5,6), (6,3), (6,4), (6,5), (6,6)\}
             \]
-            <p>Therefore:</p>
             \[
-            P(E)=\frac{11}{36}
+            P(E \cap F) = \frac{7}{36}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: List event F</h3>
-            <p>The sum must be at least 9.</p>
+            <h3 class="step-heading">Step 4: Apply conditional probability</h3>
             \[
-            \begin{aligned}
-            F=\{&
-            (3,6),(4,5),(5,4),(6,3),\\
-            &(4,6),(5,5),(6,4),\\
-            &(5,6),(6,5),(6,6)
-            \}
-            \end{aligned}
-            \]
-            <p>There are 10 outcomes.</p>
-            \[
-            P(F)=\frac{10}{36}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 4: Find the intersection</h3>
-            <p>We need outcomes that satisfy both conditions:</p>
-            <ul>
-              <li>At least one die shows 6.</li>
-              <li>The sum is at least 9.</li>
-            </ul>
-            \[
-            \begin{aligned}
-            E\cap F=\{&
-            (3,6),(4,6),(5,6),(6,3),\\
-            &(6,4),(6,5),(6,6)
-            \}
-            \end{aligned}
-            \]
-            <p>Therefore:</p>
-            \[
-            P(E\cap F)=\frac{7}{36}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 5: Apply conditional probability</h3>
-            <p>We need:</p>
-            \[
-            P(F\mid E)
-            \]
-            <p>Formula:</p>
-            \[
-            P(F\mid E)=\frac{P(E\cap F)}{P(E)}
-            \]
-            <p>Substitute:</p>
-            \[
-            P(F\mid E)=\frac{7/36}{11/36}
-            \]
-            \[
-            =\frac{7}{36}\times\frac{36}{11}
-            \]
-            \[
-            \boxed{P(F\mid E)=\frac7{11}}
+            P(F \mid E) = \frac{P(E \cap F)}{P(E)} = \frac{7/36}{11/36} = \frac{7}{36} \times \frac{36}{11} = \frac{7}{11} \approx 0.6364
             \]
           </div>
         </div>
@@ -1435,12 +1210,73 @@
         <div class="final-answer-box">
           <div class="final-answer-title">Final Answer</div>
           \[
-          \boxed{\frac7{11}\approx0.6364=63.64\%}
+          \mathbf{\frac{7}{11} \approx 63.64\%}
           \]
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> The condition is at least one 6, so the denominator must contain only the 11 outcomes satisfying that condition.
+          <strong>Important exam understanding:</strong> The condition is "at least one 6," so the denominator must contain only the \(11\) outcomes satisfying that condition.
+        </div>
+      </article>
+
+      <!-- EXTRA EXERCISE (PAGE 4 OF PDF) -->
+      <article id="ex-extra" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Extra Exercise (Page 4 of PDF)</span>
+            <h2 class="exercise-title">Drawing Balls Without Replacement</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>Two balls are drawn successively without replacement from a box containing 5 red and 7 blue balls. Calculate the probability that the second ball is red, given that the first ball is red.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We start with \(5\) red and \(7\) blue balls (\(12\) total). One ball is drawn and not put back (without replacement). We already know the first ball drawn was red, and we want the probability that the second ball drawn is also red.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Define the events</h3>
+            <p>\(R_1 = \text{First ball drawn is red.}\)</p>
+            <p>\(R_2 = \text{Second ball drawn is red.}\)</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Update the contents of the box after the first draw</h3>
+            <p>Initially: \(5\) red balls, \(7\) blue balls, \(12\) total balls.</p>
+            <p>Given that \(R_1\) has occurred without replacement, \(1\) red ball has been removed.</p>
+            <p>Remaining balls: \(4\) red balls, \(7\) blue balls, \(11\) total balls.</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Calculate \(P(R_2 \mid R_1)\)</h3>
+            <p>From the reduced sample space of \(11\) equally likely remaining balls, \(4\) are red:</p>
+            \[
+            P(R_2 \mid R_1) = \frac{4}{11} \approx 0.3636
+            \]
+            <p>(Verification using the formula: \(P(R_1) = \frac{5}{12}\) and \(P(R_1 \cap R_2) = \frac{5}{12} \times \frac{4}{11} = \frac{20}{132}\). Thus, \(P(R_2 \mid R_1) = \frac{20/132}{5/12} = \frac{4}{11}\).</p>
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \mathbf{\frac{4}{11} \approx 36.36\%}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> "Without replacement" means the first draw permanently changes the sample space (both the numerator and denominator decrease by \(1\) when the same color is drawn).
         </div>
       </article>
 
@@ -1463,15 +1299,7 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>There are two boxes.</p>
-            <ul>
-              <li>Box 1 contains 1 green and 1 red ball.</li>
-              <li>Box 2 contains 2 green and 3 red balls.</li>
-            </ul>
-            <p>Both boxes have an equal chance of being selected.</p>
-            <p>We know that the selected ball is green.</p>
-            <p>We need to find the probability that Box 1 was selected.</p>
-            <p>This is a Bayes' theorem problem because we know the colour of the ball and need to identify which box was selected.</p>
+            <p>There are two boxes with different color compositions, and both boxes have an equal chance of being selected. We observe that a green ball was drawn and need to find the probability it came from Box 1. Because we are reversing the condition (from color back to box), this is a Bayes' theorem problem.</p>
           </div>
         </div>
 
@@ -1479,96 +1307,36 @@
           <span class="subblock-label">Step-by-Step Solution</span>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 1: Define the events</h3>
-            <ul>
-              <li>\(B_1\) = First box is selected.</li>
-              <li>\(B_2\) = Second box is selected.</li>
-              <li>G = Green ball is withdrawn.</li>
-            </ul>
-            <p>Sample space for box selection:</p>
-            \[
-            S_B=\{B_1,B_2\}
-            \]
+            <h3 class="step-heading">Step 1: Define the events and prior probabilities</h3>
+            <p>\(B_1 = \text{First box is selected}\), \(\quad B_2 = \text{Second box is selected}\).</p>
+            <p>\(G = \text{Green ball is withdrawn}\).</p>
             <p>Since both boxes are equally likely:</p>
             \[
-            P(B_1)=\frac12
-            \]
-            \[
-            P(B_2)=\frac12
+            P(B_1) = \frac{1}{2}, \quad P(B_2) = \frac{1}{2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Calculate conditional probabilities</h3>
-            <p>For Box 1, the ball outcomes are:</p>
+            <h3 class="step-heading">Step 2: Write the conditional probabilities</h3>
+            <p>Box 1 has \(1\) green and \(1\) red (\(2\) total): \(P(G \mid B_1) = \frac{1}{2}\).</p>
+            <p>Box 2 has \(2\) green and \(3\) red (\(5\) total): \(P(G \mid B_2) = \frac{2}{5}\).</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Apply Bayes' theorem (expanding the denominator directly)</h3>
             \[
-            S_1=\{G,R\}
-            \]
-            <p>Only one of the two balls is green.</p>
-            \[
-            P(G\mid B_1)=\frac12
-            \]
-            <p>For Box 2, the ball outcomes are:</p>
-            \[
-            S_2=\{G_1,G_2,R_1,R_2,R_3\}
-            \]
-            <p>Two out of five balls are green.</p>
-            \[
-            P(G\mid B_2)=\frac25
+            P(B_1 \mid G) = \frac{P(G \mid B_1)P(B_1)}{P(G \mid B_1)P(B_1) + P(G \mid B_2)P(B_2)}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Write Bayes' theorem</h3>
-            <p>We need:</p>
+            <h3 class="step-heading">Step 4: Substitute and simplify</h3>
             \[
-            P(B_1\mid G)
+            P(B_1 \mid G) = \frac{\left(\frac{1}{2}\right)\left(\frac{1}{2}\right)}{\left(\frac{1}{2}\right)\left(\frac{1}{2}\right) + \left(\frac{2}{5}\right)\left(\frac{1}{2}\right)} = \frac{\frac{1}{4}}{\frac{1}{4} + \frac{1}{5}}
             \]
+            <p>Take LCM \(20\) in the denominator:</p>
             \[
-            \boxed{
-            P(B_1\mid G)=
-            \frac{P(G\mid B_1)P(B_1)}
-            {P(G\mid B_1)P(B_1)+P(G\mid B_2)P(B_2)}
-            }
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 4: Substitute the values</h3>
-            \[
-            P(B_1\mid G)=
-            \frac{\left(\frac12\right)\left(\frac12\right)}
-            {\left(\frac12\right)\left(\frac12\right)+
-            \left(\frac25\right)\left(\frac12\right)}
-            \]
-            <p>Calculate the numerator:</p>
-            \[
-            \frac12\times\frac12=\frac14
-            \]
-            <p>Calculate the denominator terms:</p>
-            \[
-            \frac12\times\frac12=\frac14
-            \]
-            \[
-            \frac25\times\frac12=\frac15
-            \]
-            <p>Therefore:</p>
-            \[
-            P(B_1\mid G)=
-            \frac{\frac14}{\frac14+\frac15}
-            \]
-            <p>Take LCM 20:</p>
-            \[
-            =\frac{\frac14}{\frac5{20}+\frac4{20}}
-            \]
-            \[
-            =\frac{\frac14}{\frac9{20}}
-            \]
-            \[
-            =\frac14\times\frac{20}{9}
-            \]
-            \[
-            \boxed{P(B_1\mid G)=\frac59}
+            P(B_1 \mid G) = \frac{\frac{1}{4}}{\frac{5}{20} + \frac{4}{20}} = \frac{\frac{1}{4}}{\frac{9}{20}} = \frac{1}{4} \times \frac{20}{9} = \frac{5}{9} \approx 0.5556
             \]
           </div>
         </div>
@@ -1576,12 +1344,12 @@
         <div class="final-answer-box">
           <div class="final-answer-title">Final Answer</div>
           \[
-          \boxed{\frac59\approx55.56\%}
+          \mathbf{\frac{5}{9} \approx 55.56\%}
           \]
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> Bayes' theorem reverses the condition. We know that a green ball was withdrawn, and we want to know which box it came from.
+          <strong>Important exam understanding:</strong> Bayes' theorem reverses the condition. We know the outcome (green ball) and work backward to find the probability of the source (Box 1).
         </div>
       </article>
 
@@ -1606,13 +1374,7 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>To get the flu in this problem, two things must happen:</p>
-            <ol>
-              <li>A person must first be exposed to the flu virus.</li>
-              <li>After being exposed, the person must catch the flu.</li>
-            </ol>
-            <p>The chance of exposure is 60%, regardless of whether the person received a flu shot or not.</p>
-            <p>However, the chance of catching the flu after exposure depends on vaccination status.</p>
+            <p>To get the flu, two things must happen in sequence: first, the person must be exposed (\(60\%\) chance, independent of vaccination status), and second, they must catch the flu after exposure (which depends on whether they got the flu shot). If they are not exposed, the probability of getting the flu is \(0\).</p>
           </div>
         </div>
 
@@ -1620,80 +1382,40 @@
           <span class="subblock-label">Step-by-Step Solution</span>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 1: Define the events</h3>
-            <ul>
-              <li>E = Person is exposed to the flu.</li>
-              <li>S = Person got a flu shot.</li>
-              <li>\(S^c\) = Person did not get a flu shot.</li>
-              <li>F = Person gets the flu.</li>
-            </ul>
-            <p>Given:</p>
+            <h3 class="step-heading">Step 1: Define the events and given probabilities</h3>
+            <p>\(E = \text{Person is exposed to the flu}\), \(\quad E^c = \text{Not exposed}\).</p>
+            <p>\(S = \text{Person got a flu shot}\), \(\quad S^c = \text{Did not get a flu shot}\).</p>
+            <p>\(F = \text{Person gets the flu}\).</p>
+            <p>Since exposure is at random (independent of vaccination):</p>
             \[
-            P(E)=0.60
+            P(E \mid S) = P(E \mid S^c) = 0.60, \quad P(E^c \mid S) = P(E^c \mid S^c) = 0.40
             \]
+            <p>Infection probabilities after exposure:</p>
             \[
-            P(E^c)=1-0.60=0.40
+            P(F \mid E \cap S) = 0.15, \quad P(F \mid E \cap S^c) = 0.80
             \]
-            <p>For a vaccinated person:</p>
-            \[
-            P(F\mid E\cap S)=0.15
-            \]
-            <p>For an unvaccinated person:</p>
-            \[
-            P(F\mid E\cap S^c)=0.80
-            \]
-            <p>Since exposure happens at random, assume it is independent of vaccination status:</p>
-            \[
-            P(E\mid S)=P(E\mid S^c)=0.60
-            \]
-            <p>If a person is not exposed, they cannot catch the flu through this exposure process.</p>
+            <p>If not exposed: \(P(F \mid E^c \cap S) = 0\) and \(P(F \mid E^c \cap S^c) = 0\).</p>
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(a) Probability that a vaccinated person gets the flu</h3>
-            <p>We need:</p>
+            <h3 class="step-heading">(a) Probability that a vaccinated person gets the flu, \(P(F \mid S)\)</h3>
+            <p>Using the Law of Total Probability:</p>
             \[
-            P(F\mid S)
-            \]
-            <p>For a vaccinated person to get the flu:</p>
-            <ul>
-              <li>The person must be exposed: probability 0.60.</li>
-              <li>After exposure, the person must catch the flu: probability 0.15.</li>
-            </ul>
-            <p>Therefore:</p>
-            \[
-            P(F\mid S)=P(E\mid S)\times P(F\mid E\cap S)
-            \]
-            <p>Substitute:</p>
-            \[
-            P(F\mid S)=0.60\times0.15
+            P(F \mid S) = P(F \mid E \cap S)P(E \mid S) + P(F \mid E^c \cap S)P(E^c \mid S)
             \]
             \[
-            \boxed{P(F\mid S)=0.09=9\%}
+            P(F \mid S) = (0.15)(0.60) + (0)(0.40) = 0.09 = 9\%
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(b) Probability that an unvaccinated person gets the flu</h3>
-            <p>We need:</p>
+            <h3 class="step-heading">(b) Probability that an unvaccinated person gets the flu, \(P(F \mid S^c)\)</h3>
+            <p>Using the Law of Total Probability:</p>
             \[
-            P(F\mid S^c)
-            \]
-            <p>For an unvaccinated person to get the flu:</p>
-            <ul>
-              <li>The person must be exposed: probability 0.60.</li>
-              <li>After exposure, the person must catch the flu: probability 0.80.</li>
-            </ul>
-            <p>Therefore:</p>
-            \[
-            P(F\mid S^c)=P(E\mid S^c)\times P(F\mid E\cap S^c)
-            \]
-            <p>Substitute:</p>
-            \[
-            P(F\mid S^c)=0.60\times0.80
+            P(F \mid S^c) = P(F \mid E \cap S^c)P(E \mid S^c) + P(F \mid E^c \cap S^c)P(E^c \mid S^c)
             \]
             \[
-            \boxed{P(F\mid S^c)=0.48=48\%}
+            P(F \mid S^c) = (0.80)(0.60) + (0)(0.40) = 0.48 = 48\%
             \]
           </div>
         </div>
@@ -1701,13 +1423,13 @@
         <div class="final-answer-box">
           <div class="final-answer-title">Final Answers</div>
           <ul>
-            <li>(a) Vaccinated person gets flu: <strong>9%</strong></li>
-            <li>(b) Unvaccinated person gets flu: <strong>48%</strong></li>
+            <li>(a) Vaccinated person gets flu: \(0.09\) (or \(9\%\))</li>
+            <li>(b) Unvaccinated person gets flu: \(0.48\) (or \(48\%\))</li>
           </ul>
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> First exposure must happen, then infection can occur. Multiply the exposure probability by the probability of catching the flu after exposure. The calculation assumes exposure is independent of vaccination status, as indicated by the question's random-exposure wording.
+          <strong>Important exam understanding:</strong> Exposure must happen before infection can occur. Multiply the exposure probability by the conditional infection probability (assuming random exposure is independent of vaccination status).
         </div>
       </article>
 
@@ -1730,14 +1452,7 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>We are given:</p>
-            <ul>
-              <li>The percentage of men who are color blind.</li>
-              <li>The percentage of women who are color blind.</li>
-              <li>The percentage of the population who are women.</li>
-            </ul>
-            <p>We need to find the probability that a person is a man, given that the person is color blind.</p>
-            <p>This is a Bayes' theorem problem.</p>
+            <p>We know the rate of color blindness among men and among women, as well as the gender split of the population. We are given that a randomly selected person is color blind and asked for the probability that the person is a man. This is a Bayes' theorem problem.</p>
           </div>
         </div>
 
@@ -1745,95 +1460,45 @@
           <span class="subblock-label">Step-by-Step Solution</span>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 1: Define the events</h3>
-            <ul>
-              <li>M = Person is a man.</li>
-              <li>W = Person is a woman.</li>
-              <li>C = Person is color blind.</li>
-            </ul>
-            <p>Sample space:</p>
-            \[
-            S=\{M,W\}
-            \]
-            <p>Given:</p>
-            \[
-            P(W)=0.51
-            \]
-            <p>Therefore:</p>
-            \[
-            P(M)=1-0.51=0.49
-            \]
-            <p>Probability of color blindness among men:</p>
-            \[
-            P(C\mid M)=0.05
-            \]
-            <p>Probability of color blindness among women:</p>
-            \[
-            P(C\mid W)=0.25\%=0.0025
-            \]
+            <h3 class="step-heading">Step 1: Define the events and convert percentages to decimals</h3>
+            <p>\(M = \text{Person is a man}\), \(\quad W = \text{Person is a woman}\), \(\quad C = \text{Person is color blind}\).</p>
+            <p>\(P(W) = 0.51 \implies P(M) = 1 - 0.51 = 0.49\).</p>
+            <p>\(P(C \mid M) = 5\% = 0.05\).</p>
+            <p>\(P(C \mid W) = 0.25\% = \frac{0.25}{100} = 0.0025\).</p>
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">Step 2: Write Bayes' theorem</h3>
-            <p>We need:</p>
             \[
-            P(M\mid C)
-            \]
-            \[
-            \boxed{
-            P(M\mid C)=
-            \frac{P(C\mid M)P(M)}
-            {P(C\mid M)P(M)+P(C\mid W)P(W)}
-            }
+            P(M \mid C) = \frac{P(C \mid M)P(M)}{P(C \mid M)P(M) + P(C \mid W)P(W)}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Substitute the values</h3>
+            <h3 class="step-heading">Step 3: Substitute and simplify</h3>
             \[
-            P(M\mid C)=
-            \frac{(0.05)(0.49)}
-            {(0.05)(0.49)+(0.0025)(0.51)}
+            P(M \mid C) = \frac{(0.05)(0.49)}{(0.05)(0.49) + (0.0025)(0.51)}
             \]
-            <p>Calculate the numerator:</p>
+            <p>Calculate the terms:</p>
+            <ul>
+              <li>\(0.05 \times 0.49 = 0.0245\)</li>
+              <li>\(0.0025 \times 0.51 = 0.001275\)</li>
+            </ul>
             \[
-            0.05\times0.49=0.0245
-            \]
-            <p>Calculate the second denominator term:</p>
-            \[
-            0.0025\times0.51=0.001275
-            \]
-            <p>Now:</p>
-            \[
-            P(M\mid C)=
-            \frac{0.0245}{0.0245+0.001275}
-            \]
-            \[
-            =\frac{0.0245}{0.025775}
-            \]
-            \[
-            =0.95053
-            \]
-            <p>Convert into percentage:</p>
-            \[
-            =0.95053\times100
-            \]
-            \[
-            \boxed{95.05\%}
+            P(M \mid C) = \frac{0.0245}{0.0245 + 0.001275} = \frac{0.0245}{0.025775} = \frac{980}{1031} \approx 0.95053
             \]
           </div>
         </div>
 
         <div class="final-answer-box">
           <div class="final-answer-title">Final Answer</div>
-          <p>The probability that a randomly selected color-blind American is a man is approximately:</p>
           \[
-          \boxed{95.05\%}
+          \mathbf{95.05\% \text{ (or } 0.9505\text{)}}
           \]
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> Do not confuse \(P(C\mid M)\), the probability that a man is color blind, with \(P(M\mid C)\), the probability that a color-blind person is a man.
+          <strong>Important exam understanding:</strong> Be careful when converting small percentages (\(0.25\% = 0.0025\), not \(0.025\)), and never confuse \(P(C \mid M)\) with \(P(M \mid C)\).
         </div>
       </article>
 
@@ -1859,13 +1524,7 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>Two factories supply light bulbs.</p>
-            <ul>
-              <li>Factory X supplies 60% of all bulbs.</li>
-              <li>Factory Y supplies the remaining 40%.</li>
-            </ul>
-            <p>The reliability of the two factories is different.</p>
-            <p>We need to calculate the overall probability of a bulb lasting more than 5000 hours, and then identify the source of a bulb under two different conditions.</p>
+            <p>Two factories supply all bulbs (\(60\%\) from X, \(40\%\) from Y) with different reliability rates. Part (a) asks for the overall reliability (Law of Total Probability), while parts (b) and (c) ask for the source factory given whether the bulb lasted over 5000 hours or failed early (Bayes' theorem).</p>
           </div>
         </div>
 
@@ -1873,149 +1532,41 @@
           <span class="subblock-label">Step-by-Step Solution</span>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 1: Define the events</h3>
-            <ul>
-              <li>X = Bulb came from factory X.</li>
-              <li>Y = Bulb came from factory Y.</li>
-              <li>L = Bulb works for more than 5000 hours.</li>
-              <li>\(L^c\) = Bulb does not work for more than 5000 hours.</li>
-            </ul>
-            <p>Sample space:</p>
+            <h3 class="step-heading">Step 1: Define the events and given probabilities</h3>
+            <p>\(X = \text{Supplied by Factory X}\), \(\quad Y = \text{Supplied by Factory Y}\).</p>
+            <p>\(L = \text{Works for more than 5000 hours}\), \(\quad L^c = \text{Does not work for more than 5000 hours}\).</p>
+            <p>\(P(X) = 0.60\), \(\quad P(Y) = 1 - 0.60 = 0.40\).</p>
+            <p>\(P(L \mid X) = 0.99 \implies P(L^c \mid X) = 1 - 0.99 = 0.01\).</p>
+            <p>\(P(L \mid Y) = 0.95 \implies P(L^c \mid Y) = 1 - 0.95 = 0.05\).</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(a) Find \(P(L)\) using the Law of Total Probability</h3>
             \[
-            S=\{X,Y\}
-            \]
-            <p>Given:</p>
-            \[
-            P(X)=0.60
+            P(L) = P(L \mid X)P(X) + P(L \mid Y)P(Y)
             \]
             \[
-            P(Y)=1-0.60=0.40
-            \]
-            <p>For factory X:</p>
-            \[
-            P(L\mid X)=0.99
-            \]
-            <p>For factory Y:</p>
-            \[
-            P(L\mid Y)=0.95
-            \]
-            <p>Complementary probabilities:</p>
-            \[
-            P(L^c\mid X)=1-0.99=0.01
-            \]
-            \[
-            P(L^c\mid Y)=1-0.95=0.05
+            P(L) = (0.99)(0.60) + (0.95)(0.40) = 0.594 + 0.380 = 0.974 = 97.4\%
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(a) Probability that a purchased bulb works for more than 5000 hours</h3>
-            <p>We need:</p>
+            <h3 class="step-heading">(b) Find \(P(Y \mid L)\) using Bayes' theorem</h3>
             \[
-            P(L)
-            \]
-            <p>A purchased bulb can come from either factory.</p>
-            <p>Using the Law of Total Probability:</p>
-            \[
-            P(L)=P(L\mid X)P(X)+P(L\mid Y)P(Y)
-            \]
-            <p>Substitute:</p>
-            \[
-            P(L)=(0.99)(0.60)+(0.95)(0.40)
-            \]
-            <p>Calculate:</p>
-            \[
-            0.99\times0.60=0.594
+            P(Y \mid L) = \frac{P(L \mid Y)P(Y)}{P(L \mid X)P(X) + P(L \mid Y)P(Y)}
             \]
             \[
-            0.95\times0.40=0.380
-            \]
-            <p>Add:</p>
-            \[
-            P(L)=0.594+0.380
-            \]
-            \[
-            \boxed{P(L)=0.974=97.4\%}
+            P(Y \mid L) = \frac{(0.95)(0.40)}{(0.99)(0.60) + (0.95)(0.40)} = \frac{0.380}{0.594 + 0.380} = \frac{0.380}{0.974} = \frac{190}{487} \approx 0.3901 = 39.01\%
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(b) Given that the bulb works for more than 5000 hours, what is the probability it came from factory Y?</h3>
-            <p>We need:</p>
+            <h3 class="step-heading">(c) Find \(P(X \mid L^c)\) using Bayes' theorem</h3>
             \[
-            P(Y\mid L)
-            \]
-            <p>Using Bayes' theorem:</p>
-            \[
-            P(Y\mid L)=
-            \frac{P(L\mid Y)P(Y)}
-            {P(L\mid X)P(X)+P(L\mid Y)P(Y)}
-            \]
-            <p>Substitute:</p>
-            \[
-            P(Y\mid L)=
-            \frac{(0.95)(0.40)}
-            {(0.99)(0.60)+(0.95)(0.40)}
-            \]
-            <p>Numerator:</p>
-            \[
-            0.95\times0.40=0.380
-            \]
-            <p>Denominator:</p>
-            \[
-            0.594+0.380=0.974
-            \]
-            <p>Therefore:</p>
-            \[
-            P(Y\mid L)=\frac{0.380}{0.974}
+            P(X \mid L^c) = \frac{P(L^c \mid X)P(X)}{P(L^c \mid X)P(X) + P(L^c \mid Y)P(Y)}
             \]
             \[
-            =0.3901
-            \]
-            \[
-            \boxed{39.01\%}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">(c) Given that the bulb does not work for more than 5000 hours, what is the probability it came from factory X?</h3>
-            <p>We need:</p>
-            \[
-            P(X\mid L^c)
-            \]
-            <p>Using Bayes' theorem:</p>
-            \[
-            P(X\mid L^c)=
-            \frac{P(L^c\mid X)P(X)}
-            {P(L^c\mid X)P(X)+P(L^c\mid Y)P(Y)}
-            \]
-            <p>Substitute:</p>
-            \[
-            P(X\mid L^c)=
-            \frac{(0.01)(0.60)}
-            {(0.01)(0.60)+(0.05)(0.40)}
-            \]
-            <p>Numerator:</p>
-            \[
-            0.01\times0.60=0.006
-            \]
-            <p>Denominator terms:</p>
-            \[
-            0.01\times0.60=0.006
-            \]
-            \[
-            0.05\times0.40=0.020
-            \]
-            <p>Therefore:</p>
-            \[
-            P(X\mid L^c)=
-            \frac{0.006}{0.006+0.020}
-            \]
-            \[
-            =\frac{0.006}{0.026}
-            \]
-            \[
-            \boxed{23.08\%}
+            P(X \mid L^c) = \frac{(0.01)(0.60)}{(0.01)(0.60) + (0.05)(0.40)} = \frac{0.006}{0.006 + 0.020} = \frac{0.006}{0.026} = \frac{3}{13} \approx 0.2308 = 23.08\%
             \]
           </div>
         </div>
@@ -2023,14 +1574,14 @@
         <div class="final-answer-box">
           <div class="final-answer-title">Final Answers</div>
           <ul>
-            <li>(a) \(P(L)=\boxed{97.4\%}\)</li>
-            <li>(b) \(P(Y\mid L)=\boxed{39.01\%}\)</li>
-            <li>(c) \(P(X\mid L^c)=\boxed{23.08\%}\)</li>
+            <li>(a) \(P(L) = \mathbf{97.4\% \text{ (or } 0.974\text{)}}\)</li>
+            <li>(b) \(P(Y \mid L) = \mathbf{39.01\% \text{ (or } 0.3901\text{)}}\)</li>
+            <li>(c) \(P(X \mid L^c) = \mathbf{23.08\% \text{ (or } 0.2308\text{)}}\)</li>
           </ul>
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> Part (a) uses the Law of Total Probability. Parts (b) and (c) use Bayes' theorem because the condition is reversed.
+          <strong>Important exam understanding:</strong> Part (a) combines both factories via the Law of Total Probability. Parts (b) and (c) reverse the condition using Bayes' theorem, using the conditional complement rule for part (c).
         </div>
       </article>
 
@@ -2053,11 +1604,7 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>A factory uses three machines to manufacture bolts.</p>
-            <p>Each machine produces a different percentage of the total output, and each has a different defect rate.</p>
-            <p>A randomly selected bolt is found to be defective.</p>
-            <p>We need to calculate the probability that the defective bolt was manufactured by Machine A.</p>
-            <p>Since we know the bolt is defective and need to identify its source, we use generalized Bayes' theorem.</p>
+            <p>Three machines produce all bolts with different market shares and defect rates. Given that a randomly picked bolt is defective, we want the probability that it came from Machine A. This uses Generalized Bayes' Theorem.</p>
           </div>
         </div>
 
@@ -2065,107 +1612,45 @@
           <span class="subblock-label">Step-by-Step Solution</span>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 1: Define the events</h3>
+            <h3 class="step-heading">Step 1: Define the events and given probabilities</h3>
+            <p>\(A, B, C = \text{Bolt came from Machine A, B, or C}\), \(\quad D = \text{Bolt is defective}\).</p>
+            <p>\(P(A) = 0.25\), \(\quad P(B) = 0.35\), \(\quad P(C) = 1 - (0.25 + 0.35) = 0.40\).</p>
+            <p>\(P(D \mid A) = 0.05\), \(\quad P(D \mid B) = 0.04\), \(\quad P(D \mid C) = 0.02\).</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Write Generalized Bayes' theorem</h3>
+            \[
+            P(A \mid D) = \frac{P(D \mid A)P(A)}{P(D \mid A)P(A) + P(D \mid B)P(B) + P(D \mid C)P(C)}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Substitute and simplify</h3>
+            \[
+            P(A \mid D) = \frac{(0.05)(0.25)}{(0.05)(0.25) + (0.04)(0.35) + (0.02)(0.40)}
+            \]
+            <p>Calculate each product:</p>
             <ul>
-              <li>A = Bolt manufactured by Machine A.</li>
-              <li>B = Bolt manufactured by Machine B.</li>
-              <li>C = Bolt manufactured by Machine C.</li>
-              <li>D = Bolt is defective.</li>
+              <li>\(0.05 \times 0.25 = 0.0125\)</li>
+              <li>\(0.04 \times 0.35 = 0.0140\)</li>
+              <li>\(0.02 \times 0.40 = 0.0080\)</li>
             </ul>
-            <p>Sample space:</p>
             \[
-            S=\{A,B,C\}
-            \]
-            <p>Given:</p>
-            \[
-            P(A)=0.25
-            \]
-            \[
-            P(B)=0.35
-            \]
-            <p>Machine C produces the remaining output:</p>
-            \[
-            P(C)=1-(0.25+0.35)
-            \]
-            \[
-            P(C)=0.40
-            \]
-            <p>Defect probabilities:</p>
-            \[
-            P(D\mid A)=0.05
-            \]
-            \[
-            P(D\mid B)=0.04
-            \]
-            \[
-            P(D\mid C)=0.02
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 2: Write Bayes' theorem</h3>
-            <p>We need:</p>
-            \[
-            P(A\mid D)
-            \]
-            \[
-            \boxed{
-            P(A\mid D)=
-            \frac{P(D\mid A)P(A)}
-            {P(D\mid A)P(A)+P(D\mid B)P(B)+P(D\mid C)P(C)}
-            }
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 3: Substitute the values</h3>
-            \[
-            P(A\mid D)=
-            \frac{(0.05)(0.25)}
-            {(0.05)(0.25)+(0.04)(0.35)+(0.02)(0.40)}
-            \]
-            <p>Numerator:</p>
-            \[
-            0.05\times0.25=0.0125
-            \]
-            <p>Denominator terms:</p>
-            \[
-            0.05\times0.25=0.0125
-            \]
-            \[
-            0.04\times0.35=0.014
-            \]
-            \[
-            0.02\times0.40=0.008
-            \]
-            <p>Substitute:</p>
-            \[
-            P(A\mid D)=
-            \frac{0.0125}{0.0125+0.014+0.008}
-            \]
-            \[
-            =\frac{0.0125}{0.0345}
-            \]
-            \[
-            =0.3623
-            \]
-            <p>Convert into percentage:</p>
-            \[
-            \boxed{36.23\%}
+            P(A \mid D) = \frac{0.0125}{0.0125 + 0.0140 + 0.0080} = \frac{0.0125}{0.0345} = \frac{25}{69} \approx 0.3623
             \]
           </div>
         </div>
 
         <div class="final-answer-box">
           <div class="final-answer-title">Final Answer</div>
-          <p>The probability that the defective bolt came from Machine A is approximately:</p>
           \[
-          \boxed{36.23\%}
+          \mathbf{\frac{25}{69} \approx 36.23\%}
           \]
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> When a problem has three possible sources, include all three sources in the Bayes' theorem denominator.
+          <strong>Important exam understanding:</strong> When there are three possible sources, include all three source terms in the denominator of Bayes' theorem.
         </div>
       </article>
 
@@ -2188,15 +1673,7 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>There are three possible situations:</p>
-            <ol>
-              <li>The student knows the answer.</li>
-              <li>The student does not know the answer but can eliminate one option.</li>
-              <li>The student cannot eliminate any option and must guess among all four choices.</li>
-            </ol>
-            <p>The student answered correctly.</p>
-            <p>We need to find the probability that they actually knew the answer instead of guessing correctly.</p>
-            <p>This is a Bayes' theorem problem.</p>
+            <p>There are three mutually exclusive knowledge states: knowing the answer, eliminating 1 choice (guessing among 3), or eliminating none (guessing among 4). Given that the student answered correctly, we want the probability that they actually knew the answer.</p>
           </div>
         </div>
 
@@ -2204,130 +1681,49 @@
           <span class="subblock-label">Step-by-Step Solution</span>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 1: Define the events</h3>
+            <h3 class="step-heading">Step 1: Define the events and probabilities</h3>
+            <p>\(K = \text{Knows the answer}\), \(\quad E = \text{Eliminates 1 choice}\), \(\quad G = \text{Guesses from all 4 choices}\).</p>
+            <p>\(C = \text{Answers correctly}\).</p>
+            <p>Prior probabilities:</p>
+            \[
+            P(K) = 0.50, \quad P(E) = 0.25, \quad P(G) = 1 - (0.50 + 0.25) = 0.25
+            \]
+            <p>Conditional probabilities of answering correctly:</p>
             <ul>
-              <li>K = Student knows the answer.</li>
-              <li>E = Student can eliminate one choice.</li>
-              <li>G = Student cannot eliminate any choice.</li>
-              <li>C = Student answers correctly.</li>
+              <li>If they know it: \(P(C \mid K) = 1\).</li>
+              <li>If they eliminate 1 choice (3 remain): \(P(C \mid E) = \frac{1}{3}\).</li>
+              <li>If all 4 remain plausible: \(P(C \mid G) = \frac{1}{4}\).</li>
             </ul>
-            <p>The sample space for the three knowledge situations is:</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Write Generalized Bayes' theorem</h3>
             \[
-            S=\{K,E,G\}
-            \]
-            <p>Given:</p>
-            \[
-            P(K)=0.50
-            \]
-            \[
-            P(E)=0.25
-            \]
-            <p>The probability of not knowing the answer and being unable to eliminate an option is:</p>
-            \[
-            P(G)=1-(0.50+0.25)
-            \]
-            \[
-            P(G)=0.25
+            P(K \mid C) = \frac{P(C \mid K)P(K)}{P(C \mid K)P(K) + P(C \mid E)P(E) + P(C \mid G)P(G)}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Calculate the conditional probabilities</h3>
-            <p><strong>Case 1: Student knows the answer</strong></p>
-            <p>If the student knows the answer, they will definitely answer correctly.</p>
+            <h3 class="step-heading">Step 3: Substitute and simplify using exact fractions</h3>
             \[
-            P(C\mid K)=1
+            P(K \mid C) = \frac{(1)\left(\frac{1}{2}\right)}{(1)\left(\frac{1}{2}\right) + \left(\frac{1}{3}\right)\left(\frac{1}{4}\right) + \left(\frac{1}{4}\right)\left(\frac{1}{4}\right)} = \frac{\frac{1}{2}}{\frac{1}{2} + \frac{1}{12} + \frac{1}{16}}
             \]
-
-            <p><strong>Case 2: Student eliminates one choice</strong></p>
-            <p>One incorrect option is eliminated, so three options remain.</p>
-            <p>There is one correct answer among three choices.</p>
+            <p>Take LCM \(48\):</p>
             \[
-            P(C\mid E)=\frac13
-            \]
-
-            <p><strong>Case 3: Student cannot eliminate any choice</strong></p>
-            <p>All four choices remain possible.</p>
-            <p>There is one correct answer among four choices.</p>
-            \[
-            P(C\mid G)=\frac14
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 3: Write Bayes' theorem</h3>
-            <p>We need:</p>
-            \[
-            P(K\mid C)
-            \]
-            \[
-            \boxed{
-            P(K\mid C)=
-            \frac{P(C\mid K)P(K)}
-            {P(C\mid K)P(K)+P(C\mid E)P(E)+P(C\mid G)P(G)}
-            }
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 4: Substitute the values</h3>
-            \[
-            P(K\mid C)=
-            \frac{(1)(0.50)}
-            {(1)(0.50)+\left(\frac13\right)(0.25)+\left(\frac14\right)(0.25)}
-            \]
-            <p>Calculate numerator:</p>
-            \[
-            1\times0.50=0.50
-            \]
-            <p>Denominator terms:</p>
-            \[
-            1\times0.50=0.50
-            \]
-            \[
-            \frac13\times0.25=0.08333
-            \]
-            \[
-            \frac14\times0.25=0.0625
-            \]
-            <p>Substitute:</p>
-            \[
-            P(K\mid C)=
-            \frac{0.50}{0.50+0.08333+0.0625}
-            \]
-            \[
-            =\frac{0.50}{0.645833}
-            \]
-            <p>Using exact fractions:</p>
-            \[
-            =\frac{\frac12}{\frac12+\frac1{12}+\frac1{16}}
-            \]
-            \[
-            =\frac{\frac{24}{48}}{\frac{24}{48}+\frac4{48}+\frac3{48}}
-            \]
-            \[
-            =\frac{24}{31}
-            \]
-            \[
-            =0.77419
-            \]
-            <p>Convert into percentage:</p>
-            \[
-            \boxed{77.42\%}
+            P(K \mid C) = \frac{\frac{24}{48}}{\frac{24}{48} + \frac{4}{48} + \frac{3}{48}} = \frac{\frac{24}{48}}{\frac{31}{48}} = \frac{24}{31} \approx 0.7742
             \]
           </div>
         </div>
 
         <div class="final-answer-box">
           <div class="final-answer-title">Final Answer</div>
-          <p>The probability that the student actually knows the answer, given that they answered correctly, is approximately:</p>
           \[
-          \boxed{77.42\%}
+          \mathbf{\frac{24}{31} \approx 77.42\%}
           \]
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> A correct answer does not always mean that a student knows the answer. Bayes' theorem helps us calculate the probability of actual knowledge after observing a correct answer.
+          <strong>Important exam understanding:</strong> A correct answer can result from guessing as well as knowledge. Using exact fractions avoids rounding errors with \(1/3\).
         </div>
       </article>
 
@@ -2350,15 +1746,7 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>A medical test produces a positive result.</p>
-            <p>However, the person may or may not actually have ALS.</p>
-            <p>There are two possibilities:</p>
-            <ol>
-              <li>The person has ALS and the test correctly detects it.</li>
-              <li>The person does not have ALS, but the test incorrectly gives a positive result. This is called a false positive.</li>
-            </ol>
-            <p>We need to find the probability that the person actually has ALS, given a positive test result.</p>
-            <p>This is a Bayes' theorem problem.</p>
+            <p>A positive test result can be either a true positive (has ALS and tests positive) or a false positive (does not have ALS but still tests positive). We want the probability that a person truly has ALS given a positive test result.</p>
           </div>
         </div>
 
@@ -2366,96 +1754,45 @@
           <span class="subblock-label">Step-by-Step Solution</span>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 1: Define the events</h3>
-            <ul>
-              <li>A = Person actually has ALS.</li>
-              <li>\(A^c\) = Person does not have ALS.</li>
-              <li>T = Test indicates the presence of ALS.</li>
-            </ul>
-            <p>Given:</p>
-            \[
-            P(A)=0.01
-            \]
-            <p>Complement:</p>
-            \[
-            P(A^c)=1-0.01=0.99
-            \]
-            <p>The test correctly indicates ALS when the disease is present 95% of the time:</p>
-            \[
-            P(T\mid A)=0.95
-            \]
-            <p>The test incorrectly indicates ALS when the disease is absent 0.5% of the time:</p>
-            \[
-            P(T\mid A^c)=0.005
-            \]
-            <p>Remember:</p>
-            \[
-            0.5\%=\frac{0.5}{100}=0.005
-            \]
+            <h3 class="step-heading">Step 1: Define the events and convert percentages</h3>
+            <p>\(A = \text{Person has ALS}\), \(\quad A^c = \text{Person does not have ALS}\), \(\quad T = \text{Test is positive}\).</p>
+            <p>\(P(A) = 1\% = 0.01 \implies P(A^c) = 1 - 0.01 = 0.99\).</p>
+            <p>\(P(T \mid A) = 95\% = 0.95\).</p>
+            <p>\(P(T \mid A^c) = 0.5\% = \frac{0.5}{100} = 0.005\).</p>
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">Step 2: Write Bayes' theorem</h3>
-            <p>We need:</p>
             \[
-            P(A\mid T)
-            \]
-            \[
-            \boxed{
-            P(A\mid T)=
-            \frac{P(T\mid A)P(A)}
-            {P(T\mid A)P(A)+P(T\mid A^c)P(A^c)}
-            }
+            P(A \mid T) = \frac{P(T \mid A)P(A)}{P(T \mid A)P(A) + P(T \mid A^c)P(A^c)}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Substitute the values</h3>
+            <h3 class="step-heading">Step 3: Substitute and simplify</h3>
             \[
-            P(A\mid T)=
-            \frac{(0.95)(0.01)}
-            {(0.95)(0.01)+(0.005)(0.99)}
+            P(A \mid T) = \frac{(0.95)(0.01)}{(0.95)(0.01) + (0.005)(0.99)}
             \]
-            <p>Numerator:</p>
+            <p>Calculate the terms:</p>
+            <ul>
+              <li>\(0.95 \times 0.01 = 0.0095\)</li>
+              <li>\(0.005 \times 0.99 = 0.00495\)</li>
+            </ul>
             \[
-            0.95\times0.01=0.0095
-            \]
-            <p>First denominator term:</p>
-            \[
-            0.95\times0.01=0.0095
-            \]
-            <p>Second denominator term:</p>
-            \[
-            0.005\times0.99=0.00495
-            \]
-            <p>Substitute:</p>
-            \[
-            P(A\mid T)=
-            \frac{0.0095}{0.0095+0.00495}
-            \]
-            \[
-            =\frac{0.0095}{0.01445}
-            \]
-            \[
-            =0.6574
-            \]
-            <p>Convert into percentage:</p>
-            \[
-            \boxed{65.74\%}
+            P(A \mid T) = \frac{0.0095}{0.0095 + 0.00495} = \frac{0.0095}{0.01445} = \frac{190}{289} \approx 0.6574
             \]
           </div>
         </div>
 
         <div class="final-answer-box">
           <div class="final-answer-title">Final Answer</div>
-          <p>The probability that a person actually has ALS, given that their blood test indicates a positive result, is approximately:</p>
           \[
-          \boxed{65.74\%}
+          \mathbf{\frac{190}{289} \approx 65.74\%}
           \]
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> The probability of testing positive when someone has a disease is different from the probability of having the disease when someone tests positive.
+          <strong>Important exam understanding:</strong> Even with a \(95\%\) accurate test, when a disease is rare (\(1\%\)), false positives from the large healthy population (\(99\%\)) significantly reduce the probability of actually having the disease after a positive test.
         </div>
       </article>
 
@@ -2480,17 +1817,7 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>A college survey provides information about two television shows.</p>
-            <ul>
-              <li>40% of students watch Show A.</li>
-              <li>Of the students watching Show A, 17% also watch Show B.</li>
-              <li>20% of students watch Show B.</li>
-            </ul>
-            <p>We need to find:</p>
-            <ol>
-              <li>The probability of watching both shows.</li>
-              <li>The probability of watching Show A, given that the student watches Show B.</li>
-            </ol>
+            <p>We are given \(P(A)\), \(P(B \mid A)\), and \(P(B)\). First we use the multiplication rule to find the joint probability \(P(A \cap B)\), and then we use the conditional probability formula to reverse the condition and find \(P(A \mid B)\).</p>
           </div>
         </div>
 
@@ -2498,67 +1825,22 @@
           <span class="subblock-label">Step-by-Step Solution</span>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 1: Define the events</h3>
-            <ul>
-              <li>A = Student watches Show A.</li>
-              <li>B = Student watches Show B.</li>
-            </ul>
-            <p>Sample space: all students surveyed in the college.</p>
-            <p>Given:</p>
+            <h3 class="step-heading">Step 1: Define the events and given values</h3>
+            <p>\(A = \text{Student watches Show A}\), \(\quad B = \text{Student watches Show B}\).</p>
+            <p>\(P(A) = 0.40\), \(\quad P(B \mid A) = 0.17\), \(\quad P(B) = 0.20\).</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(1) Find \(P(A \cap B)\) using the Multiplication Rule</h3>
             \[
-            P(A)=0.40
-            \]
-            \[
-            P(B\mid A)=0.17
-            \]
-            \[
-            P(B)=0.20
+            P(A \cap B) = P(B \mid A) \times P(A) = 0.17 \times 0.40 = 0.068 = 6.8\%
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(1) Probability that a student watches both shows</h3>
-            <p>We need:</p>
+            <h3 class="step-heading">(2) Find \(P(A \mid B)\) using the Conditional Probability formula</h3>
             \[
-            P(A\cap B)
-            \]
-            <p>Using the intersection formula:</p>
-            \[
-            P(A\cap B)=P(B\mid A)\times P(A)
-            \]
-            <p>Substitute:</p>
-            \[
-            P(A\cap B)=0.17\times0.40
-            \]
-            \[
-            \boxed{P(A\cap B)=0.068=6.8\%}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">(2) Conditional probability of watching A given B</h3>
-            <p>We need:</p>
-            \[
-            P(A\mid B)
-            \]
-            <p>We know:</p>
-            \[
-            P(A\cap B)=0.068
-            \]
-            <p>And:</p>
-            \[
-            P(B)=0.20
-            \]
-            <p>Using conditional probability:</p>
-            \[
-            P(A\mid B)=\frac{P(A\cap B)}{P(B)}
-            \]
-            <p>Substitute:</p>
-            \[
-            P(A\mid B)=\frac{0.068}{0.20}
-            \]
-            \[
-            \boxed{P(A\mid B)=0.34=34\%}
+            P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{0.068}{0.20} = 0.34 = 34\%
             \]
           </div>
         </div>
@@ -2566,13 +1848,13 @@
         <div class="final-answer-box">
           <div class="final-answer-title">Final Answers</div>
           <ul>
-            <li>(1) Probability of watching both shows: <strong>6.8%</strong></li>
-            <li>(2) Probability of watching Show A given Show B: <strong>34%</strong></li>
+            <li>(1) \(P(A \cap B) = \mathbf{0.068 \text{ (or } 6.8\%\text{)}}\)</li>
+            <li>(2) \(P(A \mid B) = \mathbf{0.34 \text{ (or } 34\%\text{)}}\)</li>
           </ul>
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> \(P(A\cap B)\) means watching both shows. \(P(A\mid B)\) means watching A among students who already watch B.
+          <strong>Important exam understanding:</strong> Notice the phrasing: "17% of the students who follow show A also watch show B" translates directly to \(P(B \mid A) = 0.17\), not \(P(A \cap B)\).
         </div>
       </article>
 
@@ -2588,7 +1870,7 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Original Question</span>
           <div class="original-question-box">
-            <p>Use Bayes' formula to solve the following problem. An airport has problems with birds. If the weather is sunny, the probability that there are birds on the runway is 1/2; if it is cloudy, but dry, the probability is 1/3; and if it is raining, then the probability is 1/4. The probability of each type of the weather is 1/3. Given that the birds are on the runway, what is the probability</p>
+            <p>Use Bayes' formula to solve the following problem. An airport has problems with birds. If the weather is sunny, the probability that there are birds on the runway is \(1/2\); if it is cloudy, but dry, the probability is \(1/3\); and if it is raining, then the probability is \(1/4\). The probability of each type of the weather is \(1/3\). Given that the birds are on the runway, what is the probability</p>
             <p>(1) that the weather is sunny?</p>
             <p>(2) that the weather is cloudy (dry or rainy)?</p>
           </div>
@@ -2597,17 +1879,7 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>There are three possible weather conditions:</p>
-            <ol>
-              <li>Sunny.</li>
-              <li>Cloudy but dry.</li>
-              <li>Rainy.</li>
-            </ol>
-            <p>Each weather condition has an equal probability.</p>
-            <p>However, the probability of birds being on the runway changes depending on the weather.</p>
-            <p>We already know that birds are on the runway.</p>
-            <p>We need to find the probability of the weather condition.</p>
-            <p>This is a generalized Bayes' theorem problem.</p>
+            <p>Three equally likely weather types each have a different chance of birds appearing on the runway. Given that birds are observed on the runway, we apply Generalized Bayes' Theorem to find the probability of sunny weather, and then the combined probability of cloudy-dry or rainy weather.</p>
           </div>
         </div>
 
@@ -2615,151 +1887,49 @@
           <span class="subblock-label">Step-by-Step Solution</span>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 1: Define the events</h3>
-            <ul>
-              <li>S = Weather is sunny.</li>
-              <li>C = Weather is cloudy but dry.</li>
-              <li>R = Weather is rainy.</li>
-              <li>B = Birds are present on the runway.</li>
-            </ul>
-            <p>Sample space:</p>
+            <h3 class="step-heading">Step 1: Define the events and probabilities</h3>
+            <p>\(S = \text{Sunny}\), \(\quad C = \text{Cloudy but dry}\), \(\quad R = \text{Rainy}\), \(\quad B = \text{Birds on runway}\).</p>
+            <p>\(P(S) = P(C) = P(R) = \frac{1}{3}\).</p>
+            <p>\(P(B \mid S) = \frac{1}{2}\), \(\quad P(B \mid C) = \frac{1}{3}\), \(\quad P(B \mid R) = \frac{1}{4}\).</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(1) Probability that the weather is sunny, \(P(S \mid B)\)</h3>
             \[
-            \Omega=\{S,C,R\}
-            \]
-            <p>Given:</p>
-            \[
-            P(S)=P(C)=P(R)=\frac13
-            \]
-            <p>Probability of birds on the runway:</p>
-            \[
-            P(B\mid S)=\frac12
+            P(S \mid B) = \frac{P(B \mid S)P(S)}{P(B \mid S)P(S) + P(B \mid C)P(C) + P(B \mid R)P(R)}
             \]
             \[
-            P(B\mid C)=\frac13
+            P(S \mid B) = \frac{\left(\frac{1}{2}\right)\left(\frac{1}{3}\right)}{\left(\frac{1}{2}\right)\left(\frac{1}{3}\right) + \left(\frac{1}{3}\right)\left(\frac{1}{3}\right) + \left(\frac{1}{4}\right)\left(\frac{1}{3}\right)} = \frac{\frac{1}{6}}{\frac{1}{6} + \frac{1}{9} + \frac{1}{12}}
             \]
+            <p>Take LCM \(36\) in the denominator:</p>
             \[
-            P(B\mid R)=\frac14
+            P(S \mid B) = \frac{\frac{1}{6}}{\frac{6}{36} + \frac{4}{36} + \frac{3}{36}} = \frac{\frac{1}{6}}{\frac{13}{36}} = \frac{1}{6} \times \frac{36}{13} = \frac{6}{13} \approx 46.15\%
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(1) Probability that the weather is sunny</h3>
-            <p>We need:</p>
+            <h3 class="step-heading">(2) Probability that the weather is cloudy (dry or rainy), \(P(C \cup R \mid B)\)</h3>
+            <p>Using Bayes' theorem directly (combining the \(C\) and \(R\) terms in the numerator):</p>
             \[
-            P(S\mid B)
-            \]
-            <p>Using Bayes' theorem for three possibilities:</p>
-            \[
-            \boxed{
-            P(S\mid B)=
-            \frac{P(B\mid S)P(S)}
-            {P(B\mid S)P(S)+P(B\mid C)P(C)+P(B\mid R)P(R)}
-            }
-            \]
-            <p>Substitute:</p>
-            \[
-            P(S\mid B)=
-            \frac{\left(\frac12\right)\left(\frac13\right)}
-            {\left(\frac12\right)\left(\frac13\right)+
-            \left(\frac13\right)\left(\frac13\right)+
-            \left(\frac14\right)\left(\frac13\right)}
-            \]
-            <p>Numerator:</p>
-            \[
-            \frac12\times\frac13=\frac16
-            \]
-            <p>Denominator terms:</p>
-            \[
-            \frac12\times\frac13=\frac16
+            P(C \cup R \mid B) = \frac{P(B \mid C)P(C) + P(B \mid R)P(R)}{P(B \mid S)P(S) + P(B \mid C)P(C) + P(B \mid R)P(R)}
             \]
             \[
-            \frac13\times\frac13=\frac19
+            P(C \cup R \mid B) = \frac{\left(\frac{1}{3}\right)\left(\frac{1}{3}\right) + \left(\frac{1}{4}\right)\left(\frac{1}{3}\right)}{\left(\frac{1}{2}\right)\left(\frac{1}{3}\right) + \left(\frac{1}{3}\right)\left(\frac{1}{3}\right) + \left(\frac{1}{4}\right)\left(\frac{1}{3}\right)} = \frac{\frac{1}{9} + \frac{1}{12}}{\frac{13}{36}} = \frac{\frac{4 + 3}{36}}{\frac{13}{36}} = \frac{7}{13} \approx 53.85\%
             \]
-            \[
-            \frac14\times\frac13=\frac1{12}
-            \]
-            <p>Substitute:</p>
-            \[
-            P(S\mid B)=
-            \frac{\frac16}{\frac16+\frac19+\frac1{12}}
-            \]
-            <p>Take LCM 36:</p>
-            \[
-            =\frac{\frac16}{\frac6{36}+\frac4{36}+\frac3{36}}
-            \]
-            \[
-            =\frac{\frac16}{\frac{13}{36}}
-            \]
-            \[
-            =\frac16\times\frac{36}{13}
-            \]
-            \[
-            \boxed{P(S\mid B)=\frac6{13}\approx46.15\%}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">(2) Probability that the weather is cloudy (dry or rainy)</h3>
-            <p>We need the combined probability of the cloudy-but-dry and rainy conditions, given that birds are on the runway.</p>
-            \[
-            P(C\cup R\mid B)
-            \]
-            <p>Using Bayes' theorem:</p>
-            \[
-            P(C\cup R\mid B)=
-            \frac{P(B\mid C)P(C)+P(B\mid R)P(R)}
-            {P(B\mid S)P(S)+P(B\mid C)P(C)+P(B\mid R)P(R)}
-            \]
-            <p>Substitute:</p>
-            \[
-            =
-            \frac{
-            \left(\frac13\right)\left(\frac13\right)+
-            \left(\frac14\right)\left(\frac13\right)}
-            {
-            \left(\frac12\right)\left(\frac13\right)+
-            \left(\frac13\right)\left(\frac13\right)+
-            \left(\frac14\right)\left(\frac13\right)}
-            \]
-            <p>Numerator:</p>
-            \[
-            =\frac19+\frac1{12}
-            \]
-            <p>Take LCM 36:</p>
-            \[
-            =\frac4{36}+\frac3{36}
-            \]
-            \[
-            =\frac7{36}
-            \]
-            <p>Denominator:</p>
-            \[
-            =\frac{13}{36}
-            \]
-            <p>Therefore:</p>
-            \[
-            P(C\cup R\mid B)=
-            \frac{\frac7{36}}{\frac{13}{36}}
-            \]
-            \[
-            =\frac7{13}
-            \]
-            \[
-            \boxed{P(C\cup R\mid B)\approx53.85\%}
-            \]
+            <p>(Quick check: \(P(S \mid B) + P(C \cup R \mid B) = \frac{6}{13} + \frac{7}{13} = 1\).)</p>
           </div>
         </div>
 
         <div class="final-answer-box">
           <div class="final-answer-title">Final Answers</div>
           <ul>
-            <li>(1) Probability of sunny weather: <strong>46.15%</strong></li>
-            <li>(2) Probability of cloudy-but-dry or rainy weather: <strong>53.85%</strong></li>
+            <li>(1) Sunny weather: \(\frac{6}{13} \approx 46.15\%\)</li>
+            <li>(2) Cloudy (dry or rainy) weather: \(\frac{7}{13} \approx 53.85\%\)</li>
           </ul>
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> When Bayes' theorem has three possible cases, include all three in the denominator. If the required answer combines two cases, add those two contributions in the numerator.
+          <strong>Important exam understanding:</strong> When a Bayes' theorem question asks for the union of two mutually exclusive sources, sum those two source terms in the numerator while keeping all three sources in the denominator.
         </div>
       </article>
 
@@ -2782,16 +1952,7 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>Imagine that you start a game with $20.</p>
-            <ul>
-              <li>Whenever the coin shows Heads, you win $1.</li>
-              <li>Whenever the coin shows Tails, you lose $1.</li>
-              <li>You keep playing independently until you either reach $150 or lose all your money.</li>
-            </ul>
-            <p>We need to calculate:</p>
-            <p><strong>What is the probability of reaching $150 before reaching $0, starting with $20?</strong></p>
-            <p>This problem is called Gambler's Ruin.</p>
-            <p>We will follow Example 4.8 from the tutorial.</p>
+            <p>You start with \(\$20\) and either move up by \(\$1\) (Heads, probability \(1/2\)) or down by \(\$1\) (Tails, probability \(1/2\)) on each toss. The game stops as soon as you hit \(\$0\) (broke) or \(\$150\) (target). We want the probability of hitting \(\$150\) first.</p>
           </div>
         </div>
 
@@ -2799,158 +1960,62 @@
           <span class="subblock-label">Step-by-Step Solution</span>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 1: Define the outcomes and variables</h3>
-            <p>The sample space for one coin toss is:</p>
-            \[
-            \Omega=\{H,T\}
-            \]
-            <p>Since the coin is fair:</p>
-            \[
-            P(H)=\frac12
-            \]
-            \[
-            P(T)=\frac12
-            \]
-            <p>Let:</p>
-            <ul>
-              <li>\(N=150\): Target amount.</li>
-              <li>\(n=20\): Initial amount.</li>
-              <li>\(y(n)\): Probability of reaching $150 before going broke when currently holding \(n\) dollars.</li>
-            </ul>
-            <p>The possible money states are:</p>
-            \[
-            S=\{0,1,2,3,\ldots,150\}
-            \]
-            <p>We need to calculate:</p>
-            \[
-            y(20)
-            \]
+            <h3 class="step-heading">Step 1: Define variables and states</h3>
+            <p>\(P(H) = \frac{1}{2}\), \(\quad P(T) = \frac{1}{2}\).</p>
+            <p>\(N = 150\) (target amount), \(\quad n = 20\) (starting amount).</p>
+            <p>Let \(y(n)\) be the probability of reaching \(\$150\) before \(\$0\) when currently holding \(\$n\).</p>
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Identify the boundary conditions</h3>
-            <p>There are two situations where the game ends.</p>
-            <p><strong>Case 1: You have $0</strong></p>
-            <p>You are already broke.</p>
-            <p>Therefore:</p>
-            \[
-            \boxed{y(0)=0}
-            \]
-            <p><strong>Case 2: You have $150</strong></p>
-            <p>You have already reached the target.</p>
-            <p>Therefore:</p>
-            \[
-            \boxed{y(150)=1}
-            \]
-            <p>These are called boundary conditions.</p>
+            <h3 class="step-heading">Step 2: State the boundary conditions</h3>
+            <ul>
+              <li>If you have \(\$0\), you have already lost: \(y(0) = 0\).</li>
+              <li>If you have \(\$150\), you have already won: \(y(150) = 1\).</li>
+            </ul>
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">Step 3: Form the recurrence relation</h3>
-            <p>Suppose you currently have \(n\) dollars.</p>
-            <p>There are two possible outcomes in the next coin toss.</p>
-            <p><strong>Case 1: Heads</strong></p>
-            <p>You win $1. Your money becomes:</p>
+            <p>Conditioning on the outcome of the next coin toss from state \(n\):</p>
+            <ul>
+              <li>Heads (prob. \(1/2\)): money becomes \(n + 1\), winning probability becomes \(y(n+1)\).</li>
+              <li>Tails (prob. \(1/2\)): money becomes \(n - 1\), winning probability becomes \(y(n-1)\).</li>
+            </ul>
+            <p>By the Law of Total Probability:</p>
             \[
-            n+1
-            \]
-            <p>The probability of eventually reaching the target from this state is:</p>
-            \[
-            y(n+1)
-            \]
-            <p><strong>Case 2: Tails</strong></p>
-            <p>You lose $1. Your money becomes:</p>
-            \[
-            n-1
-            \]
-            <p>The probability of eventually reaching the target from this state is:</p>
-            \[
-            y(n-1)
-            \]
-            <p>Both outcomes have a probability of \(1/2\).</p>
-            <p>Therefore:</p>
-            \[
-            \boxed{
-            y(n)=\frac12y(n+1)+\frac12y(n-1)
-            }
-            \]
-            <p>This is the recurrence relation.</p>
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 4: Simplify the recurrence relation</h3>
-            <p>Starting with:</p>
-            \[
-            y(n)=\frac12y(n+1)+\frac12y(n-1)
-            \]
-            <p>Multiply both sides by 2:</p>
-            \[
-            2y(n)=y(n+1)+y(n-1)
-            \]
-            <p>Rearrange:</p>
-            \[
-            \boxed{
-            y(n+1)-y(n)=y(n)-y(n-1)
-            }
-            \]
-            <p>This tells us that the difference between consecutive values of \(y(n)\) is constant.</p>
-            <p>Therefore, the graph of \(y(n)\) is a straight line.</p>
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 5: Find the probability function</h3>
-            <p>We know:</p>
-            \[
-            y(0)=0
-            \]
-            \[
-            y(150)=1
-            \]
-            <p>Since the graph is a straight line between these two points:</p>
-            \[
-            \boxed{y(n)=\frac{n}{150}}
+            y(n) = \frac{1}{2}y(n+1) + \frac{1}{2}y(n-1)
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 6: Calculate the required probability</h3>
-            <p>We start with $20.</p>
+            <h3 class="step-heading">Step 4: Solve the recurrence relation</h3>
+            <p>Multiply both sides by \(2\):</p>
             \[
-            n=20
+            2y(n) = y(n+1) + y(n-1) \implies y(n+1) - y(n) = y(n) - y(n-1)
             \]
-            <p>Therefore:</p>
+            <p>Since consecutive differences are constant, \(y(n)\) is a linear function of \(n\). Using \(y(0) = 0\) and \(y(150) = 1\):</p>
             \[
-            y(20)=\frac{20}{150}
+            y(n) = \frac{n}{150}
             \]
-            <p>Simplify:</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 5: Substitute \(n = 20\)</h3>
             \[
-            =\frac2{15}
-            \]
-            <p>Convert into decimal:</p>
-            \[
-            =0.1333
-            \]
-            <p>Convert into percentage:</p>
-            \[
-            \boxed{13.33\%}
+            y(20) = \frac{20}{150} = \frac{2}{15} \approx 0.1333
             \]
           </div>
         </div>
 
         <div class="final-answer-box">
           <div class="final-answer-title">Final Answer</div>
-          <p>The probability of reaching $150 before going broke, starting with $20 and playing with a fair coin, is approximately:</p>
           \[
-          \boxed{13.33\%}
+          \mathbf{\frac{2}{15} \approx 13.33\%}
           \]
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> For a fair-coin Gambler's Ruin problem, the probability is starting money divided by target money:
-          \[
-          \boxed{\frac{\text{Starting money}}{\text{Target money}}}
-          \]
-          This result applies to the fair-coin game with the two stopping boundaries at zero and the target.
+          <strong>Important exam understanding:</strong> For a fair-coin (\(p = 0.5\)) Gambler's Ruin game with stopping boundaries at \(0\) and \(N\), the winning probability is simply \(\frac{\text{Starting Money}}{\text{Target Money}}\).
         </div>
       </article>
 
@@ -2965,121 +2030,80 @@
           <table class="revision-table">
             <thead>
               <tr>
-                <th>Question pattern</th>
-                <th>Formula / method</th>
+                <th>Question Pattern</th>
+                <th>Formula / Method</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td>Probability of A given B</td>
-                <td>Conditional Probability</td>
+                <td>Probability of \(A\) given \(B\)</td>
+                <td>Conditional Probability: \(P(A \mid B) = \frac{P(A \cap B)}{P(B)}\)</td>
               </tr>
               <tr>
-                <td>Probability of both A and B</td>
-                <td>Intersection Formula</td>
+                <td>Probability of both \(A\) and \(B\)</td>
+                <td>Multiplication Rule: \(P(A \cap B) = P(B \mid A)P(A)\)</td>
               </tr>
               <tr>
                 <td>Probability of an event not happening</td>
-                <td>Complement Rule</td>
+                <td>Complement Rule: \(P(A^c) = 1 - P(A)\)</td>
               </tr>
               <tr>
                 <td>Combining possible groups or sources</td>
-                <td>Law of Total Probability</td>
+                <td>Law of Total Probability: \(P(A) = \sum P(A \mid B_i)P(B_i)\)</td>
               </tr>
               <tr>
-                <td>Condition is reversed</td>
-                <td>Bayes' Theorem</td>
+                <td>Condition is reversed (effect &rarr; cause)</td>
+                <td>Bayes' Theorem (2 sources)</td>
               </tr>
               <tr>
-                <td>More than two possible sources</td>
+                <td>Condition is reversed with 3+ sources</td>
                 <td>Generalized Bayes' Theorem</td>
               </tr>
               <tr>
                 <td>Checking whether two events are independent</td>
-                <td>Independence Test</td>
+                <td>Independence Test: \(P(A \mid B) = P(A)\)</td>
               </tr>
               <tr>
-                <td>Fair coin and reaching target before zero</td>
-                <td>Gambler's Ruin</td>
+                <td>Fair coin, reaching target \(N\) before \(0\)</td>
+                <td>Gambler's Ruin: \(y(n) = \frac{n}{N}\)</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <h3>Bayes' theorem &mdash; Important reminder</h3>
-        <p>Remember this distinction:</p>
-        <div class="math-block">
-          \[
-          P(A\mid B)\neq P(B\mid A)
-          \]
+        <h3>Key Exam Reminders</h3>
+        <ul>
+          <li>\(P(A \mid B) \ne P(B \mid A)\) in general &mdash; always check which event is given (after the vertical bar).</li>
+          <li>Convert percentages carefully (\(5\% = 0.05\), \(0.5\% = 0.005\), \(0.25\% = 0.0025\)).</li>
+          <li>In Bayes' theorem, write out all source terms in the denominator together before substituting.</li>
+        </ul>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART E — TWO EXPECTED SHORT THEORY QUESTIONS (TUTORIAL 1) -->
+      <!-- ================================================================== -->
+      <section id="expected-theory" class="note-section content-section">
+        <span class="part-eyebrow">Part E</span>
+        <h2>Two Expected Short Theory Questions (Tutorial 1)</h2>
+
+        <div class="theory-card">
+          <p class="theory-q"><strong>Theory Question 1:</strong> State the conditions required for events \(B_1, B_2, \dots, B_n\) to form a partition of the sample space \(S\) (necessary to apply the Law of Total Probability and Bayes' Theorem).</p>
+          <div class="theory-a">
+            <p><strong>Answer:</strong></p>
+            <ul>
+              <li><strong>Mutually exclusive:</strong> \(B_i \cap B_j = \emptyset\) for all \(i \ne j\).</li>
+              <li><strong>Collectively exhaustive:</strong> \(\bigcup_{i=1}^{n} B_i = S\).</li>
+              <li><strong>Non-zero probability:</strong> \(P(B_i) > 0\) for all \(i = 1, 2, \dots, n\).</li>
+            </ul>
+          </div>
         </div>
-        <p>They are generally not equal.</p>
-        <p>For example:</p>
-        <ul>
-          <li>\(P(\text{Positive test}\mid\text{Disease})\): Probability of a positive test when the disease is present.</li>
-          <li>\(P(\text{Disease}\mid\text{Positive test})\): Probability of having the disease after receiving a positive test.</li>
-        </ul>
-        <p>Bayes' theorem helps us reverse the condition.</p>
 
-        <h3>Important calculation reminders</h3>
-        <ul>
-          <li>Convert percentages to decimals before substitution.</li>
-          <li>5% = 0.05.</li>
-          <li>0.5% = 0.005.</li>
-          <li>Calculate complements carefully.</li>
-          <li>Show all intermediate calculations.</li>
-          <li>For Bayes' theorem, include all possible sources in the denominator.</li>
-          <li>For conditional probability, pay attention to the event after the vertical bar.</li>
-          <li>Always simplify fractions before converting into percentages when possible.</li>
-        </ul>
-
-        <h3>Final formula memory list</h3>
-        <ol>
-          <li>
-            <strong>Conditional probability:</strong>
-            \[
-            P(A\mid B)=\frac{P(A\cap B)}{P(B)}
-            \]
-          </li>
-          <li>
-            <strong>Intersection:</strong>
-            \[
-            P(A\cap B)=P(B\mid A)P(A)
-            \]
-          </li>
-          <li>
-            <strong>Complement:</strong>
-            \[
-            P(A^c)=1-P(A)
-            \]
-          </li>
-          <li>
-            <strong>Total probability:</strong>
-            \[
-            P(A)=\sum_iP(A\mid B_i)P(B_i)
-            \]
-          </li>
-          <li>
-            <strong>Bayes' theorem:</strong>
-            \[
-            P(B_j\mid A)=
-            \frac{P(A\mid B_j)P(B_j)}
-            {\sum_iP(A\mid B_i)P(B_i)}
-            \]
-          </li>
-          <li>
-            <strong>Independence:</strong>
-            \[
-            P(A\mid B)=P(A)
-            \]
-          </li>
-          <li>
-            <strong>Fair-coin Gambler's Ruin:</strong>
-            \[
-            y(n)=\frac{n}{N}
-            \]
-          </li>
-        </ol>
+        <div class="theory-card">
+          <p class="theory-q"><strong>Theory Question 2:</strong> State the mathematical condition for two events \(A\) and \(B\) to be independent, and explain why two mutually exclusive events with non-zero probabilities cannot be independent.</p>
+          <div class="theory-a">
+            <p><strong>Answer:</strong> Events \(A\) and \(B\) are independent if and only if \(P(A \cap B) = P(A)P(B)\) (or \(P(A \mid B) = P(A)\)). If \(A\) and \(B\) are mutually exclusive, \(P(A \cap B) = 0\); however, since \(P(A) > 0\) and \(P(B) > 0\), their product \(P(A)P(B) > 0 \ne 0\). Thus, they cannot be independent.</p>
+          </div>
+        </div>
 
         <div class="tutorial-bottom-nav">
           <a href="probability-bsc-5th-sem.html" class="btn-acad-ghost">
