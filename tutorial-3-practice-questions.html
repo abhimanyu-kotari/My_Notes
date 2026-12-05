@@ -876,28 +876,21 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Write the Binomial Distribution formula</h3>
-            \[
-            \boxed{P(X = x) = \binom{n}{x} p^x q^{n - x}}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 3: Substitute the values</h3>
+            <h3 class="step-heading">Step 2: Directly apply the Binomial formula</h3>
             \[
             P(X = 3) = \binom{8}{3} (0.3)^3 (0.7)^{8 - 3} = \binom{8}{3} (0.3)^3 (0.7)^5
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Calculate the combination \(\binom{8}{3} = \frac{n!}{x!(n-x)!}\)</h3>
+            <h3 class="step-heading">Step 3: Calculate the combination \(\binom{8}{3} = \frac{n!}{x!(n-x)!}\)</h3>
             \[
             \binom{8}{3} = \frac{8!}{3!\,5!} = \frac{8 \times 7 \times 6 \times 5!}{3 \times 2 \times 1 \times 5!} = \frac{8 \times 7 \times 6}{6} = 56
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 5: Compute the powers and multiply step by step</h3>
+            <h3 class="step-heading">Step 4: Compute the powers and multiply step by step</h3>
             <p>Compute \((0.3)^3\) and \((0.7)^5\):</p>
             \[
             (0.3)^3 = 0.3 \times 0.3 \times 0.3 = 0.027, \qquad (0.7)^5 = 0.16807
@@ -964,9 +957,9 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Apply the Binomial Distribution formula</h3>
+            <h3 class="step-heading">Step 2: Directly apply the Binomial formula</h3>
             \[
-            P(X = x) = \binom{n}{x} p^x q^{n - x} \implies P(X = 2) = \binom{10}{2} (0.25)^2 (0.75)^{10 - 2} = \binom{10}{2} (0.25)^2 (0.75)^8
+            P(X = 2) = \binom{10}{2} (0.25)^2 (0.75)^{10 - 2} = \binom{10}{2} (0.25)^2 (0.75)^8
             \]
           </div>
 
@@ -1048,24 +1041,14 @@
           <div class="step-item">
             <h3 class="step-heading">Step 2: Calculate the scaled \(\lambda\)</h3>
             \[
-            \boxed{\lambda = \text{Rate} \times \text{Time}} \implies \lambda = 2 \times 1.5 \implies \boxed{\lambda = 3}
+            \lambda = 2 \times 1.5 = \boxed{3}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Write the Poisson formula and expand &ldquo;at most 2&rdquo;</h3>
+            <h3 class="step-heading">Step 3: Directly apply the Poisson formula for &ldquo;at most 2&rdquo; and factor out \(e^{-3}\)</h3>
             \[
-            \boxed{P(X = x) = \frac{e^{-\lambda}\lambda^x}{x!}}
-            \]
-            \[
-            P(X \le 2) = P(X = 0) + P(X = 1) + P(X = 2)
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 4: Substitute \(\lambda = 3\) and factor out \(e^{-3}\)</h3>
-            \[
-            P(X \le 2) = \frac{e^{-3}\,3^0}{0!} + \frac{e^{-3}\,3^1}{1!} + \frac{e^{-3}\,3^2}{2!}
+            P(X \le 2) = P(X = 0) + P(X = 1) + P(X = 2) = \frac{e^{-3}\,3^0}{0!} + \frac{e^{-3}\,3^1}{1!} + \frac{e^{-3}\,3^2}{2!}
             \]
             <p>Evaluate each fraction inside (\(\frac{3^0}{0!} = 1\), \(\frac{3^1}{1!} = 3\), \(\frac{3^2}{2!} = \frac{9}{2} = 4.5\)):</p>
             \[
@@ -1074,7 +1057,7 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 5: Multiply using \(e^{-3} \approx 0.04978707\)</h3>
+            <h3 class="step-heading">Step 4: Multiply using \(e^{-3} \approx 0.04978707\)</h3>
             \[
             P(X \le 2) = 0.04978707 \times 8.5 \approx 0.42319008
             \]
@@ -1127,14 +1110,14 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Identify given values and calculate \(\lambda\)</h3>
             \[
-            \text{Rate} = 1.5\text{ requests/hour}, \quad t = 2\text{ hours} \implies \lambda = \text{Rate} \times \text{Time} = 1.5 \times 2 = \boxed{3}
+            \text{Rate} = 1.5\text{ requests/hour}, \quad t = 2\text{ hours} \implies \lambda = 1.5 \times 2 = \boxed{3}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Expand &ldquo;at most 3&rdquo; and apply Poisson PMF</h3>
+            <h3 class="step-heading">Step 2: Directly apply the Poisson formula for &ldquo;at most 3&rdquo;</h3>
             \[
-            P(X \le 3) = P(0) + P(1) + P(2) + P(3) = e^{-3}\left[\frac{3^0}{0!} + \frac{3^1}{1!} + \frac{3^2}{2!} + \frac{3^3}{3!}\right]
+            P(X \le 3) = P(0) + P(1) + P(2) + P(3) = \frac{e^{-3}\,3^0}{0!} + \frac{e^{-3}\,3^1}{1!} + \frac{e^{-3}\,3^2}{2!} + \frac{e^{-3}\,3^3}{3!} = e^{-3}\left[\frac{3^0}{0!} + \frac{3^1}{1!} + \frac{3^2}{2!} + \frac{3^3}{3!}\right]
             \]
           </div>
 
