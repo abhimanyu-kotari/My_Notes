@@ -492,6 +492,24 @@
       margin: 0 0 0.65rem;
     }
 
+    .term-calc-card {
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 0.9rem 1.15rem;
+      margin: 0.75rem 0;
+    }
+    .term-calc-title {
+      font-weight: 700;
+      color: var(--acad-accent);
+      font-size: 0.92rem;
+      margin-bottom: 0.45rem;
+    }
+    .term-calc-card p:last-child,
+    .term-calc-card ul:last-child {
+      margin-bottom: 0;
+    }
+
     .final-answer-box {
       background: var(--acad-accent-subtle);
       border: 1px solid var(--acad-accent-border);
@@ -816,15 +834,59 @@
         </div>
 
         <div class="concept-block">
-          <h3>3. Cumulative Distribution Function (CDF)</h3>
-          <p>The Cumulative Distribution Function gives the probability that a random variable is less than or equal to a particular value.</p>
+          <h3>3. Cumulative Distribution Function (CDF) &mdash; Explained Step by Step</h3>
+          <p><strong>What does &ldquo;Cumulative&rdquo; mean?</strong> &ldquo;Cumulative&rdquo; simply means a <strong>running total</strong>. While the PDF \(f(x)\) tells you how dense probability is <em>at</em> each point, the <strong>CDF</strong>, written \(F_X(x)\), tells you the <strong>total probability collected from the far left (\(-\infty\)) up to a stopping point \(x\)</strong>:</p>
           \[
-          F_X(x)=P(X\leq x)
+          F_X(x)=P(X\leq x)=\int_{-\infty}^{x}f(t)\,dt
           \]
-          <p>It is calculated by integrating the PDF:</p>
-          \[
-          F_X(x)=\int_{-\infty}^{x}f(t)\,dt
-          \]
+
+          <div class="key-idea-box">
+            <strong>Everyday Analogy (Filling a Bucket Left to Right):</strong><br>
+            Imagine walking left-to-right across a number line and collecting the area under the curve \(f(t)\) into a bucket:
+            <ul style="margin: 0.45rem 0 0; padding-left: 1.2rem;">
+              <li><strong>Before the distribution starts (\(x \lt a\)):</strong> You haven't reached any shaded area yet, so your bucket is empty: \(F_X(x) = 0\).</li>
+              <li><strong>Inside the active interval (\(a \le x \le b\)):</strong> Every step to the right adds more area to your bucket, so \(F_X(x)\) rises smoothly from \(0\) toward \(1\).</li>
+              <li><strong>Past the end (\(x \gt b\), if finite):</strong> You have already collected \(100\%\) of the area, so the bucket stays full: \(F_X(x) = 1\).</li>
+            </ul>
+          </div>
+
+          <div class="term-calc-card">
+            <div class="term-calc-title">Confused about \(f(t)\,dt\)? Here is why we use \(t\) instead of \(x\)</div>
+            <p>Students often wonder: <em>&ldquo;The question gave me \(f(x)\), so what on earth is \(f(t)\)?&rdquo;</em></p>
+            <p><strong>\(f(t)\) is NOT a new function!</strong> Look at the top of the integral: \(\int_{-\infty}^{\mathbf{x}}\). The letter \(x\) is already busy acting as the <strong>stopping point (upper limit)</strong>! If you wrote \(\int_0^x f(x)\,dx\), the same letter \(x\) would mean two different things at the same time (the moving point inside the curve AND the fixed endpoint at the top).</p>
+            <p>To keep them separate, we temporarily rename \(x\) to a dummy variable \(t\) inside the integral:</p>
+            <ul>
+              <li>Suppose the question gives \(f(x) = 2x\) on \([0, 1]\).</li>
+              <li>Just replace \(x\) with \(t\): \(f(t) = 2t\).</li>
+              <li>Integrate with respect to \(t\), then plug in the top limit \(t = x\): \(\int_0^x 2t\,dt = \left[t^2\right]_0^x = x^2 - 0^2 = x^2\).</li>
+              <li>Notice that \(t\) vanishes at the end and your final CDF \(F_X(x) = x^2\) depends only on \(x\)!</li>
+            </ul>
+          </div>
+
+          <div class="term-calc-card">
+            <div class="term-calc-title">Why does \(\int_{-\infty}^{x}\) turn into \(\int_{0}^{x}\) or \(\int_{10}^{x}\)?</div>
+            <p>If a PDF is nonzero only starting at \(x = a\) (for example, \(a = 0\) in Exercise 7.1, or \(a = 10\) in Exercise 7.2), then \(f(t) = 0\) everywhere before \(a\). Splitting the integral at \(a\) removes all the zeros:</p>
+            \[
+            F_X(x) = \int_{-\infty}^{x} f(t)\,dt = \underbrace{\int_{-\infty}^{a} 0\,dt}_{=\,0} + \int_{a}^{x} f(t)\,dt = \int_{a}^{x} f(t)\,dt
+            \]
+            <p>That is why you always start the integral at the <strong>lower boundary \(a\) of the active interval</strong>, not always \(0\)!</p>
+          </div>
+
+          <div class="term-calc-card">
+            <div class="term-calc-title">The Universal 4-Step Blueprint to Solve ANY CDF Question</div>
+            <ol style="margin: 0.25rem 0 0; padding-left: 1.2rem;">
+              <li><strong>Break the number line into regions</strong> using the boundaries given in \(f(x)\): before the start (\(x \lt a\)), inside the active part (\(a \le x \le b\)), and after the end (\(x \gt b\), if \(b\) is finite).</li>
+              <li><strong>Fill in the outer regions immediately:</strong> \(F_X(x) = 0\) for \(x \lt a\), and \(F_X(x) = 1\) for \(x \gt b\).</li>
+              <li><strong>Solve the active region (\(a \le x \le b\)):</strong> Rewrite \(f(x)\) with \(t\) to get \(f(t)\), integrate \(\int_{a}^{x} f(t)\,dt\), and evaluate \(\text{(upper limit } t = x\text{)} - \text{(lower limit } t = a\text{)}\).</li>
+              <li><strong>Write the piecewise answer &amp; Sanity-Check in 5 seconds:</strong>
+                <ul>
+                  <li>Plug in the start boundary \(x = a\): your formula <strong>must equal \(0\)</strong>.</li>
+                  <li>Plug in the end boundary \(x = b\) (or let \(x \to \infty\)): your formula <strong>must equal \(1\)</strong>.</li>
+                  <li>Differentiate your middle formula \(\frac{d}{dx}F_X(x)\): you <strong>must get back \(f(x)\)</strong>!</li>
+                </ul>
+              </li>
+            </ol>
+          </div>
         </div>
 
         <div class="concept-block">
@@ -880,11 +942,11 @@
           </div>
           <div class="math-block">
             \[
-            \boxed{F_X(x)=\int_{-\infty}^{x}f(t)\,dt}
+            \boxed{F_X(x)=P(X\leq x)=\int_{-\infty}^{x}f(t)\,dt}
             \]
           </div>
           <div class="formula-when">
-            <strong>When to use:</strong> When the question asks you to find the CDF.
+            <strong>How to apply it:</strong> Keep \(x\) as the upper limit, swap \(x \to t\) inside the PDF to write \(f(t)\), and integrate starting from the left edge \(a\) of the nonzero interval (\(\int_a^x f(t)\,dt\)). Always check \(F_X(a)=0\) and \(F_X(b)=1\).
           </div>
         </div>
 
@@ -1092,50 +1154,72 @@
 
           <div class="step-item">
             <h3 class="step-heading">(B) Find the cumulative distribution function \(F_X(x)\)</h3>
-            <p>Using \(F_X(x)=\int_{-\infty}^{x}f(t)\,dt\), since the density is zero outside \(0 \le x \le 5\), we consider three cases:</p>
-            <p>For \(x\lt 0\):</p>
-            \[
-            F_X(x)=0
-            \]
-            <p>For \(0\leq x\leq5\):</p>
-            \[
-            F_X(x)=\int_0^x \frac{6}{125}t(5-t)\,dt = \frac{6}{125}\int_0^x (5t - t^2)\,dt
-            \]
-            <p>Integrate and substitute limits \(t = x\) and \(t = 0\):</p>
-            \[
-            F_X(x)=\frac{6}{125}\left[\frac{5t^2}{2}-\frac{t^3}{3}\right]_0^x = \frac{6}{125}\left(\frac{5x^2}{2}-\frac{x^3}{3} - 0\right)
-            \]
-            <p>Take LCM \(6\) inside the brackets and cancel the \(6\) with the leading \(\frac{6}{125}\):</p>
-            \[
-            F_X(x)=\frac{6}{125}\left(\frac{15x^2 - 2x^3}{6}\right) = \frac{15x^2 - 2x^3}{125} = \frac{x^2(15 - 2x)}{125}
-            \]
-            <p>For \(x\gt 5\), the entire probability has accumulated:</p>
-            \[
-            F_X(x)=1
-            \]
-            <p>Final CDF:</p>
-            \[
-            \boxed{
-            F_X(x)=
-            \begin{cases}
-            0, & x\lt 0\\
-            \dfrac{15x^2-2x^3}{125}, & 0\leq x\leq5\\
-            1, & x\gt 5
-            \end{cases}
-            }
-            \]
+            <p><strong>Goal:</strong> Find \(F_X(x) = P(X \le x) = \int_{-\infty}^{x} f(t)\,dt\) &mdash; the running total probability accumulated from \(-\infty\) up to any stopping value \(x\).</p>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">Step 1: Break the number line into 3 regions</div>
+              <p>Because \(f(x) = \frac{6}{125}x(5 - x)\) is nonzero only on \(0 \le x \le 5\) and \(0\) elsewhere, any point \(x\) falls into one of three regions: <strong>Region 1 (\(x \lt 0\))</strong>, <strong>Region 2 (\(0 \le x \le 5\))</strong>, or <strong>Region 3 (\(x \gt 5\))</strong>.</p>
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">Step 2 (Region 1): When \(x \lt 0\) (before the distribution starts)</div>
+              <p>All values up to \(x\) lie where \(f(t) = 0\), so zero probability has accumulated:</p>
+              \[
+              F_X(x) = \int_{-\infty}^{x} 0\,dt = 0
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">Step 3 (Region 2): When \(0 \le x \le 5\) (inside the active interval)</div>
+              <p><strong>Why \(f(t)\) instead of \(f(x)\)?</strong> Because \(x\) is the <em>upper limit</em> of the integral, we temporarily replace \(x\) with \(t\) in \(f(x) = \frac{6}{125}x(5-x)\) to get \(f(t) = \frac{6}{125}t(5-t)\). Also, everything before \(0\) integrates to \(0\):</p>
+              \[
+              F_X(x) = \int_{-\infty}^{x} f(t)\,dt = \underbrace{\int_{-\infty}^{0} 0\,dt}_{=\,0} + \int_{0}^{x} \frac{6}{125}t(5 - t)\,dt = \frac{6}{125}\int_{0}^{x}(5t - t^2)\,dt
+              \]
+              <p>Integrate term by term with respect to \(t\), then plug in upper limit \(t = x\) minus lower limit \(t = 0\):</p>
+              \[
+              F_X(x) = \frac{6}{125}\left[\frac{5t^2}{2} - \frac{t^3}{3}\right]_{0}^{x} = \frac{6}{125}\left[\left(\frac{5x^2}{2} - \frac{x^3}{3}\right) - \left(\frac{5(0)^2}{2} - \frac{(0)^3}{3}\right)\right] = \frac{6}{125}\left(\frac{5x^2}{2} - \frac{x^3}{3}\right)
+              \]
+              <p>Combine over common denominator \(6\) inside the brackets, then cancel the \(6\) with the leading \(\frac{6}{125}\):</p>
+              \[
+              F_X(x) = \frac{6}{125}\left(\frac{15x^2 - 2x^3}{6}\right) = \frac{15x^2 - 2x^3}{125} = \frac{x^2(15 - 2x)}{125}
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">Step 4 (Region 3): When \(x \gt 5\) (past the end of the distribution)</div>
+              <p>By \(x = 5\), all \(100\%\) of the area is already collected, and \(f(t) = 0\) after \(5\):</p>
+              \[
+              F_X(x) = \int_{-\infty}^{0} 0\,dt + \int_{0}^{5} f(t)\,dt + \int_{5}^{x} 0\,dt = 0 + 1 + 0 = 1
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">Step 5: Final Piecewise CDF &amp; Quick Sanity Check</div>
+              <p>Combine all three regions into one piecewise function:</p>
+              \[
+              \boxed{
+              F_X(x)=
+              \begin{cases}
+              0, & x\lt 0\\
+              \dfrac{15x^2-2x^3}{125}, & 0\leq x\leq5\\
+              1, & x\gt 5
+              \end{cases}
+              }
+              \]
+              <p><strong>Sanity Check:</strong> At the left edge \(x = 0\): \(\frac{15(0)^2 - 2(0)^3}{125} = 0\). At the right edge \(x = 5\): \(\frac{15(25) - 2(125)}{125} = \frac{375 - 250}{125} = 1\). Differentiating \(\frac{15x^2 - 2x^3}{125}\) gives \(\frac{30x - 6x^2}{125} = \frac{6}{125}x(5-x) = f(x)\). Everything matches!</p>
+            </div>
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(C) Find \(P(2\leq X\leq3)\) using part (B)</h3>
-            <p><strong>Step 1:</strong> Apply \(P(2\leq X\leq3)=F_X(3)-F_X(2)\) directly:</p>
+            <p><strong>Why does \(F_X(3) - F_X(2)\) work?</strong> \(F_X(3)\) gives the entire accumulated probability from \(0\) to \(3\), and \(F_X(2)\) gives the accumulated probability from \(0\) to \(2\). Subtracting removes \([0, 2]\) and leaves exactly \([2, 3]\):</p>
             \[
             F_X(3)=\frac{15(3^2)-2(3^3)}{125} = \frac{15(9)-2(27)}{125} = \frac{135-54}{125} = \frac{81}{125}
             \]
             \[
             F_X(2)=\frac{15(2^2)-2(2^3)}{125} = \frac{15(4)-2(8)}{125} = \frac{60-16}{125} = \frac{44}{125}
             \]
-            <p><strong>Step 2:</strong> Subtract:</p>
+            <p><strong>Subtract:</strong></p>
             \[
             P(2\leq X\leq3)=\frac{81}{125}-\frac{44}{125} = \frac{81 - 44}{125} = \frac{37}{125}
             \]
@@ -1269,31 +1353,52 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(B) Find the CDF</h3>
-            <p><strong>Step 1:</strong> Apply the CDF formula.</p>
-            \[
-            F_X(x)=\int_{-\infty}^{x}f(t)\,dt
-            \]
-            <p>For \(x\lt 10\): \(F_X(x)=0\).</p>
-            <p>For \(x\geq10\):</p>
-            \[
-            F_X(x)=\int_{10}^{x}\frac{10}{t^2}\,dt = 10\left[-\frac1t\right]_{10}^{x} = 10\left[\left(-\frac{1}{x}\right) - \left(-\frac{1}{10}\right)\right] = 10\left(\frac1{10} - \frac1x\right) = 1-\frac{10}{x}
-            \]
-            <p>Final CDF:</p>
-            \[
-            \boxed{
-            F_X(x)=
-            \begin{cases}
-            0, & x\lt 10\\
-            1-\dfrac{10}{x}, & x\geq10
-            \end{cases}
-            }
-            \]
+            <h3 class="step-heading">(B) Find the CDF \(F_X(x)\)</h3>
+            <p><strong>Goal:</strong> Find \(F_X(x) = P(X \le x) = \int_{-\infty}^{x} f(t)\,dt\).</p>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">Step 1: Break the number line into regions</div>
+              <p>Here \(f(x) = \frac{10}{x^2}\) starts at \(x = 10\) and keeps going forever to \(+\infty\). Because there is no finite right endpoint, there are <strong>only 2 regions</strong>: <strong>Region 1 (\(x \lt 10\))</strong> and <strong>Region 2 (\(x \ge 10\))</strong>.</p>
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">Step 2 (Region 1): When \(x \lt 10\) (before the minimum lifetime)</div>
+              <p>No phone dies before \(10\) hours (\(f(t) = 0\) for \(t \le 10\)), so zero probability has accumulated:</p>
+              \[
+              F_X(x) = \int_{-\infty}^{x} 0\,dt = 0
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">Step 3 (Region 2): When \(x \ge 10\) (inside the active interval)</div>
+              <p>Replace \(x\) with the dummy variable \(t\) in \(f(x) = \frac{10}{x^2}\) to get \(f(t) = \frac{10}{t^2}\). Because \(f(t) = 0\) up to \(10\), the integral starts at \(10\) (not \(0\)!) and stops at the upper limit \(x\):</p>
+              \[
+              F_X(x) = \int_{-\infty}^{x} f(t)\,dt = \underbrace{\int_{-\infty}^{10} 0\,dt}_{=\,0} + \int_{10}^{x} \frac{10}{t^2}\,dt = 10\int_{10}^{x} t^{-2}\,dt
+              \]
+              <p>Using \(\int t^{-2}\,dt = -\frac{1}{t}\), evaluate upper limit \(t = x\) minus lower limit \(t = 10\):</p>
+              \[
+              F_X(x) = 10\left[-\frac{1}{t}\right]_{10}^{x} = 10\left[\left(-\frac{1}{x}\right) - \left(-\frac{1}{10}\right)\right] = 10\left(\frac{1}{10} - \frac{1}{x}\right) = 1 - \frac{10}{x}
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">Step 4: Final Piecewise CDF &amp; Quick Sanity Check</div>
+              \[
+              \boxed{
+              F_X(x)=
+              \begin{cases}
+              0, & x\lt 10\\
+              1-\dfrac{10}{x}, & x\geq10
+              \end{cases}
+              }
+              \]
+              <p><strong>Sanity Check:</strong> At the start \(x = 10\): \(F_X(10) = 1 - \frac{10}{10} = 0\). As \(x \to \infty\): \(1 - \frac{10}{x} \to 1 - 0 = 1\). Differentiating \(1 - 10x^{-1}\) gives \(10x^{-2} = f(x)\). Verified!</p>
+            </div>
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(C) Find \(P(X\geq 35)\)</h3>
-            <p><strong>Step 1:</strong> Apply the complement rule \(P(X \ge a) = P(X \gt a) = 1 - F_X(a)\) (continuous variable) with \(a = 35\):</p>
+            <p><strong>Why does \(1 - F_X(35)\) work?</strong> For any continuous random variable, \(P(X = 35) = 0\), so \(P(X \ge 35) = P(X \gt 35)\). Since \(F_X(35) = P(X \le 35)\) already accounts for everything up to \(35\), the remaining probability above \(35\) is \(1 - F_X(35)\):</p>
             \[
             P(X\geq 35)=1-F_X(35) = 1-\left(1-\frac{10}{35}\right) = 1 - 1 + \frac{10}{35} = \frac{10}{35}
             \]
@@ -2005,9 +2110,9 @@
 
         <div class="concept-block">
           <h3>2. What is a Cumulative Distribution Function?</h3>
-          <p>A CDF gives the probability that a random variable is less than or equal to a particular value:</p>
+          <p>A CDF is the running total probability collected from \(-\infty\) up to a cutoff \(x\): \(F_X(x)=P(X\leq x)=\int_{-\infty}^{x}f(t)\,dt\). Here \(t\) is a dummy integration variable so the upper limit \(x\) stays free; for a PDF active on \([a, b]\), the integral starts at \(a\), equals \(0\) before \(a\), rises from \(0\) to \(1\) across \([a, b]\), and stays \(1\) past \(b\).</p>
           \[
-          F_X(x)=P(X\leq x)
+          F_X(x)=P(X\leq x) = \int_a^x f(t)\,dt \quad (a \leq x \leq b)
           \]
         </div>
 
