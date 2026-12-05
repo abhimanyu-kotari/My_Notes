@@ -1080,14 +1080,14 @@
             \[
             \int_0^5c(5-x)\,dx=1 \implies c\int_0^5(5-x)\,dx=1
             \]
-            <p><strong>Step 2:</strong> Integrate and substitute limits.</p>
+            <p><strong>Step 2:</strong> Integrate term by term and evaluate upper limit minus lower limit.</p>
             \[
-            c\left[5x-\frac{x^2}{2}\right]_0^5=1
+            c\left[5x-\frac{x^2}{2}\right]_0^5=1 \implies c\left[\left(5(5)-\frac{5^2}{2}\right) - \left(5(0)-\frac{0^2}{2}\right)\right] = 1
             \]
             \[
-            c\left[25-\frac{25}{2}\right]=1 \implies c\left[\frac{25}{2}\right]=1
+            c\left(25 - \frac{25}{2} - 0\right) = 1 \implies c\left(\frac{50 - 25}{2}\right) = 1 \implies c\left(\frac{25}{2}\right) = 1
             \]
-            <p>Therefore:</p>
+            <p><strong>Step 3:</strong> Divide both sides by \(\frac{25}{2}\) (multiply by \(\frac{2}{25}\)):</p>
             \[
             \boxed{c=\frac{2}{25}}
             \]
@@ -1108,9 +1108,9 @@
             \[
             F_X(x)=\int_0^x\frac{2}{25}(5-t)\,dt = \frac{2}{25}\int_0^x(5-t)\,dt
             \]
-            <p>Integrate and substitute the limits:</p>
+            <p>Integrate and substitute the limits \(t = x\) and \(t = 0\):</p>
             \[
-            F_X(x)=\frac{2}{25}\left[5t-\frac{t^2}{2}\right]_0^x = \frac{2}{25}\left(5x-\frac{x^2}{2}\right) = \frac{10x-x^2}{25}
+            F_X(x)=\frac{2}{25}\left[5t-\frac{t^2}{2}\right]_0^x = \frac{2}{25}\left[\left(5x-\frac{x^2}{2}\right) - 0\right] = \frac{2}{25}\left(\frac{10x - x^2}{2}\right) = \frac{10x-x^2}{25}
             \]
             <p>For \(x\gt 5\), the entire probability has accumulated:</p>
             \[
@@ -1142,9 +1142,9 @@
             \[
             F(2)=\frac{10(2)-2^2}{25}=\frac{20-4}{25}=\frac{16}{25}
             \]
-            <p><strong>Step 3:</strong> Subtract.</p>
+            <p><strong>Step 3:</strong> Subtract and simplify.</p>
             \[
-            P(2\leq X\leq3)=\frac{21}{25}-\frac{16}{25}
+            P(2\leq X\leq3)=\frac{21}{25}-\frac{16}{25} = \frac{21 - 16}{25} = \frac{5}{25} = \frac{1}{5}
             \]
             \[
             \boxed{P(2\leq X\leq3)=\frac15=0.20}
@@ -1157,12 +1157,13 @@
             \[
             E[X]=\int_0^5xf(x)\,dx = \int_0^5x\frac{2}{25}(5-x)\,dx = \frac{2}{25}\int_0^5(5x-x^2)\,dx
             \]
-            <p><strong>Step 2:</strong> Integrate and take LCM 6.</p>
+            <p><strong>Step 2:</strong> Integrate term by term and substitute limits \(x = 5\) and \(x = 0\).</p>
             \[
-            E[X]=\frac{2}{25}\left[\frac{5x^2}{2}-\frac{x^3}{3}\right]_0^5 = \frac{2}{25}\left[\frac{125}{2}-\frac{125}{3}\right]
+            E[X]=\frac{2}{25}\left[\frac{5x^2}{2}-\frac{x^3}{3}\right]_0^5 = \frac{2}{25}\left[\left(\frac{5(5^2)}{2}-\frac{5^3}{3}\right) - 0\right] = \frac{2}{25}\left[\frac{125}{2}-\frac{125}{3}\right]
             \]
+            <p>Take LCM \(6\) inside the brackets and simplify:</p>
             \[
-            E[X]=\frac{2}{25}\left(\frac{375-250}{6}\right) = \frac{2}{25}\times\frac{125}{6}
+            E[X]=\frac{2}{25}\left(\frac{125 \times 3 - 125 \times 2}{6}\right) = \frac{2}{25}\left(\frac{375-250}{6}\right) = \frac{2}{25}\times\frac{125}{6} = \frac{250}{150} = \frac{5}{3}
             \]
             \[
             \boxed{E[X]=\frac53}
@@ -1175,13 +1176,17 @@
             \[
             E[X^2]=\int_0^5x^2f(x)\,dx = \frac{2}{25}\int_0^5(5x^2-x^3)\,dx
             \]
-            <p><strong>Step 2:</strong> Integrate and take LCM 12.</p>
+            <p><strong>Step 2:</strong> Integrate term by term and substitute \(x = 5\) (with \(5^3 = 125\) and \(5^4 = 625\)):</p>
             \[
-            E[X^2]=\frac{2}{25}\left[\frac{5x^3}{3}-\frac{x^4}{4}\right]_0^5 = \frac{2}{25}\left[\frac{625}{3}-\frac{625}{4}\right] = \frac{2}{25}\times\frac{625}{12} = \frac{25}{6}
+            E[X^2]=\frac{2}{25}\left[\frac{5x^3}{3}-\frac{x^4}{4}\right]_0^5 = \frac{2}{25}\left(\frac{5(125)}{3}-\frac{625}{4} - 0\right) = \frac{2}{25}\left(\frac{625}{3}-\frac{625}{4}\right)
             \]
-            <p><strong>Step 3:</strong> Apply the variance formula.</p>
+            <p>Take LCM \(12\) inside the brackets and multiply:</p>
             \[
-            \operatorname{Var}(X)=E[X^2]-(E[X])^2 = \frac{25}{6}-\left(\frac53\right)^2 = \frac{25}{6}-\frac{25}{9} = \frac{75-50}{18}
+            E[X^2] = \frac{2}{25}\left(\frac{2500 - 1875}{12}\right) = \frac{2}{25}\times\frac{625}{12} = \frac{1250}{300} = \frac{25}{6}
+            \]
+            <p><strong>Step 3:</strong> Apply the variance formula \(\operatorname{Var}(X)=E[X^2]-(E[X])^2\) (using LCM \(18\)):</p>
+            \[
+            \operatorname{Var}(X)=E[X^2]-(E[X])^2 = \frac{25}{6}-\left(\frac53\right)^2 = \frac{25}{6}-\frac{25}{9} = \frac{25 \times 3 - 25 \times 2}{18} = \frac{75-50}{18}
             \]
             \[
             \boxed{\operatorname{Var}(X)=\frac{25}{18}}
@@ -1261,9 +1266,9 @@
             \[
             P(X\gt 20)=\int_{20}^{\infty}f(x)\,dx = \int_{20}^{\infty}\frac{10}{x^2}\,dx
             \]
-            <p><strong>Step 2:</strong> Rewrite using powers and integrate.</p>
+            <p><strong>Step 2:</strong> Rewrite \(\frac{1}{x^2} = x^{-2}\) and integrate using \(\int x^{-2}\,dx = \frac{x^{-2+1}}{-2+1} = -\frac{1}{x}\):</p>
             \[
-            =10\int_{20}^{\infty}x^{-2}\,dx = 10\left[-\frac1x\right]_{20}^{\infty} = 10\left(0+\frac1{20}\right)
+            P(X\gt 20)=10\int_{20}^{\infty}x^{-2}\,dx = 10\left[-\frac1x\right]_{20}^{\infty} = 10\left[\left(-\lim_{x\to\infty}\frac{1}{x}\right) - \left(-\frac{1}{20}\right)\right] = 10\left(0+\frac1{20}\right) = \frac{10}{20}
             \]
             \[
             \boxed{P(X\gt 20)=\frac12=0.5}
@@ -1279,7 +1284,7 @@
             <p>For \(x\lt 10\): \(F_X(x)=0\).</p>
             <p>For \(x\geq10\):</p>
             \[
-            F_X(x)=\int_{10}^{x}\frac{10}{t^2}\,dt = 10\left[-\frac1t\right]_{10}^{x} = 10\left(-\frac1x+\frac1{10}\right) = 1-\frac{10}{x}
+            F_X(x)=\int_{10}^{x}\frac{10}{t^2}\,dt = 10\left[-\frac1t\right]_{10}^{x} = 10\left[\left(-\frac{1}{x}\right) - \left(-\frac{1}{10}\right)\right] = 10\left(\frac1{10} - \frac1x\right) = 1-\frac{10}{x}
             \]
             <p>Final CDF:</p>
             \[
@@ -1295,13 +1300,13 @@
 
           <div class="step-item">
             <h3 class="step-heading">(C) Find \(P(X\gt 35)\)</h3>
-            <p><strong>Step 1:</strong> Apply the complement rule.</p>
+            <p><strong>Step 1:</strong> Apply the complement rule \(P(X \gt a) = 1 - F_X(a)\) with \(a = 35\):</p>
             \[
-            P(X\gt 35)=1-F_X(35) = 1-\left(1-\frac{10}{35}\right) = \frac{10}{35}
+            P(X\gt 35)=1-F_X(35) = 1-\left(1-\frac{10}{35}\right) = 1 - 1 + \frac{10}{35} = \frac{10}{35}
             \]
-            <p>Simplify:</p>
+            <p>Divide numerator and denominator by \(5\):</p>
             \[
-            \boxed{P(X\gt 35)=\frac27\approx0.2857}
+            \boxed{P(X\gt 35)=\frac{10 \div 5}{35 \div 5} = \frac27\approx0.2857}
             \]
           </div>
         </div>
@@ -1454,30 +1459,27 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Calculate the numerator</h3>
+            <h3 class="step-heading">Step 2: Calculate the numerator (using \(\int x^{-4}\,dx = -\frac{1}{3x^3}\), so \(3\int x^{-4}\,dx = -\frac{1}{x^3}\))</h3>
             \[
-            P(1.5\leq X\lt 2)=\int_{1.5}^{2}\frac3{x^4}\,dx = 3\int_{1.5}^{2}x^{-4}\,dx = \left[-\frac1{x^3}\right]_{1.5}^{2}
+            P(1.5\leq X\lt 2)=\int_{1.5}^{2}\frac3{x^4}\,dx = 3\int_{1.5}^{2}x^{-4}\,dx = 3\left[-\frac{1}{3x^3}\right]_{1.5}^{2} = \left[-\frac1{x^3}\right]_{1.5}^{2} = -\frac{1}{2^3} - \left(-\frac{1}{(1.5)^3}\right) = \frac1{(1.5)^3}-\frac18
             \]
+            <p>Convert \(1.5 = \frac{3}{2}\), so \((1.5)^3 = \left(\frac{3}{2}\right)^3 = \frac{27}{8}\) and \(\frac{1}{(1.5)^3} = \frac{8}{27}\). Subtract using common denominator \(27 \times 8 = 216\):</p>
             \[
-            =\frac1{(1.5)^3}-\frac18
-            \]
-            <p>Since \((1.5)^3=\frac{27}{8}\), we get:</p>
-            \[
-            =\frac8{27}-\frac18 = \frac{64-27}{216} = \frac{37}{216}
+            P(1.5\leq X\lt 2) = \frac8{27}-\frac18 = \frac{8 \times 8 - 1 \times 27}{216} = \frac{64-27}{216} = \frac{37}{216}
             \]
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">Step 3: Calculate the denominator</h3>
             \[
-            P(X\geq1.5)=\int_{1.5}^{\infty}\frac3{x^4}\,dx = \left[-\frac1{x^3}\right]_{1.5}^{\infty} = \frac1{(1.5)^3} = \frac8{27}
+            P(X\geq1.5)=\int_{1.5}^{\infty}\frac3{x^4}\,dx = \left[-\frac1{x^3}\right]_{1.5}^{\infty} = 0 - \left(-\frac{1}{(1.5)^3}\right) = \frac1{(1.5)^3} = \frac8{27}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Apply the conditional probability formula</h3>
+            <h3 class="step-heading">Step 4: Apply the conditional probability formula (note \(216 \div 27 = 8\))</h3>
             \[
-            P(X\lt 2\mid X\geq1.5)=\frac{37/216}{8/27} = \frac{37}{216}\times\frac{27}{8}
+            P(X\lt 2\mid X\geq1.5)=\frac{37/216}{8/27} = \frac{37}{216}\times\frac{27}{8} = \frac{37}{8 \times 8} = \frac{37}{64} = 0.578125
             \]
             \[
             \boxed{P(X\lt 2\mid X\geq1.5)=\frac{37}{64}=0.578125}
@@ -1562,14 +1564,18 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Solve the two equations</h3>
-            <p>From Equation (1), \(a=1-\frac b3\). Substitute into Equation (2):</p>
+            <h3 class="step-heading">Step 3: Solve the two equations by substitution</h3>
+            <p>From Equation (1), isolate \(a\): \(a = 1 - \frac{b}{3}\). Substitute this into Equation (2):</p>
             \[
             \frac12\left(1-\frac b3\right)+\frac b4=\frac7{10} \implies \frac12-\frac b6+\frac b4=\frac7{10}
             \]
-            <p>Take LCM 12 on the \(b\) terms:</p>
+            <p>Combine the \(b\) terms using LCM \(12\) (\(-\frac{b}{6} = -\frac{2b}{12}\) and \(\frac{b}{4} = \frac{3b}{12}\)):</p>
             \[
-            \frac12+\frac b{12}=\frac7{10} \implies \frac b{12}=\frac7{10}-\frac12 = \frac{7-5}{10}=\frac15
+            \frac12 + \frac{-2b + 3b}{12} = \frac7{10} \implies \frac12+\frac b{12}=\frac7{10}
+            \]
+            <p>Subtract \(\frac{1}{2} = \frac{5}{10}\) from both sides, then multiply both sides by \(12\):</p>
+            \[
+            \frac b{12}=\frac7{10}-\frac5{10} = \frac2{10} = \frac15 \implies b = 12 \times \frac15 = \frac{12}{5}
             \]
             \[
             \boxed{b=\frac{12}{5}}
@@ -1807,14 +1813,14 @@
           <div class="step-item">
             <h3 class="step-heading">Step 2: Find the constant \(k\)</h3>
             \[
-            \int_0^{10}f_X(x)\,dx=1 \implies \frac{k}{5}\int_0^{10}x\,dx=1
+            \int_0^{10}f_X(x)\,dx=1 \implies \int_0^{10}k\frac{x}{5}\,dx = 1 \implies \frac{k}{5}\int_0^{10}x\,dx=1
             \]
             \[
-            \frac{k}{5}\left[\frac{x^2}{2}\right]_0^{10}=1 \implies \frac{k}{5}\times\frac{100}{2}=1 \implies 10k=1 \implies \boxed{k=\frac1{10}}
+            \frac{k}{5}\left[\frac{x^2}{2}\right]_0^{10}=1 \implies \frac{k}{5}\left(\frac{10^2}{2} - 0\right) = 1 \implies \frac{k}{5}\times\frac{100}{2}=1 \implies \frac{k}{5}\times 50 = 1 \implies 10k=1 \implies \boxed{k=\frac1{10}}
             \]
-            <p>The PDF becomes:</p>
+            <p>Substitute \(k = \frac{1}{10}\) back into \(f_X(x) = k\frac{x}{5}\):</p>
             \[
-            \boxed{f_X(x)=\frac{x}{50}}
+            f_X(x) = \frac{1}{10} \cdot \frac{x}{5} = \frac{x}{50} \implies \boxed{f_X(x)=\frac{x}{50}}
             \]
           </div>
 
@@ -1826,12 +1832,13 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Substitute the PDF and integrate</h3>
+            <h3 class="step-heading">Step 4: Substitute the PDF and integrate step by step</h3>
             \[
-            E[Y]=3\int_0^{10}x^2\frac{x}{50}\,dx = \frac3{50}\int_0^{10}x^3\,dx
+            E[Y]=3\int_0^{10}x^2\left(\frac{x}{50}\right)\,dx = \frac3{50}\int_0^{10}x^3\,dx
             \]
+            <p>Integrate \(x^3\) to \(\frac{x^4}{4}\), evaluate at \(x = 10\) (\(10^4 = 10,000\)), and simplify:</p>
             \[
-            E[Y]=\frac3{50}\left[\frac{x^4}{4}\right]_0^{10} = \frac3{50}\times\frac{10000}{4} = \frac3{50}\times2500
+            E[Y]=\frac3{50}\left[\frac{x^4}{4}\right]_0^{10} = \frac3{50}\left(\frac{10,000}{4} - 0\right) = \frac3{50}\times2500 = 3 \times \frac{2500}{50} = 3 \times 50
             \]
             \[
             \boxed{E[Y]=150}
@@ -2137,8 +2144,11 @@
           </div>
           <div style="margin-top: 0.85rem;">
             <p><strong>Solution:</strong> Given \(n=8,\; x=3,\; p=0.3\), so \(q=1-0.3=0.7\).</p>
+            <p><strong>Step 1:</strong> Compute \(\binom{8}{3} = \frac{8!}{3!\,5!} = \frac{8 \times 7 \times 6 \times 5!}{3 \times 2 \times 1 \times 5!} = \frac{336}{6} = 56\).</p>
+            <p><strong>Step 2:</strong> Compute powers: \((0.3)^3 = 0.027\) and \((0.7)^5 = 0.16807\).</p>
+            <p><strong>Step 3:</strong> Multiply:</p>
             \[
-            P(X=3)=\binom83(0.3)^3(0.7)^5 = \frac{8!}{3!5!}(0.3)^3(0.7)^5 = 56(0.027)(0.16807)
+            P(X=3)=\binom83(0.3)^3(0.7)^5 = 56 \times 0.027 \times 0.16807 = 1.512 \times 0.16807 = 0.25412
             \]
             \[
             \boxed{P(X=3)=0.25412}
@@ -2151,8 +2161,11 @@
           </div>
           <div style="margin-top: 0.85rem;">
             <p><strong>Solution:</strong> Given \(n=10,\; x=2,\; p=0.25\), so \(q=1-0.25=0.75\).</p>
+            <p><strong>Step 1:</strong> Compute \(\binom{10}{2} = \frac{10!}{2!\,8!} = \frac{10 \times 9 \times 8!}{2 \times 1 \times 8!} = \frac{90}{2} = 45\).</p>
+            <p><strong>Step 2:</strong> Compute powers: \((0.25)^2 = 0.0625\) and \((0.75)^8 \approx 0.1001129\).</p>
+            <p><strong>Step 3:</strong> Multiply:</p>
             \[
-            P(X=2)=\binom{10}{2}(0.25)^2(0.75)^8 = 45(0.0625)(0.1001129)
+            P(X=2)=\binom{10}{2}(0.25)^2(0.75)^8 = 45 \times 0.0625 \times 0.1001129 = 2.8125 \times 0.1001129 \approx 0.28157
             \]
             \[
             \boxed{P(X=2)=0.28157}
@@ -2187,9 +2200,12 @@
             <p><strong>Solution:</strong> Given \(\text{Rate}=2,\; t=1.5\).</p>
             <p><strong>Step 1:</strong> Calculate lambda: \(\lambda = 2 \times 1.5 = 3\).</p>
             <p><strong>Step 2:</strong> At most 2 requests means \(P(X\leq2)=P(0)+P(1)+P(2)\).</p>
-            <p><strong>Step 3:</strong> Apply the Poisson formula:</p>
+            <p><strong>Step 3:</strong> Compute each term inside the Poisson formula (with \(e^{-3} \approx 0.049787\)):</p>
             \[
-            P(X\leq2)=e^{-3}\left[\frac{3^0}{0!}+\frac{3^1}{1!}+\frac{3^2}{2!}\right] = e^{-3}\left[1+3+\frac92\right] = e^{-3}(8.5)
+            \frac{3^0}{0!} = 1, \qquad \frac{3^1}{1!} = 3, \qquad \frac{3^2}{2!} = \frac{9}{2} = 4.5
+            \]
+            \[
+            P(X\leq2)=e^{-3}\left[1+3+4.5\right] = e^{-3}(8.5) \approx 0.049787 \times 8.5 = 0.42319
             \]
             \[
             \boxed{P(X\leq2)=0.42319}
@@ -2204,9 +2220,9 @@
             <p><strong>Solution:</strong> Given \(\text{Rate}=1.5,\; t=2\).</p>
             <p><strong>Step 1:</strong> Calculate lambda: \(\lambda = 1.5 \times 2 = 3\).</p>
             <p><strong>Step 2:</strong> At most 3 means \(P(X\leq3)=P(0)+P(1)+P(2)+P(3)\).</p>
-            <p><strong>Step 3:</strong> Apply the formula:</p>
+            <p><strong>Step 3:</strong> Compute the extra term \(\frac{3^3}{3!} = \frac{27}{6} = 4.5\) and sum all four terms (with \(e^{-3} \approx 0.049787\)):</p>
             \[
-            P(X\leq3)=e^{-3}\left[1+3+\frac{3^2}{2!}+\frac{3^3}{3!}\right] = e^{-3}[1+3+4.5+4.5] = e^{-3}(13)
+            P(X\leq3)=e^{-3}\left[1+3+4.5+4.5\right] = e^{-3}(13) \approx 0.049787 \times 13 = 0.64723
             \]
             \[
             \boxed{P(X\leq3)=0.64723}
@@ -2334,7 +2350,7 @@
             <p><strong>Step 1: Find the marginal PMF of \(X\)</strong> (add across each row):</p>
             <ul>
               <li>\(P_X(0)=\frac1{10}+\frac15=\frac1{10}+\frac2{10}=\frac3{10}=0.3\)</li>
-              <li>\(P_X(1)=\frac15+\frac1{10}=\frac3{10}=0.3\)</li>
+              <li>\(P_X(1)=\frac15+\frac1{10}=\frac2{10}+\frac1{10}=\frac3{10}=0.3\)</li>
               <li>\(P_X(2)=\frac1{10}+\frac3{10}=\frac4{10}=0.4\)</li>
             </ul>
             \[
@@ -2364,13 +2380,24 @@
           </div>
           <div style="margin-top: 0.85rem;">
             <p>Uses the same formulas as Exercise 7.1 (\(\int_0^2 f(x)\,dx=1\) and \(P(a\lt X\lt b)=\int_a^b f(x)\,dx\)):</p>
-            <p><strong>Step 1: Find \(c\)</strong></p>
+            <p><strong>Step 1: Find \(c\)</strong> (normalize total integral to \(1\)):</p>
             \[
-            c\int_0^2x(3-x)\,dx=1 \implies c\left[\frac{3x^2}{2}-\frac{x^3}{3}\right]_0^2=1 \implies c\left(6-\frac83\right)=1 \implies c\left(\frac{10}{3}\right)=1 \implies \boxed{c=\frac3{10}}
+            c\int_0^2(3x-x^2)\,dx=1 \implies c\left[\frac{3x^2}{2}-\frac{x^3}{3}\right]_0^2=1 \implies c\left(\frac{3(4)}{2}-\frac{8}{3}-0\right)=1 \implies c\left(6-\frac83\right)=1 \implies c\left(\frac{18-8}{3}\right)=1 \implies c\left(\frac{10}{3}\right)=1 \implies \boxed{c=\frac3{10}}
             \]
-            <p><strong>Step 2: Find the required probability</strong></p>
+            <p><strong>Step 2: Find the required probability \(P(1/2 \lt X \lt 3/2)\)</strong></p>
+            <p>Evaluate the antiderivative \(G(x) = \frac{3x^2}{2} - \frac{x^3}{3}\) at the upper limit \(x = \frac{3}{2}\) and lower limit \(x = \frac{1}{2}\):</p>
             \[
-            P(1/2\lt X\lt 3/2)=\frac3{10}\int_{1/2}^{3/2}x(3-x)\,dx = \frac3{10}\left[\frac{3x^2}{2}-\frac{x^3}{3}\right]_{1/2}^{3/2} = \frac3{10}\times\frac{23}{12} \implies \boxed{P(1/2\lt X\lt 3/2)=\frac{23}{40}=0.575}
+            G\!\left(\frac{3}{2}\right) = \frac{3}{2}\left(\frac{3}{2}\right)^2 - \frac{1}{3}\left(\frac{3}{2}\right)^3 = \frac{27}{8} - \frac{27}{24} = \frac{27}{8} - \frac{9}{8} = \frac{18}{8} = \frac{9}{4}
+            \]
+            \[
+            G\!\left(\frac{1}{2}\right) = \frac{3}{2}\left(\frac{1}{2}\right)^2 - \frac{1}{3}\left(\frac{1}{2}\right)^3 = \frac{3}{8} - \frac{1}{24} = \frac{9 - 1}{24} = \frac{8}{24} = \frac{1}{3}
+            \]
+            <p>Subtract using LCM \(12\), then multiply by \(c = \frac{3}{10}\):</p>
+            \[
+            G\!\left(\frac{3}{2}\right) - G\!\left(\frac{1}{2}\right) = \frac{9}{4} - \frac{1}{3} = \frac{27 - 4}{12} = \frac{23}{12}
+            \]
+            \[
+            P(1/2\lt X\lt 3/2)=\frac3{10}\times\frac{23}{12} = \frac{23}{10 \times 4} = \frac{23}{40} \implies \boxed{P(1/2\lt X\lt 3/2)=\frac{23}{40}=0.575}
             \]
           </div>
         </div>

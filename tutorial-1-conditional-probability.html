@@ -1283,7 +1283,7 @@
             \[
             P(R_2 \mid R_1) = \frac{4}{11} \approx 0.3636
             \]
-            <p>(Verification using the formula: \(P(R_1) = \frac{5}{12}\) and \(P(R_1 \cap R_2) = \frac{5}{12} \times \frac{4}{11} = \frac{20}{132}\). Thus, \(P(R_2 \mid R_1) = \frac{20/132}{5/12} = \frac{4}{11}\).</p>
+            <p>(Verification using the formula: \(P(R_1) = \frac{5}{12}\) and \(P(R_1 \cap R_2) = \frac{5}{12} \times \frac{4}{11} = \frac{20}{132}\). Thus, \(P(R_2 \mid R_1) = \frac{20/132}{5/12} = \frac{20}{132} \times \frac{12}{5} = \frac{240}{660} = \frac{4}{11}\).)</p>
           </div>
         </div>
 
@@ -1357,12 +1357,13 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 4: Substitute and simplify</h3>
+            <p>First multiply each term: \(\left(\frac{1}{2}\right)\left(\frac{1}{2}\right) = \frac{1}{4}\) and \(\left(\frac{2}{5}\right)\left(\frac{1}{2}\right) = \frac{2}{10} = \frac{1}{5}\):</p>
             \[
             P(B_1 \mid G) = \frac{\left(\frac{1}{2}\right)\left(\frac{1}{2}\right)}{\left(\frac{1}{2}\right)\left(\frac{1}{2}\right) + \left(\frac{2}{5}\right)\left(\frac{1}{2}\right)} = \frac{\frac{1}{4}}{\frac{1}{4} + \frac{1}{5}}
             \]
-            <p>Take LCM \(20\) in the denominator:</p>
+            <p>Take LCM \(20\) in the denominator (\(\frac{1}{4} = \frac{5}{20}\) and \(\frac{1}{5} = \frac{4}{20}\)), then multiply by the reciprocal:</p>
             \[
-            P(B_1 \mid G) = \frac{\frac{1}{4}}{\frac{5}{20} + \frac{4}{20}} = \frac{\frac{1}{4}}{\frac{9}{20}} = \frac{1}{4} \times \frac{20}{9} = \frac{5}{9} \approx 0.5556
+            P(B_1 \mid G) = \frac{\frac{1}{4}}{\frac{5}{20} + \frac{4}{20}} = \frac{\frac{1}{4}}{\frac{9}{20}} = \frac{1}{4} \times \frac{20}{9} = \frac{20}{36} = \frac{5}{9} \approx 0.5556
             \]
           </div>
         </div>
@@ -1520,13 +1521,15 @@
             \[
             P(M \mid C) = \frac{(0.05)(0.49)}{(0.05)(0.49) + (0.0025)(0.51)}
             \]
-            <p>Calculate the terms:</p>
+            <p>Calculate the numerator and denominator step by step:</p>
             <ul>
               <li>\(0.05 \times 0.49 = 0.0245\)</li>
               <li>\(0.0025 \times 0.51 = 0.001275\)</li>
+              <li>Total denominator: \(0.0245 + 0.001275 = 0.025775\)</li>
             </ul>
+            <p>Clear decimals by multiplying numerator and denominator by \(1,000,000\), then divide both by \(25\):</p>
             \[
-            P(M \mid C) = \frac{0.0245}{0.0245 + 0.001275} = \frac{0.0245}{0.025775} = \frac{980}{1031} \approx 0.95053
+            P(M \mid C) = \frac{0.0245}{0.025775} = \frac{24,500}{25,775} = \frac{24,500 \div 25}{25,775 \div 25} = \frac{980}{1031} \approx 0.95053
             \]
           </div>
         </div>
@@ -1607,8 +1610,9 @@
             \[
             P(Y \mid L) = \frac{P(L \mid Y)P(Y)}{P(L \mid X)P(X) + P(L \mid Y)P(Y)}
             \]
+            <p>Substitute the products from part (a) (\(0.95 \times 0.40 = 0.380\) and \(0.99 \times 0.60 = 0.594\)), multiply top and bottom by \(1000\), and divide by \(2\):</p>
             \[
-            P(Y \mid L) = \frac{(0.95)(0.40)}{(0.99)(0.60) + (0.95)(0.40)} = \frac{0.380}{0.594 + 0.380} = \frac{0.380}{0.974} = \frac{190}{487} \approx 0.3901 = 39.01\%
+            P(Y \mid L) = \frac{(0.95)(0.40)}{(0.99)(0.60) + (0.95)(0.40)} = \frac{0.380}{0.594 + 0.380} = \frac{0.380}{0.974} = \frac{380}{974} = \frac{190}{487} \approx 0.3901 = 39.01\%
             \]
           </div>
 
@@ -1617,8 +1621,9 @@
             \[
             P(X \mid L^c) = \frac{P(L^c \mid X)P(X)}{P(L^c \mid X)P(X) + P(L^c \mid Y)P(Y)}
             \]
+            <p>Compute \((0.01)(0.60) = 0.006\) and \((0.05)(0.40) = 0.020\), multiply top and bottom by \(1000\), and divide by \(2\):</p>
             \[
-            P(X \mid L^c) = \frac{(0.01)(0.60)}{(0.01)(0.60) + (0.05)(0.40)} = \frac{0.006}{0.006 + 0.020} = \frac{0.006}{0.026} = \frac{3}{13} \approx 0.2308 = 23.08\%
+            P(X \mid L^c) = \frac{(0.01)(0.60)}{(0.01)(0.60) + (0.05)(0.40)} = \frac{0.006}{0.006 + 0.020} = \frac{0.006}{0.026} = \frac{6}{26} = \frac{3}{13} \approx 0.2308 = 23.08\%
             \]
           </div>
         </div>
@@ -1689,14 +1694,16 @@
             \[
             P(A \mid D) = \frac{(0.05)(0.25)}{(0.05)(0.25) + (0.04)(0.35) + (0.02)(0.40)}
             \]
-            <p>Calculate each product:</p>
+            <p>Calculate each product and sum them:</p>
             <ul>
               <li>\(0.05 \times 0.25 = 0.0125\)</li>
               <li>\(0.04 \times 0.35 = 0.0140\)</li>
               <li>\(0.02 \times 0.40 = 0.0080\)</li>
+              <li>Total denominator: \(0.0125 + 0.0140 + 0.0080 = 0.0345\)</li>
             </ul>
+            <p>Multiply numerator and denominator by \(10,000\) to clear decimals, then divide both by \(5\):</p>
             \[
-            P(A \mid D) = \frac{0.0125}{0.0125 + 0.0140 + 0.0080} = \frac{0.0125}{0.0345} = \frac{25}{69} \approx 0.3623
+            P(A \mid D) = \frac{0.0125}{0.0345} = \frac{125}{345} = \frac{125 \div 5}{345 \div 5} = \frac{25}{69} \approx 0.3623
             \]
           </div>
         </div>
@@ -1771,12 +1778,18 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 3: Substitute and simplify using exact fractions</h3>
+            <p>Convert the prior probabilities to fractions (\(0.50 = \frac{1}{2}\) and \(0.25 = \frac{1}{4}\)) and multiply each branch:</p>
+            <ul>
+              <li>\(P(C \mid K)P(K) = 1 \times \frac{1}{2} = \frac{1}{2}\)</li>
+              <li>\(P(C \mid E)P(E) = \frac{1}{3} \times \frac{1}{4} = \frac{1}{12}\)</li>
+              <li>\(P(C \mid G)P(G) = \frac{1}{4} \times \frac{1}{4} = \frac{1}{16}\)</li>
+            </ul>
             \[
             P(K \mid C) = \frac{(1)\left(\frac{1}{2}\right)}{(1)\left(\frac{1}{2}\right) + \left(\frac{1}{3}\right)\left(\frac{1}{4}\right) + \left(\frac{1}{4}\right)\left(\frac{1}{4}\right)} = \frac{\frac{1}{2}}{\frac{1}{2} + \frac{1}{12} + \frac{1}{16}}
             \]
-            <p>Take LCM \(48\):</p>
+            <p>Convert every fraction to the common denominator (LCM) \(48\) (\(\frac{1}{2} = \frac{24}{48}\), \(\frac{1}{12} = \frac{4}{48}\), \(\frac{1}{16} = \frac{3}{48}\)), add the denominator, and cancel \(48\):</p>
             \[
-            P(K \mid C) = \frac{\frac{24}{48}}{\frac{24}{48} + \frac{4}{48} + \frac{3}{48}} = \frac{\frac{24}{48}}{\frac{31}{48}} = \frac{24}{31} \approx 0.7742
+            P(K \mid C) = \frac{\frac{24}{48}}{\frac{24}{48} + \frac{4}{48} + \frac{3}{48}} = \frac{\frac{24}{48}}{\frac{31}{48}} = \frac{24}{48} \times \frac{48}{31} = \frac{24}{31} \approx 0.7742
             \]
           </div>
         </div>
@@ -1846,13 +1859,15 @@
             \[
             P(A \mid T) = \frac{(0.95)(0.01)}{(0.95)(0.01) + (0.005)(0.99)}
             \]
-            <p>Calculate the terms:</p>
+            <p>Calculate the numerator and denominator step by step:</p>
             <ul>
               <li>\(0.95 \times 0.01 = 0.0095\)</li>
               <li>\(0.005 \times 0.99 = 0.00495\)</li>
+              <li>Total denominator: \(0.0095 + 0.00495 = 0.01445\)</li>
             </ul>
+            <p>Multiply numerator and denominator by \(100,000\) to clear decimals, then divide both by \(5\):</p>
             \[
-            P(A \mid T) = \frac{0.0095}{0.0095 + 0.00495} = \frac{0.0095}{0.01445} = \frac{190}{289} \approx 0.6574
+            P(A \mid T) = \frac{0.0095}{0.01445} = \frac{950}{1445} = \frac{950 \div 5}{1445 \div 5} = \frac{190}{289} \approx 0.6574
             \]
           </div>
         </div>
@@ -1920,7 +1935,7 @@
           <div class="step-item">
             <h3 class="step-heading">(2) Find \(P(A \mid B)\) using the Conditional Probability formula</h3>
             \[
-            P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{0.068}{0.20} = 0.34 = 34\%
+            P(A \mid B) = \frac{P(A \cap B)}{P(B)} = \frac{0.068}{0.20} = \frac{68}{200} = \frac{34}{100} = 0.34 = 34\%
             \]
           </div>
         </div>
@@ -1965,7 +1980,7 @@
               <li><strong>Three Equally Likely Weathers:</strong> Sunny, Cloudy-Dry, and Rainy each occur \(\frac{1}{3}\) of the time.</li>
               <li><strong>Bird Chances:</strong> Birds appear on the runway with probability \(\frac{1}{2}\) on sunny days, \(\frac{1}{3}\) on cloudy-dry days, and \(\frac{1}{4}\) on rainy days.</li>
             </ul>
-            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> For Part (1), use <strong>Generalized Bayes' Theorem</strong> to trace from &ldquo;birds seen&rdquo; back to &ldquo;sunny.&rdquo; For Part (2), remember that &ldquo;cloudy (dry or rainy)&rdquo; is just the exact complement of sunny, so subtract Part (1) from \(1\)!</p>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> For Part (1), use <strong>Generalized Bayes' Theorem</strong> to trace from &ldquo;birds seen&rdquo; back to &ldquo;sunny.&rdquo; For Part (2), combine the two cloudy branches (\(C\) and \(R\)) in the Bayes' numerator (and verify using the complement \(1 - P(S \mid B)\)).</p>
           </div>
         </div>
 
@@ -1999,8 +2014,9 @@
             \[
             P(C \cup R \mid B) = \frac{P(B \mid C)P(C) + P(B \mid R)P(R)}{P(B \mid S)P(S) + P(B \mid C)P(C) + P(B \mid R)P(R)}
             \]
+            <p>Multiply the numerators and denominators first: \(\frac{1}{3} \cdot \frac{1}{3} = \frac{1}{9}\) and \(\frac{1}{4} \cdot \frac{1}{3} = \frac{1}{12}\), then use common denominator \(36\):</p>
             \[
-            P(C \cup R \mid B) = \frac{\left(\frac{1}{3}\right)\left(\frac{1}{3}\right) + \left(\frac{1}{4}\right)\left(\frac{1}{3}\right)}{\left(\frac{1}{2}\right)\left(\frac{1}{3}\right) + \left(\frac{1}{3}\right)\left(\frac{1}{3}\right) + \left(\frac{1}{4}\right)\left(\frac{1}{3}\right)} = \frac{\frac{1}{9} + \frac{1}{12}}{\frac{13}{36}} = \frac{\frac{4 + 3}{36}}{\frac{13}{36}} = \frac{7}{13} \approx 53.85\%
+            P(C \cup R \mid B) = \frac{\left(\frac{1}{3}\right)\left(\frac{1}{3}\right) + \left(\frac{1}{4}\right)\left(\frac{1}{3}\right)}{\left(\frac{1}{2}\right)\left(\frac{1}{3}\right) + \left(\frac{1}{3}\right)\left(\frac{1}{3}\right) + \left(\frac{1}{4}\right)\left(\frac{1}{3}\right)} = \frac{\frac{1}{9} + \frac{1}{12}}{\frac{13}{36}} = \frac{\frac{4}{36} + \frac{3}{36}}{\frac{13}{36}} = \frac{\frac{7}{36}}{\frac{13}{36}} = \frac{7}{36} \times \frac{36}{13} = \frac{7}{13} \approx 53.85\%
             \]
             <p>(Quick check: \(P(S \mid B) + P(C \cup R \mid B) = \frac{6}{13} + \frac{7}{13} = 1\).)</p>
           </div>
@@ -2041,12 +2057,12 @@
             <p>You are playing a coin-flip betting game: you start with \(\$20\), win \(\$1\) on Heads, lose \(\$1\) on Tails, and want to reach \(\$150\) before your money hits \(\$0\).</p>
             <p><strong>Breaking Down the Story (Gambler's Ruin):</strong></p>
             <ul>
-              <li><strong>Starting Fortune:</strong> \(i = 20\) dollars.</li>
+              <li><strong>Starting Fortune:</strong> \(n = 20\) dollars.</li>
               <li><strong>Target Fortune:</strong> \(N = 150\) dollars.</li>
               <li><strong>Fair Coin:</strong> \(p = \frac{1}{2}\) (win \(\$1\)) and \(q = \frac{1}{2}\) (lose \(\$1\)).</li>
               <li><strong>When the Game Ends:</strong> As soon as you hit \(\$0\) (you go broke) or \(\$150\) (you win the target).</li>
             </ul>
-            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Because the game is fair (\(p = q = 0.5\)), use the fair-coin <strong>Gambler's Ruin</strong> shortcut formula \(P = \frac{i}{N}\)!</p>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Because the game is fair (\(p = q = 0.5\)), use the fair-coin <strong>Gambler's Ruin</strong> formula \(y(n) = \frac{n}{N}\)!</p>
           </div>
         </div>
 
