@@ -1016,8 +1016,9 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 3: Compute and simplify</h3>
+            <p>Using the combination formula \(\binom{n}{k} = {}^nC_k = \frac{n!}{k!(n-k)!}\):</p>
             \[
-            \binom{10}{8} = \frac{10 \times 9}{2 \times 1} = 45
+            \binom{10}{8} = \frac{10!}{8!\,(10-8)!} = \frac{10!}{8!\,2!} = \frac{10 \times 9 \times 8!}{8! \times 2 \times 1} = \frac{10 \times 9}{2 \times 1} = 45
             \]
             \[
             P(X = 8) = 45 \times (0.5)^{10} = \frac{45}{1024} \approx 0.04395
@@ -1088,8 +1089,9 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 3: Compute and simplify</h3>
+            <p>Using the combination formula \(\binom{n}{k} = {}^nC_k = \frac{n!}{k!(n-k)!}\):</p>
             \[
-            \binom{6}{4} = \frac{6 \times 5}{2 \times 1} = 15
+            \binom{6}{4} = \frac{6!}{4!\,(6-4)!} = \frac{6!}{4!\,2!} = \frac{6 \times 5 \times 4!}{4! \times 2 \times 1} = \frac{6 \times 5}{2 \times 1} = 15
             \]
             \[
             P(X = 4) = 15 \times \left(\frac{3}{4}\right)^4 \left(\frac{1}{4}\right)^2 = 15 \times \frac{81}{256} \times \frac{1}{16} = \frac{1215}{4096} \approx 0.2966
@@ -1152,10 +1154,20 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 2: Calculate each Binomial probability</h3>
-            <p>Using the Binomial PMF formula:</p>
+            <p>Using the Binomial PMF and combination formula:</p>
             \[
-            P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}
+            P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}, \qquad \binom{n}{k} = {}^nC_k = \frac{n!}{k!(n - k)!}
             \]
+            <p>Compute each \(\binom{20}{k}\) value:</p>
+            \[
+            \binom{20}{2} = \frac{20!}{2!\,18!} = \frac{20 \times 19}{2 \times 1} = 190, \qquad
+            \binom{20}{3} = \frac{20!}{3!\,17!} = \frac{20 \times 19 \times 18}{3 \times 2 \times 1} = 1140
+            \]
+            \[
+            \binom{20}{4} = \frac{20!}{4!\,16!} = \frac{20 \times 19 \times 18 \times 17}{4 \times 3 \times 2 \times 1} = 4845, \qquad
+            \binom{20}{5} = \frac{20!}{5!\,15!} = \frac{20 \times 19 \times 18 \times 17 \times 16}{5 \times 4 \times 3 \times 2 \times 1} = 15504
+            \]
+            <p>Substitute into the Binomial PMF:</p>
             \[
             P(X = 2) = \binom{20}{2} (0.2)^2 (0.8)^{18} = 190 \times 0.04 \times 0.018014 = 0.1369
             \]
@@ -1231,8 +1243,9 @@
             \[
             P(R = 2) = \binom{7}{2} \left(\frac{5}{9}\right)^2 \left(\frac{4}{9}\right)^5
             \]
+            <p>Using \(\binom{n}{k} = {}^nC_k = \frac{n!}{k!(n-k)!}\):</p>
             \[
-            \binom{7}{2} = \frac{7 \times 6}{2} = 21
+            \binom{7}{2} = \frac{7!}{2!\,(7-2)!} = \frac{7!}{2!\,5!} = \frac{7 \times 6 \times 5!}{2 \times 1 \times 5!} = \frac{7 \times 6}{2} = 21
             \]
             \[
             P(R = 2) = 21 \times \frac{25}{81} \times \frac{1024}{59049} = \frac{537,600}{4,782,969} = \frac{179,200}{1,594,323} \approx 0.1124
@@ -1247,7 +1260,10 @@
             \[
             P(X \ge k) = 1 - \sum_{i=0}^{k-1} P(X = i) \implies P(B \ge 3) = 1 - [P(B = 0) + P(B = 1) + P(B = 2)]
             \]
-            <p>Calculate the three terms using \(P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}\) (denominator \(9^7 = 4,782,969\)):</p>
+            <p>Calculate the three terms using \(P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}\) and \(\binom{n}{k} = {}^nC_k = \frac{n!}{k!(n-k)!}\) (denominator \(9^7 = 4,782,969\)):</p>
+            \[
+            \binom{7}{0} = \frac{7!}{0!\,7!} = 1, \qquad \binom{7}{1} = \frac{7!}{1!\,6!} = 7, \qquad \binom{7}{2} = \frac{7!}{2!\,5!} = \frac{7 \times 6}{2 \times 1} = 21
+            \]
             \[
             P(B = 0) = \binom{7}{0} \left(\frac{4}{9}\right)^0 \left(\frac{5}{9}\right)^7 = 1 \times \frac{78,125}{4,782,969} \approx 0.01633
             \]
