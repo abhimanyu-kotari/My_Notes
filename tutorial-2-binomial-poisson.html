@@ -516,6 +516,22 @@
       color: var(--acad-text-primary);
       margin: 0 0 0.65rem;
     }
+    .term-calc-card {
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 0.9rem 0;
+    }
+    .term-calc-title {
+      font-weight: 700;
+      color: var(--acad-accent);
+      font-size: 0.95rem;
+      margin: 0 0 0.65rem;
+    }
+    .term-calc-card p:last-child {
+      margin-bottom: 0;
+    }
 
     .final-answer-box {
       background: var(--acad-accent-subtle);
@@ -1185,37 +1201,82 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Calculate each Binomial probability step by step</h3>
-            <p>Using the Binomial PMF and combination formula:</p>
+            <h3 class="step-heading">Step 2: Calculate each probability one at a time</h3>
+            <p>Binomial PMF formula and combination formula:</p>
             \[
-            P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}, \qquad \binom{n}{k} = {}^nC_k = \frac{n!}{k!(n - k)!}
+            P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}, \qquad \binom{n}{k} = \frac{n!}{k!(n - k)!}
             \]
-            <p><strong>First, compute each combination \(\binom{20}{k}\) with factorial cancellation:</strong></p>
-            \[
-            \binom{20}{2} = \frac{20!}{2!\,18!} = \frac{20 \times 19 \times 18!}{2 \times 1 \times 18!} = \frac{380}{2} = 190
-            \]
-            \[
-            \binom{20}{3} = \frac{20!}{3!\,17!} = \frac{20 \times 19 \times 18 \times 17!}{3 \times 2 \times 1 \times 17!} = \frac{6840}{6} = 1140
-            \]
-            \[
-            \binom{20}{4} = \frac{20!}{4!\,16!} = \frac{20 \times 19 \times 18 \times 17 \times 16!}{4 \times 3 \times 2 \times 1 \times 16!} = \frac{116,280}{24} = 4845
-            \]
-            \[
-            \binom{20}{5} = \frac{20!}{5!\,15!} = \frac{20 \times 19 \times 18 \times 17 \times 16 \times 15!}{5 \times 4 \times 3 \times 2 \times 1 \times 15!} = \frac{1,860,480}{120} = 15,504
-            \]
-            <p><strong>Next, compute the powers \((0.2)^k\) and \((0.8)^{20-k}\), then multiply each term (keeping 5 decimal places to avoid rounding drift):</strong></p>
-            \[
-            \begin{aligned}
-            P(X = 2) &= \binom{20}{2} (0.2)^2 (0.8)^{18} = 190 \times 0.04 \times 0.018014 = 7.6 \times 0.018014 \approx 0.13691 \\
-            P(X = 3) &= \binom{20}{3} (0.2)^3 (0.8)^{17} = 1140 \times 0.008 \times 0.022518 = 9.12 \times 0.022518 \approx 0.20536 \\
-            P(X = 4) &= \binom{20}{4} (0.2)^4 (0.8)^{16} = 4845 \times 0.0016 \times 0.028147 = 7.752 \times 0.028147 \approx 0.21820 \\
-            P(X = 5) &= \binom{20}{5} (0.2)^5 (0.8)^{15} = 15,504 \times 0.00032 \times 0.035184 = 4.96128 \times 0.035184 \approx 0.17456
-            \end{aligned}
-            \]
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">1. Calculate \(P(X = 2)\)</div>
+              <p>Substitute \(n = 20\), \(k = 2\), \(p = 0.2\), \(1 - p = 0.8\):</p>
+              \[
+              P(X = 2) = \binom{20}{2} (0.2)^2 (0.8)^{18}
+              \]
+              <p>Find the combination \(\binom{20}{2}\):</p>
+              \[
+              \binom{20}{2} = \frac{20!}{2!\,18!} = \frac{20 \times 19 \times 18!}{2 \times 1 \times 18!} = \frac{380}{2} = 190
+              \]
+              <p>Compute \((0.2)^2 = 0.04\) and \((0.8)^{18} \approx 0.018014\), then multiply:</p>
+              \[
+              P(X = 2) = 190 \times 0.04 \times 0.018014 = 7.6 \times 0.018014 \approx 0.13691
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">2. Calculate \(P(X = 3)\)</div>
+              <p>Substitute \(n = 20\), \(k = 3\), \(p = 0.2\), \(1 - p = 0.8\):</p>
+              \[
+              P(X = 3) = \binom{20}{3} (0.2)^3 (0.8)^{17}
+              \]
+              <p>Find the combination \(\binom{20}{3}\):</p>
+              \[
+              \binom{20}{3} = \frac{20!}{3!\,17!} = \frac{20 \times 19 \times 18 \times 17!}{3 \times 2 \times 1 \times 17!} = \frac{6840}{6} = 1140
+              \]
+              <p>Compute \((0.2)^3 = 0.008\) and \((0.8)^{17} \approx 0.022518\), then multiply:</p>
+              \[
+              P(X = 3) = 1140 \times 0.008 \times 0.022518 = 9.12 \times 0.022518 \approx 0.20536
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">3. Calculate \(P(X = 4)\)</div>
+              <p>Substitute \(n = 20\), \(k = 4\), \(p = 0.2\), \(1 - p = 0.8\):</p>
+              \[
+              P(X = 4) = \binom{20}{4} (0.2)^4 (0.8)^{16}
+              \]
+              <p>Find the combination \(\binom{20}{4}\):</p>
+              \[
+              \binom{20}{4} = \frac{20!}{4!\,16!} = \frac{20 \times 19 \times 18 \times 17 \times 16!}{4 \times 3 \times 2 \times 1 \times 16!} = \frac{116,280}{24} = 4845
+              \]
+              <p>Compute \((0.2)^4 = 0.0016\) and \((0.8)^{16} \approx 0.028147\), then multiply:</p>
+              \[
+              P(X = 4) = 4845 \times 0.0016 \times 0.028147 = 7.752 \times 0.028147 \approx 0.21820
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">4. Calculate \(P(X = 5)\)</div>
+              <p>Substitute \(n = 20\), \(k = 5\), \(p = 0.2\), \(1 - p = 0.8\):</p>
+              \[
+              P(X = 5) = \binom{20}{5} (0.2)^5 (0.8)^{15}
+              \]
+              <p>Find the combination \(\binom{20}{5}\):</p>
+              \[
+              \binom{20}{5} = \frac{20!}{5!\,15!} = \frac{20 \times 19 \times 18 \times 17 \times 16 \times 15!}{5 \times 4 \times 3 \times 2 \times 1 \times 15!} = \frac{1,860,480}{120} = 15,504
+              \]
+              <p>Compute \((0.2)^5 = 0.00032\) and \((0.8)^{15} \approx 0.035184\), then multiply:</p>
+              \[
+              P(X = 5) = 15,504 \times 0.00032 \times 0.035184 = 4.96128 \times 0.035184 \approx 0.17456
+              \]
+            </div>
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">Step 3: Sum the four probabilities</h3>
+            \[
+            P(2 \le X \le 5) = P(X = 2) + P(X = 3) + P(X = 4) + P(X = 5)
+            \]
             \[
             P(2 \le X \le 5) = 0.13691 + 0.20536 + 0.21820 + 0.17456 = 0.73503 \approx 0.7350
             \]
@@ -1274,71 +1335,94 @@
 
           <div class="step-item">
             <h3 class="step-heading">(a) Probability of exactly 2 red balls</h3>
-            <p>Let \(R = \text{number of red balls drawn}\).</p>
-            <p>\(n = 7\), \(p = \frac{5}{9}\), \(1 - p = \frac{4}{9}\).</p>
-            <p>Binomial PMF formula:</p>
-            \[
-            P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}
-            \]
-            <p>Substitute \(n = 7\), \(k = 2\), \(p = \frac{5}{9}\), and \(n - k = 7 - 2 = 5\):</p>
-            \[
-            P(R = 2) = \binom{7}{2} \left(\frac{5}{9}\right)^2 \left(\frac{4}{9}\right)^5
-            \]
-            <p>Step 1: Compute the combination \(\binom{7}{2} = \frac{7!}{2!(7-2)!}\):</p>
-            \[
-            \binom{7}{2} = \frac{7!}{2!\,5!} = \frac{7 \times 6 \times 5!}{2 \times 1 \times 5!} = \frac{42}{2} = 21
-            \]
-            <p>Step 2: Compute each power separately:</p>
-            \[
-            \left(\frac{5}{9}\right)^2 = \frac{5^2}{9^2} = \frac{25}{81}, \qquad
-            \left(\frac{4}{9}\right)^5 = \frac{4^5}{9^5} = \frac{1024}{59,049}
-            \]
-            <p>Step 3: Multiply the numerators and denominators, then simplify (divide top and bottom by \(3\)):</p>
-            \[
-            P(R = 2) = 21 \times \frac{25}{81} \times \frac{1024}{59,049}
-            = \frac{21 \times 25 \times 1024}{81 \times 59,049}
-            = \frac{525 \times 1024}{9^7}
-            = \frac{537,600}{4,782,969}
-            = \frac{179,200}{1,594,323} \approx 0.11240
-            \]
+            <p>Let \(R = \text{number of red balls drawn}\). Here \(n = 7\), \(p = \frac{5}{9}\), and \(1 - p = \frac{4}{9}\).</p>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">Step 1: Write the Binomial formula and substitute \(k = 2\)</div>
+              \[
+              P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k} \implies P(R = 2) = \binom{7}{2} \left(\frac{5}{9}\right)^2 \left(\frac{4}{9}\right)^5
+              \]
+              <p><strong>Step 2: Calculate the combination \(\binom{7}{2}\):</strong></p>
+              \[
+              \binom{7}{2} = \frac{7!}{2!\,5!} = \frac{7 \times 6 \times 5!}{2 \times 1 \times 5!} = \frac{42}{2} = 21
+              \]
+              <p><strong>Step 3: Compute the powers:</strong></p>
+              \[
+              \left(\frac{5}{9}\right)^2 = \frac{25}{81}, \qquad \left(\frac{4}{9}\right)^5 = \frac{1024}{59,049}
+              \]
+              <p><strong>Step 4: Multiply and simplify (divide top and bottom by \(3\)):</strong></p>
+              \[
+              P(R = 2) = 21 \times \frac{25}{81} \times \frac{1024}{59,049} = \frac{537,600}{4,782,969} = \frac{179,200}{1,594,323} \approx 0.11240
+              \]
+            </div>
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(b) Probability of at least 3 blue balls</h3>
-            <p>Let \(B = \text{number of blue balls drawn}\).</p>
-            <p>\(n = 7\), \(p = \frac{4}{9}\), \(1 - p = \frac{5}{9}\).</p>
+            <p>Let \(B = \text{number of blue balls drawn}\). Here \(n = 7\), \(p = \frac{4}{9}\), and \(1 - p = \frac{5}{9}\).</p>
             <p>Use the complement rule to avoid computing 5 terms (\(B = 3, 4, 5, 6, 7\)):</p>
             \[
-            P(X \ge k) = 1 - \sum_{i=0}^{k-1} P(X = i) \implies P(B \ge 3) = 1 - [P(B = 0) + P(B = 1) + P(B = 2)]
+            P(B \ge 3) = 1 - [P(B = 0) + P(B = 1) + P(B = 2)]
             \]
-            <p><strong>Step 1: Compute the three combinations using \(\binom{n}{k} = \frac{n!}{k!(n-k)!}\):</strong></p>
-            \[
-            \binom{7}{0} = \frac{7!}{0!\,7!} = \frac{7!}{1 \times 7!} = 1, \qquad
-            \binom{7}{1} = \frac{7!}{1!\,6!} = \frac{7 \times 6!}{1 \times 6!} = 7, \qquad
-            \binom{7}{2} = \frac{7!}{2!\,5!} = \frac{7 \times 6 \times 5!}{2 \times 1 \times 5!} = \frac{42}{2} = 21
-            \]
-            <p><strong>Step 2: Write down the common denominator \(9^7\) and the powers of \(4\) and \(5\):</strong></p>
-            <ul>
-              <li>Common denominator for every term: \(9^7 = 4,782,969\)</li>
-              <li>Powers of \(4\): \(4^0 = 1\), \(4^1 = 4\), \(4^2 = 16\)</li>
-              <li>Powers of \(5\): \(5^5 = 3,125\), \(5^6 = 15,625\), \(5^7 = 78,125\)</li>
-            </ul>
-            <p><strong>Step 3: Substitute into \(P(B = k) = \binom{7}{k} \left(\frac{4}{9}\right)^k \left(\frac{5}{9}\right)^{7-k}\) and compute each term:</strong></p>
-            \[
-            \begin{aligned}
-            P(B = 0) &= \binom{7}{0} \left(\frac{4}{9}\right)^0 \left(\frac{5}{9}\right)^7 = 1 \times 1 \times \frac{5^7}{9^7} = \frac{78,125}{4,782,969} \approx 0.01633 \\[6pt]
-            P(B = 1) &= \binom{7}{1} \left(\frac{4}{9}\right)^1 \left(\frac{5}{9}\right)^6 = 7 \times \frac{4^1 \times 5^6}{9^1 \times 9^6} = \frac{7 \times 4 \times 15,625}{9^7} = \frac{28 \times 15,625}{4,782,969} = \frac{437,500}{4,782,969} \approx 0.09147 \\[6pt]
-            P(B = 2) &= \binom{7}{2} \left(\frac{4}{9}\right)^2 \left(\frac{5}{9}\right)^5 = 21 \times \frac{4^2 \times 5^5}{9^2 \times 9^5} = \frac{21 \times 16 \times 3,125}{9^7} = \frac{336 \times 3,125}{4,782,969} = \frac{1,050,000}{4,782,969} \approx 0.21953
-            \end{aligned}
-            \]
-            <p><strong>Step 4: Add the three fractions over the common denominator \(4,782,969\):</strong></p>
-            \[
-            P(B \le 2) = \frac{78,125 + 437,500 + 1,050,000}{4,782,969} = \frac{1,565,625}{4,782,969} \approx 0.32733
-            \]
-            <p><strong>Step 5: Subtract from \(1\):</strong></p>
-            \[
-            P(B \ge 3) = 1 - P(B \le 2) = 1 - \frac{1,565,625}{4,782,969} = \frac{3,217,344}{4,782,969} \approx 1 - 0.32733 = 0.67267 \approx 0.6727
-            \]
+            <p>We will use the Binomial PMF \(P(B = k) = \binom{7}{k} \left(\frac{4}{9}\right)^k \left(\frac{5}{9}\right)^{7-k}\) and calculate each term separately one by one:</p>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">1. Calculate \(P(B = 0)\)</div>
+              <p>Apply the formula for \(k = 0\):</p>
+              \[
+              P(B = 0) = \binom{7}{0} \left(\frac{4}{9}\right)^0 \left(\frac{5}{9}\right)^7
+              \]
+              <p>Calculate \(\binom{7}{0}\):</p>
+              \[
+              \binom{7}{0} = \frac{7!}{0!\,7!} = \frac{7!}{1 \times 7!} = 1
+              \]
+              <p>Calculate the powers (\((4/9)^0 = 1\), \(5^7 = 78,125\), and \(9^7 = 4,782,969\)) and multiply:</p>
+              \[
+              P(B = 0) = 1 \times 1 \times \frac{78,125}{4,782,969} = \frac{78,125}{4,782,969} \approx 0.01633
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">2. Calculate \(P(B = 1)\)</div>
+              <p>Apply the formula for \(k = 1\):</p>
+              \[
+              P(B = 1) = \binom{7}{1} \left(\frac{4}{9}\right)^1 \left(\frac{5}{9}\right)^6
+              \]
+              <p>Calculate \(\binom{7}{1}\):</p>
+              \[
+              \binom{7}{1} = \frac{7!}{1!\,6!} = \frac{7 \times 6!}{1 \times 6!} = 7
+              \]
+              <p>Calculate the powers (\(\left(\frac{4}{9}\right)^1 = \frac{4}{9}\) and \(\left(\frac{5}{9}\right)^6 = \frac{15,625}{531,441}\)) and multiply:</p>
+              \[
+              P(B = 1) = 7 \times \frac{4}{9} \times \frac{15,625}{531,441} = \frac{28 \times 15,625}{4,782,969} = \frac{437,500}{4,782,969} \approx 0.09147
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">3. Calculate \(P(B = 2)\)</div>
+              <p>Apply the formula for \(k = 2\):</p>
+              \[
+              P(B = 2) = \binom{7}{2} \left(\frac{4}{9}\right)^2 \left(\frac{5}{9}\right)^5
+              \]
+              <p>Calculate \(\binom{7}{2}\):</p>
+              \[
+              \binom{7}{2} = \frac{7!}{2!\,5!} = \frac{7 \times 6 \times 5!}{2 \times 1 \times 5!} = \frac{42}{2} = 21
+              \]
+              <p>Calculate the powers (\(\left(\frac{4}{9}\right)^2 = \frac{16}{81}\) and \(\left(\frac{5}{9}\right)^5 = \frac{3,125}{59,049}\)) and multiply:</p>
+              \[
+              P(B = 2) = 21 \times \frac{16}{81} \times \frac{3,125}{59,049} = \frac{336 \times 3,125}{4,782,969} = \frac{1,050,000}{4,782,969} \approx 0.21953
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">4. Sum \(P(B = 0) + P(B = 1) + P(B = 2)\) and subtract from \(1\)</div>
+              \[
+              P(B \le 2) = \frac{78,125}{4,782,969} + \frac{437,500}{4,782,969} + \frac{1,050,000}{4,782,969} = \frac{1,565,625}{4,782,969} \approx 0.32733
+              \]
+              \[
+              P(B \ge 3) = 1 - P(B \le 2) = 1 - 0.32733 = 0.67267 \approx 0.6727
+              \]
+            </div>
           </div>
         </div>
 
@@ -1416,19 +1500,25 @@
             <h3 class="step-heading">(b) Probability of 2 or more typos</h3>
             <p>Use the complement rule:</p>
             \[
-            P(X \ge k) = 1 - \sum_{i=0}^{k-1} P(X = i) \implies P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)]
+            P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)]
             \]
-            <p>First compute \(P(X = 1)\) with \(k = 1\) and \(1! = 1\):</p>
-            \[
-            P(X = 1) = \frac{e^{-0.2} (0.2)^1}{1!} = \frac{0.2 \times e^{-0.2}}{1} \approx 0.2 \times 0.81873 = 0.16375
-            \]
-            <p>Add \(P(X = 0)\) and \(P(X = 1)\), then subtract from \(1\):</p>
-            \[
-            P(X \le 1) = P(X = 0) + P(X = 1) \approx 0.81873 + 0.16375 = 0.98248
-            \]
-            \[
-            P(X \ge 2) = 1 - 0.98248 = 0.01752 \approx 0.0175
-            \]
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">1. Calculate \(P(X = 1)\) (since \(P(X = 0) \approx 0.81873\) is already found above)</div>
+              \[
+              P(X = 1) = \frac{e^{-0.2} (0.2)^1}{1!} = \frac{0.2 \times e^{-0.2}}{1} \approx 0.2 \times 0.81873 = 0.16375
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">2. Sum \(P(X = 0) + P(X = 1)\) and subtract from \(1\)</div>
+              \[
+              P(X \le 1) = P(X = 0) + P(X = 1) \approx 0.81873 + 0.16375 = 0.98248
+              \]
+              \[
+              P(X \ge 2) = 1 - 0.98248 = 0.01752 \approx 0.0175
+              \]
+            </div>
           </div>
 
           <div class="step-item">
@@ -1501,27 +1591,36 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Calculate \(P(X = 0)\) and \(P(X = 1)\)</h3>
+            <h3 class="step-heading">Step 2: Calculate \(P(X = 0)\) and \(P(X = 1)\) one at a time</h3>
             <p>Poisson PMF formula:</p>
             \[
             P(X = k) = \frac{e^{-\lambda} \lambda^k}{k!}
             \]
-            <p>Substitute \(\lambda = 3.5\) for \(k = 0\) and \(k = 1\) (with \((3.5)^0 = 1\), \(0! = 1\), \(1! = 1\), and \(e^{-3.5} \approx 0.03020\)):</p>
-            \[
-            P(X = 0) = \frac{e^{-3.5} (3.5)^0}{0!} = \frac{e^{-3.5} \times 1}{1} = e^{-3.5} \approx 0.03020
-            \]
-            \[
-            P(X = 1) = \frac{e^{-3.5} (3.5)^1}{1!} = \frac{3.5 \times e^{-3.5}}{1} \approx 3.5 \times 0.030197 = 0.10569
-            \]
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">1. Calculate \(P(X = 0)\)</div>
+              <p>Substitute \(\lambda = 3.5\) and \(k = 0\) (with \((3.5)^0 = 1\) and \(0! = 1\)):</p>
+              \[
+              P(X = 0) = \frac{e^{-3.5} (3.5)^0}{0!} = \frac{e^{-3.5} \times 1}{1} = e^{-3.5} \approx 0.03020
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">2. Calculate \(P(X = 1)\)</div>
+              <p>Substitute \(\lambda = 3.5\) and \(k = 1\) (with \(1! = 1\) and \(e^{-3.5} \approx 0.030197\)):</p>
+              \[
+              P(X = 1) = \frac{e^{-3.5} (3.5)^1}{1!} = \frac{3.5 \times e^{-3.5}}{1} \approx 3.5 \times 0.030197 = 0.10569
+              \]
+            </div>
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(a) At least 2 accidents, \(P(X \ge 2)\)</h3>
-            <p>Complement rule formula:</p>
+            <p>Use the complement rule:</p>
             \[
-            P(X \ge k) = 1 - \sum_{i=0}^{k-1} P(X = i) \implies P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)]
+            P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)]
             \]
-            <p>First add \(P(X = 0) + P(X = 1) \approx 0.03020 + 0.10569 = 0.13589\), then subtract from \(1\):</p>
+            <p>Add \(P(X = 0) + P(X = 1) \approx 0.03020 + 0.10569 = 0.13589\), then subtract from \(1\):</p>
             \[
             P(X \ge 2) = 1 - 0.13589 = 0.86411 \approx 0.8641
             \]
@@ -1612,17 +1711,24 @@
 
           <div class="step-item">
             <h3 class="step-heading">(b) At least 2 burglaries, \(P(X \ge 2)\)</h3>
-            <p>First calculate \(P(X = 1)\) using \(P(X = k) = \frac{e^{-\lambda} \lambda^k}{k!}\) (with \(1! = 1\)):</p>
-            \[
-            P(X = 1) = \frac{e^{-2.2} (2.2)^1}{1!} = \frac{2.2 \times e^{-2.2}}{1} \approx 2.2 \times 0.11080 = 0.24377
-            \]
-            <p>Add \(P(X = 0)\) and \(P(X = 1)\), then apply the complement rule \(P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)]\):</p>
-            \[
-            P(X \le 1) = 0.11080 + 0.24377 = 0.35457
-            \]
-            \[
-            P(X \ge 2) = 1 - 0.35457 = 0.64543 \approx 0.6454
-            \]
+            <p>Use the complement rule: \(P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)]\).</p>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">1. Calculate \(P(X = 1)\) (since \(P(X = 0) \approx 0.11080\) was found above)</div>
+              \[
+              P(X = 1) = \frac{e^{-2.2} (2.2)^1}{1!} = \frac{2.2 \times e^{-2.2}}{1} \approx 2.2 \times 0.11080 = 0.24377
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">2. Sum \(P(X = 0) + P(X = 1)\) and subtract from \(1\)</div>
+              \[
+              P(X \le 1) = 0.11080 + 0.24377 = 0.35457
+              \]
+              \[
+              P(X \ge 2) = 1 - 0.35457 = 0.64543 \approx 0.6454
+              \]
+            </div>
           </div>
         </div>
 
@@ -1678,21 +1784,31 @@
 
           <div class="step-item">
             <h3 class="step-heading">(a) 1-week period, at least 2 accidents</h3>
-            <p>Poisson PMF and complement rule formulas:</p>
-            \[
-            P(X = k) = \frac{e^{-\lambda} \lambda^k}{k!}, \qquad P(X \ge k) = 1 - \sum_{i=0}^{k-1} P(X = i)
-            \]
-            <p>Let \(X \sim \text{Poisson}(\lambda = 0.5)\), with \(e^{-0.5} \approx 0.60653\). Compute \(P(X = 0)\) and \(P(X = 1)\) step by step:</p>
-            \[
-            P(X = 0) = \frac{e^{-0.5} (0.5)^0}{0!} = \frac{e^{-0.5} \times 1}{1} = e^{-0.5} \approx 0.60653
-            \]
-            \[
-            P(X = 1) = \frac{e^{-0.5} (0.5)^1}{1!} = \frac{0.5 \times e^{-0.5}}{1} \approx 0.5 \times 0.60653 = 0.30327
-            \]
-            <p>Sum \(P(X = 0) + P(X = 1) = 0.60653 + 0.30327 = 0.90980\), then subtract from \(1\):</p>
-            \[
-            P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)] = 1 - 0.90980 = 0.09020 \approx 0.0902
-            \]
+            <p>Let \(X \sim \text{Poisson}(\lambda = 0.5)\), with \(e^{-0.5} \approx 0.60653\). Using the complement rule \(P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)]\):</p>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">1. Calculate \(P(X = 0)\)</div>
+              \[
+              P(X = 0) = \frac{e^{-0.5} (0.5)^0}{0!} = \frac{e^{-0.5} \times 1}{1} = e^{-0.5} \approx 0.60653
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">2. Calculate \(P(X = 1)\)</div>
+              \[
+              P(X = 1) = \frac{e^{-0.5} (0.5)^1}{1!} = \frac{0.5 \times e^{-0.5}}{1} \approx 0.5 \times 0.60653 = 0.30327
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">3. Sum \(P(X = 0) + P(X = 1)\) and subtract from \(1\)</div>
+              \[
+              P(X \le 1) = 0.60653 + 0.30327 = 0.90980
+              \]
+              \[
+              P(X \ge 2) = 1 - 0.90980 = 0.09020 \approx 0.0902
+              \]
+            </div>
           </div>
 
           <div class="step-item">
