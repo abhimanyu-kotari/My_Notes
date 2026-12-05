@@ -1,0 +1,1672 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorial 3 (Part 2) — Practice Questions &amp; Mixed Distributions | BSc 5th Sem Notes</title>
+  <meta name="description" content="Tutorial 3 Practice Questions (PDF Pages 37–44): Binomial, Poisson, Continuous PDF, Geometric, Chebyshev's Inequality, Joint PMF, Answer Sheet, Formula Revision, and Completion Checklist.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- KaTeX for crisp mathematical equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --acad-bg-main: #0A0A0A;
+      --acad-bg-card: #141414;
+      --acad-bg-elevated: #1A1A1A;
+      --acad-bg-inset: #101012;
+      --acad-border: #262626;
+      --acad-border-hover: #3F3F46;
+      --acad-text-primary: #F5F5F5;
+      --acad-text-secondary: #A1A1AA;
+      --acad-text-muted: #71717A;
+      --acad-accent: #38BDF8;
+      --acad-accent-hover: #7DD3FC;
+      --acad-accent-subtle: rgba(56, 189, 248, 0.08);
+      --acad-accent-border: rgba(56, 189, 248, 0.28);
+    }
+
+    [data-theme="light"] {
+      --acad-bg-main: #FAFAFA;
+      --acad-bg-card: #FFFFFF;
+      --acad-bg-elevated: #F4F4F5;
+      --acad-bg-inset: #F8FAFC;
+      --acad-border: #E4E4E7;
+      --acad-border-hover: #D4D4D8;
+      --acad-text-primary: #18181B;
+      --acad-text-secondary: #52525B;
+      --acad-text-muted: #71717A;
+      --acad-accent: #0284C7;
+      --acad-accent-hover: #0369A1;
+      --acad-accent-subtle: rgba(2, 132, 199, 0.08);
+      --acad-accent-border: rgba(2, 132, 199, 0.28);
+    }
+
+    body {
+      background-color: var(--acad-bg-main) !important;
+      color: var(--acad-text-primary) !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.65;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(10, 10, 10, 0.9) !important;
+      border-bottom: 1px solid var(--acad-border) !important;
+      backdrop-filter: blur(12px);
+    }
+    [data-theme="light"] .navbar {
+      background: rgba(255, 255, 255, 0.92) !important;
+    }
+
+    /* Layout & Sidebar */
+    .docs-layout {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+      display: flex;
+      gap: 2.5rem;
+      align-items: flex-start;
+      width: 100%;
+    }
+    .sidebar {
+      background: var(--acad-bg-main) !important;
+      border-right: 1px solid var(--acad-border) !important;
+      width: 274px;
+      min-width: 274px;
+      position: sticky;
+      top: 4.75rem;
+      max-height: calc(100vh - 5.75rem);
+      overflow-y: auto;
+      padding: 0 1.25rem 1.5rem 0 !important;
+    }
+    .sidebar-header {
+      border-bottom: 1px solid var(--acad-border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--acad-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .sidebar-nav {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar-nav li {
+      margin-bottom: 0.18rem;
+    }
+    .sidebar-link {
+      display: block;
+      padding: 0.42rem 0.7rem;
+      color: var(--acad-text-secondary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+      border-left: 2px solid transparent;
+    }
+    .sidebar-link:hover {
+      color: var(--acad-text-primary);
+      background: var(--acad-bg-elevated);
+      text-decoration: none;
+    }
+    .sidebar-link.active {
+      color: var(--acad-text-primary);
+      background: var(--acad-bg-elevated);
+      border-left-color: var(--acad-accent);
+      font-weight: 600;
+    }
+    .sidebar-group-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acad-text-muted);
+      padding: 0.75rem 0.7rem 0.25rem;
+    }
+
+    .docs-content {
+      flex: 1;
+      min-width: 0;
+      max-width: 900px;
+    }
+
+    /* Top Header Card */
+    .tutorial-hero {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem 2.25rem 2rem;
+      margin-bottom: 1.75rem;
+    }
+    .acad-breadcrumb {
+      font-size: 0.84rem;
+      color: var(--acad-text-muted);
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .acad-breadcrumb a {
+      color: var(--acad-text-secondary);
+      text-decoration: none;
+    }
+    .acad-breadcrumb a:hover {
+      color: var(--acad-text-primary);
+    }
+    .acad-breadcrumb .current {
+      color: var(--acad-accent);
+      font-weight: 500;
+    }
+
+    .tutorial-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+    }
+    .meta-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      color: var(--acad-text-secondary);
+    }
+    .meta-pill.accent {
+      background: var(--acad-accent-subtle);
+      border-color: var(--acad-accent-border);
+      color: var(--acad-accent);
+    }
+
+    .tutorial-main-title {
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      letter-spacing: -0.025em;
+      line-height: 1.22;
+      margin: 0 0 0.75rem;
+    }
+    .tutorial-lead {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--acad-text-secondary);
+      margin: 0;
+      max-width: 760px;
+    }
+
+    /* Quick Jump Tutorial Navigation */
+    .quick-jump-card {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+    .quick-jump-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-text-muted);
+      margin-bottom: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .quick-jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .jump-pill {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--acad-text-secondary);
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      padding: 0.32rem 0.68rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .jump-pill:hover {
+      border-color: var(--acad-accent-border);
+      color: var(--acad-accent);
+      text-decoration: none;
+    }
+
+    /* Major Part Sections */
+    .note-section.content-section {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      margin-bottom: 2.25rem;
+      scroll-margin-top: 5.25rem;
+    }
+    .part-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acad-accent);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+    .note-section h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      letter-spacing: -0.02em;
+      margin: 0 0 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .note-section h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--acad-text-primary);
+      margin: 1.75rem 0 0.75rem;
+    }
+    .note-section h4 {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--acad-text-primary);
+      margin: 1.35rem 0 0.55rem;
+    }
+    .note-section p, .note-section li {
+      color: var(--acad-text-secondary);
+      font-size: 0.96rem;
+      line-height: 1.72;
+    }
+    .note-section strong {
+      color: var(--acad-text-primary);
+      font-weight: 600;
+    }
+
+    /* Highlight / Callout */
+    .key-idea-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-left: 3px solid var(--acad-accent);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1.25rem 0;
+      color: var(--acad-text-primary);
+      font-size: 0.96rem;
+    }
+
+    .concept-block {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.1rem 0;
+    }
+    .concept-block h3 {
+      margin-top: 0;
+    }
+
+    /* Formula Cards */
+    .formula-card {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.35rem 1.5rem;
+      margin: 1.25rem 0;
+    }
+    .formula-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+    }
+    .formula-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0;
+    }
+    .formula-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--acad-accent);
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      padding: 0.18rem 0.55rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .math-block {
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    /* Exercise Cards */
+    .exercise-section {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem;
+      margin-bottom: 2rem;
+      scroll-margin-top: 5.25rem;
+    }
+    .exercise-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .exercise-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--acad-accent);
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      padding: 0.24rem 0.65rem;
+      border-radius: 5px;
+      display: inline-block;
+      margin-bottom: 0.45rem;
+    }
+    .exercise-title {
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+    .exercise-subblock {
+      margin-bottom: 1.5rem;
+    }
+    .subblock-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-text-muted);
+      margin-bottom: 0.55rem;
+      display: block;
+    }
+    .original-question-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-left: 3px solid var(--acad-accent);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+    }
+    .original-question-box p {
+      color: var(--acad-text-primary);
+      margin-bottom: 0.6rem;
+      font-size: 0.96rem;
+    }
+    .original-question-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .understanding-box {
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 1.1rem 1.3rem;
+    }
+    .understanding-box p:last-child,
+    .understanding-box ul:last-child,
+    .understanding-box ol:last-child {
+      margin-bottom: 0;
+    }
+
+    .solution-steps {
+      border-top: 1px solid var(--acad-border);
+      padding-top: 1.35rem;
+      margin-top: 1.35rem;
+    }
+    .step-item {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .step-item:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0.25rem;
+    }
+    .step-heading {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0 0 0.65rem;
+    }
+
+    .final-answer-box {
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      border-radius: 8px;
+      padding: 1.15rem 1.35rem;
+      margin-top: 1.35rem;
+    }
+    .final-answer-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-accent);
+      margin: 0 0 0.55rem;
+    }
+    .final-answer-box p,
+    .final-answer-box li {
+      color: var(--acad-text-primary);
+    }
+    .final-answer-box p:last-child,
+    .final-answer-box ul:last-child {
+      margin-bottom: 0;
+    }
+
+    .exam-tip-box {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-top: 1rem;
+      font-size: 0.92rem;
+      color: var(--acad-text-secondary);
+    }
+    .exam-tip-box strong {
+      color: var(--acad-text-primary);
+    }
+
+    /* Tables */
+    .revision-table-wrap {
+      overflow-x: auto;
+      margin: 1.25rem 0 1.75rem;
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+    }
+    .revision-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    .revision-table th,
+    .revision-table td {
+      padding: 0.78rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .revision-table th {
+      background: var(--acad-bg-elevated);
+      color: var(--acad-text-primary);
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .revision-table td {
+      color: var(--acad-text-secondary);
+    }
+    .revision-table tr:last-child td {
+      border-bottom: none;
+    }
+    .revision-table td:last-child {
+      color: var(--acad-accent);
+      font-weight: 500;
+    }
+
+    /* Interactive Checklist */
+    .checklist-card {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.25rem 1.4rem;
+      margin: 1.25rem 0;
+    }
+    .checklist-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.75rem;
+    }
+    .checklist-progress-bar {
+      width: 100%;
+      height: 7px;
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .checklist-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--acad-accent);
+      transition: width 0.25s ease;
+    }
+    .checklist-items {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .checklist-label {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0.85rem;
+      border-radius: 7px;
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      cursor: pointer;
+      color: var(--acad-text-secondary);
+      font-size: 0.92rem;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .checklist-label:hover {
+      border-color: var(--acad-accent-border);
+      color: var(--acad-text-primary);
+    }
+    .checklist-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--acad-accent);
+      cursor: pointer;
+    }
+    .checklist-label.checked {
+      color: var(--acad-text-primary);
+      border-color: var(--acad-accent-border);
+      background: var(--acad-accent-subtle);
+    }
+
+    /* KaTeX Polish */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.35rem 0;
+      margin: 0.65rem 0;
+    }
+    .katex .fbox,
+    .katex .boxed {
+      border-color: var(--acad-accent-border) !important;
+    }
+
+    /* Bottom Navigation */
+    .tutorial-bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-top: 1.5rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--acad-border);
+    }
+    .btn-acad-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      color: var(--acad-text-secondary) !important;
+      padding: 0.65rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none !important;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-acad-ghost:hover {
+      border-color: var(--acad-border-hover);
+      color: var(--acad-text-primary) !important;
+    }
+    .btn-acad-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--acad-accent);
+      color: #0A0A0A !important;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-decoration: none !important;
+      transition: background 0.15s ease;
+    }
+    .btn-acad-primary:hover {
+      background: var(--acad-accent-hover);
+    }
+
+    .acad-footer {
+      border-top: 1px solid var(--acad-border);
+      padding: 2rem 1.5rem;
+      color: var(--acad-text-muted);
+      font-size: 0.84rem;
+    }
+    .acad-footer-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    @media (max-width: 992px) {
+      .docs-layout {
+        display: block;
+        padding: 1.25rem 1rem 4rem;
+      }
+      .docs-content {
+        max-width: 100%;
+      }
+      .tutorial-hero,
+      .note-section.content-section,
+      .exercise-section {
+        padding: 1.5rem 1.25rem;
+      }
+      .tutorial-main-title {
+        font-size: 1.7rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </div>
+        <span>Tech Notes</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="probability-bsc-5th-sem.html" class="nav-link" style="font-size: 0.88rem; margin-right: 0.25rem;">&larr; BSc 5th Sem</a>
+        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Tutorial Navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+          <span class="sidebar-btn-text">Contents</span>
+        </button>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="docs-layout">
+
+    <!-- Sticky Sidebar Navigation -->
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          Tutorial 3 (Part 2)
+        </div>
+        <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-group-label">Part A &bull; Binomial</li>
+        <li><a href="#pq-1" class="sidebar-link">PQ 1 (Quiz Questions)</a></li>
+        <li><a href="#pq-2" class="sidebar-link">PQ 2 (Multiple-Choice)</a></li>
+
+        <li class="sidebar-group-label">Part B &bull; Poisson</li>
+        <li><a href="#pq-3" class="sidebar-link">PQ 3 (Help Desk 1.5 hr)</a></li>
+        <li><a href="#pq-4" class="sidebar-link">PQ 4 (Help Desk 2 hr)</a></li>
+
+        <li class="sidebar-group-label">Part C &bull; Continuous PDF</li>
+        <li><a href="#pq-5" class="sidebar-link">PQ 5 (Find Constant &amp; Prob)</a></li>
+
+        <li class="sidebar-group-label">Part D &bull; Geometric</li>
+        <li><a href="#pq-6" class="sidebar-link">PQ 6 (Signal Detection)</a></li>
+
+        <li class="sidebar-group-label">Part E &bull; Chebyshev</li>
+        <li><a href="#pq-7" class="sidebar-link">PQ 7 (Component Lifetime)</a></li>
+
+        <li class="sidebar-group-label">Part F &bull; Joint PMF</li>
+        <li><a href="#pq-8" class="sidebar-link">PQ 8 (Marginals &amp; Conditional)</a></li>
+
+        <li class="sidebar-group-label">Review &amp; Checklist</li>
+        <li><a href="#part-g-answers" class="sidebar-link">Part G: Answer Sheet</a></li>
+        <li><a href="#part-h-formulas" class="sidebar-link">Part H: Formula Revision</a></li>
+        <li><a href="#completion-checklist" class="sidebar-link">Completion Checklist (0/8)</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Tutorial Content -->
+    <main class="docs-content">
+
+      <!-- Top Hero Header -->
+      <header class="tutorial-hero">
+        <nav class="acad-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="probability-bsc-5th-sem.html">Tutorials</a>
+          <span>/</span>
+          <a href="tutorial-3-continuous-distributions.html">Tutorial 3 (Part 1)</a>
+          <span>/</span>
+          <span class="current">Tutorial 3 (Part 2 &mdash; Practice)</span>
+        </nav>
+
+        <div class="tutorial-meta-row">
+          <span class="meta-pill accent">Tutorial 3 &bull; Part 2</span>
+          <span class="meta-pill">PDF Pages 37&ndash;44</span>
+          <span class="meta-pill">8 Mixed Practice Questions</span>
+          <span class="meta-pill">6 Probability Models</span>
+        </div>
+
+        <h1 class="tutorial-main-title">Tutorial 3 (Part 2) &mdash; Practice Questions &amp; Mixed Distributions</h1>
+        <p class="tutorial-lead">
+          Complete step-by-step practice guide covering all 8 additional questions from PDF Pages 37&ndash;44: Binomial, Poisson, Continuous PDF, Geometric, Chebyshev's Inequality, and Joint PMF &mdash; with intuitive question breakdowns, answer sheet, and completion tracker.
+        </p>
+      </header>
+
+      <!-- Quick-Jump Card -->
+      <nav class="quick-jump-card" aria-label="Practice Question Navigation">
+        <div class="quick-jump-label">
+          <span>Jump to Practice Question</span>
+          <a href="tutorial-3-continuous-distributions.html" style="color: var(--acad-accent); text-decoration: none; text-transform: none; letter-spacing: 0;">&larr; Tutorial 3 Part 1 (Exercises 7.1&ndash;7.9)</a>
+        </div>
+        <div class="quick-jump-links">
+          <a href="#pq-1" class="jump-pill">PQ 1 (Binomial)</a>
+          <a href="#pq-2" class="jump-pill">PQ 2 (Binomial)</a>
+          <a href="#pq-3" class="jump-pill">PQ 3 (Poisson)</a>
+          <a href="#pq-4" class="jump-pill">PQ 4 (Poisson)</a>
+          <a href="#pq-5" class="jump-pill">PQ 5 (Continuous)</a>
+          <a href="#pq-6" class="jump-pill">PQ 6 (Geometric)</a>
+          <a href="#pq-7" class="jump-pill">PQ 7 (Chebyshev)</a>
+          <a href="#pq-8" class="jump-pill">PQ 8 (Joint PMF)</a>
+          <a href="#part-g-answers" class="jump-pill">Answer Sheet</a>
+          <a href="#part-h-formulas" class="jump-pill">Formulas &amp; Checklist</a>
+        </div>
+      </nav>
+
+      <!-- ================================================================== -->
+      <!-- PART A: BINOMIAL PROBABILITY DISTRIBUTION -->
+      <!-- ================================================================== -->
+
+      <!-- PRACTICE QUESTION 1 -->
+      <article id="pq-1" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Part A &bull; Practice Question 1 &bull; PDF Page 37</span>
+            <h2 class="exercise-title">Student Answering Quiz Questions (Binomial)</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A student answers each question in a quiz correctly with probability \(0.3\), independently of other questions. If the student answers \(8\) questions, calculate the probability of answering exactly \(3\) questions correctly.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>The question is asking for the probability that a student gets <strong>exactly \(3\) correct answers out of \(8\) quiz questions</strong>.</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>Fixed Number of Questions (\(n = 8\)):</strong> Each question is treated as an independent Bernoulli trial.</li>
+              <li><strong>Only Two Outcomes:</strong> Either the student answers correctly (success, \(p = 0.3\)) or incorrectly (failure, \(q = 1 - 0.3 = 0.7\)).</li>
+              <li><strong>Why Binomial Distribution?</strong> Because we have a fixed trial count (\(n = 8\)), constant probability (\(p = 0.3\)), independence across questions, and an exact target count (\(x = 3\)).</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Plug \(n = 8, x = 3, p = 0.3, q = 0.7\) directly into the Binomial PMF formula.</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify the given values</h3>
+            <ul>
+              <li>\(n = 8\) (total questions), \(\quad x = 3\) (exact correct answers)</li>
+              <li>\(p = 0.3\) (probability of answering correctly)</li>
+              <li>Probability of failure: \(q = 1 - p = 1 - 0.3 = 0.7\)</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Write the Binomial Distribution formula</h3>
+            \[
+            \boxed{P(X = x) = \binom{n}{x} p^x q^{n - x}}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Substitute the values</h3>
+            \[
+            P(X = 3) = \binom{8}{3} (0.3)^3 (0.7)^{8 - 3} = \binom{8}{3} (0.3)^3 (0.7)^5
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 4: Calculate the combination \(\binom{8}{3} = \frac{n!}{x!(n-x)!}\)</h3>
+            \[
+            \binom{8}{3} = \frac{8!}{3!\,5!} = \frac{8 \times 7 \times 6 \times 5!}{3 \times 2 \times 1 \times 5!} = \frac{8 \times 7 \times 6}{6} = 56
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 5: Compute the powers and multiply step by step</h3>
+            <p>Compute \((0.3)^3\) and \((0.7)^5\):</p>
+            \[
+            (0.3)^3 = 0.3 \times 0.3 \times 0.3 = 0.027, \qquad (0.7)^5 = 0.16807
+            \]
+            <p>Multiply the decimals first, then multiply by \(56\):</p>
+            \[
+            0.027 \times 0.16807 = 0.00453789
+            \]
+            \[
+            P(X = 3) = 56 \times 0.00453789 = 0.25412184
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P(X = 3) = 0.25412184 \approx 0.25412 \text{ (or } 25.412\%\text{)}}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> When a question asks for <em>exactly</em> a particular number of successes in a fixed number of independent trials, use the Binomial Distribution.
+        </div>
+      </article>
+
+      <!-- PRACTICE QUESTION 2 -->
+      <article id="pq-2" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Part A &bull; Practice Question 2 &bull; PDF Page 38</span>
+            <h2 class="exercise-title">Multiple-Choice Questions (Binomial)</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A student answers each multiple-choice question correctly with probability \(0.25\), independently of other questions. If the student answers \(10\) questions, calculate the probability of answering exactly \(2\) questions correctly.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>The student takes a \(10\)-question multiple-choice quiz where every single question has a \(25\%\) (\(0.25\)) chance of being answered correctly.</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>Trials:</strong> \(n = 10\) independent questions.</li>
+              <li><strong>Success vs Failure:</strong> Correct answer has probability \(p = 0.25\); wrong answer has probability \(q = 1 - 0.25 = 0.75\).</li>
+              <li><strong>Target:</strong> Exactly \(x = 2\) correct answers (so the remaining \(10 - 2 = 8\) questions are answered wrong).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify the given values</h3>
+            \[
+            n = 10, \quad x = 2, \quad p = 0.25, \quad q = 1 - 0.25 = 0.75
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Apply the Binomial Distribution formula</h3>
+            \[
+            P(X = x) = \binom{n}{x} p^x q^{n - x} \implies P(X = 2) = \binom{10}{2} (0.25)^2 (0.75)^{10 - 2} = \binom{10}{2} (0.25)^2 (0.75)^8
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Calculate the combination</h3>
+            \[
+            \binom{10}{2} = \frac{10!}{2!\,8!} = \frac{10 \times 9 \times 8!}{2 \times 1 \times 8!} = \frac{90}{2} = 45
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 4: Compute powers and multiply step by step</h3>
+            \[
+            (0.25)^2 = 0.0625, \qquad (0.75)^8 \approx 0.100112915
+            \]
+            \[
+            45 \times 0.0625 = 2.8125
+            \]
+            \[
+            P(X = 2) = 2.8125 \times 0.100112915 \approx 0.28156757
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P(X = 2) = 0.28156757 \approx 0.28157 \text{ (or } 28.157\%\text{)}}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Practice Questions 1 and 2 use the exact same Binomial PMF formula &mdash; only the trial count \(n\) and success probability \(p\) change.
+        </div>
+      </article>
+
+      <!-- ================================================================== -->
+      <!-- PART B: POISSON PROBABILITY DISTRIBUTION -->
+      <!-- ================================================================== -->
+
+      <!-- PRACTICE QUESTION 3 -->
+      <article id="pq-3" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Part B &bull; Practice Question 3 &bull; PDF Page 39</span>
+            <h2 class="exercise-title">Service Requests at a Help Desk (1.5 Hours)</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A help desk receives service requests according to a Poisson process at an average rate of \(2\) requests per hour. Calculate the probability that at most \(2\) requests are received in a \(1.5\)-hour period.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are counting random service requests arriving in a fixed \(1.5\)-hour window when the average rate is \(2\) requests per hour.</p>
+            <p><strong>Breaking Down the Story &amp; The Time Trap:</strong></p>
+            <ul>
+              <li><strong>Scale \(\lambda\) First!</strong> The rate is given per <em>1 hour</em> (\(\text{Rate} = 2\)), but the question asks about <em>\(1.5\) hours</em>. Multiply Rate \(\times\) Time to get the new average \(\lambda = 2 \times 1.5 = 3\) requests.</li>
+              <li><strong>Keyword &ldquo;At Most 2&rdquo;:</strong> Receiving <em>at most \(2\)</em> requests means \(0, 1,\) or \(2\) requests: \(P(X \le 2) = P(X = 0) + P(X = 1) + P(X = 2)\).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify the given values</h3>
+            \[
+            \text{Rate} = 2\text{ requests/hour}, \qquad t = 1.5\text{ hours}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Calculate the scaled \(\lambda\)</h3>
+            \[
+            \boxed{\lambda = \text{Rate} \times \text{Time}} \implies \lambda = 2 \times 1.5 \implies \boxed{\lambda = 3}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Write the Poisson formula and expand &ldquo;at most 2&rdquo;</h3>
+            \[
+            \boxed{P(X = x) = \frac{e^{-\lambda}\lambda^x}{x!}}
+            \]
+            \[
+            P(X \le 2) = P(X = 0) + P(X = 1) + P(X = 2)
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 4: Substitute \(\lambda = 3\) and factor out \(e^{-3}\)</h3>
+            \[
+            P(X \le 2) = \frac{e^{-3}\,3^0}{0!} + \frac{e^{-3}\,3^1}{1!} + \frac{e^{-3}\,3^2}{2!}
+            \]
+            <p>Evaluate each fraction inside (\(\frac{3^0}{0!} = 1\), \(\frac{3^1}{1!} = 3\), \(\frac{3^2}{2!} = \frac{9}{2} = 4.5\)):</p>
+            \[
+            P(X \le 2) = e^{-3}\left[1 + 3 + \frac{9}{2}\right] = e^{-3}(8.5)
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 5: Multiply using \(e^{-3} \approx 0.04978707\)</h3>
+            \[
+            P(X \le 2) = 0.04978707 \times 8.5 \approx 0.42319008
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P(X \le 2) \approx 0.42319 \text{ (or } 42.319\%\text{)}}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Always scale \(\lambda = \text{Rate} \times \text{Time}\) when the time window differs from \(1\) hour. &ldquo;At most \(2\)&rdquo; means adding \(P(0) + P(1) + P(2)\).
+        </div>
+      </article>
+
+      <!-- PRACTICE QUESTION 4 -->
+      <article id="pq-4" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Part B &bull; Practice Question 4 &bull; PDF Page 40</span>
+            <h2 class="exercise-title">Service Requests Over Two Hours (Poisson)</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A help desk receives service requests according to a Poisson process at an average rate of \(1.5\) requests per hour. Calculate the probability that at most \(3\) requests are received in a \(2\)-hour period.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>Here the hourly arrival rate is lower (\(1.5\) requests/hr), but we observe a longer \(2\)-hour period.</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>New Mean \(\lambda\):</strong> Over \(2\) hours, expected requests = \(1.5 \times 2 = 3\).</li>
+              <li><strong>&ldquo;At Most 3&rdquo;:</strong> Means \(0, 1, 2,\) or \(3\) requests: \(P(X \le 3) = P(0) + P(1) + P(2) + P(3)\).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify given values and calculate \(\lambda\)</h3>
+            \[
+            \text{Rate} = 1.5\text{ requests/hour}, \quad t = 2\text{ hours} \implies \lambda = \text{Rate} \times \text{Time} = 1.5 \times 2 = \boxed{3}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Expand &ldquo;at most 3&rdquo; and apply Poisson PMF</h3>
+            \[
+            P(X \le 3) = P(0) + P(1) + P(2) + P(3) = e^{-3}\left[\frac{3^0}{0!} + \frac{3^1}{1!} + \frac{3^2}{2!} + \frac{3^3}{3!}\right]
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Compute every term inside and simplify</h3>
+            <ul>
+              <li>\(\frac{3^0}{0!} = \frac{1}{1} = 1\)</li>
+              <li>\(\frac{3^1}{1!} = \frac{3}{1} = 3\)</li>
+              <li>\(\frac{3^2}{2!} = \frac{9}{2} = 4.5\)</li>
+              <li>\(\frac{3^3}{3!} = \frac{27}{6} = 4.5\)</li>
+            </ul>
+            \[
+            P(X \le 3) = e^{-3}[1 + 3 + 4.5 + 4.5] = e^{-3}(13)
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 4: Multiply using \(e^{-3} \approx 0.04978707\)</h3>
+            \[
+            P(X \le 3) = 0.04978707 \times 13 \approx 0.64723189
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P(X \le 3) \approx 0.64723 \text{ (or } 64.723\%\text{)}}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> For &ldquo;at most \(3\)&rdquo;, include all outcomes from \(0\) through \(3\) (\(0, 1, 2, 3\)). Do not compute only \(P(X = 3)\).
+        </div>
+      </article>
+
+      <!-- ================================================================== -->
+      <!-- PART C: CONTINUOUS PROBABILITY DISTRIBUTION -->
+      <!-- ================================================================== -->
+
+      <!-- PRACTICE QUESTION 5 -->
+      <article id="pq-5" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Part C &bull; Practice Question 5 &bull; PDF Page 41</span>
+            <h2 class="exercise-title">Finding the Constant and Interval Probability (Continuous PDF)</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A continuous random variable \(X\) has density:</p>
+            \[
+            f(x) =
+            \begin{cases}
+            cx(3 - x), & 0 \lt x \lt 2\\
+            0, & \text{otherwise}
+            \end{cases}
+            \]
+            <p>Determine: (i) \(c\), and (ii) \(P(1/2 \lt X \lt 3/2)\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are given a continuous PDF on \((0, 2)\) with an unknown scaling constant \(c\).</p>
+            <p><strong>Two-Step Roadmap:</strong></p>
+            <ol style="margin-bottom: 0;">
+              <li><strong>Part (i) &mdash; Normalize to find \(c\):</strong> Just like Exercise 7.1(A), the total area under any PDF must equal \(1\), so integrate \(cx(3-x)\) from \(0\) to \(2\), set equal to \(1\), and solve for \(c\).</li>
+              <li><strong>Part (ii) &mdash; Find interval probability:</strong> Integrate \(f(x)\) between \(1/2\) and \(3/2\) carefully using LCM \(12\) when subtracting upper minus lower limit.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">(i) Find the value of \(c\)</h3>
+            <p><strong>Step 1:</strong> Apply the total probability rule \(\int_{-\infty}^{\infty} f(x)\,dx = 1\) on \((0, 2)\) and factor out \(c\):</p>
+            \[
+            \int_0^2 cx(3 - x)\,dx = 1 \implies c\int_0^2 (3x - x^2)\,dx = 1
+            \]
+            <p><strong>Step 2:</strong> Integrate term by term:</p>
+            \[
+            c\left[\frac{3x^2}{2} - \frac{x^3}{3}\right]_0^2 = 1
+            \]
+            <p><strong>Step 3:</strong> Evaluate at \(x = 2\) minus \(x = 0\), take LCM \(3\), and solve:</p>
+            \[
+            c\left[\left(\frac{3(2)^2}{2} - \frac{2^3}{3}\right) - 0\right] = 1 \implies c\left(6 - \frac{8}{3}\right) = 1 \implies c\left(\frac{18 - 8}{3}\right) = 1 \implies c\left(\frac{10}{3}\right) = 1
+            \]
+            \[
+            \boxed{c = \frac{3}{10}}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(ii) Find \(P(1/2 \lt X \lt 3/2)\)</h3>
+            <p><strong>Step 1:</strong> Substitute \(c = \frac{3}{10}\) into \(P(a \lt X \lt b) = \int_a^b f(x)\,dx\):</p>
+            \[
+            P\left(\frac{1}{2} \lt X \lt \frac{3}{2}\right) = \frac{3}{10}\int_{1/2}^{3/2} (3x - x^2)\,dx = \frac{3}{10}\left[\frac{3x^2}{2} - \frac{x^3}{3}\right]_{1/2}^{3/2}
+            \]
+            <p><strong>Step 2:</strong> Let \(G(x) = \frac{3x^2}{2} - \frac{x^3}{3}\). Evaluate the upper limit \(x = \frac{3}{2}\) and lower limit \(x = \frac{1}{2}\) separately:</p>
+            \[
+            G\!\left(\frac{3}{2}\right) = \frac{3}{2}\left(\frac{3}{2}\right)^2 - \frac{1}{3}\left(\frac{3}{2}\right)^3 = \frac{3}{2}\left(\frac{9}{4}\right) - \frac{1}{3}\left(\frac{27}{8}\right) = \frac{27}{8} - \frac{9}{8} = \frac{18}{8} = \frac{9}{4}
+            \]
+            \[
+            G\!\left(\frac{1}{2}\right) = \frac{3}{2}\left(\frac{1}{2}\right)^2 - \frac{1}{3}\left(\frac{1}{2}\right)^3 = \frac{3}{2}\left(\frac{1}{4}\right) - \frac{1}{3}\left(\frac{1}{8}\right) = \frac{3}{8} - \frac{1}{24} = \frac{9 - 1}{24} = \frac{8}{24} = \frac{1}{3}
+            \]
+            <p><strong>Step 3:</strong> Subtract using LCM \(12\), then multiply by \(\frac{3}{10}\):</p>
+            \[
+            P\left(\frac{1}{2} \lt X \lt \frac{3}{2}\right) = \frac{3}{10}\left(\frac{9}{4} - \frac{1}{3}\right) = \frac{3}{10}\left(\frac{27 - 4}{12}\right) = \frac{3}{10} \times \frac{23}{12} = \frac{23}{10 \times 4} = \frac{23}{40} = 0.575
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>(i) \(c = \mathbf{\frac{3}{10} = 0.3}\)</li>
+            <li>(ii) \(P(1/2 \lt X \lt 3/2) = \mathbf{\frac{23}{40} = 0.575}\)</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Always find the unknown constant \(c\) first, and evaluate upper/lower fraction limits carefully inside the bracket before multiplying by \(c\).
+        </div>
+      </article>
+
+      <!-- ================================================================== -->
+      <!-- PART D: GEOMETRIC PROBABILITY DISTRIBUTION -->
+      <!-- ================================================================== -->
+
+      <!-- PRACTICE QUESTION 6 -->
+      <article id="pq-6" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Part D &bull; Practice Question 6 &bull; PDF Page 42</span>
+            <h2 class="exercise-title">First Successful Signal Detection (Geometric)</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A sensor successfully detects a signal with probability \(0.25\) on each independent attempt. Let \(X\) be the number of attempts required for the first successful detection. Calculate: (i) \(P(X = 4)\), and (ii) \(E(X)\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>Unlike Binomial (which fixes \(n\) attempts and counts successes), here we keep trying <strong>until the very first success</strong>!</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>Why Geometric Distribution?</strong> The keyword &ldquo;first successful detection on attempt \(x\)&rdquo; means the first \(x - 1\) attempts <em>all failed</em>, and attempt \(x\) <em>succeeded</em>.</li>
+              <li>For \(X = 4\): Attempts \(1, 2, 3\) must fail (\(q^3\)), and Attempt \(4\) must succeed (\(p^1\)).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify \(p\) and \(q\)</h3>
+            \[
+            p = 0.25, \qquad q = 1 - p = 1 - 0.25 = 0.75
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(i) Calculate \(P(X = 4)\)</h3>
+            <p>Apply the Geometric PMF formula \(P(X = x) = q^{x - 1} p\):</p>
+            \[
+            P(X = 4) = (0.75)^{4 - 1}(0.25) = (0.75)^3(0.25)
+            \]
+            <p>Compute \((0.75)^3 = 0.75 \times 0.75 \times 0.75 = 0.421875\), then multiply by \(0.25\):</p>
+            \[
+            P(X = 4) = 0.421875 \times 0.25 = 0.10546875
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(ii) Calculate Expected Value \(E[X]\)</h3>
+            <p>For a Geometric random variable, \(E[X] = \frac{1}{p}\):</p>
+            \[
+            E[X] = \frac{1}{0.25} = \frac{100}{25} = 4\text{ attempts}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>(i) \(P(X = 4) = \mathbf{0.10546875 \text{ (or } 10.55\%\text{)}}\)</li>
+            <li>(ii) \(E(X) = \mathbf{4\text{ attempts}}\)</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> &ldquo;First success on trial \(x\)&rdquo; always signals Geometric Distribution &mdash; remember the failure exponent is \(x - 1\), not \(x\).
+        </div>
+      </article>
+
+      <!-- ================================================================== -->
+      <!-- PART E: CHEBYSHEV'S INEQUALITY -->
+      <!-- ================================================================== -->
+
+      <!-- PRACTICE QUESTION 7 -->
+      <article id="pq-7" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Part E &bull; Practice Question 7 &bull; PDF Page 43</span>
+            <h2 class="exercise-title">Operating Lifetime of a Component (Chebyshev's Inequality)</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>The operating lifetime of a component has mean \(180\) hours and variance \(225\text{ hours}^2\). Using Chebyshev's Inequality, determine a lower bound for the probability that its lifetime lies between \(150\) and \(210\) hours.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>Notice we are <strong>not given any PDF or named distribution</strong> (not Normal, not Uniform) &mdash; only the mean (\(\mu = 180\)) and variance (\(\operatorname{Var}(X) = 225\))!</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>Why Chebyshev's Inequality?</strong> Chebyshev works for <em>any</em> distribution with finite variance when you want a guaranteed minimum probability (lower bound) inside an interval symmetric around the mean.</li>
+              <li><strong>Watch the Trap:</strong> The problem gives <strong>variance (\(225\))</strong>, not standard deviation! Take \(\sigma = \sqrt{225} = 15\) first before finding \(k\).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Find the standard deviation \(\sigma\)</h3>
+            \[
+            \mu = 180, \qquad \operatorname{Var}(X) = 225 \implies \sigma = \sqrt{225} = \boxed{15}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Measure the symmetric distance from \(\mu\) to find \(k\)</h3>
+            <p>Check both interval endpoints relative to \(\mu = 180\):</p>
+            \[
+            180 - 150 = 30, \qquad 210 - 180 = 30
+            \]
+            <p>Since the half-width is \(k\sigma = 30\), divide by \(\sigma = 15\):</p>
+            \[
+            k = \frac{30}{15} = \boxed{2}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Apply Chebyshev's Inequality</h3>
+            \[
+            P(|X - \mu| \lt k\sigma) \ge 1 - \frac{1}{k^2}
+            \]
+            <p>Substitute \(\mu = 180, k = 2, k\sigma = 30\):</p>
+            \[
+            P(150 \lt X \lt 210) \ge 1 - \frac{1}{2^2} = 1 - \frac{1}{4} = \frac{3}{4} = 0.75
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P(150 \lt X \lt 210) \ge 0.75 \text{ (at least } 75\%\text{)}}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Always take the square root of variance to get \(\sigma\) first, verify the interval is centered at \(\mu\), and use \(1 - 1/k^2\) for an inside-interval lower bound.
+        </div>
+      </article>
+
+      <!-- ================================================================== -->
+      <!-- PART F: JOINT PROBABILITY DISTRIBUTION -->
+      <!-- ================================================================== -->
+
+      <!-- PRACTICE QUESTION 8 -->
+      <article id="pq-8" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Part F &bull; Practice Question 8 &bull; PDF Page 44</span>
+            <h2 class="exercise-title">Joint PMF, Marginal PMFs &amp; Conditional Probability</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>The joint PMF of discrete random variables \(X\) and \(Y\) is given below. Determine the marginal PMFs of \(X\) and \(Y\), and calculate \(P(X = 2 \mid Y = 2)\).</p>
+            <div class="revision-table-wrap" style="margin: 0.75rem 0 0;">
+              <table class="revision-table">
+                <thead>
+                  <tr><th>\(X \backslash Y\)</th><th>\(Y = 1\)</th><th>\(Y = 2\)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>\(X = 0\)</td><td>\(1/10\)</td><td>\(1/5\)</td></tr>
+                  <tr><td>\(X = 1\)</td><td>\(1/5\)</td><td>\(1/10\)</td></tr>
+                  <tr><td>\(X = 2\)</td><td>\(1/10\)</td><td>\(3/10\)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>Each cell inside the table gives the probability that \(X\) and \(Y\) happen <strong>together</strong> (for instance, \(P(X = 2, Y = 2) = 3/10\)).</p>
+            <p><strong>Three-Step Strategy:</strong></p>
+            <ol style="margin-bottom: 0;">
+              <li><strong>Marginal PMF of \(X\):</strong> Add across each <em>row</em>.</li>
+              <li><strong>Marginal PMF of \(Y\):</strong> Add down each <em>column</em>.</li>
+              <li><strong>Conditional \(P(X = 2 \mid Y = 2)\):</strong> Divide the intersection entry \((2, 2)\) by the column total \(P_Y(2)\).</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Find the marginal PMF of \(X\) (sum across rows)</h3>
+            <ul>
+              <li><strong>For \(X = 0\):</strong> \(P_X(0) = \frac{1}{10} + \frac{1}{5} = \frac{1}{10} + \frac{2}{10} = \frac{3}{10} = 0.3\)</li>
+              <li><strong>For \(X = 1\):</strong> \(P_X(1) = \frac{1}{5} + \frac{1}{10} = \frac{2}{10} + \frac{1}{10} = \frac{3}{10} = 0.3\)</li>
+              <li><strong>For \(X = 2\):</strong> \(P_X(2) = \frac{1}{10} + \frac{3}{10} = \frac{4}{10} = 0.4\)</li>
+            </ul>
+            <p>(Check: \(0.3 + 0.3 + 0.4 = 1.0\).)</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Find the marginal PMF of \(Y\) (sum down columns)</h3>
+            <ul>
+              <li><strong>For \(Y = 1\):</strong> \(P_Y(1) = \frac{1}{10} + \frac{1}{5} + \frac{1}{10} = \frac{1}{10} + \frac{2}{10} + \frac{1}{10} = \frac{4}{10} = 0.4\)</li>
+              <li><strong>For \(Y = 2\):</strong> \(P_Y(2) = \frac{1}{5} + \frac{1}{10} + \frac{3}{10} = \frac{2}{10} + \frac{1}{10} + \frac{3}{10} = \frac{6}{10} = 0.6\)</li>
+            </ul>
+            <p>(Check: \(0.4 + 0.6 = 1.0\).)</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Calculate conditional probability \(P(X = 2 \mid Y = 2)\)</h3>
+            \[
+            P(X = 2 \mid Y = 2) = \frac{P(X = 2, Y = 2)}{P_Y(2)} = \frac{3/10}{6/10} = \frac{3}{10} \times \frac{10}{6} = \frac{3}{6} = \boxed{0.5}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>Marginal PMF of \(X\): \(P_X(0) = \mathbf{0.3},\; P_X(1) = \mathbf{0.3},\; P_X(2) = \mathbf{0.4}\)</li>
+            <li>Marginal PMF of \(Y\): \(P_Y(1) = \mathbf{0.4},\; P_Y(2) = \mathbf{0.6}\)</li>
+            <li>Conditional Probability: \(P(X = 2 \mid Y = 2) = \mathbf{0.5}\)</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Add rows for \(P_X(x)\), add columns for \(P_Y(y)\), and always verify both marginals sum to \(1\).
+        </div>
+      </article>
+
+      <!-- ================================================================== -->
+      <!-- PART G: FINAL PRACTICE QUESTIONS ANSWER SHEET -->
+      <!-- ================================================================== -->
+      <section id="part-g-answers" class="note-section content-section">
+        <span class="part-eyebrow">Part G</span>
+        <h2>Final Practice Questions Answer Sheet (All 8 Questions)</h2>
+
+        <div class="revision-table-wrap">
+          <table class="revision-table">
+            <thead>
+              <tr>
+                <th>Question</th>
+                <th>Topic</th>
+                <th>Final Answer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>PQ 1 (p. 37)</td><td>Binomial Distribution</td><td>\(0.25412184\) (\(25.412\%\))</td></tr>
+              <tr><td>PQ 2 (p. 38)</td><td>Binomial Distribution</td><td>\(0.28156757\) (\(28.157\%\))</td></tr>
+              <tr><td>PQ 3 (p. 39)</td><td>Poisson Distribution</td><td>\(0.42319008\) (\(42.319\%\))</td></tr>
+              <tr><td>PQ 4 (p. 40)</td><td>Poisson Distribution</td><td>\(0.64723189\) (\(64.723\%\))</td></tr>
+              <tr><td>PQ 5 (i) (p. 41)</td><td>Continuous PDF (Constant)</td><td>\(c = 3/10\) (\(0.3\))</td></tr>
+              <tr><td>PQ 5 (ii) (p. 41)</td><td>Continuous PDF (Interval)</td><td>\(23/40 = 0.575\)</td></tr>
+              <tr><td>PQ 6 (i) (p. 42)</td><td>Geometric Distribution</td><td>\(0.10546875\)</td></tr>
+              <tr><td>PQ 6 (ii) (p. 42)</td><td>Geometric Expected Value</td><td>\(4\) attempts</td></tr>
+              <tr><td>PQ 7 (p. 43)</td><td>Chebyshev's Inequality</td><td>At least \(0.75\) (\(75\%\))</td></tr>
+              <tr><td>PQ 8 (p. 44)</td><td>Marginal PMFs</td><td>\(P_X: 0.3, 0.3, 0.4\); \(P_Y: 0.4, 0.6\)</td></tr>
+              <tr><td>PQ 8 (p. 44)</td><td>Conditional Probability</td><td>\(P(X=2\mid Y=2) = 0.5\)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- PART H: FORMULAS TO REVISE & COMPLETION CHECKLIST -->
+      <!-- ================================================================== -->
+      <section id="part-h-formulas" class="note-section content-section">
+        <span class="part-eyebrow">Part H</span>
+        <h2>Which Formulas Should You Revise?</h2>
+
+        <ol>
+          <li><strong>Binomial Distribution:</strong> \(P(X = x) = \binom{n}{x} p^x (1 - p)^{n - x}\)</li>
+          <li><strong>Poisson Distribution:</strong> \(P(X = x) = \frac{e^{-\lambda}\lambda^x}{x!}, \quad \lambda = \text{Rate} \times \text{Time}\)</li>
+          <li><strong>Continuous PDF:</strong> \(\int_{-\infty}^{\infty} f(x)\,dx = 1, \quad P(a \lt X \lt b) = \int_a^b f(x)\,dx\)</li>
+          <li><strong>Geometric Distribution:</strong> \(P(X = x) = (1 - p)^{x - 1}p, \quad E[X] = \frac{1}{p}\)</li>
+          <li><strong>Chebyshev's Inequality:</strong> \(P(|X - \mu| \lt k\sigma) \ge 1 - \frac{1}{k^2}\)</li>
+          <li><strong>Joint &amp; Conditional PMF:</strong> \(P_X(x) = \sum_y P(X=x, Y=y), \quad P_Y(y) = \sum_x P(X=x, Y=y), \quad P(X=x \mid Y=y) = \frac{P(X=x, Y=y)}{P_Y(y)}\)</li>
+        </ol>
+
+        <div id="completion-checklist" class="checklist-card">
+          <div class="checklist-header">
+            <h3 style="margin: 0;">Tutorial 3 &mdash; Practice Completion Checklist</h3>
+            <span id="checklistProgressText" class="formula-num">0 / 8</span>
+          </div>
+          <div class="checklist-progress-bar">
+            <div id="checklistProgressFill" class="checklist-progress-fill"></div>
+          </div>
+          <ul class="checklist-items">
+            <li><label class="checklist-label"><input type="checkbox" data-pq="pq1"> Practice Question 1 &ndash; Binomial Distribution (Quiz Questions)</label></li>
+            <li><label class="checklist-label"><input type="checkbox" data-pq="pq2"> Practice Question 2 &ndash; Binomial Distribution (Multiple-Choice)</label></li>
+            <li><label class="checklist-label"><input type="checkbox" data-pq="pq3"> Practice Question 3 &ndash; Poisson Distribution (Help Desk 1.5 hr)</label></li>
+            <li><label class="checklist-label"><input type="checkbox" data-pq="pq4"> Practice Question 4 &ndash; Poisson Distribution (Help Desk 2 hr)</label></li>
+            <li><label class="checklist-label"><input type="checkbox" data-pq="pq5"> Practice Question 5 &ndash; Continuous PDF (Find Constant &amp; Prob)</label></li>
+            <li><label class="checklist-label"><input type="checkbox" data-pq="pq6"> Practice Question 6 &ndash; Geometric Distribution (Signal Detection)</label></li>
+            <li><label class="checklist-label"><input type="checkbox" data-pq="pq7"> Practice Question 7 &ndash; Chebyshev's Inequality (Lifetime)</label></li>
+            <li><label class="checklist-label"><input type="checkbox" data-pq="pq8"> Practice Question 8 &ndash; Joint PMF &amp; Conditional Probability</label></li>
+          </ul>
+        </div>
+
+        <div class="key-idea-box" style="margin-bottom: 0;">
+          <strong>One important recommendation:</strong> Don't skip these practice questions. Tutorial 3 (Part 1) focused on continuous distributions, while Part 2 tests whether you can recognize and solve mixed discrete and continuous probability models independently.
+        </div>
+
+        <div class="tutorial-bottom-nav">
+          <a href="tutorial-3-continuous-distributions.html" class="btn-acad-ghost">
+            &larr; Previous: Tutorial 3 Part 1 (Continuous Distributions)
+          </a>
+          <a href="tutorial-4-geometric-distribution.html" class="btn-acad-primary">
+            Next: Tutorial 4 (Geometric Distribution) &rarr;
+          </a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="acad-footer">
+    <div class="acad-footer-inner">
+      <span><strong style="color: var(--acad-text-primary);">Tech Notes</strong> &mdash; Tutorial 3 (Part 2): Mixed Practice Questions</span>
+      <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+        <a href="index.html" style="color: var(--acad-text-secondary); text-decoration: none;">Home</a>
+        <a href="probability-bsc-5th-sem.html" style="color: var(--acad-text-secondary); text-decoration: none;">Tutorials</a>
+        <a href="#pq-1" style="color: var(--acad-accent); text-decoration: none;">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function() {
+      var katexOptions = {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\(', right: '\\)', display: false},
+          {left: '\\[', right: '\\]', display: true}
+        ],
+        throwOnError: false,
+        errorColor: '#cc0000',
+        strict: false
+      };
+
+      function renderTutorialMath() {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, katexOptions);
+        } else {
+          setTimeout(renderTutorialMath, 60);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', renderTutorialMath);
+      window.addEventListener('load', renderTutorialMath);
+
+      // Interactive completion checklist persisted in localStorage
+      var STORAGE_KEY = 'tut3_practice_checklist_v1';
+      var checkboxes = document.querySelectorAll('#completion-checklist input[type="checkbox"]');
+      var progressText = document.getElementById('checklistProgressText');
+      var progressFill = document.getElementById('checklistProgressFill');
+
+      function updateChecklistUI(saved) {
+        var checkedCount = 0;
+        checkboxes.forEach(function(cb) {
+          var isChecked = !!saved[cb.dataset.pq];
+          cb.checked = isChecked;
+          if (isChecked) {
+            cb.parentElement.classList.add('checked');
+            checkedCount++;
+          } else {
+            cb.parentElement.classList.remove('checked');
+          }
+        });
+        if (progressText) progressText.textContent = checkedCount + ' / ' + checkboxes.length;
+        if (progressFill) progressFill.style.width = ((checkedCount / checkboxes.length) * 100) + '%';
+      }
+
+      try {
+        var savedState = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+        updateChecklistUI(savedState);
+        checkboxes.forEach(function(cb) {
+          cb.addEventListener('change', function() {
+            savedState[cb.dataset.pq] = cb.checked;
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(savedState));
+            updateChecklistUI(savedState);
+          });
+        });
+      } catch (e) {
+        updateChecklistUI({});
+      }
+    })();
+  </script>
+</body>
+</html>
