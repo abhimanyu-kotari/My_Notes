@@ -334,6 +334,46 @@
       margin-top: 0;
     }
 
+    .ideas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 1.15rem 0 0;
+    }
+    .idea-card {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 8px;
+      padding: 1.1rem 1.2rem;
+    }
+    .idea-card-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--acad-text-primary);
+      margin-bottom: 0.4rem;
+    }
+    .idea-card p {
+      margin: 0;
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    .notation-list {
+      list-style: none;
+      padding: 0;
+      margin: 1rem 0 1.5rem;
+      display: grid;
+      gap: 0.55rem;
+    }
+    .notation-list li {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 7px;
+      padding: 0.65rem 1rem;
+      margin: 0;
+      font-size: 0.93rem;
+    }
+
     /* Formula Cards */
     .formula-card {
       background: var(--acad-bg-elevated);
@@ -754,6 +794,9 @@
         </button>
       </div>
       <ul class="sidebar-nav">
+        <li class="sidebar-group-label">Overview</li>
+        <li><a href="#concept-intro" class="sidebar-link">Concept Introduction</a></li>
+
         <li class="sidebar-group-label">Part A &bull; Binomial</li>
         <li><a href="#pq-1" class="sidebar-link">PQ 1 (Quiz Questions)</a></li>
         <li><a href="#pq-2" class="sidebar-link">PQ 2 (Multiple-Choice)</a></li>
@@ -816,6 +859,7 @@
           <a href="tutorial-3-continuous-distributions.html" style="color: var(--acad-accent); text-decoration: none; text-transform: none; letter-spacing: 0;">&larr; Tutorial 3 Part 1 (Exercises 7.1&ndash;7.9)</a>
         </div>
         <div class="quick-jump-links">
+          <a href="#concept-intro" class="jump-pill">Concept Intro</a>
           <a href="#pq-1" class="jump-pill">PQ 1 (Binomial)</a>
           <a href="#pq-2" class="jump-pill">PQ 2 (Binomial)</a>
           <a href="#pq-3" class="jump-pill">PQ 3 (Poisson)</a>
@@ -828,6 +872,55 @@
           <a href="#part-h-formulas" class="jump-pill">Formulas &amp; Checklist</a>
         </div>
       </nav>
+
+      <!-- ================================================================== -->
+      <!-- CONCEPT INTRODUCTION -->
+      <!-- ================================================================== -->
+      <section id="concept-intro" class="note-section content-section">
+        <span class="part-eyebrow">Overview</span>
+        <h2>Concept Introduction</h2>
+
+        <h3>What Does Tutorial 3 (Part 2) Cover?</h3>
+        <p>Whereas Tutorial 3 (Part 1) focuses exclusively on continuous probability density functions, <strong>Tutorial 3 (Part 2)</strong> brings together <strong>6 essential probability models and bounds</strong> from PDF Pages 37&ndash;44 so you can practice identifying which distribution fits an exam problem and applying its formula directly.</p>
+
+        <div class="key-idea-box">
+          <strong>How to Choose the Right Model in an Exam:</strong>
+          <ul style="margin: 0.55rem 0 0; padding-left: 1.25rem;">
+            <li><strong>Binomial (Part A):</strong> Fixed number of independent trials \(n\) with constant probability \(p\); asks for exact successes \(P(X = x)\).</li>
+            <li><strong>Poisson (Part B):</strong> Random events arriving at an average rate over time or space; multiply the rate by the interval length to get \(\lambda\).</li>
+            <li><strong>Continuous PDF (Part C):</strong> Given a density \(f(x)\) on a continuous interval; normalize with \(\int f(x)\,dx = 1\) and find interval probabilities by integrating.</li>
+            <li><strong>Geometric (Part D):</strong> Repeats independent trials until the <em>first</em> success happens; uses \(P(X = k) = (1-p)^{k-1}p\) and \(E(X) = \frac{1}{p}\).</li>
+            <li><strong>Chebyshev&rsquo;s Inequality (Part E):</strong> No distribution formula given &mdash; only mean \(\mu\) and variance \(\sigma^2\) are known, and the question asks for a guaranteed minimum probability within a symmetric range.</li>
+            <li><strong>Joint &amp; Marginal PMFs (Part F):</strong> Two discrete variables \((X, Y)\) given in a table; sum rows/columns for marginals and divide the joint cell by the given marginal for conditional probability.</li>
+          </ul>
+        </div>
+
+        <h3>Important Mathematical Notation</h3>
+        <ul class="notation-list">
+          <li>\(n, p, q\): Number of independent trials (\(n\)), single-trial success probability (\(p\)), and failure probability (\(q = 1 - p\)).</li>
+          <li>\(\lambda\): Expected number of events inside the target time interval for a Poisson process (\(\lambda = \text{rate} \times \text{interval duration}\)).</li>
+          <li>\(f(x), c\): Continuous probability density function \(f(x)\) and normalization constant \(c\) ensuring \(\int_{-\infty}^{\infty} f(x)\,dx = 1\).</li>
+          <li>\(\mu, \sigma^2, \sigma\): Population mean (\(\mu\)), variance (\(\sigma^2\)), and standard deviation (\(\sigma = \sqrt{\sigma^2}\)) used in Chebyshev&rsquo;s Inequality.</li>
+          <li>\(P_{X,Y}(x, y),\, P_X(x),\, P_Y(y)\): Joint PMF of \((X, Y)\) and marginal PMFs obtained by summing across rows or down columns.</li>
+          <li>\(P(X = x \mid Y = y)\): Conditional probability given by \(\dfrac{P(X = x,\, Y = y)}{P_Y(y)}\).</li>
+        </ul>
+
+        <h3>Three Important Exam Habits to Remember</h3>
+        <div class="ideas-grid">
+          <div class="idea-card">
+            <div class="idea-card-title">1. Always Scale \(\lambda\) First</div>
+            <p>Poisson problems give a rate per 1 hour (e.g., 2/hr over 1.5 hours). Compute \(\lambda = \text{rate} \times \text{time}\) before substituting into \(e^{-\lambda}\lambda^x / x!\).</p>
+          </div>
+          <div class="idea-card">
+            <div class="idea-card-title">2. Binomial vs. Geometric</div>
+            <p>Binomial counts <strong>how many successes</strong> occur in \(n\) trials. Geometric counts <strong>which trial number</strong> gives the very first success.</p>
+          </div>
+          <div class="idea-card">
+            <div class="idea-card-title">3. Convert Variance to \(\sigma\)</div>
+            <p>Chebyshev questions give variance \(\sigma^2\) (like \(225\)). Always take the square root \(\sigma = 15\) before solving \(k = \text{distance} / \sigma\).</p>
+          </div>
+        </div>
+      </section>
 
       <!-- ================================================================== -->
       <!-- PART A: BINOMIAL PROBABILITY DISTRIBUTION -->

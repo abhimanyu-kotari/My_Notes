@@ -1227,25 +1227,25 @@
             f(x)=
             \begin{cases}
             \dfrac{10}{x^2}, & x\geq10\\
-            0, & x\lt 10
+            0, & x\leq10
             \end{cases}
             \]
             <p>Find:</p>
             <p>(A) The probability that the U-phone lasts more than 20 hours.</p>
             <p>(B) The cumulative distribution function of \(X\).</p>
-            <p>(C) Using part (B), find \(P(X\gt 35)\).</p>
+            <p>(C) Using part (B), find \(P(X\geq 35)\).</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>We are studying the lifetime \(X\) (in hours) of a new U-phone. Every U-phone lasts <strong>at least 10 hours</strong> (since \(f(x) = 0\) for \(x \lt 10\)), and we want probabilities of it lasting even longer.</p>
+            <p>We are studying the lifetime \(X\) (in hours) of a new U-phone. Every U-phone lasts <strong>at least 10 hours</strong> (since \(f(x) = 0\) for \(x \le 10\)), and we want probabilities of it lasting even longer.</p>
             <p><strong>Breaking Down the Parts:</strong></p>
             <ul>
               <li><strong>(A) Lasts more than 20 hours, \(P(X \gt 20)\):</strong> Integrate the PDF \(\frac{10}{x^2}\) from \(20\) to \(\infty\).</li>
               <li><strong>(B) Find the CDF \(F_X(x)\):</strong> For \(x \lt 10\), no lifetime is possible so \(F_X(x) = 0\). For \(x \ge 10\), integrate \(\frac{10}{t^2}\) from \(10\) up to \(x\).</li>
-              <li><strong>(C) Using the CDF, find \(P(X \gt 35)\):</strong> Since the CDF gives \(P(X \le 35)\), use the complement rule \(P(X \gt 35) = 1 - F_X(35)\)—no extra integration needed!</li>
+              <li><strong>(C) Using the CDF, find \(P(X \ge 35)\):</strong> For a continuous random variable, \(P(X \ge 35) = P(X \gt 35) = 1 - F_X(35)\) since \(P(X = 35) = 0\)&mdash;no extra integration needed!</li>
             </ul>
           </div>
         </div>
@@ -1292,14 +1292,14 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(C) Find \(P(X\gt 35)\)</h3>
-            <p><strong>Step 1:</strong> Apply the complement rule \(P(X \gt a) = 1 - F_X(a)\) with \(a = 35\):</p>
+            <h3 class="step-heading">(C) Find \(P(X\geq 35)\)</h3>
+            <p><strong>Step 1:</strong> Apply the complement rule \(P(X \ge a) = P(X \gt a) = 1 - F_X(a)\) (continuous variable) with \(a = 35\):</p>
             \[
-            P(X\gt 35)=1-F_X(35) = 1-\left(1-\frac{10}{35}\right) = 1 - 1 + \frac{10}{35} = \frac{10}{35}
+            P(X\geq 35)=1-F_X(35) = 1-\left(1-\frac{10}{35}\right) = 1 - 1 + \frac{10}{35} = \frac{10}{35}
             \]
             <p>Divide numerator and denominator by \(5\):</p>
             \[
-            \boxed{P(X\gt 35)=\frac{10 \div 5}{35 \div 5} = \frac27\approx0.2857}
+            \boxed{P(X\geq 35)=\frac{10 \div 5}{35 \div 5} = \frac27\approx0.2857}
             \]
           </div>
         </div>
@@ -1309,7 +1309,7 @@
           <ul>
             <li>(A) \(P(X\gt 20)=0.5\)</li>
             <li>(B) \(F_X(x)=1-\frac{10}{x}\), for \(x\geq10\)</li>
-            <li>(C) \(P(X\gt 35)=\frac27\approx0.2857\)</li>
+            <li>(C) \(P(X\geq 35)=\frac27\approx0.2857\)</li>
           </ul>
         </div>
 
