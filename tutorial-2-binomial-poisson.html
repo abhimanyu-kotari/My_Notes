@@ -984,7 +984,14 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>There are \(10\) independent samples. If the student is guessing randomly between two brands, each guess has a \(50\%\) chance of being right. We want the probability of getting exactly \(8\) right out of \(10\). This is a Binomial distribution problem.</p>
+            <p>The question is asking for the probability (chance) that a student gets <strong>exactly 8 right out of 10</strong> purely by guessing.</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>The Test:</strong> There are \(10\) separate ice cream cups. Each cup is either Dairy Bar or Friendly's.</li>
+              <li><strong>The Catch (&ldquo;Guessed Randomly&rdquo;):</strong> If she has no real skill and just guesses between \(2\) brands, every cup is like flipping a fair coin: a \(50\%\) (\(0.5\)) chance of being right and a \(50\%\) (\(0.5\)) chance of being wrong.</li>
+              <li><strong>Independence:</strong> Guessing on one cup does not affect her guess on the next cup.</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Find the chance of getting <strong>exactly \(8\)</strong> successes in \(10\) independent trials when \(p = 0.5\). Since the number of trials is fixed (\(n = 10\)) and each trial has two outcomes (right/wrong), use the <strong>Binomial distribution</strong>.</p>
           </div>
         </div>
 
@@ -1057,7 +1064,14 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>Watch the wording carefully: the drug did not help \(25\%\), which means it did help (recovery) \(75\%\) of patients. We select \(6\) patients independently and want the probability that exactly \(4\) recover.</p>
+            <p>The question is asking for the probability that <strong>exactly 4 out of 6 randomly selected patients recover</strong> after taking the new drug.</p>
+            <p><strong>Breaking Down the Story &amp; The Trap:</strong></p>
+            <ul>
+              <li><strong>What the study gives you:</strong> The drug <em>did not help</em> \(25\%\) (\(0.25\)) of patients. That is the <strong>failure</strong> rate!</li>
+              <li><strong>What the question asks for:</strong> How many patients <em>will recover</em>? If \(25\%\) were not helped, then the remaining \(100\% - 25\% = 75\%\) (\(0.75\)) <strong>did recover</strong>. So your success probability is \(p = 0.75\), not \(0.25\).</li>
+              <li><strong>The Group:</strong> \(6\) patients are chosen randomly and independently (\(n = 6\)).</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Flip the given \(25\%\) failure rate into the \(75\%\) recovery rate (\(p = 0.75\)), then use the <strong>Binomial distribution</strong> to find the exact chance that \(4\) out of \(6\) patients recover.</p>
           </div>
         </div>
 
@@ -1130,12 +1144,20 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>There are \(20\) students in total. For every student to have a suitable desk, two conditions must hold simultaneously:</p>
+            <p>The question is asking for the probability (the chance) that <strong>all \(20\) students</strong> get a desk made for their writing hand.</p>
+            <p><strong>Breaking Down the Story:</strong></p>
             <ul>
-              <li>The number of left-handed students (\(X\)) cannot exceed the \(5\) left-handed desks: \(X \le 5\).</li>
-              <li>The number of right-handed students (\(20 - X\)) cannot exceed the \(18\) right-handed desks: \(20 - X \le 18 \implies X \ge 2\).</li>
+              <li><strong>The Students:</strong> \(20\) students walk into the room. Any random student has a \(20\%\) (\(0.20\)) chance of being left-handed and an \(80\%\) (\(0.80\)) chance of being right-handed.</li>
+              <li><strong>The Room:</strong> The room has \(18\) right-handed desks and \(5\) left-handed desks (\(23\) desks total).</li>
+              <li><strong>The Catch:</strong> Even though there are \(23\) desks for \(20\) people, a left-handed student needs a left-handed desk, and a right-handed student needs a right-handed desk.</li>
             </ul>
-            <p>Combining both conditions gives \(2 \le X \le 5\).</p>
+            <p><strong>Setting Up the Numbers (\(2 \le X \le 5\)):</strong> Let \(X\) = number of left-handed students, which automatically means there are \(20 - X\) right-handed students.</p>
+            <ul>
+              <li><strong>1. Find the Maximum (\(X \le 5\)):</strong> There are only \(5\) left-handed desks. If \(6\) or more left-handed students walk in, someone won't have a left-handed desk. So \(X \le 5\).</li>
+              <li><strong>2. Find the Minimum (\(X \ge 2\)):</strong> There are only \(18\) right-handed desks. If \(18\) students are right-handed, the remaining \(20 - 18 = 2\) students must be left-handed. If \(X\) were \(0\) or \(1\), there would be \(20\) or \(19\) right-handed students—overflowing the \(18\) right-handed desks! So \(X \ge 2\).</li>
+              <li><strong>3. Combine Both Rules:</strong> Putting them together gives \(2 \le X \le 5\), meaning \(X\) can only be \(2, 3, 4,\) or \(5\).</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Use the <strong>Binomial distribution</strong> (\(n = 20, p = 0.20\)) to find the chance of this lucky mix: \(P(X=2) + P(X=3) + P(X=4) + P(X=5)\).</p>
           </div>
         </div>
 
@@ -1224,7 +1246,17 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>Because each ball is replaced after being drawn, the urn always contains \(9\) balls (\(4\) blue, \(5\) red). Thus, all \(7\) draws are independent Bernoulli trials, so we use the Binomial distribution.</p>
+            <p>We are drawing \(7\) balls from an urn of \(4\) blue and \(5\) red balls (\(9\) balls total), putting each ball <strong>back</strong> before the next draw.</p>
+            <p><strong>Why &ldquo;With Replacement&rdquo; Matters:</strong></p>
+            <ul>
+              <li>Because the ball is put back every time, the urn resets to \(4\) blue and \(5\) red balls before every single draw.</li>
+              <li>That means the probabilities never change (\(p_{\text{red}} = \frac{5}{9}\) and \(p_{\text{blue}} = \frac{4}{9}\) on every draw) and all \(7\) draws are independent—making this a <strong>Binomial distribution</strong> (\(n = 7\)).</li>
+            </ul>
+            <p><strong>Breaking Down Both Parts:</strong></p>
+            <ul style="margin-bottom: 0;">
+              <li><strong>Part (a):</strong> &ldquo;Exactly 2 red balls&rdquo; means plugging \(k = 2\) directly into the Binomial formula with \(p = \frac{5}{9}\).</li>
+              <li><strong>Part (b):</strong> &ldquo;At least 3 blue balls&rdquo; means \(B \in \{3, 4, 5, 6, 7\}\) (5 separate calculations!). Instead of doing 5 calculations, use the <strong>complement shortcut</strong>: calculate the unwanted cases (\(0, 1,\) or \(2\) blue balls) and subtract from \(1\).</li>
+            </ul>
           </div>
         </div>
 
@@ -1318,7 +1350,17 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>We are given an average rate of rare events (\(\lambda = 0.2\) typos per page) over a fixed unit (one page). This is a Poisson distribution problem.</p>
+            <p>We want to find probabilities for how many typos appear on a single book page when the average is \(0.2\) typos per page.</p>
+            <p><strong>Why Use Poisson Here (Instead of Binomial)?</strong></p>
+            <ul>
+              <li>There is no fixed number of trials \(n\) given—you are counting rare random events (typos) happening inside a fixed space (one page), given only the average rate \(\lambda = 0.2\). That is the classic sign of a <strong>Poisson distribution</strong>.</li>
+            </ul>
+            <p><strong>Breaking Down the Parts:</strong></p>
+            <ul style="margin-bottom: 0;">
+              <li><strong>Part (a) &ldquo;0 typos&rdquo;:</strong> Plug \(k = 0\) directly into the Poisson formula.</li>
+              <li><strong>Part (b) &ldquo;2 or more typos&rdquo;:</strong> Could mean \(2, 3, 4, 5, \dots\) up to infinity! You can't add infinitely many terms, so you <strong>must</strong> use the complement rule: \(1 - [P(X=0) + P(X=1)]\).</li>
+              <li><strong>Part (c) &ldquo;Assumptions&rdquo;:</strong> State what must be true for Poisson to work (typos are independent, average rate stays constant per page, two typos don't happen at the exact same spot).</li>
+            </ul>
           </div>
         </div>
 
@@ -1404,7 +1446,16 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>We have a monthly average rate \(\lambda = 3.5\) for random events over a fixed time interval (1 month). Notice that &ldquo;at least 2&rdquo; and &ldquo;at most 1&rdquo; are exact complements of each other!</p>
+            <p>We are given the average number of car crashes per month (\(\lambda = 3.5\)) and asked about next month's crashes.</p>
+            <p><strong>Breaking Down the Story &amp; Shortcut:</strong></p>
+            <ul>
+              <li><strong>Why Poisson:</strong> We are counting random events (crashes) in a fixed time window (1 month) with a known average rate \(\lambda = 3.5\) and no upper limit \(n\).</li>
+              <li><strong>The Clever Trick:</strong> Look closely at what (a) and (b) ask for:
+                <br>&bull; Part (a) asks for <strong>at least 2</strong> crashes (\(2, 3, 4, 5, \dots\)).
+                <br>&bull; Part (b) asks for <strong>at most 1</strong> crash (\(0\) or \(1\)).</li>
+              <li>Notice that &ldquo;at least 2&rdquo; and &ldquo;at most 1&rdquo; are exact opposites (complements)! Once you find \(P(X = 0)\) and \(P(X = 1)\), you add them to get Part (b), and subtract that sum from \(1\) to instantly get Part (a).</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>Part (c):</strong> Explain the Poisson assumptions (crashes happen independently, the monthly rate of \(3.5\) is steady without seasonal spikes, and two separate crashes don't happen at the exact same instant).</p>
           </div>
         </div>
 
@@ -1499,7 +1550,13 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>We are given a weekly average rate \(\lambda = 2.2\) for rare, independent events in a large population, which is modeled by a Poisson distribution.</p>
+            <p>We are given an average of \(2.2\) burglaries per week in NYC and asked to approximate the chance of \(0\) burglaries or \(2+\) burglaries next week.</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>Why &ldquo;Approximate&rdquo; with Poisson?</strong> In a city as huge as NYC, there are millions of homes (huge \(n\)), and any single home has a tiny chance of being burglarized (tiny \(p\)). When \(n\) is huge and \(p\) is tiny, the <strong>Poisson distribution</strong> with \(\lambda = 2.2\) gives a clean approximation.</li>
+              <li><strong>Part (a) &ldquo;No burglaries&rdquo;:</strong> Simply means \(X = 0\).</li>
+              <li><strong>Part (b) &ldquo;At least 2 burglaries&rdquo;:</strong> Means \(X \ge 2\) (\(2, 3, 4, \dots\)). Just like before, subtract the only missing cases (\(0\) and \(1\)) from \(1\): \(P(X \ge 2) = 1 - [P(X=0) + P(X=1)]\).</li>
+            </ul>
           </div>
         </div>
 
@@ -1572,7 +1629,15 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>This problem tests the Poisson scaling property. The base rate is \(\lambda = 0.5\) per week, so for a 2-week period we multiply \(\lambda\) by \(2\), and for a 4-week period we multiply \(\lambda\) by \(4\).</p>
+            <p>This problem tests whether you remember to <strong>adjust the average rate \(\lambda\)</strong> when the time period changes!</p>
+            <p><strong>Breaking Down the Story (The Time-Scaling Rule):</strong></p>
+            <ul>
+              <li>The given rate is \(\lambda = 0.5\) accidents <strong>per 1 week</strong>.</li>
+              <li><strong>Part (a) &mdash; 1 week:</strong> The time period matches (\(1\) week), so keep \(\lambda = 0.5\). &ldquo;At least 2&rdquo; uses the complement rule \(1 - [P(0) + P(1)]\).</li>
+              <li><strong>Part (b) &mdash; 2 weeks:</strong> Twice as long means twice as many accidents on average! Multiply the rate by \(2\): \(\lambda_2 = 2 \times 0.5 = 1.0\). Then find \(P(Y = 5)\).</li>
+              <li><strong>Part (c) &mdash; 1 month (4 weeks):</strong> Four weeks means four times the weekly average! Multiply the rate by \(4\): \(\lambda_4 = 4 \times 0.5 = 2.0\). Then find \(P(Z = 2)\).</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>Golden Rule:</strong> Always check if the time window in the sub-question matches the original \(\lambda\) before plugging numbers into the Poisson formula.</p>
           </div>
         </div>
 
