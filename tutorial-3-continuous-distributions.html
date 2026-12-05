@@ -1040,26 +1040,26 @@
             \[
             f(x)=
             \begin{cases}
-            c(5-x), & 0\leq x\leq5\\
+            cx(5-x), & 0\leq x\leq5\\
             0, & \text{otherwise}
             \end{cases}
             \]
             <p>Find:</p>
-            <p>(A) The value of \(c\).</p>
-            <p>(B) The cumulative distribution function of \(X\).</p>
-            <p>(C) Using part (B), find \(P(2\leq X\leq3)\).</p>
-            <p>(D) Find \(E[X]\).</p>
-            <p>(E) Find \(\operatorname{Var}(X)\).</p>
+            <p>(A) What is the value of \(c\)?</p>
+            <p>(B) What is the cumulative distribution function of \(X\)? That is, find \(F_X(x)=P(X\leq x)\).</p>
+            <p>(C) Use your answer in part (B) to find \(P(2\leq X\leq3)\).</p>
+            <p>(D) What is \(E[X]\)?</p>
+            <p>(E) What is \(\operatorname{Var}(X)\)?</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>We are given a continuous probability density function \(f(x) = c(5 - x)\) on the interval \(0 \le x \le 5\), with an unknown constant \(c\), and asked to find five things step by step.</p>
+            <p>We are given a continuous probability density function \(f(x) = cx(5 - x)\) on the interval \(0 \le x \le 5\), with an unknown constant \(c\), and asked to find five things step by step.</p>
             <p><strong>Breaking Down the Roadmap:</strong></p>
             <ul>
-              <li><strong>(A) Find \(c\):</strong> Every valid PDF must have total area equal to \(1\). Integrate \(c(5 - x)\) from \(0\) to \(5\), set it equal to \(1\), and solve for \(c\). (You cannot do parts B&ndash;E until you know \(c\)!)</li>
+              <li><strong>(A) Find \(c\):</strong> Every valid PDF must have total area equal to \(1\). Expand \(cx(5 - x) = c(5x - x^2)\), integrate from \(0\) to \(5\), set it equal to \(1\), and solve for \(c\). (You cannot do parts B&ndash;E until you know \(c\)!)</li>
               <li><strong>(B) Find the CDF \(F_X(x)\):</strong> Integrate \(f(t)\) from \(0\) up to \(x\) (remembering \(F_X(x) = 0\) for \(x \lt 0\) and \(1\) for \(x \gt 5\)).</li>
               <li><strong>(C) Find \(P(2 \le X \le 3)\):</strong> Instead of integrating again, just subtract the CDF values: \(F_X(3) - F_X(2)\).</li>
               <li><strong>(D) &amp; (E) Find \(E[X]\) and \(\operatorname{Var}(X)\):</strong> Integrate \(x f(x)\) for the mean, integrate \(x^2 f(x)\) for \(E[X^2]\), then use \(\operatorname{Var}(X) = E[X^2] - (E[X])^2\).</li>
@@ -1072,45 +1072,42 @@
 
           <div class="step-item">
             <h3 class="step-heading">(A) Find the value of \(c\)</h3>
-            <p><strong>Step 1:</strong> Apply the total probability formula.</p>
+            <p><strong>Step 1:</strong> Set the total integral equal to \(1\), take \(c\) outside, and expand \(x(5 - x) = 5x - x^2\):</p>
             \[
-            \int_0^5 f(x)\,dx=1
+            \int_0^5 cx(5-x)\,dx = 1 \implies c\int_0^5 (5x - x^2)\,dx = 1
             \]
-            <p>Substitute the given function and take \(c\) outside the integral:</p>
+            <p><strong>Step 2:</strong> Integrate term by term and evaluate upper limit (\(x = 5\)) minus lower limit (\(x = 0\)):</p>
             \[
-            \int_0^5c(5-x)\,dx=1 \implies c\int_0^5(5-x)\,dx=1
+            c\left[\frac{5x^2}{2}-\frac{x^3}{3}\right]_0^5 = 1 \implies c\left[\left(\frac{5(5^2)}{2}-\frac{5^3}{3}\right) - 0\right] = 1 \implies c\left(\frac{125}{2} - \frac{125}{3}\right) = 1
             \]
-            <p><strong>Step 2:</strong> Integrate term by term and evaluate upper limit minus lower limit.</p>
+            <p>Take LCM \(6\) inside the brackets:</p>
             \[
-            c\left[5x-\frac{x^2}{2}\right]_0^5=1 \implies c\left[\left(5(5)-\frac{5^2}{2}\right) - \left(5(0)-\frac{0^2}{2}\right)\right] = 1
+            c\left(\frac{125 \times 3 - 125 \times 2}{6}\right) = 1 \implies c\left(\frac{375 - 250}{6}\right) = 1 \implies c\left(\frac{125}{6}\right) = 1
             \]
+            <p><strong>Step 3:</strong> Divide both sides by \(\frac{125}{6}\) (multiply by \(\frac{6}{125}\)):</p>
             \[
-            c\left(25 - \frac{25}{2} - 0\right) = 1 \implies c\left(\frac{50 - 25}{2}\right) = 1 \implies c\left(\frac{25}{2}\right) = 1
-            \]
-            <p><strong>Step 3:</strong> Divide both sides by \(\frac{25}{2}\) (multiply by \(\frac{2}{25}\)):</p>
-            \[
-            \boxed{c=\frac{2}{25}}
+            \boxed{c=\frac{6}{125}}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(B) Find the cumulative distribution function</h3>
-            <p><strong>Step 1:</strong> Write the CDF formula.</p>
-            \[
-            F_X(x)=\int_{-\infty}^{x}f(t)\,dt
-            \]
-            <p>Since the density is zero outside the interval from 0 to 5, we consider three cases.</p>
+            <h3 class="step-heading">(B) Find the cumulative distribution function \(F_X(x)\)</h3>
+            <p>Using \(F_X(x)=\int_{-\infty}^{x}f(t)\,dt\), since the density is zero outside \(0 \le x \le 5\), we consider three cases:</p>
             <p>For \(x\lt 0\):</p>
             \[
             F_X(x)=0
             \]
             <p>For \(0\leq x\leq5\):</p>
             \[
-            F_X(x)=\int_0^x\frac{2}{25}(5-t)\,dt = \frac{2}{25}\int_0^x(5-t)\,dt
+            F_X(x)=\int_0^x \frac{6}{125}t(5-t)\,dt = \frac{6}{125}\int_0^x (5t - t^2)\,dt
             \]
-            <p>Integrate and substitute the limits \(t = x\) and \(t = 0\):</p>
+            <p>Integrate and substitute limits \(t = x\) and \(t = 0\):</p>
             \[
-            F_X(x)=\frac{2}{25}\left[5t-\frac{t^2}{2}\right]_0^x = \frac{2}{25}\left[\left(5x-\frac{x^2}{2}\right) - 0\right] = \frac{2}{25}\left(\frac{10x - x^2}{2}\right) = \frac{10x-x^2}{25}
+            F_X(x)=\frac{6}{125}\left[\frac{5t^2}{2}-\frac{t^3}{3}\right]_0^x = \frac{6}{125}\left(\frac{5x^2}{2}-\frac{x^3}{3} - 0\right)
+            \]
+            <p>Take LCM \(6\) inside the brackets and cancel the \(6\) with the leading \(\frac{6}{125}\):</p>
+            \[
+            F_X(x)=\frac{6}{125}\left(\frac{15x^2 - 2x^3}{6}\right) = \frac{15x^2 - 2x^3}{125} = \frac{x^2(15 - 2x)}{125}
             \]
             <p>For \(x\gt 5\), the entire probability has accumulated:</p>
             \[
@@ -1122,7 +1119,7 @@
             F_X(x)=
             \begin{cases}
             0, & x\lt 0\\
-            \dfrac{10x-x^2}{25}, & 0\leq x\leq5\\
+            \dfrac{15x^2-2x^3}{125}, & 0\leq x\leq5\\
             1, & x\gt 5
             \end{cases}
             }
@@ -1130,66 +1127,62 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(C) Find \(P(2\leq X\leq3)\)</h3>
-            <p><strong>Step 1:</strong> Apply the CDF interval formula.</p>
+            <h3 class="step-heading">(C) Find \(P(2\leq X\leq3)\) using part (B)</h3>
+            <p><strong>Step 1:</strong> Apply \(P(2\leq X\leq3)=F_X(3)-F_X(2)\) directly:</p>
             \[
-            P(2\leq X\leq3)=F(3)-F(2)
-            \]
-            <p><strong>Step 2:</strong> Calculate \(F(3)\) and \(F(2)\).</p>
-            \[
-            F(3)=\frac{10(3)-3^2}{25}=\frac{30-9}{25}=\frac{21}{25}
+            F_X(3)=\frac{15(3^2)-2(3^3)}{125} = \frac{15(9)-2(27)}{125} = \frac{135-54}{125} = \frac{81}{125}
             \]
             \[
-            F(2)=\frac{10(2)-2^2}{25}=\frac{20-4}{25}=\frac{16}{25}
+            F_X(2)=\frac{15(2^2)-2(2^3)}{125} = \frac{15(4)-2(8)}{125} = \frac{60-16}{125} = \frac{44}{125}
             \]
-            <p><strong>Step 3:</strong> Subtract and simplify.</p>
+            <p><strong>Step 2:</strong> Subtract:</p>
             \[
-            P(2\leq X\leq3)=\frac{21}{25}-\frac{16}{25} = \frac{21 - 16}{25} = \frac{5}{25} = \frac{1}{5}
+            P(2\leq X\leq3)=\frac{81}{125}-\frac{44}{125} = \frac{81 - 44}{125} = \frac{37}{125}
             \]
             \[
-            \boxed{P(2\leq X\leq3)=\frac15=0.20}
+            \boxed{P(2\leq X\leq3)=\frac{37}{125}=0.296}
             \]
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(D) Find the expected value \(E[X]\)</h3>
-            <p><strong>Step 1:</strong> Apply the expectation formula.</p>
+            <p><strong>Step 1:</strong> Directly apply \(E[X]=\int_0^5 x f(x)\,dx\) with \(f(x) = \frac{6}{125}x(5-x)\):</p>
             \[
-            E[X]=\int_0^5xf(x)\,dx = \int_0^5x\frac{2}{25}(5-x)\,dx = \frac{2}{25}\int_0^5(5x-x^2)\,dx
+            E[X]=\int_0^5 x\cdot\frac{6}{125}x(5-x)\,dx = \frac{6}{125}\int_0^5 x^2(5-x)\,dx = \frac{6}{125}\int_0^5 (5x^2-x^3)\,dx
             \]
-            <p><strong>Step 2:</strong> Integrate term by term and substitute limits \(x = 5\) and \(x = 0\).</p>
+            <p><strong>Step 2:</strong> Integrate term by term and substitute limits \(x = 5\) (with \(5^3 = 125\) and \(5^4 = 625\)):</p>
             \[
-            E[X]=\frac{2}{25}\left[\frac{5x^2}{2}-\frac{x^3}{3}\right]_0^5 = \frac{2}{25}\left[\left(\frac{5(5^2)}{2}-\frac{5^3}{3}\right) - 0\right] = \frac{2}{25}\left[\frac{125}{2}-\frac{125}{3}\right]
+            E[X]=\frac{6}{125}\left[\frac{5x^3}{3}-\frac{x^4}{4}\right]_0^5 = \frac{6}{125}\left[\left(\frac{5(125)}{3}-\frac{625}{4}\right) - 0\right] = \frac{6}{125}\left[\frac{625}{3}-\frac{625}{4}\right]
             \]
-            <p>Take LCM \(6\) inside the brackets and simplify:</p>
+            <p>Take LCM \(12\) inside the brackets and simplify (\(\frac{625}{125} = 5\) and \(\frac{6}{12} = \frac{1}{2}\)):</p>
             \[
-            E[X]=\frac{2}{25}\left(\frac{125 \times 3 - 125 \times 2}{6}\right) = \frac{2}{25}\left(\frac{375-250}{6}\right) = \frac{2}{25}\times\frac{125}{6} = \frac{250}{150} = \frac{5}{3}
+            E[X]=\frac{6}{125}\left(\frac{2500 - 1875}{12}\right) = \frac{6}{125}\times\frac{625}{12} = \frac{5}{2} = 2.5
             \]
             \[
-            \boxed{E[X]=\frac53}
+            \boxed{E[X]=\frac52=2.5}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(E) Find the variance</h3>
-            <p><strong>Step 1:</strong> Apply the second moment formula.</p>
+            <h3 class="step-heading">(E) Find the variance \(\operatorname{Var}(X)\)</h3>
+            <p><strong>Step 1:</strong> Calculate \(E[X^2]=\int_0^5 x^2 f(x)\,dx\):</p>
             \[
-            E[X^2]=\int_0^5x^2f(x)\,dx = \frac{2}{25}\int_0^5(5x^2-x^3)\,dx
+            E[X^2]=\int_0^5 x^2\cdot\frac{6}{125}x(5-x)\,dx = \frac{6}{125}\int_0^5 x^3(5-x)\,dx = \frac{6}{125}\int_0^5 (5x^3-x^4)\,dx
             \]
-            <p><strong>Step 2:</strong> Integrate term by term and substitute \(x = 5\) (with \(5^3 = 125\) and \(5^4 = 625\)):</p>
+            <p><strong>Step 2:</strong> Integrate term by term and substitute \(x = 5\) (with \(5^4 = 625\) and \(5^5 = 3125\)):</p>
             \[
-            E[X^2]=\frac{2}{25}\left[\frac{5x^3}{3}-\frac{x^4}{4}\right]_0^5 = \frac{2}{25}\left(\frac{5(125)}{3}-\frac{625}{4} - 0\right) = \frac{2}{25}\left(\frac{625}{3}-\frac{625}{4}\right)
+            E[X^2]=\frac{6}{125}\left[\frac{5x^4}{4}-\frac{x^5}{5}\right]_0^5 = \frac{6}{125}\left(\frac{5(625)}{4}-\frac{3125}{5} - 0\right) = \frac{6}{125}\left(\frac{3125}{4}-625\right)
             \]
-            <p>Take LCM \(12\) inside the brackets and multiply:</p>
+            <p>Take LCM \(4\) inside the brackets (\(625 = \frac{2500}{4}\)) and multiply (\(\frac{625}{125} = 5\)):</p>
             \[
-            E[X^2] = \frac{2}{25}\left(\frac{2500 - 1875}{12}\right) = \frac{2}{25}\times\frac{625}{12} = \frac{1250}{300} = \frac{25}{6}
+            E[X^2] = \frac{6}{125}\left(\frac{3125 - 2500}{4}\right) = \frac{6}{125}\times\frac{625}{4} = \frac{6 \times 5}{4} = \frac{30}{4} = \frac{15}{2}
             \]
-            <p><strong>Step 3:</strong> Apply the variance formula \(\operatorname{Var}(X)=E[X^2]-(E[X])^2\) (using LCM \(18\)):</p>
+            <p><strong>Step 3:</strong> Apply \(\operatorname{Var}(X)=E[X^2]-(E[X])^2\) (using LCM \(4\)):</p>
             \[
-            \operatorname{Var}(X)=E[X^2]-(E[X])^2 = \frac{25}{6}-\left(\frac53\right)^2 = \frac{25}{6}-\frac{25}{9} = \frac{25 \times 3 - 25 \times 2}{18} = \frac{75-50}{18}
+            \operatorname{Var}(X)=\frac{15}{2}-\left(\frac52\right)^2 = \frac{15}{2}-\frac{25}{4} = \frac{30 - 25}{4} = \frac{5}{4} = 1.25
             \]
             \[
-            \boxed{\operatorname{Var}(X)=\frac{25}{18}}
+            \boxed{\operatorname{Var}(X)=\frac{5}{4}=1.25}
             \]
           </div>
         </div>
@@ -1202,11 +1195,11 @@
                 <tr><th>Part</th><th>Answer</th></tr>
               </thead>
               <tbody>
-                <tr><td>(A)</td><td>\(c=\frac{2}{25}\)</td></tr>
-                <tr><td>(B)</td><td>\(F_X(x)=\frac{10x-x^2}{25}\) for \(0\leq x\leq5\) (0 for \(x\lt 0\), 1 for \(x\gt 5\))</td></tr>
-                <tr><td>(C)</td><td>\(P(2\leq X\leq3)=\frac15\)</td></tr>
-                <tr><td>(D)</td><td>\(E[X]=\frac53\)</td></tr>
-                <tr><td>(E)</td><td>\(\operatorname{Var}(X)=\frac{25}{18}\)</td></tr>
+                <tr><td>(A)</td><td>\(c=\frac{6}{125}\)</td></tr>
+                <tr><td>(B)</td><td>\(F_X(x)=\frac{15x^2-2x^3}{125}\) for \(0\leq x\leq5\) (\(0\) for \(x\lt 0\), \(1\) for \(x\gt 5\))</td></tr>
+                <tr><td>(C)</td><td>\(P(2\leq X\leq3)=\frac{37}{125}=0.296\)</td></tr>
+                <tr><td>(D)</td><td>\(E[X]=\frac52=2.5\)</td></tr>
+                <tr><td>(E)</td><td>\(\operatorname{Var}(X)=\frac{5}{4}=1.25\)</td></tr>
               </tbody>
             </table>
           </div>
@@ -2054,11 +2047,11 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td>7.1 (A)</td><td>Normalization</td><td>\(c=2/25\)</td></tr>
-              <tr><td>7.1 (B)</td><td>CDF</td><td>\((10x-x^2)/25\)</td></tr>
-              <tr><td>7.1 (C)</td><td>Interval probability</td><td>\(1/5\)</td></tr>
-              <tr><td>7.1 (D)</td><td>Expected value</td><td>\(5/3\)</td></tr>
-              <tr><td>7.1 (E)</td><td>Variance</td><td>\(25/18\)</td></tr>
+              <tr><td>7.1 (A)</td><td>Normalization</td><td>\(c=6/125\)</td></tr>
+              <tr><td>7.1 (B)</td><td>CDF</td><td>\((15x^2-2x^3)/125\)</td></tr>
+              <tr><td>7.1 (C)</td><td>Interval probability</td><td>\(37/125 = 0.296\)</td></tr>
+              <tr><td>7.1 (D)</td><td>Expected value</td><td>\(5/2 = 2.5\)</td></tr>
+              <tr><td>7.1 (E)</td><td>Variance</td><td>\(5/4 = 1.25\)</td></tr>
               <tr><td>7.2 (A)</td><td>Tail probability</td><td>\(1/2\)</td></tr>
               <tr><td>7.2 (B)</td><td>CDF</td><td>\(1-10/x\)</td></tr>
               <tr><td>7.2 (C)</td><td>Complement rule</td><td>\(2/7\)</td></tr>
