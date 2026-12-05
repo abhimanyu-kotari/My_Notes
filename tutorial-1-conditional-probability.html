@@ -1082,7 +1082,13 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>We roll two standard 6-sided dice, giving \(6 \times 6 = 36\) equally likely ordered outcomes. We need to find conditional probabilities given that at least one die shows a \(1\), and then check whether the pairs of events are independent.</p>
+            <p>The question is asking you to calculate two conditional probabilities when rolling two dice, and then check whether knowing one event changes the chance of the other (independence).</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>Normal Sample Space:</strong> Rolling two 6-sided dice normally gives \(6 \times 6 = 36\) equally likely pairs \((d_1, d_2)\).</li>
+              <li><strong>The Clue (Event \(C\)):</strong> Someone tells you that <em>at least one die shows a \(1\)</em>. Immediately, you throw away every pair without a \(1\)—shrinking your world from \(36\) outcomes down to only the \(11\) outcomes that contain a \(1\).</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Inside that smaller world \(C\), count how many pairs have a sum of \(3\) (for \(A\)) and how many have a sum of \(7\) (for \(B\)), then compare \(P(A \mid C)\) vs \(P(A)\) and \(P(B \mid C)\) vs \(P(B)\) to test independence.</p>
           </div>
         </div>
 
@@ -1164,7 +1170,13 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>We roll two dice and already know that at least one die shows a \(6\). Under this condition, we want the probability that the sum of the two dice is \(9, 10, 11,\) or \(12\).</p>
+            <p>The question is asking for the chance that the <strong>sum of two dice is \(9\) or more</strong>, given a clue that <strong>at least one die landed on \(6\)</strong>.</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>The Clue:</strong> Because we already know at least one die shows a \(6\), we ignore all pairs that don't have a \(6\). That shrinks the sample space from \(36\) outcomes down to \(11\) outcomes: \((6,1)\dots(6,6)\) and \((1,6)\dots(5,6)\).</li>
+              <li><strong>The Target (&ldquo;Sum at least 9&rdquo;):</strong> Out of those \(11\) outcomes, we count only the pairs whose sum is \(9, 10, 11,\) or \(12\) (for example, \((6,3), (3,6), (6,4), (4,6), (6,5), (5,6), (6,6)\)).</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Restrict the sample space to pairs containing a \(6\), count how many of those pairs sum to \(\ge 9\), and divide.</p>
           </div>
         </div>
 
@@ -1238,7 +1250,14 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>We start with \(5\) red and \(7\) blue balls (\(12\) total). One ball is drawn and not put back (without replacement). We already know the first ball drawn was red, and we want the probability that the second ball drawn is also red.</p>
+            <p>The question is asking for the probability that the <strong>second ball drawn is red</strong>, given that the <strong>first ball drawn was already red</strong>.</p>
+            <p><strong>Breaking Down the Story &amp; The Catch:</strong></p>
+            <ul>
+              <li><strong>Before Draw 1:</strong> The box has \(5\) red + \(7\) blue = \(12\) balls.</li>
+              <li><strong>The Catch (&ldquo;Without Replacement&rdquo;):</strong> The first ball was red and was <em>kept out</em> of the box. It is not put back!</li>
+              <li><strong>Before Draw 2:</strong> Because \(1\) red ball is gone, the box now has only \(4\) red balls left and \(11\) balls total.</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Update the counts after the first red ball is removed, then find the chance of picking a red ball from what remains (\(4 / 11\)).</p>
           </div>
         </div>
 
@@ -1299,7 +1318,14 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>There are two boxes with different color compositions, and both boxes have an equal chance of being selected. We observe that a green ball was drawn and need to find the probability it came from Box 1. Because we are reversing the condition (from color back to box), this is a Bayes' theorem problem.</p>
+            <p>The question is asking you to work <strong>backwards</strong>: you see a green ball in your hand, and you want the probability that it came from <strong>Box 1</strong>.</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>Step 1 (Pick a Box):</strong> You flip a mental coin between Box 1 and Box 2 (\(50\%\) chance each).</li>
+              <li><strong>Step 2 (Pick a Ball):</strong> Box 1 has \(1\) green, \(1\) red (\(50\%\) green). Box 2 has \(2\) green, \(3\) red (\(40\%\) green).</li>
+              <li><strong>The Catch:</strong> You are <em>not</em> asked for the chance of getting a green ball from Box 1. You are told a green ball was <em>already drawn</em>, and asked to trace back which box it came from.</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Whenever you observe the final result (green ball) and want the probability of the original source (Box 1), use <strong>Bayes' Theorem</strong>.</p>
           </div>
         </div>
 
@@ -1374,7 +1400,15 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>To get the flu, two things must happen in sequence: first, the person must be exposed (\(60\%\) chance, independent of vaccination status), and second, they must catch the flu after exposure (which depends on whether they got the flu shot). If they are not exposed, the probability of getting the flu is \(0\).</p>
+            <p>The question is asking for the overall chance that a student catches the flu in two situations: (a) if they got a flu shot, and (b) if they did not get a flu shot.</p>
+            <p><strong>Breaking Down the Story (Two-Step Chain):</strong></p>
+            <ul>
+              <li><strong>Step 1 (Exposure):</strong> To catch the flu, you <em>must</em> first be exposed to the virus (\(60\%\) chance for everyone, whether vaccinated or not). If you aren't exposed (\(40\%\)), your chance of getting the flu is \(0\).</li>
+              <li><strong>Step 2 (Getting Sick After Exposure):</strong> Once exposed, your flu shot matters:
+                <br>&bull; With a flu shot: only \(15\%\) of exposed people get the flu.
+                <br>&bull; Without a flu shot: \(80\%\) of exposed people get the flu.</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Multiply the two chain steps together using the <strong>Multiplication Rule</strong>: \(P(\text{Flu}) = P(\text{Exposed}) \times P(\text{Flu} \mid \text{Exposed})\).</p>
           </div>
         </div>
 
@@ -1452,7 +1486,14 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>We know the rate of color blindness among men and among women, as well as the gender split of the population. We are given that a randomly selected person is color blind and asked for the probability that the person is a man. This is a Bayes' theorem problem.</p>
+            <p>The question is asking: if you meet a randomly chosen American who <strong>is color blind</strong>, what is the probability that this person is a <strong>man</strong>?</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>The Population Split:</strong> \(51\%\) are women, so the remaining \(49\%\) are men.</li>
+              <li><strong>The Color-Blindness Rates:</strong> \(5\%\) of men are color blind, whereas only \(0.25\%\) of women are color blind (men are \(20\) times more likely to be color blind!).</li>
+              <li><strong>The Catch:</strong> We are <em>not</em> picking a random American and asking if they are color blind. We already know the person is color blind, and we want to trace backwards to find out if they are a man.</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Use <strong>Bayes' Theorem</strong> to compare the share of color-blind men against all color-blind Americans (men + women).</p>
           </div>
         </div>
 
@@ -1524,7 +1565,18 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>Two factories supply all bulbs (\(60\%\) from X, \(40\%\) from Y) with different reliability rates. Part (a) asks for the overall reliability (Law of Total Probability), while parts (b) and (c) ask for the source factory given whether the bulb lasted over 5000 hours or failed early (Bayes' theorem).</p>
+            <p>Two factories (X and Y) supply all light bulbs in the market. We want to find overall bulb reliability, and then trace backwards from a working or failed bulb to its factory.</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>Market Share:</strong> Factory X makes \(60\%\) of bulbs, so Factory Y makes the remaining \(40\%\).</li>
+              <li><strong>Reliability (&gt; 5000 hrs):</strong> \(99\%\) of X's bulbs last over 5000 hours (only \(1\%\) fail early). \(95\%\) of Y's bulbs last over 5000 hours (\(5\%\) fail early).</li>
+            </ul>
+            <p><strong>What Each Part Wants:</strong></p>
+            <ul style="margin-bottom: 0;">
+              <li><strong>Part (a):</strong> Find the overall chance a random bulb lasts over 5000 hours by combining both factories (<strong>Law of Total Probability</strong>).</li>
+              <li><strong>Part (b):</strong> Given a bulb <em>did</em> last over 5000 hours, trace backwards to find the chance it came from Factory Y (<strong>Bayes' Theorem</strong>).</li>
+              <li><strong>Part (c):</strong> Given a bulb <em>failed</em> before 5000 hours, trace backwards to find the chance it came from Factory X (<strong>Bayes' Theorem</strong> using early-failure rates).</li>
+            </ul>
           </div>
         </div>
 
@@ -1604,7 +1656,14 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>Three machines produce all bolts with different market shares and defect rates. Given that a randomly picked bolt is defective, we want the probability that it came from Machine A. This uses Generalized Bayes' Theorem.</p>
+            <p>A factory uses three machines (A, B, C) to make bolts. You pick a random bolt, see that it is <strong>defective</strong>, and want the probability that <strong>Machine A</strong> made it.</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>Production Shares:</strong> Machine A makes \(25\%\), Machine B makes \(35\%\), and Machine C makes &ldquo;the rest&rdquo; (\(100\% - 25\% - 35\% = 40\%\)).</li>
+              <li><strong>Defect Rates:</strong> \(5\%\) of A's bolts are defective, \(4\%\) of B's, and \(2\%\) of C's.</li>
+              <li><strong>Working Backwards:</strong> We observe the final outcome (a defective bolt) and want to find the chance it came from one specific source (Machine A).</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Use <strong>Generalized Bayes' Theorem</strong> (for 3 branches): divide Machine A's defective output by the total defective output from all three machines.</p>
           </div>
         </div>
 
@@ -1673,7 +1732,14 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>There are three mutually exclusive knowledge states: knowing the answer, eliminating 1 choice (guessing among 3), or eliminating none (guessing among 4). Given that the student answered correctly, we want the probability that they actually knew the answer.</p>
+            <p>A student gets a 4-choice MCQ <strong>right</strong>. The teacher wants to know: what is the probability that the student <strong>actually knew the answer</strong> (rather than getting lucky by guessing)?</p>
+            <p><strong>Breaking Down the Student's 3 Possible States:</strong></p>
+            <ul>
+              <li><strong>1. Knows the answer (\(0.50\)):</strong> Gets it right \(100\%\) of the time (\(1\)).</li>
+              <li><strong>2. Eliminates 1 wrong choice (\(0.25\)):</strong> Picks randomly from the \(3\) remaining choices, so gets it right \(\frac{1}{3}\) of the time.</li>
+              <li><strong>3. Clueless / guesses blindly (remaining \(1 - 0.50 - 0.25 = 0.25\)):</strong> Picks randomly from all \(4\) choices, so gets it right \(\frac{1}{4}\) of the time.</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Since we observe &ldquo;answered correctly&rdquo; and want the chance of &ldquo;actually knew it,&rdquo; use <strong>Generalized Bayes' Theorem</strong> across these three branches.</p>
           </div>
         </div>
 
@@ -1746,7 +1812,14 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>A positive test result can be either a true positive (has ALS and tests positive) or a false positive (does not have ALS but still tests positive). We want the probability that a person truly has ALS given a positive test result.</p>
+            <p>A person's blood test comes back <strong>positive</strong> for ALS. What is the probability that they <strong>actually have ALS</strong>?</p>
+            <p><strong>Breaking Down the Story &amp; The Catch:</strong></p>
+            <ul>
+              <li><strong>How rare is ALS?</strong> Only \(1\%\) (\(0.01\)) of people actually have it; \(99\%\) (\(0.99\)) do not.</li>
+              <li><strong>How accurate is the test?</strong> If you have ALS, the test catches it \(95\%\) of the time (true positive). If you don't have ALS, the test still makes a mistake \(0.5\%\) of the time (false positive).</li>
+              <li><strong>The Surprise:</strong> Because \(99\%\) of people are healthy, even a tiny \(0.5\%\) false-positive rate on a huge healthy group creates many false alarms!</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Use <strong>Bayes' Theorem</strong> to divide the true positives by all positive tests (true positives + false positives).</p>
           </div>
         </div>
 
@@ -1817,7 +1890,14 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>We are given \(P(A)\), \(P(B \mid A)\), and \(P(B)\). First we use the multiplication rule to find the joint probability \(P(A \cap B)\), and then we use the conditional probability formula to reverse the condition and find \(P(A \mid B)\).</p>
+            <p>We have survey numbers about students watching Show A and Show B, and we need to find (1) the overlap watching both shows, and (2) the reversed conditional probability.</p>
+            <p><strong>Breaking Down the Given Numbers:</strong></p>
+            <ul>
+              <li>\(40\%\) watch Show A \(\implies P(A) = 0.40\).</li>
+              <li>\(20\%\) watch Show B \(\implies P(B) = 0.20\).</li>
+              <li><strong>Read carefully:</strong> &ldquo;\(17\%\) of the students <em>who follow show A</em>, also watch show B&rdquo; is a conditional probability: \(P(B \mid A) = 0.17\), not \(P(A \cap B)\)!</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> First multiply \(P(A) \times P(B \mid A)\) to find the overlap \(P(A \cap B)\). Then divide that overlap by \(P(B)\) to flip the condition and find \(P(A \mid B)\).</p>
           </div>
         </div>
 
@@ -1879,7 +1959,13 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>Three equally likely weather types each have a different chance of birds appearing on the runway. Given that birds are observed on the runway, we apply Generalized Bayes' Theorem to find the probability of sunny weather, and then the combined probability of cloudy-dry or rainy weather.</p>
+            <p>An airport sees <strong>birds on the runway</strong>. Knowing that birds are there, what is the probability of (1) sunny weather, and (2) cloudy weather (dry or rainy)?</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>Three Equally Likely Weathers:</strong> Sunny, Cloudy-Dry, and Rainy each occur \(\frac{1}{3}\) of the time.</li>
+              <li><strong>Bird Chances:</strong> Birds appear on the runway with probability \(\frac{1}{2}\) on sunny days, \(\frac{1}{3}\) on cloudy-dry days, and \(\frac{1}{4}\) on rainy days.</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> For Part (1), use <strong>Generalized Bayes' Theorem</strong> to trace from &ldquo;birds seen&rdquo; back to &ldquo;sunny.&rdquo; For Part (2), remember that &ldquo;cloudy (dry or rainy)&rdquo; is just the exact complement of sunny, so subtract Part (1) from \(1\)!</p>
           </div>
         </div>
 
@@ -1952,7 +2038,15 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>You start with \(\$20\) and either move up by \(\$1\) (Heads, probability \(1/2\)) or down by \(\$1\) (Tails, probability \(1/2\)) on each toss. The game stops as soon as you hit \(\$0\) (broke) or \(\$150\) (target). We want the probability of hitting \(\$150\) first.</p>
+            <p>You are playing a coin-flip betting game: you start with \(\$20\), win \(\$1\) on Heads, lose \(\$1\) on Tails, and want to reach \(\$150\) before your money hits \(\$0\).</p>
+            <p><strong>Breaking Down the Story (Gambler's Ruin):</strong></p>
+            <ul>
+              <li><strong>Starting Fortune:</strong> \(i = 20\) dollars.</li>
+              <li><strong>Target Fortune:</strong> \(N = 150\) dollars.</li>
+              <li><strong>Fair Coin:</strong> \(p = \frac{1}{2}\) (win \(\$1\)) and \(q = \frac{1}{2}\) (lose \(\$1\)).</li>
+              <li><strong>When the Game Ends:</strong> As soon as you hit \(\$0\) (you go broke) or \(\$150\) (you win the target).</li>
+            </ul>
+            <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Because the game is fair (\(p = q = 0.5\)), use the fair-coin <strong>Gambler's Ruin</strong> shortcut formula \(P = \frac{i}{N}\)!</p>
           </div>
         </div>
 
