@@ -1229,7 +1229,13 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>We need the probability that the number of cars equals the number of buses, the marginal distributions of \(X\) and \(Y\), and the expected number of vehicle spaces occupied.</p>
+            <p>We are watching one traffic signal cycle where \(X\) is the number of cars (\(0\) to \(5\)) and \(Y\) is the number of buses (\(0\) to \(2\)). Every cell in the table tells us the joint probability \(p(x, y) = P(X=x, Y=y)\).</p>
+            <p><strong>Breaking Down What Each Part Wants:</strong></p>
+            <ul style="margin-bottom: 0;">
+              <li><strong>(a) \(P(X = Y)\):</strong> Find the chance that the number of cars equals the number of buses. Look along the diagonal where \(x = y\): \((0,0), (1,1), (2,2)\) (since \(Y\) only goes up to \(2\), \((3,3)\) and above don't exist).</li>
+              <li><strong>(b) Marginal distributions &amp; averages:</strong> To study \(X\) alone (ignoring buses), add across each <strong>row</strong>. To study \(Y\) alone (ignoring cars), add down each <strong>column</strong>. Then use the expectation formula \(\sum x P_X(x)\) to find the average number of cars and buses.</li>
+              <li><strong>(c) Expected vehicle spaces \(E(X + 3Y)\):</strong> Each car takes \(1\) space and each bus takes \(3\) spaces, so total spaces occupied = \(X + 3Y\). Use linearity of expectation to combine the averages from Part (b).</li>
+            </ul>
           </div>
         </div>
 
@@ -1238,19 +1244,42 @@
 
           <div class="step-item">
             <h3 class="step-heading">(a) Find \(P(X=Y)\)</h3>
-            <p>The possible diagonal combinations are \((0,0),(1,1),(2,2)\):</p>
+            <p>Identify all pairs where \(X = Y\). Since \(Y \in \{0, 1, 2\}\), the only matching combinations are \((0,0)\), \((1,1)\), and \((2,2)\):</p>
             \[
-            P(X=Y)=P(0,0)+P(1,1)+P(2,2)=0.025+0.030+0.050=\boxed{0.105}
+            P(X=Y) = \sum_{x=y} P(X=x, Y=y) = P(0,0) + P(1,1) + P(2,2)
+            \]
+            \[
+            = 0.025 + 0.030 + 0.050 = \boxed{0.105}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(b) Find the marginal distributions of \(X\) and \(Y\)</h3>
-            <p><strong>Marginal distribution of \(X\) (row sums) &amp; \(Y\) (column sums):</strong></p>
+            <h3 class="step-heading">(b) Find the marginal distributions of \(X\) and \(Y\) (and their expected values)</h3>
+            <p><strong>1. Marginal PMF of \(X\) (sum across each row):</strong></p>
+            <p>Formula: \(P_X(x) = \sum_y P(X=x, Y=y)\)</p>
+            \[
+            \begin{aligned}
+            P_X(0) &= 0.025 + 0.015 + 0.010 = 0.05 \\
+            P_X(1) &= 0.050 + 0.030 + 0.020 = 0.10 \\
+            P_X(2) &= 0.125 + 0.075 + 0.050 = 0.25 \\
+            P_X(3) &= 0.150 + 0.090 + 0.060 = 0.30 \\
+            P_X(4) &= 0.100 + 0.060 + 0.040 = 0.20 \\
+            P_X(5) &= 0.050 + 0.030 + 0.020 = 0.10
+            \end{aligned}
+            \]
+            <p><strong>2. Marginal PMF of \(Y\) (sum down each column):</strong></p>
+            <p>Formula: \(P_Y(y) = \sum_x P(X=x, Y=y)\)</p>
+            \[
+            \begin{aligned}
+            P_Y(0) &= 0.025 + 0.050 + 0.125 + 0.150 + 0.100 + 0.050 = 0.50 \\
+            P_Y(1) &= 0.015 + 0.030 + 0.075 + 0.090 + 0.060 + 0.030 = 0.30 \\
+            P_Y(2) &= 0.010 + 0.020 + 0.050 + 0.060 + 0.040 + 0.020 = 0.20
+            \end{aligned}
+            \]
             <div class="dual-table-grid">
               <div class="revision-table-wrap" style="margin: 0;">
                 <table class="revision-table">
-                  <thead><tr><th>\(X\)</th><th>Marginal Probability</th></tr></thead>
+                  <thead><tr><th>\(X\)</th><th>\(P_X(x)\)</th></tr></thead>
                   <tbody>
                     <tr><td>\(0\)</td><td>\(0.05\)</td></tr>
                     <tr><td>\(1\)</td><td>\(0.10\)</td></tr>
@@ -1263,7 +1292,7 @@
               </div>
               <div class="revision-table-wrap" style="margin: 0;">
                 <table class="revision-table">
-                  <thead><tr><th>\(Y\)</th><th>Marginal Probability</th></tr></thead>
+                  <thead><tr><th>\(Y\)</th><th>\(P_Y(y)\)</th></tr></thead>
                   <tbody>
                     <tr><td>\(0\)</td><td>\(0.50\)</td></tr>
                     <tr><td>\(1\)</td><td>\(0.30\)</td></tr>
@@ -1272,21 +1301,36 @@
                 </table>
               </div>
             </div>
-            <p><strong>Expected number of cars:</strong></p>
+            <p><strong>3. Expected number of cars \(E[X]\):</strong></p>
+            <p>Use the discrete expectation formula (multiply each value \(x\) by its marginal probability \(P_X(x)\) and add):</p>
             \[
-            E[X]=0(0.05)+1(0.10)+2(0.25)+3(0.30)+4(0.20)+5(0.10)=0+0.10+0.50+0.90+0.80+0.50=\boxed{2.8}
+            E[X] = \sum_x x \cdot P_X(x)
             \]
-            <p><strong>Expected number of buses:</strong></p>
             \[
-            E[Y]=0(0.50)+1(0.30)+2(0.20)=0+0.30+0.40=\boxed{0.7}
+            E[X] = 0(0.05) + 1(0.10) + 2(0.25) + 3(0.30) + 4(0.20) + 5(0.10)
+            \]
+            \[
+            = 0 + 0.10 + 0.50 + 0.90 + 0.80 + 0.50 = \boxed{2.8}
+            \]
+            <p><strong>4. Expected number of buses \(E[Y]\):</strong></p>
+            <p>Use the discrete expectation formula for \(Y\):</p>
+            \[
+            E[Y] = \sum_y y \cdot P_Y(y)
+            \]
+            \[
+            E[Y] = 0(0.50) + 1(0.30) + 2(0.20) = 0 + 0.30 + 0.40 = \boxed{0.7}
             \]
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(c) Find \(E(X+3Y)\)</h3>
-            <p>Using linearity of expectation:</p>
+            <p>Linearity of expectation formula for two random variables:</p>
             \[
-            E(X+3Y)=E(X)+3E(Y)=2.8+3(0.7)=2.8+2.1=\boxed{4.9}
+            E[aX + bY] = aE[X] + bE[Y]
+            \]
+            <p>Here \(a = 1\) and \(b = 3\). Substitute \(E[X] = 2.8\) and \(E[Y] = 0.7\):</p>
+            \[
+            E(X + 3Y) = E(X) + 3E(Y) = 2.8 + 3(0.7) = 2.8 + 2.1 = \boxed{4.9}
             \]
           </div>
         </div>
@@ -1342,7 +1386,14 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>This problem is marked <em>Solve Yourself</em> in the PDF. We solve all four parts step by step.</p>
+            <p>We are given a joint probability table where \(X \in \{1, 2, 4\}\) (note: there is no \(X = 3\)!) and \(Y \in \{1, 2\}\). Even though this is marked <em>Solve Yourself</em> in the PDF, the rules are identical to Examples 1 and 2.</p>
+            <p><strong>Breaking Down Each Part:</strong></p>
+            <ul style="margin-bottom: 0;">
+              <li><strong>(a) \(P(X \le 2,\ Y \gt 1)\):</strong> Notice the strict inequality \(Y \gt 1\). Since \(Y\) can only be \(1\) or \(2\), \(Y \gt 1\) forces \(Y = 2\). Meanwhile \(X \le 2\) allows \(X = 1\) or \(2\). So only cells \((1, 2)\) and \((2, 2)\) qualify.</li>
+              <li><strong>(b) Marginal PMFs:</strong> Add across each row for \(P_X(x)\) and down each column for \(P_Y(y)\) (do not skip the \(0\) cell in row \(X = 2\)!).</li>
+              <li><strong>(c) \(P(Y = 2 \mid X = 1)\):</strong> Restrict to the row \(X = 1\), then divide the cell \((1, 2)\) by the row total \(P_X(1)\).</li>
+              <li><strong>(d) Independence:</strong> Check if \(P(X=x, Y=y) = P_X(x)P_Y(y)\). If even one cell fails, \(X\) and \(Y\) are dependent.</li>
+            </ul>
           </div>
         </div>
 
@@ -1351,24 +1402,25 @@
 
           <div class="step-item">
             <h3 class="step-heading">(a) Find \(P(X\leq2,Y\gt 1)\)</h3>
-            <p>For \(X\in\{1,2\}\) and \(Y=2\):</p>
+            <p>From \(X \le 2\) we get \(X \in \{1, 2\}\), and from \(Y \gt 1\) we get \(Y = 2\). Add the qualifying joint probabilities:</p>
             \[
-            P(X\leq2,Y\gt 1)=P(1,2)+P(2,2)=\frac1{12}+0=\boxed{\frac1{12}}
+            P(X\leq2,Y\gt 1) = P(X=1, Y=2) + P(X=2, Y=2) = \frac{1}{12} + 0 = \boxed{\frac{1}{12}}
             \]
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(b) Find the marginal PMFs of \(X\) and \(Y\)</h3>
+            <p>Use \(P_X(x) = \sum_y P(X=x, Y=y)\) (row sums) and \(P_Y(y) = \sum_x P(X=x, Y=y)\) (column sums):</p>
             \[
-            P_X(1)=\frac13+\frac1{12}=\frac5{12}, \quad P_X(2)=\frac16+0=\frac16, \quad P_X(4)=\frac1{12}+\frac13=\frac5{12}
+            P_X(1)=\frac{1}{3}+\frac{1}{12}=\frac{4}{12}+\frac{1}{12}=\frac{5}{12}, \quad P_X(2)=\frac{1}{6}+0=\frac{1}{6}, \quad P_X(4)=\frac{1}{12}+\frac{1}{3}=\frac{5}{12}
             \]
             \[
-            P_Y(1)=\frac13+\frac16+\frac1{12}=\frac7{12}, \quad P_Y(2)=\frac1{12}+0+\frac13=\frac5{12}
+            P_Y(1)=\frac{1}{3}+\frac{1}{6}+\frac{1}{12}=\frac{4+2+1}{12}=\frac{7}{12}, \quad P_Y(2)=\frac{1}{12}+0+\frac{1}{3}=\frac{1+4}{12}=\frac{5}{12}
             \]
             <div class="dual-table-grid">
               <div class="revision-table-wrap" style="margin: 0;">
                 <table class="revision-table">
-                  <thead><tr><th>\(X\)</th><th>Probability</th></tr></thead>
+                  <thead><tr><th>\(X\)</th><th>\(P_X(x)\)</th></tr></thead>
                   <tbody>
                     <tr><td>\(1\)</td><td>\(5/12\)</td></tr>
                     <tr><td>\(2\)</td><td>\(1/6\)</td></tr>
@@ -1378,7 +1430,7 @@
               </div>
               <div class="revision-table-wrap" style="margin: 0;">
                 <table class="revision-table">
-                  <thead><tr><th>\(Y\)</th><th>Probability</th></tr></thead>
+                  <thead><tr><th>\(Y\)</th><th>\(P_Y(y)\)</th></tr></thead>
                   <tbody>
                     <tr><td>\(1\)</td><td>\(7/12\)</td></tr>
                     <tr><td>\(2\)</td><td>\(5/12\)</td></tr>
@@ -1390,19 +1442,25 @@
 
           <div class="step-item">
             <h3 class="step-heading">(c) Find \(P(Y=2\mid X=1)\)</h3>
+            <p>Conditional probability formula:</p>
             \[
-            P(Y=2\mid X=1)=\frac{P(X=1,Y=2)}{P_X(1)}=\frac{1/12}{5/12}=\frac1{12}\times\frac{12}{5}=\boxed{\frac15}
+            P(Y=y \mid X=x) = \frac{P(X=x, Y=y)}{P_X(x)}
+            \]
+            <p>Substitute \(P(X=1, Y=2) = \frac{1}{12}\) and \(P_X(1) = \frac{5}{12}\):</p>
+            \[
+            P(Y=2\mid X=1)=\frac{1/12}{5/12}=\frac{1}{12}\times\frac{12}{5}=\boxed{\frac{1}{5}}
             \]
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(d) Are \(X\) and \(Y\) independent?</h3>
-            <p>Check \(X=1,\; Y=1\):</p>
+            <p>Independence rule: \(X\) and \(Y\) are independent only if \(P(X=x, Y=y) = P_X(x)P_Y(y)\) for <strong>every</strong> pair \((x, y)\).</p>
+            <p>Test the first cell \((X=1,\; Y=1)\):</p>
             \[
-            P(X=1,Y=1)=\frac13, \qquad P_X(1)P_Y(1)=\frac5{12}\times\frac7{12}=\frac{35}{144}
+            P(X=1,Y=1)=\frac{1}{3}, \qquad P_X(1)P_Y(1)=\frac{5}{12}\times\frac{7}{12}=\frac{35}{144}
             \]
             \[
-            \frac13\neq\frac{35}{144} \implies \boxed{X\text{ and }Y\text{ are not independent.}}
+            \frac{1}{3} = \frac{48}{144} \neq \frac{35}{144} \implies \boxed{X\text{ and }Y\text{ are not independent.}}
             \]
           </div>
         </div>
@@ -1436,35 +1494,38 @@
 
         <div class="concept-block">
           <h3>1. What is a Joint Probability Density Function?</h3>
-          <p>Let \(X\) and \(Y\) be two continuous random variables with joint PDF \(f(x,y)\). A valid joint PDF must satisfy two conditions:</p>
+          <p>When \(X\) and \(Y\) are <strong>continuous</strong> (like height and weight, or time and distance), we cannot list probabilities in a table because there are infinitely many points. Instead, we use a smooth 2D surface \(f(x,y)\) called the <strong>joint PDF</strong>. Just like discrete probabilities must add up to \(1\), the total volume under the surface \(f(x,y)\) must equal \(1\):</p>
           <ul>
-            <li><strong>Condition 1 (Non-negative):</strong> \(\boxed{f(x,y)\geq0}\)</li>
-            <li><strong>Condition 2 (Total volume equals 1):</strong> \(\boxed{\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} f(x,y)\,dx\,dy=1}\)</li>
+            <li><strong>Condition 1 (Non-negative):</strong> \(\boxed{f(x,y)\geq0}\) everywhere.</li>
+            <li><strong>Condition 2 (Total volume equals 1):</strong> \(\boxed{\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} f(x,y)\,dx\,dy=1}\) (used to find unknown constants like \(c\) or \(k\)).</li>
           </ul>
         </div>
 
         <div class="concept-block">
           <h3>2. Joint Probability Over a Region</h3>
-          <p>To find the probability that \(X\) and \(Y\) fall inside a specified region \(A\), use a double integral:</p>
+          <p>To find the probability that \((X,Y)\) falls inside a target region \(A\) (such as a rectangle \(a \le X \le b,\ c \le Y \le d\) or a triangle \(X + Y \le 0.5\)), find the volume above \(A\) using a double integral:</p>
           \[
           \boxed{P((X,Y)\in A)=\iint_A f(x,y)\,dx\,dy}
           \]
+          <p style="margin-bottom: 0;"><strong>How double integration works:</strong> Integrate the <em>inner</em> variable first (treating the other variable as a constant number), plug in the inner limits, and then integrate what remains with respect to the <em>outer</em> variable.</p>
         </div>
 
         <div class="concept-block">
           <h3>3. Marginal Probability Density Functions</h3>
+          <p>In discrete tables, we found the marginal PMF of \(X\) by adding up all \(Y\) values. In continuous distributions, &ldquo;adding up all \(Y\) values&rdquo; becomes <strong>integrating out \(Y\)</strong> over its entire valid range:</p>
           \[
           \boxed{f_X(x)=\int_{-\infty}^{\infty}f(x,y)\,dy}, \qquad \boxed{f_Y(y)=\int_{-\infty}^{\infty}f(x,y)\,dx}
           \]
-          <p><strong>Remember:</strong> To find \(X\), integrate with respect to \(Y\). To find \(Y\), integrate with respect to \(X\).</p>
+          <p style="margin-bottom: 0;"><strong>Easy memory trick:</strong> To keep \(X\), integrate out \(Y\) (\(dy\)). To keep \(Y\), integrate out \(X\) (\(dx\)). (With \(3\) variables \(X_1, X_2, X_3\), integrate out whichever variable you want to remove!)</p>
         </div>
 
         <div class="concept-block">
           <h3>4. Expected Value of a Function of Two Variables</h3>
+          <p>To find the average of any formula \(h(X, Y)\) (such as \(X + Y\) or \(XY\)), multiply \(h(x,y)\) by the joint PDF and integrate over the valid region:</p>
           \[
           \boxed{E[h(X,Y)]=\iint h(x,y)f(x,y)\,dx\,dy}
           \]
-          <p>The marginal means are \(\mu_X=E[X]=\int x f_X(x)\,dx\) and \(\mu_Y=E[Y]=\int y f_Y(y)\,dy\).</p>
+          <p style="margin-bottom: 0;">The marginal means are \(\mu_X=E[X]=\int x f_X(x)\,dx\) and \(\mu_Y=E[Y]=\int y f_Y(y)\,dy\).</p>
         </div>
       </section>
 
@@ -1495,7 +1556,12 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>We need the probability that \(X\in[0, 1/4]\) and \(Y\in[0, 1/4]\) using a double integral over the given region.</p>
+            <p>The joint PDF \(f(x,y) = \frac{6}{5}(x+y^2)\) is active on the unit square \(0 \le x \le 1,\ 0 \le y \le 1\). We want the probability that \((X, Y)\) lands inside a smaller corner square: \(0 \le X \le \frac{1}{4}\) and \(0 \le Y \le \frac{1}{4}\).</p>
+            <p><strong>Breaking Down the Steps:</strong></p>
+            <ul style="margin-bottom: 0;">
+              <li>Because the limits for \(x\) (\([0, 1/4]\)) and \(y\) (\([0, 1/4]\)) are independent constants inside \([0, 1] \times [0, 1]\), our integration limits are simply \(0\) to \(1/4\) on both integrals.</li>
+              <li>First integrate the inner variable \(x\) while treating \(y\) as a fixed number, then integrate the leftover expression in \(y\) from \(0\) to \(1/4\).</li>
+            </ul>
           </div>
         </div>
 
@@ -1503,26 +1569,45 @@
           <span class="subblock-label">Step-by-Step Solution</span>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 1: Write the double integral formula</h3>
+            <h3 class="step-heading">Step 1: Write the general double integral formula</h3>
+            <p>For a rectangular region \(a \le X \le b,\ c \le Y \le d\):</p>
             \[
-            P=\int_0^{1/4}\int_0^{1/4}\frac65(x+y^2)\,dx\,dy=\frac65\int_0^{1/4}\int_0^{1/4}(x+y^2)\,dx\,dy
+            P(a \le X \le b,\ c \le Y \le d) = \int_c^d \int_a^b f(x,y)\,dx\,dy
+            \]
+            <p>Substitute \(a=0,\ b=\frac{1}{4},\ c=0,\ d=\frac{1}{4}\) and \(f(x,y) = \frac{6}{5}(x+y^2)\) (pull the constant \(\frac{6}{5}\) outside):</p>
+            \[
+            P = \int_0^{1/4}\int_0^{1/4}\frac{6}{5}(x+y^2)\,dx\,dy = \frac{6}{5}\int_0^{1/4}\int_0^{1/4}(x+y^2)\,dx\,dy
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Integrate with respect to \(x\)</h3>
+            <h3 class="step-heading">Step 2: Integrate the inner integral with respect to \(x\)</h3>
+            <p>Treat \(y^2\) as a constant! Recall \(\int x\,dx = \frac{x^2}{2}\) and \(\int y^2\,dx = x y^2\):</p>
             \[
-            P=\frac65\int_0^{1/4}\left[\frac{x^2}{2}+xy^2\right]_0^{1/4}dy = \frac65\int_0^{1/4}\left(\frac1{32}+\frac{y^2}{4}\right)dy
+            \int_0^{1/4}(x+y^2)\,dx = \left[\frac{x^2}{2}+xy^2\right]_{x=0}^{x=1/4}
+            \]
+            <p>Plug in \(x = \frac{1}{4}\) minus \(x = 0\):</p>
+            \[
+            = \left(\frac{(1/4)^2}{2} + \frac{1}{4}y^2\right) - 0 = \frac{1/16}{2} + \frac{y^2}{4} = \frac{1}{32} + \frac{y^2}{4}
+            \]
+            <p>So our outer integral becomes:</p>
+            \[
+            P = \frac{6}{5}\int_0^{1/4}\left(\frac{1}{32}+\frac{y^2}{4}\right)dy
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Integrate with respect to \(y\)</h3>
+            <h3 class="step-heading">Step 3: Integrate with respect to \(y\) and simplify</h3>
+            <p>Recall \(\int \frac{1}{32}\,dy = \frac{y}{32}\) and \(\int \frac{y^2}{4}\,dy = \frac{y^3}{12}\):</p>
             \[
-            P=\frac65\left[\frac{y}{32}+\frac{y^3}{12}\right]_0^{1/4} = \frac65\left(\frac1{128}+\frac1{768}\right) = \frac65\left(\frac6{768}+\frac1{768}\right) = \frac65\times\frac7{768}
+            P = \frac{6}{5}\left[\frac{y}{32}+\frac{y^3}{12}\right]_0^{1/4}
+            = \frac{6}{5}\left(\frac{1/4}{32}+\frac{(1/4)^3}{12}\right)
+            = \frac{6}{5}\left(\frac{1}{128}+\frac{1}{64 \times 12}\right)
+            = \frac{6}{5}\left(\frac{1}{128}+\frac{1}{768}\right)
             \]
+            <p>Use common denominator \(768 = 128 \times 6\):</p>
             \[
-            \boxed{P=\frac7{640}\approx0.0109}
+            P = \frac{6}{5}\left(\frac{6}{768}+\frac{1}{768}\right) = \frac{6}{5}\times\frac{7}{768} = \frac{42}{3840} = \boxed{\frac{7}{640}\approx 0.0109}
             \]
           </div>
         </div>
@@ -1562,7 +1647,15 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>This question deals with three continuous random variables. Eliminate unwanted variables through integration: integrate out \(X_2\) to get \(f_{X_1,X_3}\), and integrate out \(X_3\) next to get \(f_{X_1}\).</p>
+            <p>Here we have <strong>three</strong> continuous variables \(X_1, X_2, X_3\) that are all \(\ge 0\) and together satisfy the triangle-like constraint \(x_1 + x_2 + x_3 \le 1\).</p>
+            <p><strong>Why the Integration Limits Look Tricky (The Budget Rule):</strong></p>
+            <ul>
+              <li>Think of \(1\) as your total budget shared by \(x_1 + x_2 + x_3 \le 1\):</li>
+              <li><strong>First, find \(k\):</strong> Before answering (a)&ndash;(c), we must find the missing constant \(k\) using the rule that total probability (triple integral over the whole region) equals \(1\).</li>
+              <li><strong>(a) Joint marginal of \(X_1\) and \(X_3\):</strong> We want to <em>eliminate \(X_2\)</em>. Once \(x_1\) and \(x_3\) are picked, \(x_2\) can only go from \(0\) up to the remaining budget \(1 - x_1 - x_3\). So integrate \(dx_2\) from \(0\) to \(1 - x_1 - x_3\).</li>
+              <li><strong>(b) \(P(X_1 + X_3 \le 0.5)\):</strong> Now use our 2-variable PDF \(f_{X_1, X_3}\). Here the new budget is \(0.5\), so \(0 \le x_1 \le 0.5\) and \(0 \le x_3 \le 0.5 - x_1\).</li>
+              <li><strong>(c) Marginal PDF of \(X_1\) alone:</strong> Eliminate \(X_3\) from \(f_{X_1, X_3}\) by integrating \(x_3\) from \(0\) up to \(1 - x_1\).</li>
+            </ul>
           </div>
         </div>
 
@@ -1571,36 +1664,78 @@
 
           <div class="step-item">
             <h3 class="step-heading">First: Find the normalization constant \(k\)</h3>
+            <p>Formula: total probability over all valid \((x_1, x_2, x_3)\) must equal \(1\):</p>
             \[
-            k\int_0^1\int_0^{1-x_1}\int_0^{1-x_1-x_3} x_1x_2(1-x_3)\,dx_2\,dx_3\,dx_1=1 \implies \frac{k}{144}=1 \implies \boxed{k=144}
+            \iiint_{\text{valid region}} f(x_1, x_2, x_3)\,dx_2\,dx_3\,dx_1 = 1
+            \]
+            <p>Limits from \(x_1 + x_2 + x_3 \le 1\): \(0 \le x_2 \le 1 - x_1 - x_3\), then \(0 \le x_3 \le 1 - x_1\), then \(0 \le x_1 \le 1\).</p>
+            <p><strong>1. Integrate inner \(x_2\)</strong> (treating \(x_1, x_3\) as constants):</p>
+            \[
+            \int_0^{1-x_1-x_3} x_1 x_2 (1-x_3)\,dx_2 = x_1(1-x_3)\left[\frac{x_2^2}{2}\right]_0^{1-x_1-x_3} = \frac{x_1}{2}(1-x_3)(1-x_1-x_3)^2
+            \]
+            <p><strong>2. Integrate middle \(x_3\) from \(0\) to \(u = 1 - x_1\):</strong> Let \(v = (1 - x_1) - x_3\), so \(dx_3 = -dv\) and \(1 - x_3 = x_1 + v\). As \(x_3\) goes from \(0 \to u\), \(v\) goes from \(u \to 0\):</p>
+            \[
+            \int_0^{u} (1-x_3)(u-x_3)^2\,dx_3 = \int_0^u (x_1 + v)v^2\,dv = \left[\frac{x_1 v^3}{3} + \frac{v^4}{4}\right]_0^u = \frac{x_1(1-x_1)^3}{3} + \frac{(1-x_1)^4}{4}
+            \]
+            <p>Multiply by \(\frac{x_1}{2}\) from step 1:</p>
+            \[
+            \frac{x_1^2(1-x_1)^3}{6} + \frac{x_1(1-x_1)^4}{8}
+            \]
+            <p><strong>3. Integrate outer \(x_1\) from \(0\) to \(1\):</strong> Using \(\int_0^1 x^2(1-x)^3\,dx = \frac{1}{60}\) and \(\int_0^1 x(1-x)^4\,dx = \frac{1}{30}\):</p>
+            \[
+            k\left(\frac{1}{6}\cdot\frac{1}{60} + \frac{1}{8}\cdot\frac{1}{30}\right) = k\left(\frac{1}{360} + \frac{1}{240}\right) = k\left(\frac{2+3}{720}\right) = \frac{5k}{720} = \frac{k}{144} = 1 \implies \boxed{k=144}
             \]
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(a) Find the joint marginal density of \(X_1\) and \(X_3\)</h3>
+            <p>Formula: to remove \(X_2\), integrate \(f(x_1, x_2, x_3)\) over all valid \(x_2 \in [0, 1 - x_1 - x_3]\):</p>
             \[
             f_{X_1,X_3}(x_1,x_3)=\int_0^{1-x_1-x_3}144x_1x_2(1-x_3)\,dx_2 = 144x_1(1-x_3)\left[\frac{x_2^2}{2}\right]_0^{1-x_1-x_3}
             \]
             \[
-            \boxed{f_{X_1,X_3}(x_1,x_3)=72x_1(1-x_3)(1-x_1-x_3)^2}
+            = \frac{144}{2}x_1(1-x_3)(1-x_1-x_3)^2 \implies \boxed{f_{X_1,X_3}(x_1,x_3)=72x_1(1-x_3)(1-x_1-x_3)^2}
             \]
             <p>Valid for \(x_1\geq0,\; x_3\geq0,\; x_1+x_3\leq1\) (otherwise \(0\)).</p>
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(b) Find \(P(X_1+X_3\leq0.5)\)</h3>
-            <p>Limits: \(0\leq x_1\leq0.5\) and \(0\leq x_3\leq0.5-x_1\):</p>
+            <p>Formula: integrate \(f_{X_1, X_3}\) over the triangle \(x_1 \ge 0,\ x_3 \ge 0,\ x_1 + x_3 \le 0.5\). This gives limits \(0\leq x_1\leq 0.5\) and \(0\leq x_3\leq 0.5-x_1\):</p>
             \[
-            P=\int_0^{0.5}\int_0^{0.5-x_1}72x_1(1-x_3)(1-x_1-x_3)^2\,dx_3\,dx_1 \implies \boxed{P(X_1+X_3\leq0.5)=0.53125}
+            P(X_1+X_3\leq0.5)=\int_0^{0.5}\int_0^{0.5-x_1}72x_1(1-x_3)(1-x_1-x_3)^2\,dx_3\,dx_1
+            \]
+            <p>Let \(t = 1 - x_1 - x_3\) in the inner integral (\(x_3 = 0 \implies t = 1 - x_1\); \(x_3 = 0.5 - x_1 \implies t = 0.5\); and \(1 - x_3 = x_1 + t\)):</p>
+            \[
+            \int_{0.5}^{1-x_1}(x_1+t)t^2\,dt = \left[\frac{x_1 t^3}{3} + \frac{t^4}{4}\right]_{0.5}^{1-x_1} = \left(\frac{x_1(1-x_1)^3}{3}+\frac{(1-x_1)^4}{4}\right) - \left(\frac{x_1}{24} + \frac{1}{64}\right)
+            \]
+            <p>Multiply by \(72x_1\) and integrate \(x_1\) from \(0\) to \(0.5\):</p>
+            \[
+            P = \int_0^{0.5}\left(18x_1-48x_1^2+36x_1^3-6x_1^5 - 3x_1^2 - \frac{9}{8}x_1\right)dx_1
+            \]
+            \[
+            = \left[\frac{135}{16}x_1^2 - 17x_1^3 + 9x_1^4 - x_1^6\right]_0^{1/2} = \frac{135}{64} - \frac{17}{8} + \frac{9}{16} - \frac{1}{64} = \frac{135 - 136 + 36 - 1}{64} = \frac{34}{64} = \frac{17}{32}
+            \]
+            \[
+            \implies \boxed{P(X_1+X_3\leq0.5)=\frac{17}{32} = 0.53125}
             \]
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(c) Find the marginal PDF of \(X_1\)</h3>
+            <p>Formula: remove \(X_3\) by integrating \(f_{X_1,X_3}(x_1, x_3)\) over \(0 \le x_3 \le 1 - x_1\):</p>
             \[
             f_{X_1}(x_1)=\int_0^{1-x_1}72x_1(1-x_3)(1-x_1-x_3)^2\,dx_3
             \]
-            <p>Expanding \((1-x_3)(1-x_1-x_3)^2=(1-x_1)^2-(3-2x_1)(1-x_1)x_3+(3-2x_1)x_3^2-x_3^3\) and integrating term by term gives:</p>
+            <p>Using the exact same inner result we already found in Step 2 of finding \(k\) (multiplied by \(72x_1\)):</p>
+            \[
+            f_{X_1}(x_1) = 72x_1\left(\frac{x_1(1-x_1)^3}{3} + \frac{(1-x_1)^4}{4}\right) = 24x_1^2(1-x_1)^3 + 18x_1(1-x_1)^4
+            \]
+            <p>Expand \((1-x_1)^3 = 1 - 3x_1 + 3x_1^2 - x_1^3\) and \((1-x_1)^4 = 1 - 4x_1 + 6x_1^2 - 4x_1^3 + x_1^4\):</p>
+            \[
+            f_{X_1}(x_1) = (24x_1^2 - 72x_1^3 + 72x_1^4 - 24x_1^5) + (18x_1 - 72x_1^2 + 108x_1^3 - 72x_1^4 + 18x_1^5)
+            \]
+            <p>Combine like powers (notice \(x_1^4\) cancels out completely!):</p>
             \[
             \boxed{f_{X_1}(x_1)=18x_1-48x_1^2+36x_1^3-6x_1^5}, \quad 0\leq x_1\leq1 \text{ (otherwise } 0\text{)}
             \]
@@ -1650,7 +1785,13 @@
         <div class="exercise-subblock">
           <span class="subblock-label">Understanding the Question</span>
           <div class="understanding-box">
-            <p>First use the total probability condition over \(0\leq x\lt \infty,\; 0\leq y\leq 1\) to find \(c\), then apply double integration for parts (b) and (c).</p>
+            <p>Here \(X\) can be any number \(\ge 0\) (all the way to \(\infty\)) while \(Y\) stays strictly between \(0\) and \(1\). The joint PDF has an unknown constant \(c\).</p>
+            <p><strong>Breaking Down Each Part:</strong></p>
+            <ul style="margin-bottom: 0;">
+              <li><strong>(a) Find \(c\):</strong> Set the double integral over the <em>entire</em> active strip (\(0 \le x \lt \infty,\ 0 \le y \le 1\)) equal to \(1\) and solve for \(c\).</li>
+              <li><strong>(b) \(P(0 \le X \le 1,\ 0 \le Y \le \frac{1}{2})\):</strong> Plug \(c = 1\) into the PDF and integrate over the smaller rectangle \(x \in [0, 1]\) and \(y \in [0, 1/2]\).</li>
+              <li><strong>(c) \(P(0 \le X \le 1)\):</strong> Notice that \(Y\) is <em>not</em> restricted here! That means \(Y\) is allowed to take its <strong>full range</strong> \([0, 1]\), while \(X\) is restricted to \([0, 1]\).</li>
+            </ul>
           </div>
         </div>
 
@@ -1659,31 +1800,53 @@
 
           <div class="step-item">
             <h3 class="step-heading">(a) Find the constant \(c\)</h3>
+            <p>Total volume formula: \(\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} f_{XY}(x,y)\,dy\,dx = 1\).</p>
+            <p>First integrate the inner variable \(y\) from \(0\) to \(1\):</p>
             \[
-            \int_0^\infty\int_0^1\left(\frac12e^{-x}+\frac{cy}{(1+x)^2}\right)dy\,dx=1 \implies \int_0^\infty\left[\frac12e^{-x}y+\frac{cy^2}{2(1+x)^2}\right]_0^1dx=1
+            \int_0^\infty\int_0^1\left(\frac{1}{2}e^{-x}+\frac{cy}{(1+x)^2}\right)dy\,dx=1
+            \implies \int_0^\infty\left[\frac{1}{2}e^{-x}y+\frac{cy^2}{2(1+x)^2}\right]_{y=0}^{y=1}dx=1
             \]
             \[
-            \frac12\int_0^\infty e^{-x}\,dx + \frac{c}{2}\int_0^\infty\frac{1}{(1+x)^2}\,dx=1 \implies \frac12+\frac c2=1 \implies \boxed{c=1}
+            \int_0^\infty\left(\frac{1}{2}e^{-x} + \frac{c}{2(1+x)^2}\right)dx = 1
+            \]
+            <p>Now split into two separate \(x\)-integrals and evaluate from \(0\) to \(\infty\) (remember \(\int_0^\infty e^{-x}\,dx = [-e^{-x}]_0^\infty = 0 - (-1) = 1\) and \(\int_0^\infty (1+x)^{-2}\,dx = \left[-\frac{1}{1+x}\right]_0^\infty = 0 - (-1) = 1\)):</p>
+            \[
+            \frac{1}{2}\underbrace{\int_0^\infty e^{-x}\,dx}_{1} + \frac{c}{2}\underbrace{\int_0^\infty\frac{1}{(1+x)^2}\,dx}_{1}=1
+            \implies \frac{1}{2}+\frac{c}{2}=1 \implies \frac{c}{2} = \frac{1}{2} \implies \boxed{c=1}
             \]
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(b) Find \(P(0\leq X\leq1,\ 0\leq Y\leq1/2)\)</h3>
+            <p>Use \(P(a \le X \le b,\ c \le Y \le d) = \int_a^b \int_c^d f_{XY}(x,y)\,dy\,dx\) with \(c = 1\):</p>
             \[
-            P=\int_0^1\int_0^{1/2}\left(\frac12e^{-x}+\frac{y}{(1+x)^2}\right)dy\,dx = \int_0^1\left(\frac14e^{-x}+\frac1{8(1+x)^2}\right)dx
+            P=\int_0^1\int_0^{1/2}\left(\frac{1}{2}e^{-x}+\frac{y}{(1+x)^2}\right)dy\,dx
+            = \int_0^1\left[\frac{1}{2}e^{-x}y + \frac{y^2}{2(1+x)^2}\right]_{y=0}^{y=1/2}dx
             \]
+            <p>Evaluate at \(y = \frac{1}{2}\) (since \(\frac{(1/2)^2}{2} = \frac{1}{8}\)):</p>
             \[
-            =\frac14(1-e^{-1})+\frac18\left[-\frac1{1+x}\right]_0^1 = \frac14(1-e^{-1})+\frac1{16} \implies \boxed{P\approx0.22053}
+            = \int_0^1\left(\frac{1}{4}e^{-x}+\frac{1}{8(1+x)^2}\right)dx
+            = \frac{1}{4}\left[-e^{-x}\right]_0^1 + \frac{1}{8}\left[-\frac{1}{1+x}\right]_0^1
+            \]
+            <p>Compute both bracket values: \(\left[-e^{-x}\right]_0^1 = -e^{-1} - (-1) = 1 - e^{-1}\), and \(\left[-\frac{1}{1+x}\right]_0^1 = -\frac{1}{2} - (-1) = \frac{1}{2}\):</p>
+            \[
+            = \frac{1}{4}(1-e^{-1})+\frac{1}{8}\left(\frac{1}{2}\right) = \frac{1}{4}(1-e^{-1})+\frac{1}{16}
+            \approx 0.25(0.63212) + 0.0625 = \boxed{0.22053}
             \]
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(c) Find \(P(0\leq X\leq1)\)</h3>
+            <p>Because \(Y\) is unrestricted, integrate over the full range \(0 \le y \le 1\):</p>
             \[
-            P=\int_0^1\int_0^1\left(\frac12e^{-x}+\frac{y}{(1+x)^2}\right)dy\,dx = \int_0^1\left(\frac12e^{-x}+\frac1{2(1+x)^2}\right)dx
+            P=\int_0^1\int_0^1\left(\frac{1}{2}e^{-x}+\frac{y}{(1+x)^2}\right)dy\,dx
+            = \int_0^1\left[\frac{1}{2}e^{-x}y+\frac{y^2}{2(1+x)^2}\right]_0^1 dx
+            = \int_0^1\left(\frac{1}{2}e^{-x}+\frac{1}{2(1+x)^2}\right)dx
             \]
+            <p>Integrate with respect to \(x\) from \(0\) to \(1\):</p>
             \[
-            =\frac12(1-e^{-1})+\frac14 \implies \boxed{P\approx0.56606}
+            = \frac{1}{2}(1-e^{-1})+\frac{1}{2}\left(\frac{1}{2}\right) = \frac{1}{2}(1-e^{-1})+\frac{1}{4}
+            \approx 0.5(0.63212) + 0.25 = \boxed{0.56606}
             \]
           </div>
         </div>
