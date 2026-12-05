@@ -1004,6 +1004,11 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 2: Apply the Binomial PMF for \(k = 8\)</h3>
+            <p>Binomial PMF formula:</p>
+            \[
+            P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}
+            \]
+            <p>Substitute \(n = 10\), \(k = 8\), \(p = 0.5\):</p>
             \[
             P(X = 8) = \binom{10}{8} (0.5)^8 (0.5)^{10-8}
             \]
@@ -1071,6 +1076,11 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 2: Apply the Binomial PMF for \(k = 4\)</h3>
+            <p>Binomial PMF formula:</p>
+            \[
+            P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}
+            \]
+            <p>Substitute \(n = 6\), \(k = 4\), \(p = 0.75\):</p>
             \[
             P(X = 4) = \binom{6}{4} (0.75)^4 (0.25)^{6-4}
             \]
@@ -1142,6 +1152,10 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 2: Calculate each Binomial probability</h3>
+            <p>Using the Binomial PMF formula:</p>
+            \[
+            P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}
+            \]
             \[
             P(X = 2) = \binom{20}{2} (0.2)^2 (0.8)^{18} = 190 \times 0.04 \times 0.018014 = 0.1369
             \]
@@ -1209,6 +1223,11 @@
             <h3 class="step-heading">(a) Probability of exactly 2 red balls</h3>
             <p>Let \(R = \text{number of red balls drawn}\).</p>
             <p>\(n = 7\), \(p = \frac{5}{9}\), \(1 - p = \frac{4}{9}\).</p>
+            <p>Binomial PMF formula:</p>
+            \[
+            P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}
+            \]
+            <p>Substitute \(n = 7\), \(k = 2\), \(p = \frac{5}{9}\):</p>
             \[
             P(R = 2) = \binom{7}{2} \left(\frac{5}{9}\right)^2 \left(\frac{4}{9}\right)^5
             \]
@@ -1226,9 +1245,9 @@
             <p>\(n = 7\), \(p = \frac{4}{9}\), \(1 - p = \frac{5}{9}\).</p>
             <p>Use the complement rule to avoid computing 5 terms (\(B = 3, 4, 5, 6, 7\)):</p>
             \[
-            P(B \ge 3) = 1 - [P(B = 0) + P(B = 1) + P(B = 2)]
+            P(X \ge k) = 1 - \sum_{i=0}^{k-1} P(X = i) \implies P(B \ge 3) = 1 - [P(B = 0) + P(B = 1) + P(B = 2)]
             \]
-            <p>Calculate the three terms (denominator \(9^7 = 4,782,969\)):</p>
+            <p>Calculate the three terms using \(P(X = k) = \binom{n}{k} p^k (1 - p)^{n - k}\) (denominator \(9^7 = 4,782,969\)):</p>
             \[
             P(B = 0) = \binom{7}{0} \left(\frac{4}{9}\right)^0 \left(\frac{5}{9}\right)^7 = 1 \times \frac{78,125}{4,782,969} \approx 0.01633
             \]
@@ -1293,7 +1312,11 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Define the distribution</h3>
             <p>Let \(X = \text{number of typos on a page}\).</p>
-            <p>\(X \sim \text{Poisson}(\lambda = 0.2)\), with PMF \(P(X = k) = \frac{e^{-0.2} (0.2)^k}{k!}\).</p>
+            <p>Poisson PMF formula:</p>
+            \[
+            P(X = k) = \frac{e^{-\lambda} \lambda^k}{k!}
+            \]
+            <p>\(X \sim \text{Poisson}(\lambda = 0.2)\), so \(P(X = k) = \frac{e^{-0.2} (0.2)^k}{k!}\).</p>
           </div>
 
           <div class="step-item">
@@ -1307,7 +1330,7 @@
             <h3 class="step-heading">(b) Probability of 2 or more typos</h3>
             <p>Use the complement rule:</p>
             \[
-            P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)]
+            P(X \ge k) = 1 - \sum_{i=0}^{k-1} P(X = i) \implies P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)]
             \]
             <p>First find \(P(X = 1)\):</p>
             \[
@@ -1381,6 +1404,11 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 2: Calculate \(P(X = 0)\) and \(P(X = 1)\)</h3>
+            <p>Poisson PMF formula:</p>
+            \[
+            P(X = k) = \frac{e^{-\lambda} \lambda^k}{k!}
+            \]
+            <p>Substitute \(\lambda = 3.5\) for \(k = 0\) and \(k = 1\):</p>
             \[
             P(X = 0) = \frac{e^{-3.5} (3.5)^0}{0!} = e^{-3.5} \approx 0.03020
             \]
@@ -1391,6 +1419,10 @@
 
           <div class="step-item">
             <h3 class="step-heading">(a) At least 2 accidents, \(P(X \ge 2)\)</h3>
+            <p>Complement rule formula:</p>
+            \[
+            P(X \ge k) = 1 - \sum_{i=0}^{k-1} P(X = i)
+            \]
             \[
             P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)]
             \]
@@ -1466,6 +1498,11 @@
 
           <div class="step-item">
             <h3 class="step-heading">(a) No burglaries, \(P(X = 0)\)</h3>
+            <p>Poisson PMF formula:</p>
+            \[
+            P(X = k) = \frac{e^{-\lambda} \lambda^k}{k!}
+            \]
+            <p>Substitute \(\lambda = 2.2\), \(k = 0\):</p>
             \[
             P(X = 0) = \frac{e^{-2.2} (2.2)^0}{0!} = e^{-2.2} \approx 0.1108
             \]
@@ -1473,11 +1510,11 @@
 
           <div class="step-item">
             <h3 class="step-heading">(b) At least 2 burglaries, \(P(X \ge 2)\)</h3>
-            <p>First calculate \(P(X = 1)\):</p>
+            <p>First calculate \(P(X = 1)\) using \(P(X = k) = \frac{e^{-\lambda} \lambda^k}{k!}\):</p>
             \[
             P(X = 1) = \frac{e^{-2.2} (2.2)^1}{1!} = 2.2 e^{-2.2} \approx 2.2 \times 0.11080 = 0.24377
             \]
-            <p>Use the complement rule:</p>
+            <p>Use the complement rule \(P(X \ge k) = 1 - \sum_{i=0}^{k-1} P(X = i)\):</p>
             \[
             P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)] = 1 - (0.11080 + 0.24377) = 1 - 0.35457 = 0.64543
             \]
@@ -1528,18 +1565,22 @@
 
           <div class="step-item">
             <h3 class="step-heading">(a) 1-week period, at least 2 accidents</h3>
+            <p>Poisson PMF and complement rule formulas:</p>
+            \[
+            P(X = k) = \frac{e^{-\lambda} \lambda^k}{k!}, \qquad P(X \ge k) = 1 - \sum_{i=0}^{k-1} P(X = i)
+            \]
             <p>Let \(X \sim \text{Poisson}(\lambda = 0.5)\), with \(e^{-0.5} \approx 0.60653\).</p>
             <p>\(P(X = 0) = e^{-0.5} \approx 0.60653\).</p>
             <p>\(P(X = 1) = 0.5 e^{-0.5} \approx 0.30327\).</p>
             \[
-            P(X \ge 2) = 1 - (0.60653 + 0.30327) = 1 - 0.90980 = 0.0902
+            P(X \ge 2) = 1 - [P(X = 0) + P(X = 1)] = 1 - (0.60653 + 0.30327) = 1 - 0.90980 = 0.0902
             \]
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(b) 2-week period, exactly 5 accidents</h3>
-            <p>Scale the mean: \(\lambda_2 = 2 \times 0.5 = 1.0\).</p>
-            <p>Let \(Y \sim \text{Poisson}(1.0)\), with \(e^{-1} \approx 0.36788\).</p>
+            <p>Scale the mean using \(\lambda_{\text{new}} = \lambda \times t\): \(\lambda_2 = 2 \times 0.5 = 1.0\).</p>
+            <p>Let \(Y \sim \text{Poisson}(1.0)\), with \(e^{-1} \approx 0.36788\). Using \(P(Y = k) = \frac{e^{-\lambda} \lambda^k}{k!}\):</p>
             \[
             P(Y = 5) = \frac{e^{-1} (1)^5}{5!} = \frac{0.36788}{120} \approx 0.00307
             \]
@@ -1547,8 +1588,8 @@
 
           <div class="step-item">
             <h3 class="step-heading">(c) 4-week period (1 month), exactly 2 accidents</h3>
-            <p>Scale the mean: \(\lambda_4 = 4 \times 0.5 = 2.0\).</p>
-            <p>Let \(Z \sim \text{Poisson}(2.0)\), with \(e^{-2} \approx 0.13534\).</p>
+            <p>Scale the mean using \(\lambda_{\text{new}} = \lambda \times t\): \(\lambda_4 = 4 \times 0.5 = 2.0\).</p>
+            <p>Let \(Z \sim \text{Poisson}(2.0)\), with \(e^{-2} \approx 0.13534\). Using \(P(Z = k) = \frac{e^{-\lambda} \lambda^k}{k!}\):</p>
             \[
             P(Z = 2) = \frac{e^{-2} (2)^2}{2!} = \frac{4 e^{-2}}{2} = 2 e^{-2} \approx 2 \times 0.13534 = 0.27067
             \]
