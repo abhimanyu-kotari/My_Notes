@@ -761,6 +761,25 @@
       padding-left: 0.6rem;
       font-weight: 600;
     }
+    .integration-rule-box {
+      background: linear-gradient(135deg, var(--cie-green-bg) 0%, var(--acad-bg-elevated) 100%);
+      border: 1.5px solid var(--cie-green);
+      border-left: 5px solid var(--cie-green);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin: 0.65rem 0 0.85rem;
+      font-size: 0.9rem;
+    }
+    .integration-rule-label {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cie-green-text);
+      margin-bottom: 0.25rem;
+    }
   </style>
 </head>
 <body>
@@ -1234,6 +1253,32 @@
             <strong>When to use:</strong> When values are equally likely within a specified interval.
           </div>
         </div>
+
+        <!-- GREEN INTEGRATION CHEAT SHEET -->
+        <div id="integration-formulas" class="formula-card cie-important">
+          <div class="formula-header">
+            <h3 class="formula-name">Integration Formulas Used Throughout Tutorial 3</h3>
+            <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center;">
+              <span class="cie-pill">&#9733; CIE-1 Essential Toolkit</span>
+              <span class="formula-num">Calculus Rules</span>
+            </div>
+          </div>
+          <p>Before solving any continuous PDF integral, keep these 5 basic integration formulas handy:</p>
+          <div class="math-block">
+            \[
+            \begin{aligned}
+            \textbf{1. Power Rule }(n \neq -1):\quad & \int x^n\,dx = \frac{x^{n+1}}{n+1} \qquad\text{(e.g. }\int x^2\,dx = \frac{x^3}{3}\text{)} \\
+            \textbf{2. Constant Rule:}\quad & \int k\,dx = kx \qquad\text{and}\qquad \int k\,f(x)\,dx = k\int f(x)\,dx \\
+            \textbf{3. Negative Power }(k \neq 1):\quad & \int \frac{1}{x^k}\,dx = \int x^{-k}\,dx = \frac{x^{-k+1}}{-k+1} = -\frac{1}{(k-1)x^{k-1}} \\
+            \textbf{4. Reciprocal }(n = -1):\quad & \int \frac{1}{x}\,dx = \ln|x| \\
+            \textbf{5. Definite Limits:}\quad & \int_a^b f(x)\,dx = \Big[F(x)\Big]_a^b = F(b) - F(a)
+            \end{aligned}
+            \]
+          </div>
+          <div class="formula-when" style="color: var(--cie-green-text);">
+            <strong>Exam tip:</strong> Always expand products like \(x(5-x) = 5x - x^2\) or rewrite fractions like \(\frac{1}{x^4} = x^{-4}\) first, then apply Power Rule \(\frac{x^{n+1}}{n+1}\).
+          </div>
+        </div>
       </section>
 
       <!-- ================================================================== -->
@@ -1291,6 +1336,10 @@
 
           <div class="step-item">
             <h3 class="step-heading">(A) Find the value of \(c\)</h3>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Integration Formula Used</span>
+              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int x\,dx = \frac{x^2}{2},\quad \int x^2\,dx = \frac{x^3}{3}\)</div>
+            </div>
             <p><strong>Step 1:</strong> Set the total integral equal to \(1\), take \(c\) outside, and expand \(x(5 - x) = 5x - x^2\):</p>
             \[
             \int_0^5 cx(5-x)\,dx = 1 \implies c\int_0^5 (5x - x^2)\,dx = 1
@@ -1333,6 +1382,10 @@
               F_X(x) = \int_{-\infty}^{x} f(t)\,dt = \underbrace{\int_{-\infty}^{0} 0\,dt}_{=\,0} + \int_{0}^{x} \frac{6}{125}t(5 - t)\,dt = \frac{6}{125}\int_{0}^{x}(5t - t^2)\,dt
               \]
               <p>Integrate term by term with respect to \(t\), then plug in upper limit \(t = x\) minus lower limit \(t = 0\):</p>
+              <div class="integration-rule-box">
+                <span class="integration-rule-label">Integration Formula Used</span>
+                <div>\(\displaystyle \int t^n\,dt = \frac{t^{n+1}}{n+1} \implies \int 5t\,dt = \frac{5t^2}{2},\quad \int t^2\,dt = \frac{t^3}{3}\)</div>
+              </div>
               \[
               F_X(x) = \frac{6}{125}\left[\frac{5t^2}{2} - \frac{t^3}{3}\right]_{0}^{x} = \frac{6}{125}\left[\left(\frac{5x^2}{2} - \frac{x^3}{3}\right) - \left(\frac{5(0)^2}{2} - \frac{(0)^3}{3}\right)\right] = \frac{6}{125}\left(\frac{5x^2}{2} - \frac{x^3}{3}\right)
               \]
@@ -1387,6 +1440,10 @@
 
           <div class="step-item">
             <h3 class="step-heading">(D) Find the expected value \(E[X]\)</h3>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Integration Formula Used</span>
+              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int x^2\,dx = \frac{x^3}{3},\quad \int x^3\,dx = \frac{x^4}{4}\)</div>
+            </div>
             <p><strong>Step 1:</strong> Directly apply \(E[X]=\int_0^5 x f(x)\,dx\) with \(f(x) = \frac{6}{125}x(5-x)\):</p>
             \[
             E[X]=\int_0^5 x\cdot\frac{6}{125}x(5-x)\,dx = \frac{6}{125}\int_0^5 x^2(5-x)\,dx = \frac{6}{125}\int_0^5 (5x^2-x^3)\,dx
@@ -1406,6 +1463,10 @@
 
           <div class="step-item">
             <h3 class="step-heading">(E) Find the variance \(\operatorname{Var}(X)\)</h3>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Integration Formula Used</span>
+              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int x^3\,dx = \frac{x^4}{4},\quad \int x^4\,dx = \frac{x^5}{5}\)</div>
+            </div>
             <p><strong>Step 1:</strong> Calculate \(E[X^2]=\int_0^5 x^2 f(x)\,dx\):</p>
             \[
             E[X^2]=\int_0^5 x^2\cdot\frac{6}{125}x(5-x)\,dx = \frac{6}{125}\int_0^5 x^3(5-x)\,dx = \frac{6}{125}\int_0^5 (5x^3-x^4)\,dx
@@ -1500,7 +1561,11 @@
             \[
             P(X\gt 20)=\int_{20}^{\infty}f(x)\,dx = \int_{20}^{\infty}\frac{10}{x^2}\,dx
             \]
-            <p><strong>Step 2:</strong> Rewrite \(\frac{1}{x^2} = x^{-2}\) and integrate using \(\int x^{-2}\,dx = \frac{x^{-2+1}}{-2+1} = -\frac{1}{x}\):</p>
+            <p><strong>Step 2:</strong> Rewrite \(\frac{1}{x^2} = x^{-2}\) and integrate using the Power Rule:</p>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Integration Formula Used</span>
+              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int \frac{1}{x^2}\,dx = \int x^{-2}\,dx = \frac{x^{-2+1}}{-2+1} = -\frac{1}{x}\)</div>
+            </div>
             \[
             P(X\gt 20)=10\int_{20}^{\infty}x^{-2}\,dx = 10\left[-\frac1x\right]_{20}^{\infty} = 10\left[\left(-\lim_{x\to\infty}\frac{1}{x}\right) - \left(-\frac{1}{20}\right)\right] = 10\left(0+\frac1{20}\right) = \frac{10}{20}
             \]
@@ -1640,6 +1705,10 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 3: Integrate</h3>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Integration Formula Used (Special Case \(n = -1\))</span>
+              <div>\(\displaystyle \int \frac{1}{x}\,dx = \ln|x|\) &nbsp;(Power rule \(\frac{x^{n+1}}{n+1}\) does not apply when \(n = -1\))</div>
+            </div>
             \[
             E[X]=2[\ln x]_2^\infty = 2(\infty-\ln2)
             \]
@@ -1717,7 +1786,11 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Calculate the numerator (using \(\int x^{-4}\,dx = -\frac{1}{3x^3}\), so \(3\int x^{-4}\,dx = -\frac{1}{x^3}\))</h3>
+            <h3 class="step-heading">Step 2: Calculate the numerator (using the Power Rule for \(n = -4\))</h3>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Integration Formula Used</span>
+              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int \frac{1}{x^4}\,dx = \int x^{-4}\,dx = \frac{x^{-4+1}}{-4+1} = -\frac{1}{3x^3}\) &nbsp;(so \(3\int x^{-4}\,dx = -\frac{1}{x^3}\))</div>
+            </div>
             \[
             P(1.5\leq X\lt 2)=\int_{1.5}^{2}\frac3{x^4}\,dx = 3\int_{1.5}^{2}x^{-4}\,dx = 3\left[-\frac{1}{3x^3}\right]_{1.5}^{2} = \left[-\frac1{x^3}\right]_{1.5}^{2} = -\frac{1}{2^3} - \left(-\frac{1}{(1.5)^3}\right) = \frac1{(1.5)^3}-\frac18
             \]
@@ -1800,6 +1873,10 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 1: Apply the total probability condition</h3>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Integration Formulas Used</span>
+              <div>\(\displaystyle \int a\,dx = ax \quad\text{(Constant Rule)}, \qquad \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int x^2\,dx = \frac{x^3}{3},\ \int x\,dx = \frac{x^2}{2},\ \int x^3\,dx = \frac{x^4}{4}\)</div>
+            </div>
             \[
             \int_0^1f(x)\,dx=1 \implies \int_0^1(a+bx^2)\,dx=1
             \]
@@ -2073,6 +2150,10 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 2: Find the constant \(k\)</h3>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Integration Formula Used</span>
+              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int x\,dx = \frac{x^2}{2}\quad\text{and}\quad \int x^3\,dx = \frac{x^4}{4}\)</div>
+            </div>
             \[
             \int_0^{10}f_X(x)\,dx=1 \implies \int_0^{10}k\frac{x}{5}\,dx = 1 \implies \frac{k}{5}\int_0^{10}x\,dx=1
             \]

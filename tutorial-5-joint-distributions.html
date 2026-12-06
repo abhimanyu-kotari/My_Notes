@@ -676,6 +676,64 @@
         font-size: 1.7rem;
       }
     }
+
+    /* Green Integration Formula Highlighting */
+    :root {
+      --cie-green: #22C55E;
+      --cie-green-text: #4ADE80;
+      --cie-green-bg: rgba(34, 197, 94, 0.10);
+      --cie-green-bg-soft: rgba(34, 197, 94, 0.06);
+      --cie-green-border: rgba(34, 197, 94, 0.55);
+      --cie-green-glow: 0 0 0 1px rgba(34, 197, 94, 0.25), 0 8px 28px rgba(34, 197, 94, 0.12);
+    }
+    [data-theme="light"] {
+      --cie-green: #16A34A;
+      --cie-green-text: #15803D;
+      --cie-green-bg: rgba(22, 163, 74, 0.10);
+      --cie-green-bg-soft: rgba(22, 163, 74, 0.05);
+      --cie-green-border: rgba(22, 163, 74, 0.55);
+      --cie-green-glow: 0 0 0 1px rgba(22, 163, 74, 0.22), 0 8px 24px rgba(22, 163, 74, 0.10);
+    }
+    .cie-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cie-green-text);
+      background: var(--cie-green-bg);
+      border: 1px solid var(--cie-green-border);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+    .formula-card.cie-important {
+      background: linear-gradient(180deg, var(--cie-green-bg-soft) 0%, var(--acad-bg-elevated) 70%);
+      border: 2px solid var(--cie-green) !important;
+      border-left: 6px solid var(--cie-green) !important;
+      box-shadow: var(--cie-green-glow);
+    }
+    .integration-rule-box {
+      background: linear-gradient(135deg, var(--cie-green-bg) 0%, var(--acad-bg-elevated) 100%);
+      border: 1.5px solid var(--cie-green);
+      border-left: 5px solid var(--cie-green);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin: 0.65rem 0 0.85rem;
+      font-size: 0.9rem;
+    }
+    .integration-rule-label {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cie-green-text);
+      margin-bottom: 0.25rem;
+    }
   </style>
 </head>
 <body>
@@ -1527,6 +1585,25 @@
           \]
           <p style="margin-bottom: 0;">The marginal means are \(\mu_X=E[X]=\int x f_X(x)\,dx\) and \(\mu_Y=E[Y]=\int y f_Y(y)\,dy\).</p>
         </div>
+
+        <div class="formula-card cie-important" style="margin-bottom: 0;">
+          <div class="formula-header">
+            <h3 class="formula-name">Integration Formulas Used in Examples 5&ndash;7</h3>
+            <span class="cie-pill">Calculus Toolkit</span>
+          </div>
+          <p>When integrating with respect to one variable (e.g. \(dx\)), treat every other variable (e.g. \(y\)) like an ordinary constant number, and apply:</p>
+          <div class="math-block" style="margin-bottom: 0;">
+            \[
+            \begin{aligned}
+            \textbf{1. Constant Rule:}\quad & \int c\,dx = cx \qquad\text{(e.g. }\int y^2\,dx = xy^2\text{)} \\
+            \textbf{2. Power Rule }(n \neq -1):\quad & \int x^n\,dx = \frac{x^{n+1}}{n+1} \qquad\text{(e.g. }\int x\,dx = \frac{x^2}{2},\ \int y^2\,dy = \frac{y^3}{3}\text{)} \\
+            \textbf{3. Substitution Rule:}\quad & \int (u)^n\,du = \frac{u^{n+1}}{n+1} \\
+            \textbf{4. Exponential Rule:}\quad & \int e^{ax}\,dx = \frac{e^{ax}}{a} \implies \int e^{-x}\,dx = -e^{-x} \\
+            \textbf{5. Shifted Fraction Rule:}\quad & \int \frac{1}{(1+x)^2}\,dx = \int (1+x)^{-2}\,dx = -\frac{1}{1+x}
+            \end{aligned}
+            \]
+          </div>
+        </div>
       </section>
 
       <!-- ================================================================== -->
@@ -1582,6 +1659,10 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 2: Integrate the inner integral with respect to \(x\)</h3>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Integration Formulas Used</span>
+              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int x\,dx = \frac{x^2}{2}, \qquad \int c\,dx = cx \implies \int y^2\,dx = xy^2\)</div>
+            </div>
             <p>Treat \(y^2\) as a constant! Recall \(\int x\,dx = \frac{x^2}{2}\) and \(\int y^2\,dx = x y^2\):</p>
             \[
             \int_0^{1/4}(x+y^2)\,dx = \left[\frac{x^2}{2}+xy^2\right]_{x=0}^{x=1/4}
@@ -1598,6 +1679,10 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 3: Integrate with respect to \(y\) and simplify</h3>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Integration Formulas Used</span>
+              <div>\(\displaystyle \int c\,dy = cy \implies \int \frac{1}{32}\,dy = \frac{y}{32}, \qquad \int y^n\,dy = \frac{y^{n+1}}{n+1} \implies \int \frac{y^2}{4}\,dy = \frac{y^3}{12}\)</div>
+            </div>
             <p>Recall \(\int \frac{1}{32}\,dy = \frac{y}{32}\) and \(\int \frac{y^2}{4}\,dy = \frac{y^3}{12}\):</p>
             \[
             P = \frac{6}{5}\left[\frac{y}{32}+\frac{y^3}{12}\right]_0^{1/4}
@@ -1664,6 +1749,10 @@
 
           <div class="step-item">
             <h3 class="step-heading">First: Find the normalization constant \(k\)</h3>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Integration Formulas Used</span>
+              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1}, \qquad \int_0^1 x^a(1-x)^b\,dx = \frac{a!\,b!}{(a+b+1)!}\quad\text{(Beta shortcut)}\)</div>
+            </div>
             <p>Formula: total probability over all valid \((x_1, x_2, x_3)\) must equal \(1\):</p>
             \[
             \iiint_{\text{valid region}} f(x_1, x_2, x_3)\,dx_2\,dx_3\,dx_1 = 1
@@ -1800,6 +1889,10 @@
 
           <div class="step-item">
             <h3 class="step-heading">(a) Find the constant \(c\)</h3>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Integration Formulas Used</span>
+              <div>\(\displaystyle \int y^n\,dy = \frac{y^{n+1}}{n+1},\qquad \int e^{ax}\,dx = \frac{e^{ax}}{a}\implies \int e^{-x}\,dx = -e^{-x},\qquad \int \frac{1}{(1+x)^2}\,dx = -\frac{1}{1+x}\)</div>
+            </div>
             <p>Total volume formula: \(\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} f_{XY}(x,y)\,dy\,dx = 1\).</p>
             <p>First integrate the inner variable \(y\) from \(0\) to \(1\):</p>
             \[

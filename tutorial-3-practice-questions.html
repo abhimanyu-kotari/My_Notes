@@ -835,6 +835,25 @@
       margin: 0.45rem 0;
       list-style-position: inside;
     }
+    .integration-rule-box {
+      background: linear-gradient(135deg, var(--cie-green-bg) 0%, var(--acad-bg-elevated) 100%);
+      border: 1.5px solid var(--cie-green);
+      border-left: 5px solid var(--cie-green);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin: 0.65rem 0 0.85rem;
+      font-size: 0.9rem;
+    }
+    .integration-rule-label {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cie-green-text);
+      margin-bottom: 0.25rem;
+    }
   </style>
 </head>
 <body>
@@ -1434,6 +1453,10 @@
 
           <div class="step-item">
             <h3 class="step-heading">(i) Find the value of \(c\)</h3>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Integration Formula Used</span>
+              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int 3x\,dx = \frac{3x^2}{2},\quad \int x^2\,dx = \frac{x^3}{3},\quad \int_a^b f(x)\,dx = F(b) - F(a)\)</div>
+            </div>
             <p><strong>Step 1:</strong> Apply the total probability rule \(\int_{-\infty}^{\infty} f(x)\,dx = 1\) on \((0, 2)\) and factor out \(c\):</p>
             \[
             \int_0^2 cx(3 - x)\,dx = 1 \implies c\int_0^2 (3x - x^2)\,dx = 1
@@ -1453,6 +1476,10 @@
 
           <div class="step-item">
             <h3 class="step-heading">(ii) Find \(P(1/2 \lt X \lt 3/2)\)</h3>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Integration Formula Used</span>
+              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1}\quad \text{with limits } \int_{1/2}^{3/2} = G\!\left(\frac{3}{2}\right) - G\!\left(\frac{1}{2}\right)\)</div>
+            </div>
             <p><strong>Step 1:</strong> Substitute \(c = \frac{3}{10}\) into \(P(a \lt X \lt b) = \int_a^b f(x)\,dx\):</p>
             \[
             P\left(\frac{1}{2} \lt X \lt \frac{3}{2}\right) = \frac{3}{10}\int_{1/2}^{3/2} (3x - x^2)\,dx = \frac{3}{10}\left[\frac{3x^2}{2} - \frac{x^3}{3}\right]_{1/2}^{3/2}
@@ -1770,7 +1797,7 @@
         <ol>
           <li class="cie-formula-item"><span class="cie-pill" style="margin-right: 0.4rem;">CIE-1 Q2 &amp; Q7</span> <strong>Binomial Distribution:</strong> \(P(X = x) = \binom{n}{x} p^x (1 - p)^{n - x}\)</li>
           <li class="cie-formula-item"><span class="cie-pill" style="margin-right: 0.4rem;">CIE-1 Q3 &amp; Q8</span> <strong>Poisson Distribution:</strong> \(P(X = x) = \frac{e^{-\lambda}\lambda^x}{x!}, \quad \lambda = \text{Rate} \times \text{Time}\)</li>
-          <li class="cie-formula-item"><span class="cie-pill" style="margin-right: 0.4rem;">CIE-1 Q5, Q9 &amp; Q10</span> <strong>Continuous PDF:</strong> \(\int_{-\infty}^{\infty} f(x)\,dx = 1, \quad P(a \lt X \lt b) = \int_a^b f(x)\,dx\)</li>
+          <li class="cie-formula-item"><span class="cie-pill" style="margin-right: 0.4rem;">CIE-1 Q5, Q9 &amp; Q10</span> <strong>Continuous PDF:</strong> \(\int_{-\infty}^{\infty} f(x)\,dx = 1, \quad P(a \lt X \lt b) = \int_a^b f(x)\,dx\) &nbsp;<em>(Integration rules: \(\int x^n\,dx = \frac{x^{n+1}}{n+1}\), \(\int k\,dx = kx\), \(\int_a^b f(x)\,dx = F(b)-F(a)\))</em></li>
           <li><strong>Geometric Distribution:</strong> \(P(X = x) = (1 - p)^{x - 1}p, \quad E[X] = \frac{1}{p}\)</li>
           <li><strong>Chebyshev's Inequality:</strong> \(P(|X - \mu| \lt k\sigma) \ge 1 - \frac{1}{k^2}\)</li>
           <li><strong>Joint &amp; Conditional PMF:</strong> \(P_X(x) = \sum_y P(X=x, Y=y), \quad P_Y(y) = \sum_x P(X=x, Y=y), \quad P(X=x \mid Y=y) = \frac{P(X=x, Y=y)}{P_Y(y)}\)</li>

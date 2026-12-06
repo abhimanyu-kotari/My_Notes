@@ -694,6 +694,47 @@
       color: var(--acad-text-muted);
       text-decoration: line-through;
     }
+    :root {
+      --cie-green: #22C55E;
+      --cie-green-text: #4ADE80;
+      --cie-green-bg: rgba(34, 197, 94, 0.10);
+      --cie-green-bg-soft: rgba(34, 197, 94, 0.06);
+      --cie-green-border: rgba(34, 197, 94, 0.55);
+      --cie-green-glow: 0 0 0 1px rgba(34, 197, 94, 0.25), 0 8px 28px rgba(34, 197, 94, 0.12);
+    }
+    [data-theme="light"] {
+      --cie-green: #16A34A;
+      --cie-green-text: #15803D;
+      --cie-green-bg: rgba(22, 163, 74, 0.10);
+      --cie-green-bg-soft: rgba(22, 163, 74, 0.05);
+      --cie-green-border: rgba(22, 163, 74, 0.55);
+      --cie-green-glow: 0 0 0 1px rgba(22, 163, 74, 0.22), 0 8px 24px rgba(22, 163, 74, 0.10);
+    }
+    .formula-card.cie-important {
+      background: linear-gradient(180deg, var(--cie-green-bg-soft) 0%, var(--acad-bg-elevated) 70%);
+      border: 2px solid var(--cie-green) !important;
+      border-left: 6px solid var(--cie-green) !important;
+      box-shadow: var(--cie-green-glow);
+    }
+    .integration-rule-box {
+      background: linear-gradient(135deg, var(--cie-green-bg) 0%, var(--acad-bg-elevated) 100%);
+      border: 1.5px solid var(--cie-green);
+      border-left: 5px solid var(--cie-green);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      margin: 0.65rem 0 0.85rem;
+      font-size: 0.9rem;
+    }
+    .integration-rule-label {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cie-green-text);
+      margin-bottom: 0.25rem;
+    }
   </style>
 
 </head>
@@ -943,6 +984,21 @@
           </div>
           <div class="formula-when">
             <strong>When to use:</strong> When calculating variance using the MGF.
+          </div>
+        </div>
+
+        <div class="formula-card cie-important">
+          <div class="formula-header">
+            <h3 class="formula-name">Integration Formula for Continuous MGFs</h3>
+            <span class="formula-num" style="color: var(--cie-green-text); background: var(--cie-green-bg); border-color: var(--cie-green-border);">Calculus Rule</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{\int e^{ax}\,dx = \frac{e^{ax}}{a}} \qquad\text{and}\qquad \int_0^\infty e^{ax}\,dx = -\frac{1}{a} \quad(\text{valid when } a \lt 0)
+            \]
+          </div>
+          <div class="formula-when" style="color: var(--cie-green-text);">
+            <strong>When to use:</strong> Whenever integrating \(e^{tx}e^{-kx} = e^{(t-k)x}\) in continuous MGF questions (such as Exercise 13.2).
           </div>
         </div>
 
@@ -1286,6 +1342,10 @@
 
           <div class="step-item">
             <div class="step-title">Step 3: Integrate both terms</div>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Integration Formula Used</span>
+              <div>\(\displaystyle \int e^{ax}\,dx = \frac{e^{ax}}{a}\quad\text{(here } a = t - 2\text{ and } a = t - 1\text{)}, \qquad \int_a^b f(x)\,dx = F(b) - F(a)\)</div>
+            </div>
             <p>Using \(\int e^{ax}\,dx=\frac{e^{ax}}{a}\), we get:</p>
             <div class="math-block">
               \[
