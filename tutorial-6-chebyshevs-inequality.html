@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tutorial 6 — Chebyshev's Inequality | BSc 5th Sem Notes</title>
-  <meta name="description" content="Master Chebyshev's Inequality (PDF pages 89–106 & Practice p. 43) through 2 core distance-k formulas, 15 worked questions (Examples 1, 3, 4 and Practice Questions 1–12), and a complete exam revision sheet.">
+  <meta name="description" content="Master Chebyshev's Inequality (PDF pages 89–106 & Practice p. 43) through 2 core distance-k formulas, 13 worked questions (Example 1 and Practice Questions 1–12), and a complete exam revision sheet.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -725,8 +725,6 @@
 
         <li class="sidebar-group-label">Core Questions (5)</li>
         <li><a href="#ex-1" class="sidebar-link">Example 1 (Income)</a></li>
-        <li><a href="#ex-3" class="sidebar-link">Example 3 (2nd Graders)</a></li>
-        <li><a href="#ex-4" class="sidebar-link">Example 4 (Interval Bound)</a></li>
 
         <li class="sidebar-group-label">Practice Questions (1&ndash;12)</li>
         <li><a href="#part-d" class="sidebar-link">D. Practice Q1&ndash;Q4 (pp. 96&ndash;99)</a></li>
@@ -755,14 +753,14 @@
         <div class="tutorial-meta-row">
           <span class="meta-pill accent">Tutorial 6</span>
           <span class="meta-pill">Estimated Reading Time: ~30 min</span>
-          <span class="meta-pill">15 Worked Questions</span>
+          <span class="meta-pill">13 Worked Questions</span>
           <span class="meta-pill">2 Core Formulas</span>
           <span class="meta-pill">RV University &bull; PDF pp. 89&ndash;106 &amp; p. 43</span>
         </div>
 
         <h1 class="tutorial-main-title">Tutorial 6 &mdash; Chebyshev's Inequality</h1>
         <p class="tutorial-lead">
-          Master Chebyshev's Inequality across the 2 core distance-\(k\) formulas (Upper Bound and Lower Bound) and all 15 worked questions (Examples 1, 3, 4 and Practice Questions 1&ndash;12 from PDF pages 89&ndash;106 &amp; p. 43).
+          Master Chebyshev's Inequality across the 2 core distance-\(k\) formulas (Upper Bound and Lower Bound) and all 13 worked questions (Example 1 and Practice Questions 1&ndash;12 from PDF pages 89&ndash;106 &amp; p. 43).
         </p>
       </header>
 
@@ -776,8 +774,6 @@
           <a href="#part-a" class="jump-pill">Concept Intro</a>
           <a href="#part-b" class="jump-pill">Formulas</a>
           <a href="#ex-1" class="jump-pill">Example 1</a>
-          <a href="#ex-3" class="jump-pill">Example 3</a>
-          <a href="#ex-4" class="jump-pill">Example 4</a>
           <a href="#part-d" class="jump-pill">Practice 1&ndash;4</a>
           <a href="#part-e" class="jump-pill">Practice 5&ndash;12</a>
           <a href="#part-f" class="jump-pill">Quick Revision</a>
@@ -975,205 +971,6 @@
 
         <div class="exam-tip-box">
           <strong>Important exam understanding:</strong> When the question asks for values below the lower limit or above the upper limit (outside the range), use \(P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}\).
-        </div>
-      </article>
-
-      <!-- EXAMPLE 3 -->
-      <article id="ex-3" class="exercise-section">
-        <div class="exercise-top">
-          <div>
-            <span class="exercise-badge">Example 3 &bull; PDF Page 94</span>
-            <h2 class="exercise-title">Height of Second-Grade Students</h2>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">1. Question</span>
-          <div class="original-question-box">
-            <p>A class of second graders has a mean height of five feet with a standard deviation of one inch. At least what percentage of the class must be between 4 feet 10 inches and 5 feet 2 inches?</p>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">2. Definition</span>
-          <div class="understanding-box">
-            <p><strong>Mean (\(\mu\)):</strong> The average height given in the question (\(5\text{ feet} = 60\text{ inches}\)).</p>
-            <p><strong>Standard deviation (\(\sigma\)):</strong> How spread out heights are around the average (\(1\text{ inch}\)).</p>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula</span>
-          <div class="understanding-box">
-            \[
-            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
-            \]
-          </div>
-        </div>
-
-        <div class="solution-steps">
-          <span class="subblock-label">4. Step-by-Step Answer</span>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 1: Write the given values (convert everything to inches first)</h3>
-            <p>Since \(1\text{ foot} = 12\text{ inches}\):</p>
-            \[
-            \mu = 5 \times 12 = 60\text{ inches}
-            \]
-            \[
-            \sigma = 1\text{ inch}
-            \]
-            <p>Lower cutoff: \(4\text{ ft } 10\text{ in} = 4(12) + 10 = 58\text{ inches}\)</p>
-            <p>Upper cutoff: \(5\text{ ft } 2\text{ in} = 5(12) + 2 = 62\text{ inches}\)</p>
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 2: Calculate \(k\) (distance from the mean to each cutoff)</h3>
-            <p>Lower cutoff (\(58\)): \(60 - 58 = 2\)</p>
-            <p>Upper cutoff (\(62\)): \(62 - 60 = 2\)</p>
-            <p>Both cutoffs are the same distance from the mean, so:</p>
-            \[
-            k = 2
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma\), and \(k\)</h3>
-            \[
-            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
-            \]
-            \[
-            P(|X - 60| \lt 2) \ge 1 - \frac{(1)^2}{(2)^2}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 4: Square the top and bottom, then simplify</h3>
-            \[
-            P(|X - 60| \lt 2) \ge 1 - \frac{1}{4}
-            \]
-            <p>Subtract from \(1\):</p>
-            \[
-            P \ge \frac{4}{4} - \frac{1}{4} = \frac{3}{4}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 5: Convert to decimal at the end</h3>
-            \[
-            3 \div 4 = \mathbf{0.75} \quad (\text{at least } \mathbf{75\%})
-            \]
-          </div>
-        </div>
-
-        <div class="final-answer-box">
-          <div class="final-answer-title">Final Answer</div>
-          \[
-          \boxed{P(58 \lt X \lt 62) \ge \frac{3}{4} = 0.75 \quad (\text{at least } 75\%)}
-          \]
-          <p>At least \(75\%\) of the students must have heights between 4 feet 10 inches and 5 feet 2 inches.</p>
-        </div>
-
-        <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> Always convert all measurements into the same unit (here, inches) before finding \(k\).
-        </div>
-      </article>
-
-      <!-- EXAMPLE 4 -->
-      <article id="ex-4" class="exercise-section">
-        <div class="exercise-top">
-          <div>
-            <span class="exercise-badge">Example 4 &bull; PDF Page 95</span>
-            <h2 class="exercise-title">Probability Bound Using Mean and Variance</h2>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">1. Question</span>
-          <div class="original-question-box">
-            <p>Suppose that \(X\) is a random variable such that \(E(X)=13\) and \(\operatorname{Var}(X)=25\). Using Chebyshev's Inequality, give a bound on \(P(5\lt X\lt 21)\).</p>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">2. Definition</span>
-          <div class="understanding-box">
-            <p><strong>Mean (\(\mu\)):</strong> The expected value given in the question (\(E(X) = 13\)).</p>
-            <p><strong>Variance (\(\sigma^2\)):</strong> Already given directly in the question (\(\operatorname{Var}(X) = 25\)).</p>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula</span>
-          <div class="understanding-box">
-            \[
-            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
-            \]
-          </div>
-        </div>
-
-        <div class="solution-steps">
-          <span class="subblock-label">4. Step-by-Step Answer</span>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 1: Write the given values</h3>
-            \[
-            \mu = 13
-            \]
-            \[
-            \sigma^2 = 25
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 2: Calculate \(k\) (distance from the mean to each cutoff)</h3>
-            <p>Lower cutoff (\(5\)): \(13 - 5 = 8\)</p>
-            <p>Upper cutoff (\(21\)): \(21 - 13 = 8\)</p>
-            <p>Both cutoffs are the same distance from the mean, so:</p>
-            \[
-            k = 8
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma^2\), and \(k\)</h3>
-            \[
-            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
-            \]
-            \[
-            P(|X - 13| \lt 8) \ge 1 - \frac{25}{(8)^2}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 4: Square \(k\) on the bottom, then simplify</h3>
-            \[
-            P(|X - 13| \lt 8) \ge 1 - \frac{25}{64}
-            \]
-            <p>Subtract using common denominator \(64\):</p>
-            \[
-            P \ge \frac{64}{64} - \frac{25}{64} = \frac{39}{64}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 5: Convert to decimal at the end</h3>
-            \[
-            39 \div 64 = \mathbf{0.609375} \quad (\text{at least } \mathbf{60.9375\%})
-            \]
-          </div>
-        </div>
-
-        <div class="final-answer-box">
-          <div class="final-answer-title">Final Answer</div>
-          \[
-          \boxed{P(5 \lt X \lt 21) \ge \frac{39}{64} = 0.609375}
-          \]
-          <p>The probability is at least \(0.609375\) (or at least \(60.9375\%\)).</p>
-        </div>
-
-        <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> Because \(\operatorname{Var}(X) = 25\) already gives \(\sigma^2\), plug \(25\) straight into the numerator without squaring it again.
         </div>
       </article>
 
@@ -2306,7 +2103,7 @@
       <!-- ================================================================== -->
       <section id="part-g" class="note-section content-section">
         <span class="part-eyebrow">Part G</span>
-        <h2>Final Tutorial 6 Answer Sheet &mdash; All 15 Questions</h2>
+        <h2>Final Tutorial 6 Answer Sheet &mdash; All 13 Questions</h2>
 
         <div class="revision-table-wrap" style="margin-bottom: 0;">
           <table class="revision-table">
@@ -2315,8 +2112,6 @@
             </thead>
             <tbody>
               <tr><td>Example 1 &ndash; Income</td><td>Upper bound = \(4/9\)</td></tr>
-              <tr><td>Example 3 &ndash; Student height</td><td>At least \(75\%\)</td></tr>
-              <tr><td>Example 4 &ndash; Probability interval</td><td>At least \(0.609375\)</td></tr>
               <tr><td>Practice 1 &ndash; Page 96</td><td>At most \(0.25\)</td></tr>
               <tr><td>Practice 2 &ndash; Page 97</td><td>At least \(0.75\)</td></tr>
               <tr><td>Practice 3 &ndash; Page 98</td><td>At most \(1/9\)</td></tr>
@@ -2359,8 +2154,6 @@
           <li><input type="checkbox"> <span>Lower-bound formula</span></li>
           <li><input type="checkbox"> <span>Variance and standard deviation conversion</span></li>
           <li><input type="checkbox"> <span>Example 1 &ndash; Income</span></li>
-          <li><input type="checkbox"> <span>Example 3 &ndash; Student heights</span></li>
-          <li><input type="checkbox"> <span>Example 4 &ndash; Probability interval</span></li>
           <li><input type="checkbox"> <span>Practice questions &ndash; PDF pages 96&ndash;99</span></li>
           <li><input type="checkbox"> <span>More practice questions &ndash; PDF pages 100&ndash;106 &amp; p. 43</span></li>
         </ul>
