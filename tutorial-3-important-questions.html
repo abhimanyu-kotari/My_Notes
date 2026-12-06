@@ -1021,14 +1021,18 @@
         <li><a href="#cdf-step-by-step" class="sidebar-link cie-important">&#9733; What CDF Means + Live Slider</a></li>
         <li><a href="#important-formulas" class="sidebar-link cie-important">&#9733; Essential Continuous Formulas</a></li>
 
-        <li class="sidebar-group-label">Green Important Questions (7 Continuous Qs)</li>
-        <li><a href="#ex-7-1" class="sidebar-link cie-important">&#9733; Ex 7.1 (PDF, CDF, Mean, Var)</a></li>
-        <li><a href="#ex-7-4" class="sidebar-link cie-important">&#9733; Ex 7.4 (Conditional PDF 3/x&sup4;)</a></li>
-        <li><a href="#ex-7-7" class="sidebar-link cie-important">&#9733; Ex 7.7 (Pizza Uniform Wait)</a></li>
-        <li><a href="#ex-7-9" class="sidebar-link cie-important">&#9733; Ex 7.9 (Q4 Match: Bus Wait)</a></li>
-        <li><a href="#pq-5" class="sidebar-link cie-important">&#9733; PQ 5 (Continuous PDF cx(3&minus;x))</a></li>
+        <li class="sidebar-group-label">1. Expected Value &amp; Variance (First)</li>
+        <li><a href="#ex-7-1" class="sidebar-link cie-important">&#9733; Ex 7.1 (c, CDF, E[X], Var)</a></li>
         <li><a href="#cie-q9" class="sidebar-link cie-important">&#9733; CIE-1 Q9 (f(x)=2x: E[X] &amp; Var)</a></li>
-        <li><a href="#cie-q10" class="sidebar-link cie-important">&#9733; CIE-1 Q10 (f(x)=3/x&sup4;, X&ge;3/2)</a></li>
+
+        <li class="sidebar-group-label">2. PDF Constant &amp; Conditional</li>
+        <li><a href="#pq-5" class="sidebar-link cie-important">&#9733; PQ 5 (PDF cx(3&minus;x))</a></li>
+        <li><a href="#ex-7-4" class="sidebar-link cie-important">&#9733; Ex 7.4 (3/x&sup4; with 1.5)</a></li>
+        <li><a href="#cie-q10" class="sidebar-link cie-important">&#9733; CIE-1 Q10 (3/x&sup4; with 3/2)</a></li>
+
+        <li class="sidebar-group-label">3. Uniform Waiting Time</li>
+        <li><a href="#ex-7-7" class="sidebar-link cie-important">&#9733; Ex 7.7 (Pizza Uniform Wait)</a></li>
+        <li><a href="#ex-7-9" class="sidebar-link cie-important">&#9733; Ex 7.9 (Bus Uniform Wait)</a></li>
 
         <li class="sidebar-group-label">Summary &amp; Other Card</li>
         <li><a href="#answer-sheet" class="sidebar-link">Final Answer Sheet (7 Qs)</a></li>
@@ -1072,13 +1076,16 @@
           <a href="#understanding-concepts" class="jump-pill cie-important">&#9733; Concepts &amp; GP Sir Method</a>
           <a href="#cdf-step-by-step" class="jump-pill cie-important">&#9733; CDF Guide + Slider</a>
           <a href="#important-formulas" class="jump-pill cie-important">&#9733; Continuous Formulas</a>
-          <a href="#ex-7-1" class="jump-pill cie-important">Ex 7.1 (Q9)</a>
-          <a href="#ex-7-4" class="jump-pill cie-important">Ex 7.4 (Q10 Exact)</a>
-          <a href="#ex-7-7" class="jump-pill cie-important">Ex 7.7 (Q4)</a>
-          <a href="#ex-7-9" class="jump-pill cie-important">Ex 7.9 (Q4 Bus)</a>
-          <a href="#pq-5" class="jump-pill cie-important">PQ 5 (PDF cx(3&minus;x))</a>
+          <a href="#group-ev-var" class="jump-pill cie-important">Group 1: E[X] &amp; Var</a>
+          <a href="#ex-7-1" class="jump-pill cie-important">Ex 7.1</a>
           <a href="#cie-q9" class="jump-pill cie-important">CIE-1 Q9 (2x)</a>
-          <a href="#cie-q10" class="jump-pill cie-important">CIE-1 Q10 (3/x&sup4;)</a>
+          <a href="#group-pdf-cond" class="jump-pill cie-important">Group 2: c &amp; Cond PDF</a>
+          <a href="#pq-5" class="jump-pill cie-important">PQ 5</a>
+          <a href="#ex-7-4" class="jump-pill cie-important">Ex 7.4 (1.5)</a>
+          <a href="#cie-q10" class="jump-pill cie-important">CIE-1 Q10 (3/2)</a>
+          <a href="#group-uniform" class="jump-pill cie-important">Group 3: Uniform</a>
+          <a href="#ex-7-7" class="jump-pill cie-important">Ex 7.7</a>
+          <a href="#ex-7-9" class="jump-pill cie-important">Ex 7.9</a>
           <a href="#answer-sheet" class="jump-pill">Answer Sheet (7 Qs)</a>
         </div>
       </nav>
@@ -1456,10 +1463,18 @@
       </section>
 
       <section id="part-a-questions" class="note-section content-section" style="padding-bottom: 1.25rem;">
-        <span class="part-eyebrow">Section 3 &bull; Green Important Continuous Questions</span>
-        <h2>Worked Continuous Distribution Problems (Ex 7.1, 7.4, 7.7, 7.9, PQ 5, Q9 &amp; Q10)</h2>
-        <p style="margin-bottom: 0;">All 7 green high-priority continuous probability questions from Tutorial 3 Part A, using the <a href="#integration-formulas" style="color: var(--cie-green-text); font-weight: 600;">Integration Formulas Toolkit</a> at the top and GP Sir's 4-step workflow.</p>
+        <span class="part-eyebrow">Section 3 &bull; Grouped by Question Type</span>
+        <h2>Worked Continuous Problems &mdash; Grouped by Type (Expected Value &amp; Variance First)</h2>
+        <p style="margin-bottom: 0;">All 7 green CIE-1 Continuous questions grouped cleanly by pattern so you revise similar methods together: <strong>Group 1 (Expected Value &amp; Variance)</strong> first, followed by <strong>Group 2 (PDF Constant \(c\) &amp; Conditional PDF)</strong>, and <strong>Group 3 (Uniform Waiting Time)</strong>.</p>
       </section>
+
+      <div id="group-ev-var" class="cie-banner" style="padding: 1rem 1.35rem; margin-bottom: 1.25rem;">
+        <div class="cie-banner-top" style="margin-bottom: 0.25rem;">
+          <span class="cie-pill">&#9733; Group 1 of 3 &bull; Expected Value &amp; Variance First</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--cie-green-text);">2 Questions &bull; Ex 7.1 &amp; CIE-1 Q9</span>
+        </div>
+        <p style="margin: 0; font-size: 0.92rem; color: var(--acad-text-secondary);">Both problems where you compute <strong>Expected Value \(E[X] = \int x f(x)\,dx\)</strong> and <strong>Variance \(\operatorname{Var}(X) = E[X^2] - (E[X])^2\)</strong> are placed together at the start.</p>
+      </div>
 
 <article id="ex-7-1" class="exercise-section cie-important">
         <div class="exercise-top">
@@ -1728,6 +1743,243 @@
         </div>
       </article>
 
+<article id="cie-q9" class="exercise-section cie-important">
+        <div class="exercise-top">
+          <div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
+              <span class="exercise-badge" style="margin-bottom: 0;">CIE-1 Exam Question 9 &bull; L4 CO4 &bull; PDF Page 59</span>
+              <span class="cie-pill">&#9733; CIE-1 EXACT QUESTION (3 Marks)</span>
+            </div>
+            <h2 class="exercise-title">Expected Value and Variance for \(f(x) = 2x\) on \([0, 1]\)</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>The probability density function of a continuous random variable \(X\) is:</p>
+            \[
+            f(x)=
+            \begin{cases}
+            2x, & 0 \le x \le 1\\
+            0, & \text{otherwise}
+            \end{cases}
+            \]
+            <p>Find \(E[X]\) and \(\operatorname{Var}(X)\). <em>(3 Marks &bull; L4 CO4)</em></p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>Unlike Exercise 7.1 (where you first had to solve for an unknown constant \(c\)), here the PDF \(f(x) = 2x\) on \(0 \le x \le 1\) is <strong>already complete</strong>! <em>(Quick check: \(\int_0^1 2x\,dx = [x^2]_0^1 = 1\), so total area is already \(1\).)</em></p>
+            <p><strong>Breaking Down the Roadmap:</strong></p>
+            <ul>
+              <li><strong>Find \(E[X]\):</strong> First write the Expected Value formula \(E[X] = \int_{-\infty}^{\infty} x f(x)\,dx\), plug in \([0, 1]\) and \(f(x) = 2x\), and integrate \(2x^2\).</li>
+              <li><strong>Find \(\operatorname{Var}(X)\):</strong> First write the Variance formula \(\operatorname{Var}(X) = E[X^2] - (E[X])^2\) and Second Moment formula \(E[X^2] = \int_{-\infty}^{\infty} x^2 f(x)\,dx\), compute \(E[X^2]\) by integrating \(2x^3\), then subtract \((E[X])^2\)!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Part 1: Find Expected Value \(E[X]\)</h3>
+            <p><strong>Step 1: Write the Expected Value formula first:</strong></p>
+            \[
+            E[X] = \int_{-\infty}^{\infty} x\,f(x)\,dx
+            \]
+            <p><strong>Step 2: Apply the formula</strong> on the active interval \(0 \le x \le 1\) with \(f(x) = 2x\):</p>
+            \[
+            E[X] = \int_{0}^{1} x\cdot(2x)\,dx = \int_{0}^{1} 2x^2\,dx = 2\int_{0}^{1} x^2\,dx
+            \]
+            <p><strong>Step 3: Integrate using the Power Rule \(\left(\int x^2\,dx = \frac{x^{2+1}}{2+1} = \frac{x^3}{3}\right)\):</strong></p>
+            \[
+            E[X] = 2\left[\frac{x^3}{3}\right]_{0}^{1}
+            \]
+            <p><strong>Step 4: Plug in upper limit (\(x = 1\)) minus lower limit (\(x = 0\)):</strong></p>
+            \[
+            E[X] = 2\left(\frac{1^3}{3} - \frac{0^3}{3}\right) = 2\left(\frac{1}{3} - 0\right) = \mathbf{\frac{2}{3} \approx 0.6667}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Part 2: Find Second Moment \(E[X^2]\)</h3>
+            <p><strong>Step 1: Write the Variance and Second Moment formulas first:</strong></p>
+            \[
+            \operatorname{Var}(X) = E[X^2] - (E[X])^2, \qquad\text{where } E[X^2] = \int_{-\infty}^{\infty} x^2\,f(x)\,dx
+            \]
+            <p><strong>Step 2: Apply the \(E[X^2]\) formula</strong> on \(0 \le x \le 1\) with \(f(x) = 2x\):</p>
+            \[
+            E[X^2] = \int_{0}^{1} x^2\cdot(2x)\,dx = \int_{0}^{1} 2x^3\,dx = 2\int_{0}^{1} x^3\,dx
+            \]
+            <p><strong>Step 3: Integrate using the Power Rule \(\left(\int x^3\,dx = \frac{x^{3+1}}{3+1} = \frac{x^4}{4}\right)\):</strong></p>
+            \[
+            E[X^2] = 2\left[\frac{x^4}{4}\right]_{0}^{1}
+            \]
+            <p><strong>Step 4: Plug in upper limit (\(x = 1\)) minus lower limit (\(x = 0\)):</strong></p>
+            \[
+            E[X^2] = 2\left(\frac{1^4}{4} - \frac{0^4}{4}\right) = 2\left(\frac{1}{4} - 0\right) = \frac{2}{4} = \mathbf{\frac{1}{2}}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Part 3: Find Variance \(\operatorname{Var}(X)\)</h3>
+            <p>Substitute \(E[X^2] = \frac{1}{2}\) and \(E[X] = \frac{2}{3}\) into \(\operatorname{Var}(X) = E[X^2] - (E[X])^2\):</p>
+            \[
+            \begin{aligned}
+            \operatorname{Var}(X) &= \frac{1}{2} - \left(\frac{2}{3}\right)^2 \\
+                                    &= \frac{1}{2} - \frac{4}{9} \\
+                                    &= \frac{9}{18} - \frac{8}{18} \quad\text{(common denominator } 2 \times 9 = 18\text{)} \\
+                                    &= \mathbf{\frac{1}{18} \approx 0.0556}
+            \end{aligned}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>Expected Value: \(\mathbf{E[X] = \frac{2}{3} \approx 0.6667}\)</li>
+            <li>Variance: \(\mathbf{\operatorname{Var}(X) = \frac{1}{18} \approx 0.0556}\)</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Always compute \(E[X]\) first, then compute \(E[X^2]\), and square \(E[X]\) before subtracting in \(\operatorname{Var}(X) = E[X^2] - (E[X])^2\).
+        </div>
+      </article>
+
+      <div id="group-pdf-cond" class="cie-banner" style="padding: 1rem 1.35rem; margin-top: 2rem; margin-bottom: 1.25rem;">
+        <div class="cie-banner-top" style="margin-bottom: 0.25rem;">
+          <span class="cie-pill">&#9733; Group 2 of 3 &bull; Constant \(c\) &amp; Conditional PDF Integration</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--cie-green-text);">3 Questions &bull; PQ 5, Ex 7.4 &amp; CIE-1 Q10</span>
+        </div>
+        <p style="margin: 0; font-size: 0.92rem; color: var(--acad-text-secondary);">Finding the normalization constant \(c\) using \(\int f(x)\,dx = 1\), plus conditional probability \(P(A \mid B) = P(A \cap B)/P(B)\) with \(f(x) = 3/x^4\).</p>
+      </div>
+
+<article id="pq-5" class="exercise-section cie-important">
+        <div class="exercise-top">
+          <div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
+              <span class="exercise-badge" style="margin-bottom: 0;">Part C &bull; Practice Question 5 &bull; PDF Page 41</span>
+              <span class="cie-pill">&#9733; CIE-1 VERY IMPORTANT &bull; Q5, Q9 &amp; Q10 Continuous PDF Pattern</span>
+            </div>
+            <h2 class="exercise-title">Finding the Constant and Interval Probability (Continuous PDF)</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A continuous random variable \(X\) has density:</p>
+            \[
+            f(x) =
+            \begin{cases}
+            cx(3 - x), & 0 \lt x \lt 2\\
+            0, & \text{otherwise}
+            \end{cases}
+            \]
+            <p>Determine: (i) \(c\), and (ii) \(P(1/2 \lt X \lt 3/2)\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are given a continuous PDF on \((0, 2)\) with an unknown scaling constant \(c\).</p>
+            <p><strong>Two-Step Roadmap:</strong></p>
+            <ol style="margin-bottom: 0;">
+              <li><strong>Part (i) &mdash; Normalize to find \(c\):</strong> Just like Exercise 7.1(A), the total area under any PDF must equal \(1\), so integrate \(cx(3-x)\) from \(0\) to \(2\), set equal to \(1\), and solve for \(c\).</li>
+              <li><strong>Part (ii) &mdash; Find interval probability:</strong> Integrate \(f(x)\) between \(1/2\) and \(3/2\) carefully using LCM \(12\) when subtracting upper minus lower limit.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">(i) Find the value of \(c\)</h3>
+            <p><strong>Step 1:</strong> Apply the total probability rule \(\int_{-\infty}^{\infty} f(x)\,dx = 1\) on \((0, 2)\) and factor out \(c\):</p>
+            \[
+            \int_0^2 cx(3 - x)\,dx = 1 \implies c\int_0^2 (3x - x^2)\,dx = 1
+            \]
+            <p><strong>Step 2:</strong> Integrate term by term:</p>
+            \[
+            c\left[\frac{3x^2}{2} - \frac{x^3}{3}\right]_0^2 = 1
+            \]
+            <p><strong>Step 3:</strong> Evaluate at \(x = 2\) minus \(x = 0\), take LCM \(3\), and solve for \(c\):</p>
+            \[
+            \begin{aligned}
+            c\left[\left(\frac{3(2)^2}{2} - \frac{2^3}{3}\right) - 0\right] &= 1 \\
+            c\left(\frac{12}{2} - \frac{8}{3}\right) &= 1 \\
+            c\left(6 - \frac{8}{3}\right) &= 1 \\
+            c\left(\frac{18 - 8}{3}\right) &= 1 \\
+            c\left(\frac{10}{3}\right) &= 1 \implies \boxed{c = \frac{3}{10}}
+            \end{aligned}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(ii) Find \(P(1/2 \lt X \lt 3/2)\) &mdash; Direct Integration AND GP Sir's CDF Method!</h3>
+            <p><strong>Method 1 &mdash; Direct PDF Integration \(\int_{1/2}^{3/2} f(x)\,dx\):</strong></p>
+            <p>Substitute \(c = \frac{3}{10}\) into \(P(a \lt X \lt b) = \int_a^b f(x)\,dx\) (both \(1/2\) and \(3/2\) are inside \((0, 2)\)):</p>
+            \[
+            P\left(\frac{1}{2} \lt X \lt \frac{3}{2}\right) = \frac{3}{10}\int_{1/2}^{3/2} (3x - x^2)\,dx = \frac{3}{10}\left[\frac{3x^2}{2} - \frac{x^3}{3}\right]_{1/2}^{3/2}
+            \]
+            <p>Let \(G(x) = \frac{3x^2}{2} - \frac{x^3}{3}\). Evaluate upper limit \(x = \frac{3}{2}\) minus lower limit \(x = \frac{1}{2}\) separately:</p>
+            \[
+            \begin{aligned}
+            G\!\left(\frac{3}{2}\right) &= \frac{3}{2}\left(\frac{9}{4}\right) - \frac{1}{3}\left(\frac{27}{8}\right) = \frac{27}{8} - \frac{9}{8} = \frac{18}{8} = \frac{9}{4} \\
+            G\!\left(\frac{1}{2}\right) &= \frac{3}{2}\left(\frac{1}{4}\right) - \frac{1}{3}\left(\frac{1}{8}\right) = \frac{3}{8} - \frac{1}{24} = \frac{9 - 1}{24} = \frac{8}{24} = \frac{1}{3}
+            \end{aligned}
+            \]
+            <p>Subtract using LCM \(12\), then multiply by \(\frac{3}{10}\):</p>
+            \[
+            \begin{aligned}
+            P\left(\frac{1}{2} \lt X \lt \frac{3}{2}\right) &= \frac{3}{10}\left(\frac{9}{4} - \frac{1}{3}\right) \\
+                                                             &= \frac{3}{10}\left(\frac{27 - 4}{12}\right) \\
+                                                             &= \frac{3}{10} \times \frac{23}{12} = \frac{69}{120} = \frac{23}{40} = 0.575
+            \end{aligned}
+            \]
+            <p><strong>Method 2 &mdash; Step-by-Step Bucket CDF Shortcut \(F_X(3/2) - F_X(1/2)\):</strong></p>
+            <div class="term-calc-card">
+              <div class="term-calc-title">Step-by-Step CDF Inside Active Interval \(0 \lt x \lt 2\)</div>
+              <ol style="margin: 0.25rem 0 0; padding-left: 1.25rem;">
+                <li><strong>Swap \(x \to t\) and integrate from \(0\) to \(x\):</strong> \(F_X(x) = \frac{3}{10}\int_0^x (3t - t^2)\,dt = \frac{3}{10}\left[\frac{3t^2}{2} - \frac{t^3}{3}\right]_0^x\)</li>
+                <li><strong>Plug in top limit \(x\) minus bottom limit \(0\):</strong> \(\frac{3}{10}\left(\frac{3x^2}{2} - \frac{x^3}{3}\right)\)</li>
+                <li><strong>Common denominator \(6\):</strong> Turn \(\frac{3x^2}{2}\) into \(\frac{9x^2}{6}\) and \(\frac{x^3}{3}\) into \(\frac{2x^3}{6}\): \(\frac{3}{10}\left(\frac{9x^2 - 2x^3}{6}\right)\)</li>
+                <li><strong>Simplify \(\frac{3}{10 \times 6} = \frac{3}{60} = \frac{1}{20}\):</strong> \(\displaystyle F_X(x) = \mathbf{\frac{9x^2 - 2x^3}{20}}\) <em>(Sanity check: \(F_X(0)=0\), \(F_X(2) = \frac{36-16}{20} = 1\)!)</em></li>
+              </ol>
+            </div>
+            <p style="margin-top: 0.6rem;">Evaluate \(F_X(3/2)\) and \(F_X(1/2)\) one step at a time:</p>
+            \[
+            \begin{aligned}
+            F_X\!\left(\frac{3}{2}\right) &= \frac{9(3/2)^2 - 2(3/2)^3}{20} = \frac{9(9/4) - 2(27/8)}{20} = \frac{81/4 - 27/4}{20} = \frac{54/4}{20} = \frac{54}{80} = \frac{27}{40} \\
+            F_X\!\left(\frac{1}{2}\right) &= \frac{9(1/2)^2 - 2(1/2)^3}{20} = \frac{9(1/4) - 2(1/8)}{20} = \frac{9/4 - 1/4}{20} = \frac{8/4}{20} = \frac{2}{20} = \frac{4}{40}
+            \end{aligned}
+            \]
+            \[
+            P\!\left(\frac{1}{2} \lt X \lt \frac{3}{2}\right) = F_X\!\left(\frac{3}{2}\right) - F_X\!\left(\frac{1}{2}\right) = \frac{27}{40} - \frac{4}{40} = \boxed{\frac{23}{40} = 0.575}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>(i) \(c = \mathbf{\frac{3}{10} = 0.3}\)</li>
+            <li>(ii) \(P(1/2 \lt X \lt 3/2) = \mathbf{\frac{23}{40} = 0.575}\)</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Always find the unknown constant \(c\) first, and evaluate upper/lower fraction limits carefully inside the bracket before multiplying by \(c\).
+        </div>
+      </article>
+
 <article id="ex-7-4" class="exercise-section cie-important">
         <div class="exercise-top">
           <div>
@@ -1848,6 +2100,130 @@
           <strong>Important exam understanding:</strong> For conditional probability with a continuous PDF, divide the probability of the restricted interval by the probability of the given condition.
         </div>
       </article>
+
+<article id="cie-q10" class="exercise-section cie-important">
+        <div class="exercise-top">
+          <div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
+              <span class="exercise-badge" style="margin-bottom: 0;">CIE-1 Exam Question 10 &bull; L4 CO4</span>
+              <span class="cie-pill">&#9733; CIE-1 EXACT QUESTION (3 Marks &bull; With 3/2 Fraction)</span>
+            </div>
+            <h2 class="exercise-title">Conditional Probability \(P(X \lt 2 \mid X \ge 3/2)\) for \(f(x) = 3/x^4\)</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>The probability density function of a continuous random variable \(X\) is:</p>
+            \[
+            f(x)=
+            \begin{cases}
+            \dfrac{3}{x^4}, & x \ge 1\\
+            0, & \text{otherwise}
+            \end{cases}
+            \]
+            <p>Find \(P\!\left(X \lt 2 \;\middle|\; X \ge \dfrac{3}{2}\right)\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>This is the exact CIE-1 Question 10 version of Exercise 7.4, written with the fraction \(\frac{3}{2}\) (note \(\frac{3}{2} = 1.5\)). We are told \(X \ge \frac{3}{2}\) already happened, and asked for the chance that \(X \lt 2\).</p>
+            <p><strong>Breaking Down the Roadmap:</strong></p>
+            <ul>
+              <li><strong>Conditional Formula:</strong> \(P(X \lt 2 \mid X \ge 3/2) = \dfrac{P(3/2 \le X \lt 2)}{P(X \ge 3/2)}\).</li>
+              <li><strong>Top Interval:</strong> Both \(X \ge \frac{3}{2}\) AND \(X \lt 2\), so integrate from \(\frac{3}{2}\) to \(2\).</li>
+              <li><strong>Bottom Interval:</strong> Only the given condition \(X \ge \frac{3}{2}\), so integrate from \(\frac{3}{2}\) to \(\infty\).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Write the Formula</h3>
+            <p>Use the conditional probability formula:</p>
+            \[
+            P(A \mid B) = \frac{P(A \cap B)}{P(B)}
+            \]
+            <p>Set \(A = (X \lt 2)\) and \(B = (X \ge 3/2)\):</p>
+            \[
+            P\!\left(X \lt 2 \;\middle|\; X \ge \frac{3}{2}\right) = \frac{P\!\left(\frac{3}{2} \le X \lt 2\right)}{P\!\left(X \ge \frac{3}{2}\right)}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Integrate \(f(x)\) Once</h3>
+            <p>Apply \(P(a \le X \le b) = \int_a^b f(x)\,dx\) with Power Rule \(\int x^n\,dx = \frac{x^{n+1}}{n+1}\). Rewrite \(\frac{3}{x^4}\) as \(3x^{-4}\):</p>
+            \[
+            \int \frac{3}{x^4}\,dx = 3\int x^{-4}\,dx = 3\cdot\frac{x^{-3}}{-3} = -\frac{1}{x^3}
+            \]
+            <p style="margin-bottom: 0;">We will plug limits into \(\left[-\dfrac{1}{x^3}\right]\) for both the Top and the Bottom.</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Find the Top &mdash; \(P(3/2 \le X \lt 2)\)</h3>
+            <p>Plug in upper limit (\(2\)) minus lower limit (\(3/2\)):</p>
+            \[
+            P\!\left(\frac{3}{2} \le X \lt 2\right) = \left[-\frac{1}{x^3}\right]_{3/2}^{2} = \left(-\frac{1}{2^3}\right) - \left(-\frac{1}{(3/2)^3}\right)
+            \]
+            <p>The two minuses become a plus:</p>
+            \[
+            = -\frac{1}{2^3} + \frac{1}{(3/2)^3}
+            \]
+            <p>Evaluate each cube and subtract (or use calculator: \(-0.125 + 0.2963 = 0.1713\)):</p>
+            <ul>
+              <li>\(2^3 = 8 \implies -\dfrac{1}{2^3} = -\dfrac{1}{8}\)</li>
+              <li>\(\left(\dfrac{3}{2}\right)^3 = \dfrac{27}{8} \implies \dfrac{1}{(3/2)^3} = \dfrac{8}{27}\)</li>
+            </ul>
+            \[
+            P\!\left(\frac{3}{2} \le X \lt 2\right) = \frac{8}{27} - \frac{1}{8} = \frac{8 \times 8 - 1 \times 27}{27 \times 8} = \frac{64 - 27}{216} = \mathbf{\frac{37}{216} \approx 0.1713}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 4: Find the Bottom &mdash; \(P(X \ge 3/2)\)</h3>
+            <p>Plug in upper limit (\(\infty\)) minus lower limit (\(3/2\)):</p>
+            \[
+            P\!\left(X \ge \frac{3}{2}\right) = \left[-\frac{1}{x^3}\right]_{3/2}^{\infty} = \left(-\frac{1}{\infty^3}\right) - \left(-\frac{1}{(3/2)^3}\right)
+            \]
+            <p>Since \(\frac{1}{\infty^3} = 0\) and two minuses become a plus:</p>
+            \[
+            P\!\left(X \ge \frac{3}{2}\right) = 0 + \frac{8}{27} = \mathbf{\frac{8}{27} \approx 0.2963}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 5: Divide Top by Bottom</h3>
+            \[
+            P\!\left(X \lt 2 \;\middle|\; X \ge \frac{3}{2}\right) = \frac{37/216}{8/27} = \frac{37}{216} \times \frac{27}{8} = \frac{37}{8 \times 8} = \mathbf{\frac{37}{64} = 0.578125 \approx 57.81\%}
+            \]
+            <p style="font-size: 0.92rem; color: var(--acad-text-secondary); margin-bottom: 0;"><em>(Calculator check: \(\frac{0.1713}{0.2963} \approx 0.5781 = 57.81\%\).)</em></p>
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P\!\left(X \lt 2 \;\middle|\; X \ge \frac{3}{2}\right) = \frac{37}{64} = 0.578125 \approx \mathbf{0.5781} \text{ (or } \mathbf{57.81\%}\text{)}}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Notice \(\frac{1}{(3/2)^3} = \left(\frac{2}{3}\right)^3 = \frac{8}{27}\) &mdash; flipping the fraction inside the cube saves time cleanly on paper!
+        </div>
+      </article>
+
+      <div id="group-uniform" class="cie-banner" style="padding: 1rem 1.35rem; margin-top: 2rem; margin-bottom: 1.25rem;">
+        <div class="cie-banner-top" style="margin-bottom: 0.25rem;">
+          <span class="cie-pill">&#9733; Group 3 of 3 &bull; Uniform Distribution (Waiting Time Problems)</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--cie-green-text);">2 Questions &bull; Ex 7.7 &amp; Ex 7.9</span>
+        </div>
+        <p style="margin: 0; font-size: 0.92rem; color: var(--acad-text-secondary);">Equally likely arrival windows where probability equals \(\frac{\text{Favourable interval}}{\text{Total interval}}\) (including remaining-window conditional waiting times).</p>
+      </div>
 
 <article id="ex-7-7" class="exercise-section cie-important">
         <div class="exercise-top">
@@ -1984,351 +2360,6 @@
         </div>
       </article>
 
-<article id="pq-5" class="exercise-section cie-important">
-        <div class="exercise-top">
-          <div>
-            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
-              <span class="exercise-badge" style="margin-bottom: 0;">Part C &bull; Practice Question 5 &bull; PDF Page 41</span>
-              <span class="cie-pill">&#9733; CIE-1 VERY IMPORTANT &bull; Q5, Q9 &amp; Q10 Continuous PDF Pattern</span>
-            </div>
-            <h2 class="exercise-title">Finding the Constant and Interval Probability (Continuous PDF)</h2>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">Original Question</span>
-          <div class="original-question-box">
-            <p>A continuous random variable \(X\) has density:</p>
-            \[
-            f(x) =
-            \begin{cases}
-            cx(3 - x), & 0 \lt x \lt 2\\
-            0, & \text{otherwise}
-            \end{cases}
-            \]
-            <p>Determine: (i) \(c\), and (ii) \(P(1/2 \lt X \lt 3/2)\).</p>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">Understanding the Question</span>
-          <div class="understanding-box">
-            <p>We are given a continuous PDF on \((0, 2)\) with an unknown scaling constant \(c\).</p>
-            <p><strong>Two-Step Roadmap:</strong></p>
-            <ol style="margin-bottom: 0;">
-              <li><strong>Part (i) &mdash; Normalize to find \(c\):</strong> Just like Exercise 7.1(A), the total area under any PDF must equal \(1\), so integrate \(cx(3-x)\) from \(0\) to \(2\), set equal to \(1\), and solve for \(c\).</li>
-              <li><strong>Part (ii) &mdash; Find interval probability:</strong> Integrate \(f(x)\) between \(1/2\) and \(3/2\) carefully using LCM \(12\) when subtracting upper minus lower limit.</li>
-            </ol>
-          </div>
-        </div>
-
-        <div class="solution-steps">
-          <span class="subblock-label">Step-by-Step Solution</span>
-
-          <div class="step-item">
-            <h3 class="step-heading">(i) Find the value of \(c\)</h3>
-            <p><strong>Step 1:</strong> Apply the total probability rule \(\int_{-\infty}^{\infty} f(x)\,dx = 1\) on \((0, 2)\) and factor out \(c\):</p>
-            \[
-            \int_0^2 cx(3 - x)\,dx = 1 \implies c\int_0^2 (3x - x^2)\,dx = 1
-            \]
-            <p><strong>Step 2:</strong> Integrate term by term:</p>
-            \[
-            c\left[\frac{3x^2}{2} - \frac{x^3}{3}\right]_0^2 = 1
-            \]
-            <p><strong>Step 3:</strong> Evaluate at \(x = 2\) minus \(x = 0\), take LCM \(3\), and solve for \(c\):</p>
-            \[
-            \begin{aligned}
-            c\left[\left(\frac{3(2)^2}{2} - \frac{2^3}{3}\right) - 0\right] &= 1 \\
-            c\left(\frac{12}{2} - \frac{8}{3}\right) &= 1 \\
-            c\left(6 - \frac{8}{3}\right) &= 1 \\
-            c\left(\frac{18 - 8}{3}\right) &= 1 \\
-            c\left(\frac{10}{3}\right) &= 1 \implies \boxed{c = \frac{3}{10}}
-            \end{aligned}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">(ii) Find \(P(1/2 \lt X \lt 3/2)\) &mdash; Direct Integration AND GP Sir's CDF Method!</h3>
-            <p><strong>Method 1 &mdash; Direct PDF Integration \(\int_{1/2}^{3/2} f(x)\,dx\):</strong></p>
-            <p>Substitute \(c = \frac{3}{10}\) into \(P(a \lt X \lt b) = \int_a^b f(x)\,dx\) (both \(1/2\) and \(3/2\) are inside \((0, 2)\)):</p>
-            \[
-            P\left(\frac{1}{2} \lt X \lt \frac{3}{2}\right) = \frac{3}{10}\int_{1/2}^{3/2} (3x - x^2)\,dx = \frac{3}{10}\left[\frac{3x^2}{2} - \frac{x^3}{3}\right]_{1/2}^{3/2}
-            \]
-            <p>Let \(G(x) = \frac{3x^2}{2} - \frac{x^3}{3}\). Evaluate upper limit \(x = \frac{3}{2}\) minus lower limit \(x = \frac{1}{2}\) separately:</p>
-            \[
-            \begin{aligned}
-            G\!\left(\frac{3}{2}\right) &= \frac{3}{2}\left(\frac{9}{4}\right) - \frac{1}{3}\left(\frac{27}{8}\right) = \frac{27}{8} - \frac{9}{8} = \frac{18}{8} = \frac{9}{4} \\
-            G\!\left(\frac{1}{2}\right) &= \frac{3}{2}\left(\frac{1}{4}\right) - \frac{1}{3}\left(\frac{1}{8}\right) = \frac{3}{8} - \frac{1}{24} = \frac{9 - 1}{24} = \frac{8}{24} = \frac{1}{3}
-            \end{aligned}
-            \]
-            <p>Subtract using LCM \(12\), then multiply by \(\frac{3}{10}\):</p>
-            \[
-            \begin{aligned}
-            P\left(\frac{1}{2} \lt X \lt \frac{3}{2}\right) &= \frac{3}{10}\left(\frac{9}{4} - \frac{1}{3}\right) \\
-                                                             &= \frac{3}{10}\left(\frac{27 - 4}{12}\right) \\
-                                                             &= \frac{3}{10} \times \frac{23}{12} = \frac{69}{120} = \frac{23}{40} = 0.575
-            \end{aligned}
-            \]
-            <p><strong>Method 2 &mdash; Step-by-Step Bucket CDF Shortcut \(F_X(3/2) - F_X(1/2)\):</strong></p>
-            <div class="term-calc-card">
-              <div class="term-calc-title">Step-by-Step CDF Inside Active Interval \(0 \lt x \lt 2\)</div>
-              <ol style="margin: 0.25rem 0 0; padding-left: 1.25rem;">
-                <li><strong>Swap \(x \to t\) and integrate from \(0\) to \(x\):</strong> \(F_X(x) = \frac{3}{10}\int_0^x (3t - t^2)\,dt = \frac{3}{10}\left[\frac{3t^2}{2} - \frac{t^3}{3}\right]_0^x\)</li>
-                <li><strong>Plug in top limit \(x\) minus bottom limit \(0\):</strong> \(\frac{3}{10}\left(\frac{3x^2}{2} - \frac{x^3}{3}\right)\)</li>
-                <li><strong>Common denominator \(6\):</strong> Turn \(\frac{3x^2}{2}\) into \(\frac{9x^2}{6}\) and \(\frac{x^3}{3}\) into \(\frac{2x^3}{6}\): \(\frac{3}{10}\left(\frac{9x^2 - 2x^3}{6}\right)\)</li>
-                <li><strong>Simplify \(\frac{3}{10 \times 6} = \frac{3}{60} = \frac{1}{20}\):</strong> \(\displaystyle F_X(x) = \mathbf{\frac{9x^2 - 2x^3}{20}}\) <em>(Sanity check: \(F_X(0)=0\), \(F_X(2) = \frac{36-16}{20} = 1\)!)</em></li>
-              </ol>
-            </div>
-            <p style="margin-top: 0.6rem;">Evaluate \(F_X(3/2)\) and \(F_X(1/2)\) one step at a time:</p>
-            \[
-            \begin{aligned}
-            F_X\!\left(\frac{3}{2}\right) &= \frac{9(3/2)^2 - 2(3/2)^3}{20} = \frac{9(9/4) - 2(27/8)}{20} = \frac{81/4 - 27/4}{20} = \frac{54/4}{20} = \frac{54}{80} = \frac{27}{40} \\
-            F_X\!\left(\frac{1}{2}\right) &= \frac{9(1/2)^2 - 2(1/2)^3}{20} = \frac{9(1/4) - 2(1/8)}{20} = \frac{9/4 - 1/4}{20} = \frac{8/4}{20} = \frac{2}{20} = \frac{4}{40}
-            \end{aligned}
-            \]
-            \[
-            P\!\left(\frac{1}{2} \lt X \lt \frac{3}{2}\right) = F_X\!\left(\frac{3}{2}\right) - F_X\!\left(\frac{1}{2}\right) = \frac{27}{40} - \frac{4}{40} = \boxed{\frac{23}{40} = 0.575}
-            \]
-          </div>
-        </div>
-
-        <div class="final-answer-box">
-          <div class="final-answer-title">Final Answers</div>
-          <ul>
-            <li>(i) \(c = \mathbf{\frac{3}{10} = 0.3}\)</li>
-            <li>(ii) \(P(1/2 \lt X \lt 3/2) = \mathbf{\frac{23}{40} = 0.575}\)</li>
-          </ul>
-        </div>
-
-        <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> Always find the unknown constant \(c\) first, and evaluate upper/lower fraction limits carefully inside the bracket before multiplying by \(c\).
-        </div>
-      </article>
-
-<article id="cie-q9" class="exercise-section cie-important">
-        <div class="exercise-top">
-          <div>
-            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
-              <span class="exercise-badge" style="margin-bottom: 0;">CIE-1 Exam Question 9 &bull; L4 CO4 &bull; PDF Page 59</span>
-              <span class="cie-pill">&#9733; CIE-1 EXACT QUESTION (3 Marks)</span>
-            </div>
-            <h2 class="exercise-title">Expected Value and Variance for \(f(x) = 2x\) on \([0, 1]\)</h2>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">Original Question</span>
-          <div class="original-question-box">
-            <p>The probability density function of a continuous random variable \(X\) is:</p>
-            \[
-            f(x)=
-            \begin{cases}
-            2x, & 0 \le x \le 1\\
-            0, & \text{otherwise}
-            \end{cases}
-            \]
-            <p>Find \(E[X]\) and \(\operatorname{Var}(X)\). <em>(3 Marks &bull; L4 CO4)</em></p>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">Understanding the Question</span>
-          <div class="understanding-box">
-            <p>Unlike Exercise 7.1 (where you first had to solve for an unknown constant \(c\)), here the PDF \(f(x) = 2x\) on \(0 \le x \le 1\) is <strong>already complete</strong>! <em>(Quick check: \(\int_0^1 2x\,dx = [x^2]_0^1 = 1\), so total area is already \(1\).)</em></p>
-            <p><strong>Breaking Down the Roadmap:</strong></p>
-            <ul>
-              <li><strong>Find \(E[X]\):</strong> First write the Expected Value formula \(E[X] = \int_{-\infty}^{\infty} x f(x)\,dx\), plug in \([0, 1]\) and \(f(x) = 2x\), and integrate \(2x^2\).</li>
-              <li><strong>Find \(\operatorname{Var}(X)\):</strong> First write the Variance formula \(\operatorname{Var}(X) = E[X^2] - (E[X])^2\) and Second Moment formula \(E[X^2] = \int_{-\infty}^{\infty} x^2 f(x)\,dx\), compute \(E[X^2]\) by integrating \(2x^3\), then subtract \((E[X])^2\)!</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="solution-steps">
-          <span class="subblock-label">Step-by-Step Solution</span>
-
-          <div class="step-item">
-            <h3 class="step-heading">Part 1: Find Expected Value \(E[X]\)</h3>
-            <p><strong>Step 1: Write the Expected Value formula first:</strong></p>
-            \[
-            E[X] = \int_{-\infty}^{\infty} x\,f(x)\,dx
-            \]
-            <p><strong>Step 2: Apply the formula</strong> on the active interval \(0 \le x \le 1\) with \(f(x) = 2x\):</p>
-            \[
-            E[X] = \int_{0}^{1} x\cdot(2x)\,dx = \int_{0}^{1} 2x^2\,dx = 2\int_{0}^{1} x^2\,dx
-            \]
-            <p><strong>Step 3: Integrate using the Power Rule \(\left(\int x^2\,dx = \frac{x^{2+1}}{2+1} = \frac{x^3}{3}\right)\):</strong></p>
-            \[
-            E[X] = 2\left[\frac{x^3}{3}\right]_{0}^{1}
-            \]
-            <p><strong>Step 4: Plug in upper limit (\(x = 1\)) minus lower limit (\(x = 0\)):</strong></p>
-            \[
-            E[X] = 2\left(\frac{1^3}{3} - \frac{0^3}{3}\right) = 2\left(\frac{1}{3} - 0\right) = \mathbf{\frac{2}{3} \approx 0.6667}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Part 2: Find Second Moment \(E[X^2]\)</h3>
-            <p><strong>Step 1: Write the Variance and Second Moment formulas first:</strong></p>
-            \[
-            \operatorname{Var}(X) = E[X^2] - (E[X])^2, \qquad\text{where } E[X^2] = \int_{-\infty}^{\infty} x^2\,f(x)\,dx
-            \]
-            <p><strong>Step 2: Apply the \(E[X^2]\) formula</strong> on \(0 \le x \le 1\) with \(f(x) = 2x\):</p>
-            \[
-            E[X^2] = \int_{0}^{1} x^2\cdot(2x)\,dx = \int_{0}^{1} 2x^3\,dx = 2\int_{0}^{1} x^3\,dx
-            \]
-            <p><strong>Step 3: Integrate using the Power Rule \(\left(\int x^3\,dx = \frac{x^{3+1}}{3+1} = \frac{x^4}{4}\right)\):</strong></p>
-            \[
-            E[X^2] = 2\left[\frac{x^4}{4}\right]_{0}^{1}
-            \]
-            <p><strong>Step 4: Plug in upper limit (\(x = 1\)) minus lower limit (\(x = 0\)):</strong></p>
-            \[
-            E[X^2] = 2\left(\frac{1^4}{4} - \frac{0^4}{4}\right) = 2\left(\frac{1}{4} - 0\right) = \frac{2}{4} = \mathbf{\frac{1}{2}}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Part 3: Find Variance \(\operatorname{Var}(X)\)</h3>
-            <p>Substitute \(E[X^2] = \frac{1}{2}\) and \(E[X] = \frac{2}{3}\) into \(\operatorname{Var}(X) = E[X^2] - (E[X])^2\):</p>
-            \[
-            \begin{aligned}
-            \operatorname{Var}(X) &= \frac{1}{2} - \left(\frac{2}{3}\right)^2 \\
-                                    &= \frac{1}{2} - \frac{4}{9} \\
-                                    &= \frac{9}{18} - \frac{8}{18} \quad\text{(common denominator } 2 \times 9 = 18\text{)} \\
-                                    &= \mathbf{\frac{1}{18} \approx 0.0556}
-            \end{aligned}
-            \]
-          </div>
-        </div>
-
-        <div class="final-answer-box">
-          <div class="final-answer-title">Final Answers</div>
-          <ul>
-            <li>Expected Value: \(\mathbf{E[X] = \frac{2}{3} \approx 0.6667}\)</li>
-            <li>Variance: \(\mathbf{\operatorname{Var}(X) = \frac{1}{18} \approx 0.0556}\)</li>
-          </ul>
-        </div>
-
-        <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> Always compute \(E[X]\) first, then compute \(E[X^2]\), and square \(E[X]\) before subtracting in \(\operatorname{Var}(X) = E[X^2] - (E[X])^2\).
-        </div>
-      </article>
-
-<article id="cie-q10" class="exercise-section cie-important">
-        <div class="exercise-top">
-          <div>
-            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
-              <span class="exercise-badge" style="margin-bottom: 0;">CIE-1 Exam Question 10 &bull; L4 CO4</span>
-              <span class="cie-pill">&#9733; CIE-1 EXACT QUESTION (3 Marks &bull; With 3/2 Fraction)</span>
-            </div>
-            <h2 class="exercise-title">Conditional Probability \(P(X \lt 2 \mid X \ge 3/2)\) for \(f(x) = 3/x^4\)</h2>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">Original Question</span>
-          <div class="original-question-box">
-            <p>The probability density function of a continuous random variable \(X\) is:</p>
-            \[
-            f(x)=
-            \begin{cases}
-            \dfrac{3}{x^4}, & x \ge 1\\
-            0, & \text{otherwise}
-            \end{cases}
-            \]
-            <p>Find \(P\!\left(X \lt 2 \;\middle|\; X \ge \dfrac{3}{2}\right)\).</p>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">Understanding the Question</span>
-          <div class="understanding-box">
-            <p>This is the exact CIE-1 Question 10 version of Exercise 7.4, written with the fraction \(\frac{3}{2}\) (note \(\frac{3}{2} = 1.5\)). We are told \(X \ge \frac{3}{2}\) already happened, and asked for the chance that \(X \lt 2\).</p>
-            <p><strong>Breaking Down the Roadmap:</strong></p>
-            <ul>
-              <li><strong>Conditional Formula:</strong> \(P(X \lt 2 \mid X \ge 3/2) = \dfrac{P(3/2 \le X \lt 2)}{P(X \ge 3/2)}\).</li>
-              <li><strong>Top Interval:</strong> Both \(X \ge \frac{3}{2}\) AND \(X \lt 2\), so integrate from \(\frac{3}{2}\) to \(2\).</li>
-              <li><strong>Bottom Interval:</strong> Only the given condition \(X \ge \frac{3}{2}\), so integrate from \(\frac{3}{2}\) to \(\infty\).</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="solution-steps">
-          <span class="subblock-label">Step-by-Step Solution</span>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 1: Write the Formula</h3>
-            <p>Use the conditional probability formula:</p>
-            \[
-            P(A \mid B) = \frac{P(A \cap B)}{P(B)}
-            \]
-            <p>Set \(A = (X \lt 2)\) and \(B = (X \ge 3/2)\):</p>
-            \[
-            P\!\left(X \lt 2 \;\middle|\; X \ge \frac{3}{2}\right) = \frac{P\!\left(\frac{3}{2} \le X \lt 2\right)}{P\!\left(X \ge \frac{3}{2}\right)}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 2: Integrate \(f(x)\) Once</h3>
-            <p>Apply \(P(a \le X \le b) = \int_a^b f(x)\,dx\) with Power Rule \(\int x^n\,dx = \frac{x^{n+1}}{n+1}\). Rewrite \(\frac{3}{x^4}\) as \(3x^{-4}\):</p>
-            \[
-            \int \frac{3}{x^4}\,dx = 3\int x^{-4}\,dx = 3\cdot\frac{x^{-3}}{-3} = -\frac{1}{x^3}
-            \]
-            <p style="margin-bottom: 0;">We will plug limits into \(\left[-\dfrac{1}{x^3}\right]\) for both the Top and the Bottom.</p>
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 3: Find the Top &mdash; \(P(3/2 \le X \lt 2)\)</h3>
-            <p>Plug in upper limit (\(2\)) minus lower limit (\(3/2\)):</p>
-            \[
-            P\!\left(\frac{3}{2} \le X \lt 2\right) = \left[-\frac{1}{x^3}\right]_{3/2}^{2} = \left(-\frac{1}{2^3}\right) - \left(-\frac{1}{(3/2)^3}\right)
-            \]
-            <p>The two minuses become a plus:</p>
-            \[
-            = -\frac{1}{2^3} + \frac{1}{(3/2)^3}
-            \]
-            <p>Evaluate each cube and subtract (or use calculator: \(-0.125 + 0.2963 = 0.1713\)):</p>
-            <ul>
-              <li>\(2^3 = 8 \implies -\dfrac{1}{2^3} = -\dfrac{1}{8}\)</li>
-              <li>\(\left(\dfrac{3}{2}\right)^3 = \dfrac{27}{8} \implies \dfrac{1}{(3/2)^3} = \dfrac{8}{27}\)</li>
-            </ul>
-            \[
-            P\!\left(\frac{3}{2} \le X \lt 2\right) = \frac{8}{27} - \frac{1}{8} = \frac{8 \times 8 - 1 \times 27}{27 \times 8} = \frac{64 - 27}{216} = \mathbf{\frac{37}{216} \approx 0.1713}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 4: Find the Bottom &mdash; \(P(X \ge 3/2)\)</h3>
-            <p>Plug in upper limit (\(\infty\)) minus lower limit (\(3/2\)):</p>
-            \[
-            P\!\left(X \ge \frac{3}{2}\right) = \left[-\frac{1}{x^3}\right]_{3/2}^{\infty} = \left(-\frac{1}{\infty^3}\right) - \left(-\frac{1}{(3/2)^3}\right)
-            \]
-            <p>Since \(\frac{1}{\infty^3} = 0\) and two minuses become a plus:</p>
-            \[
-            P\!\left(X \ge \frac{3}{2}\right) = 0 + \frac{8}{27} = \mathbf{\frac{8}{27} \approx 0.2963}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 5: Divide Top by Bottom</h3>
-            \[
-            P\!\left(X \lt 2 \;\middle|\; X \ge \frac{3}{2}\right) = \frac{37/216}{8/27} = \frac{37}{216} \times \frac{27}{8} = \frac{37}{8 \times 8} = \mathbf{\frac{37}{64} = 0.578125 \approx 57.81\%}
-            \]
-            <p style="font-size: 0.92rem; color: var(--acad-text-secondary); margin-bottom: 0;"><em>(Calculator check: \(\frac{0.1713}{0.2963} \approx 0.5781 = 57.81\%\).)</em></p>
-          </div>
-        </div>
-
-        <div class="final-answer-box">
-          <div class="final-answer-title">Final Answer</div>
-          \[
-          \boxed{P\!\left(X \lt 2 \;\middle|\; X \ge \frac{3}{2}\right) = \frac{37}{64} = 0.578125 \approx \mathbf{0.5781} \text{ (or } \mathbf{57.81\%}\text{)}}
-          \]
-        </div>
-
-        <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> Notice \(\frac{1}{(3/2)^3} = \left(\frac{2}{3}\right)^3 = \frac{8}{27}\) &mdash; flipping the fraction inside the cube saves time cleanly on paper!
-        </div>
-      </article>
-
       <section id="answer-sheet" class="note-section content-section">
         <span class="part-eyebrow">Section 4 &bull; Quick Reference</span>
         <h2>Final Answer Sheet &mdash; 7 Important Continuous Questions</h2>
@@ -2343,13 +2374,13 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>Ex 7.1 (A&ndash;E)</strong></td><td>Q9 Pattern (PDF, CDF, Mean, Var)</td><td>\(c = \frac{6}{125},\; F_X(x)=\frac{15x^2-2x^3}{125},\; P=\frac{37}{125},\; E[X]=\frac{5}{2},\; \operatorname{Var}(X)=\frac{5}{4}\)</td></tr>
-              <tr><td><strong>Ex 7.4</strong></td><td>Q10 Exact Copy (\(3/x^4\))</td><td>\(0.5781\) (\(57.81\%\)) &nbsp; / &nbsp; exact \(\frac{37}{64} = 0.578125\)</td></tr>
-              <tr><td><strong>Ex 7.7 (A, B)</strong></td><td>Q4 Uniform Wait Pattern</td><td>(A) \(\frac{2}{3}\), &nbsp; (B) \(\frac{1}{3}\)</td></tr>
-              <tr><td><strong>Ex 7.9 (A, B)</strong></td><td>Q4 Bus Wait Exact Setup</td><td>(A) \(\frac{1}{2}\), &nbsp; (B) \(\frac{2}{3}\)</td></tr>
-              <tr><td><strong>PQ 5 (i, ii)</strong></td><td>Q5 Normalization &amp; PDF Interval</td><td>(i) \(c = \frac{3}{10}\), &nbsp; (ii) \(\frac{23}{40} = 0.575\)</td></tr>
-              <tr><td><strong>CIE-1 Q9</strong></td><td>Exact Exam Q9 (\(f(x)=2x\))</td><td>\(E[X] = \frac{2}{3} \approx 0.6667\), &nbsp; \(\operatorname{Var}(X) = \frac{1}{18} \approx 0.0556\)</td></tr>
-              <tr><td><strong>CIE-1 Q10</strong></td><td>Exact Exam Q10 (\(X \ge 3/2\))</td><td>\(\frac{37}{64} = 0.578125 \approx 0.5781\) (\(57.81\%\))</td></tr>
+              <tr><td><strong>Ex 7.1 (A&ndash;E)</strong></td><td>Group 1 &bull; Mean, Var, PDF, CDF</td><td>\(c = \frac{6}{125},\; F_X(x)=\frac{15x^2-2x^3}{125},\; P=\frac{37}{125},\; E[X]=\frac{5}{2},\; \operatorname{Var}(X)=\frac{5}{4}\)</td></tr>
+              <tr><td><strong>CIE-1 Q9</strong></td><td>Group 1 &bull; Mean &amp; Var (\(2x\))</td><td>\(E[X] = \frac{2}{3} \approx 0.6667\), &nbsp; \(\operatorname{Var}(X) = \frac{1}{18} \approx 0.0556\)</td></tr>
+              <tr><td><strong>PQ 5 (i, ii)</strong></td><td>Group 2 &bull; Constant \(c\) &amp; Interval</td><td>(i) \(c = \frac{3}{10}\), &nbsp; (ii) \(\frac{23}{40} = 0.575\)</td></tr>
+              <tr><td><strong>Ex 7.4</strong></td><td>Group 2 &bull; Conditional PDF (\(1.5\))</td><td>\(0.5781\) (\(57.81\%\)) &nbsp; / &nbsp; exact \(\frac{37}{64} = 0.578125\)</td></tr>
+              <tr><td><strong>CIE-1 Q10</strong></td><td>Group 2 &bull; Conditional PDF (\(3/2\))</td><td>\(\frac{37}{64} = 0.578125 \approx 0.5781\) (\(57.81\%\))</td></tr>
+              <tr><td><strong>Ex 7.7 (A, B)</strong></td><td>Group 3 &bull; Uniform Pizza Wait</td><td>(A) \(\frac{2}{3}\), &nbsp; (B) \(\frac{1}{3}\)</td></tr>
+              <tr><td><strong>Ex 7.9 (A, B)</strong></td><td>Group 3 &bull; Uniform Bus Wait</td><td>(A) \(\frac{1}{2}\), &nbsp; (B) \(\frac{2}{3}\)</td></tr>
             </tbody>
           </table>
         </div>
@@ -2364,12 +2395,12 @@
           </div>
           <ul class="checklist-items">
             <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.1 &mdash; PDF, CDF, \(E[X]\), \(\operatorname{Var}(X)\)</span></label></li>
+            <li class="checklist-item"><label><input type="checkbox"> <span>CIE-1 Q9 &mdash; \(f(x) = 2x\): \(E[X]\) &amp; \(\operatorname{Var}(X)\)</span></label></li>
+            <li class="checklist-item"><label><input type="checkbox"> <span>PQ 5 &mdash; Continuous PDF \(cx(3-x)\) &amp; CDF</span></label></li>
             <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.4 &mdash; Conditional PDF \(3/x^4\) (1.5)</span></label></li>
+            <li class="checklist-item"><label><input type="checkbox"> <span>CIE-1 Q10 &mdash; \(f(x) = 3/x^4\): \(P(X \lt 2 \mid X \ge 3/2)\)</span></label></li>
             <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.7 &mdash; Pizza Uniform Wait Time</span></label></li>
             <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.9 &mdash; Bus Uniform Wait Time (Q4)</span></label></li>
-            <li class="checklist-item"><label><input type="checkbox"> <span>PQ 5 &mdash; Continuous PDF \(cx(3-x)\) &amp; CDF</span></label></li>
-            <li class="checklist-item"><label><input type="checkbox"> <span>CIE-1 Q9 &mdash; \(f(x) = 2x\): \(E[X]\) &amp; \(\operatorname{Var}(X)\)</span></label></li>
-            <li class="checklist-item"><label><input type="checkbox"> <span>CIE-1 Q10 &mdash; \(f(x) = 3/x^4\): \(P(X \lt 2 \mid X \ge 3/2)\)</span></label></li>
           </ul>
         </div>
 
@@ -2424,7 +2455,7 @@
       var progressText = document.getElementById('checklistProgressText');
       var progressFill = document.getElementById('checklistProgressFill');
       if (boxes.length && progressText && progressFill) {
-        var KEY = 'tutorial3_important_checklist_v3';
+        var KEY = 'tutorial3_important_checklist_v4';
         function sync() {
           var done = 0;
           var state = [];

@@ -897,12 +897,14 @@
         <li><a href="#remaining-concepts" class="sidebar-link">Concepts 1, 3, 4, 5 &amp; CDF Guide</a></li>
         <li><a href="#remaining-formulas" class="sidebar-link">Remaining Continuous Formulas</a></li>
 
-        <li class="sidebar-group-label">Remaining Continuous Exercises (5)</li>
-        <li><a href="#ex-7-2" class="sidebar-link">Ex 7.2 (U-Phone Lifetime)</a></li>
-        <li><a href="#ex-7-3" class="sidebar-link">Ex 7.3 (Infinite Mean)</a></li>
-        <li><a href="#ex-7-5" class="sidebar-link">Ex 7.5 (Unknown Constants)</a></li>
-        <li><a href="#ex-7-6" class="sidebar-link">Ex 7.6 (Mean &amp; Variance Param)</a></li>
-        <li><a href="#ex-7-8" class="sidebar-link">Ex 7.8 (Machine Repair Cost)</a></li>
+        <li class="sidebar-group-label">1. Expected Value &amp; Variance (First)</li>
+        <li><a href="#ex-7-3" class="sidebar-link">Ex 7.3 (Infinite Mean E[X])</a></li>
+        <li><a href="#ex-7-5" class="sidebar-link">Ex 7.5 (Constants via E[X])</a></li>
+        <li><a href="#ex-7-6" class="sidebar-link">Ex 7.6 (Mean &amp; Var Param)</a></li>
+        <li><a href="#ex-7-8" class="sidebar-link">Ex 7.8 (Expected Repair E[3X&sup2;])</a></li>
+
+        <li class="sidebar-group-label">2. Unbounded PDF &amp; CDF</li>
+        <li><a href="#ex-7-2" class="sidebar-link">Ex 7.2 (U-Phone Tail &amp; CDF)</a></li>
 
         <li class="sidebar-group-label">Exam Review</li>
         <li><a href="#quick-revision" class="sidebar-link">Quick Revision &amp; Reminders</a></li>
@@ -944,11 +946,13 @@
         <div class="quick-jump-links">
           <a href="#remaining-concepts" class="jump-pill">Remaining Concepts</a>
           <a href="#remaining-formulas" class="jump-pill">Remaining Formulas</a>
-          <a href="#ex-7-2" class="jump-pill">Ex 7.2</a>
+          <a href="#group-ev-var-rem" class="jump-pill">Group 1: E[X] &amp; Var</a>
           <a href="#ex-7-3" class="jump-pill">Ex 7.3</a>
           <a href="#ex-7-5" class="jump-pill">Ex 7.5</a>
           <a href="#ex-7-6" class="jump-pill">Ex 7.6</a>
           <a href="#ex-7-8" class="jump-pill">Ex 7.8</a>
+          <a href="#group-cdf-rem" class="jump-pill">Group 2: PDF/CDF</a>
+          <a href="#ex-7-2" class="jump-pill">Ex 7.2</a>
           <a href="#quick-revision" class="jump-pill">Quick Revision</a>
           <a href="#answer-sheet" class="jump-pill">Answer Sheet</a>
         </div>
@@ -1150,147 +1154,15 @@
       </section>
 
       <section id="part-a-remaining" class="note-section content-section" style="padding-bottom: 1.25rem;">
-        <span class="part-eyebrow">Section 3 &bull; Part 1 Remaining Exercises</span>
-        <h2>Remaining Continuous Distribution Exercises (Ex 7.2, 7.3, 7.5, 7.6, 7.8)</h2>
-        <p style="margin-bottom: 0;">Complete worked solutions covering unbounded PDFs, divergent expectation, two unknown constants, parameter recovery via uniform formulas, and expectation of \(Y = 3X^2\).</p>
+        <span class="part-eyebrow">Section 3 &bull; Grouped by Question Type</span>
+        <h2>Remaining Continuous Exercises &mdash; Expected Value &amp; Variance First</h2>
+        <p style="margin-bottom: 0;">All 5 remaining Tutorial 3 Continuous problems grouped by type: <strong>Group 1 (Expected Value &amp; Variance Problems: Ex 7.3, 7.5, 7.6, 7.8)</strong> first together, followed by <strong>Group 2 (Unbounded PDF &amp; CDF: Ex 7.2)</strong>.</p>
       </section>
 
-<article id="ex-7-2" class="exercise-section">
-        <div class="exercise-top">
-          <div>
-            <span class="exercise-badge">Exercise 7.2 &bull; PDF Page 26</span>
-            <h2 class="exercise-title">Lifetime of a U-Phone</h2>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">Original Question</span>
-          <div class="original-question-box">
-            <p>UConn students have designed a new U-phone. They have determined that the lifetime of a U-phone is given by the random variable \(X\), measured in hours, with probability density function:</p>
-            \[
-            f(x)=
-            \begin{cases}
-            \dfrac{10}{x^2}, & x\geq10\\
-            0, & x\leq10
-            \end{cases}
-            \]
-            <p>Find:</p>
-            <p>(A) The probability that the U-phone lasts more than 20 hours.</p>
-            <p>(B) The cumulative distribution function of \(X\).</p>
-            <p>(C) Using part (B), find \(P(X\geq 35)\).</p>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">Understanding the Question</span>
-          <div class="understanding-box">
-            <p>We are studying the lifetime \(X\) (in hours) of a new U-phone. Every U-phone lasts <strong>at least 10 hours</strong> (since \(f(x) = 0\) for \(x \le 10\)), and we want probabilities of it lasting even longer.</p>
-            <p><strong>Breaking Down the Parts:</strong></p>
-            <ul>
-              <li><strong>(A) Lasts more than 20 hours, \(P(X \gt 20)\):</strong> Integrate the PDF \(\frac{10}{x^2}\) from \(20\) to \(\infty\).</li>
-              <li><strong>(B) Find the CDF \(F_X(x)\):</strong> For \(x \lt 10\), no lifetime is possible so \(F_X(x) = 0\). For \(x \ge 10\), integrate \(\frac{10}{t^2}\) from \(10\) up to \(x\).</li>
-              <li><strong>(C) Using the CDF, find \(P(X \ge 35)\):</strong> For a continuous random variable, \(P(X \ge 35) = P(X \gt 35) = 1 - F_X(35)\) since \(P(X = 35) = 0\)&mdash;no extra integration needed!</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="solution-steps">
-          <span class="subblock-label">Step-by-Step Solution</span>
-
-          <div class="step-item">
-            <h3 class="step-heading">(A) Find the probability that the phone lasts more than 20 hours</h3>
-            <p><strong>Step 1:</strong> Apply the probability formula.</p>
-            \[
-            P(X\gt 20)=\int_{20}^{\infty}f(x)\,dx = \int_{20}^{\infty}\frac{10}{x^2}\,dx
-            \]
-            <p><strong>Step 2:</strong> Rewrite \(\frac{1}{x^2} = x^{-2}\), integrate \(\left(\int x^{-2}\,dx = \frac{x^{-2+1}}{-2+1} = -\frac{1}{x}\right)\), then evaluate upper limit (\(\infty\)) minus lower limit (\(20\)):</p>
-            \[
-            \begin{aligned}
-            P(X\gt 20) &= 10\int_{20}^{\infty} x^{-2}\,dx \\
-                       &= 10\left[-\frac{1}{x}\right]_{20}^{\infty} \\
-                       &= 10\left[\left(-\lim_{x\to\infty}\frac{1}{x}\right) - \left(-\frac{1}{20}\right)\right] \\
-                       &= 10\left(0 + \frac{1}{20}\right) \quad\text{(since } -\left(-\tfrac{1}{20}\right) = +\tfrac{1}{20}\text{)} \\
-                       &= \frac{10}{20} = \boxed{\frac{1}{2} = 0.5}
-            \end{aligned}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">(B) Find the CDF \(F_X(x)\) &mdash; GP Sir's Clean 2-Case Method</h3>
-            <p><strong>Why ONLY 2 Cases instead of 3?</strong> Here \(f(x) = \frac{10}{x^2}\) starts at \(10\) and keeps going forever to \(+\infty\). Since it never stops at a finite right endpoint, there is <strong>no Case 3</strong>!</p>
-
-            <div class="term-calc-card">
-              <div class="term-calc-title">Case 1: When \(x \lt 10\) (Before the minimum lifetime)</div>
-              <p>Because \(f(t) = 0\) everywhere below \(10\), zero probability has accumulated:</p>
-              \[
-              F_X(x) = \int_{-\infty}^{x} 0\,dt = \mathbf{0}
-              \]
-            </div>
-
-            <div class="term-calc-card">
-              <div class="term-calc-title">Case 2: When \(x \ge 10\) (Start at \(10\) and integrate up to \(x\))</div>
-              <p>Everything before \(10\) is \(0\), so start integrating at \(10\) and stop at \(x\) (swap \(x \to t\), use \(\int t^{-2}\,dt = -\frac{1}{t}\)):</p>
-              \[
-              \begin{aligned}
-              F_X(x) &= \int_{10}^{x} \frac{10}{t^2}\,dt = 10\int_{10}^{x} t^{-2}\,dt \\
-                     &= 10\left[-\frac{1}{t}\right]_{10}^{x} \\
-                     &= 10\left[\left(-\frac{1}{x}\right) - \left(-\frac{1}{10}\right)\right] \quad\text{(plug in } t = x \text{ minus } t = 10\text{)} \\
-                     &= 10\left(-\frac{1}{x} + \frac{1}{10}\right) = 10\left(\frac{1}{10} - \frac{1}{x}\right) \\
-                     &= 10\cdot\frac{1}{10} - 10\cdot\frac{1}{x} = \mathbf{1 - \frac{10}{x}}
-              \end{aligned}
-              \]
-            </div>
-
-            <div class="term-calc-card">
-              <div class="term-calc-title">Final Piecewise CDF &amp; 5-Second Sanity Check</div>
-              \[
-              \boxed{
-              F_X(x)=
-              \begin{cases}
-              0, & x\lt 10\\
-              1-\dfrac{10}{x}, & x\geq10
-              \end{cases}
-              }
-              \]
-              <p><strong>Sanity Check:</strong> Start point \(x = 10 \implies F_X(10) = 1 - \frac{10}{10} = 0\). As \(x \to \infty \implies 1 - 0 = 1\). Derivative of \(1 - 10x^{-1}\) is \(10x^{-2} = f(x)\). Matches \(100\%\)!</p>
-            </div>
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">(C) Find \(P(X\geq 35)\) (Both Methods!)</h3>
-            <p><strong>Anti-Confusion Rule:</strong> For any continuous RV, the probability of hitting one exact point is \(0\) (\(P(X = 35) = 0\)), so \(P(X \ge 35)\) and \(P(X \gt 35)\) are <strong>identical</strong>!</p>
-            <p><strong>Method 1 &mdash; GP Sir's CDF Shortcut \(1 - F_X(35)\):</strong></p>
-            \[
-            \begin{aligned}
-            P(X \ge 35) &= 1 - F_X(35) \\
-                        &= 1 - \left(1 - \frac{10}{35}\right) = 1 - 1 + \frac{10}{35} \\
-                        &= \frac{10}{35} = \boxed{\frac{2}{7} \approx 0.2857}
-            \end{aligned}
-            \]
-            <p><strong>Method 2 &mdash; Verification by Direct PDF Integration \(\int_{35}^\infty f(x)\,dx\):</strong></p>
-            \[
-            \begin{aligned}
-            \int_{35}^{\infty}\frac{10}{x^2}\,dx &= 10\left[-\frac{1}{x}\right]_{35}^{\infty} \\
-                                                &= 10\left(0 - \left(-\frac{1}{35}\right)\right) \\
-                                                &= 10 \times \frac{1}{35} = \frac{10}{35} = \frac{2}{7}
-            \end{aligned}
-            \]
-          </div>
-        </div>
-
-        <div class="final-answer-box">
-          <div class="final-answer-title">Final Answers</div>
-          <ul>
-            <li>(A) \(P(X\gt 20)=0.5\)</li>
-            <li>(B) \(F_X(x)=1-\frac{10}{x}\), for \(x\geq10\)</li>
-            <li>(C) \(P(X\geq 35)=\frac27\approx0.2857\)</li>
-          </ul>
-        </div>
-
-        <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> When the question asks for more than a particular value, use the complement rule: \(P(X\gt a)=1-F(a)\).
-        </div>
-      </article>
+      <div id="group-ev-var-rem" class="term-calc-card" style="border-left: 5px solid var(--acad-accent); margin-bottom: 1.25rem;">
+        <div class="term-calc-title">Group 1 of 2 &bull; Expected Value &amp; Variance Problems (Ex 7.3, 7.5, 7.6, 7.8)</div>
+        <p style="margin: 0; font-size: 0.92rem; color: var(--acad-text-secondary);">Every remaining question involving \(E[X]\), \(\operatorname{Var}(X)\), or \(E[g(X)] = E[3X^2]\) grouped together at the start.</p>
+      </div>
 
 <article id="ex-7-3" class="exercise-section">
         <div class="exercise-top">
@@ -1671,6 +1543,148 @@
           <strong>Important exam understanding:</strong> When a question defines a new variable such as \(Y=3X^2\), use the expected value of a function: \(E[Y]=\int g(x)f(x)\,dx\).
         </div>
       </article>
+
+      <div id="group-cdf-rem" class="term-calc-card" style="border-left: 5px solid var(--acad-accent); margin-top: 2rem; margin-bottom: 1.25rem;">
+        <div class="term-calc-title">Group 2 of 2 &bull; Unbounded PDF, CDF &amp; Tail Probability (Ex 7.2)</div>
+        <p style="margin: 0; font-size: 0.92rem; color: var(--acad-text-secondary);">Cumulative Distribution Function and complement tail probability on an infinite interval \((10, \infty)\).</p>
+      </div>
+
+<article id="ex-7-2" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Exercise 7.2 &bull; PDF Page 26</span>
+            <h2 class="exercise-title">Lifetime of a U-Phone</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>UConn students have designed a new U-phone. They have determined that the lifetime of a U-phone is given by the random variable \(X\), measured in hours, with probability density function:</p>
+            \[
+            f(x)=
+            \begin{cases}
+            \dfrac{10}{x^2}, & x\geq10\\
+            0, & x\leq10
+            \end{cases}
+            \]
+            <p>Find:</p>
+            <p>(A) The probability that the U-phone lasts more than 20 hours.</p>
+            <p>(B) The cumulative distribution function of \(X\).</p>
+            <p>(C) Using part (B), find \(P(X\geq 35)\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We are studying the lifetime \(X\) (in hours) of a new U-phone. Every U-phone lasts <strong>at least 10 hours</strong> (since \(f(x) = 0\) for \(x \le 10\)), and we want probabilities of it lasting even longer.</p>
+            <p><strong>Breaking Down the Parts:</strong></p>
+            <ul>
+              <li><strong>(A) Lasts more than 20 hours, \(P(X \gt 20)\):</strong> Integrate the PDF \(\frac{10}{x^2}\) from \(20\) to \(\infty\).</li>
+              <li><strong>(B) Find the CDF \(F_X(x)\):</strong> For \(x \lt 10\), no lifetime is possible so \(F_X(x) = 0\). For \(x \ge 10\), integrate \(\frac{10}{t^2}\) from \(10\) up to \(x\).</li>
+              <li><strong>(C) Using the CDF, find \(P(X \ge 35)\):</strong> For a continuous random variable, \(P(X \ge 35) = P(X \gt 35) = 1 - F_X(35)\) since \(P(X = 35) = 0\)&mdash;no extra integration needed!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">(A) Find the probability that the phone lasts more than 20 hours</h3>
+            <p><strong>Step 1:</strong> Apply the probability formula.</p>
+            \[
+            P(X\gt 20)=\int_{20}^{\infty}f(x)\,dx = \int_{20}^{\infty}\frac{10}{x^2}\,dx
+            \]
+            <p><strong>Step 2:</strong> Rewrite \(\frac{1}{x^2} = x^{-2}\), integrate \(\left(\int x^{-2}\,dx = \frac{x^{-2+1}}{-2+1} = -\frac{1}{x}\right)\), then evaluate upper limit (\(\infty\)) minus lower limit (\(20\)):</p>
+            \[
+            \begin{aligned}
+            P(X\gt 20) &= 10\int_{20}^{\infty} x^{-2}\,dx \\
+                       &= 10\left[-\frac{1}{x}\right]_{20}^{\infty} \\
+                       &= 10\left[\left(-\lim_{x\to\infty}\frac{1}{x}\right) - \left(-\frac{1}{20}\right)\right] \\
+                       &= 10\left(0 + \frac{1}{20}\right) \quad\text{(since } -\left(-\tfrac{1}{20}\right) = +\tfrac{1}{20}\text{)} \\
+                       &= \frac{10}{20} = \boxed{\frac{1}{2} = 0.5}
+            \end{aligned}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(B) Find the CDF \(F_X(x)\) &mdash; GP Sir's Clean 2-Case Method</h3>
+            <p><strong>Why ONLY 2 Cases instead of 3?</strong> Here \(f(x) = \frac{10}{x^2}\) starts at \(10\) and keeps going forever to \(+\infty\). Since it never stops at a finite right endpoint, there is <strong>no Case 3</strong>!</p>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">Case 1: When \(x \lt 10\) (Before the minimum lifetime)</div>
+              <p>Because \(f(t) = 0\) everywhere below \(10\), zero probability has accumulated:</p>
+              \[
+              F_X(x) = \int_{-\infty}^{x} 0\,dt = \mathbf{0}
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">Case 2: When \(x \ge 10\) (Start at \(10\) and integrate up to \(x\))</div>
+              <p>Everything before \(10\) is \(0\), so start integrating at \(10\) and stop at \(x\) (swap \(x \to t\), use \(\int t^{-2}\,dt = -\frac{1}{t}\)):</p>
+              \[
+              \begin{aligned}
+              F_X(x) &= \int_{10}^{x} \frac{10}{t^2}\,dt = 10\int_{10}^{x} t^{-2}\,dt \\
+                     &= 10\left[-\frac{1}{t}\right]_{10}^{x} \\
+                     &= 10\left[\left(-\frac{1}{x}\right) - \left(-\frac{1}{10}\right)\right] \quad\text{(plug in } t = x \text{ minus } t = 10\text{)} \\
+                     &= 10\left(-\frac{1}{x} + \frac{1}{10}\right) = 10\left(\frac{1}{10} - \frac{1}{x}\right) \\
+                     &= 10\cdot\frac{1}{10} - 10\cdot\frac{1}{x} = \mathbf{1 - \frac{10}{x}}
+              \end{aligned}
+              \]
+            </div>
+
+            <div class="term-calc-card">
+              <div class="term-calc-title">Final Piecewise CDF &amp; 5-Second Sanity Check</div>
+              \[
+              \boxed{
+              F_X(x)=
+              \begin{cases}
+              0, & x\lt 10\\
+              1-\dfrac{10}{x}, & x\geq10
+              \end{cases}
+              }
+              \]
+              <p><strong>Sanity Check:</strong> Start point \(x = 10 \implies F_X(10) = 1 - \frac{10}{10} = 0\). As \(x \to \infty \implies 1 - 0 = 1\). Derivative of \(1 - 10x^{-1}\) is \(10x^{-2} = f(x)\). Matches \(100\%\)!</p>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">(C) Find \(P(X\geq 35)\) (Both Methods!)</h3>
+            <p><strong>Anti-Confusion Rule:</strong> For any continuous RV, the probability of hitting one exact point is \(0\) (\(P(X = 35) = 0\)), so \(P(X \ge 35)\) and \(P(X \gt 35)\) are <strong>identical</strong>!</p>
+            <p><strong>Method 1 &mdash; GP Sir's CDF Shortcut \(1 - F_X(35)\):</strong></p>
+            \[
+            \begin{aligned}
+            P(X \ge 35) &= 1 - F_X(35) \\
+                        &= 1 - \left(1 - \frac{10}{35}\right) = 1 - 1 + \frac{10}{35} \\
+                        &= \frac{10}{35} = \boxed{\frac{2}{7} \approx 0.2857}
+            \end{aligned}
+            \]
+            <p><strong>Method 2 &mdash; Verification by Direct PDF Integration \(\int_{35}^\infty f(x)\,dx\):</strong></p>
+            \[
+            \begin{aligned}
+            \int_{35}^{\infty}\frac{10}{x^2}\,dx &= 10\left[-\frac{1}{x}\right]_{35}^{\infty} \\
+                                                &= 10\left(0 - \left(-\frac{1}{35}\right)\right) \\
+                                                &= 10 \times \frac{1}{35} = \frac{10}{35} = \frac{2}{7}
+            \end{aligned}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>(A) \(P(X\gt 20)=0.5\)</li>
+            <li>(B) \(F_X(x)=1-\frac{10}{x}\), for \(x\geq10\)</li>
+            <li>(C) \(P(X\geq 35)=\frac27\approx0.2857\)</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> When the question asks for more than a particular value, use the complement rule: \(P(X\gt a)=1-F(a)\).
+        </div>
+      </article>
 <section id="quick-revision" class="note-section content-section">
         <span class="part-eyebrow">Part D</span>
         <h2>Quick Revision &mdash; How to Identify the Correct Formula</h2>
@@ -1789,11 +1803,11 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>Ex 7.2 (A&ndash;C)</strong></td><td>U-Phone Lifetime PDF &amp; CDF</td><td>(A) \(1/2\), &nbsp; (B) \(1 - 10/x\), &nbsp; (C) \(2/7\)</td></tr>
-              <tr><td><strong>Ex 7.3</strong></td><td>Divergent Continuous Mean</td><td>\(E[X] = \infty\)</td></tr>
-              <tr><td><strong>Ex 7.5</strong></td><td>Two Unknown Constants</td><td>\(a = 1/5,\; b = 12/5\)</td></tr>
-              <tr><td><strong>Ex 7.6</strong></td><td>Uniform Parameter Recovery</td><td>\(a = 3\)</td></tr>
-              <tr><td><strong>Ex 7.8</strong></td><td>Expected Repair Cost \(E[3X^2]\)</td><td>\(150\)</td></tr>
+              <tr><td><strong>Ex 7.3</strong></td><td>Group 1 &bull; Divergent Mean</td><td>\(E[X] = \infty\)</td></tr>
+              <tr><td><strong>Ex 7.5</strong></td><td>Group 1 &bull; Constants via \(E[X]\)</td><td>\(a = 1/5,\; b = 12/5\)</td></tr>
+              <tr><td><strong>Ex 7.6</strong></td><td>Group 1 &bull; Uniform Mean/Var Param</td><td>\(a = 3\)</td></tr>
+              <tr><td><strong>Ex 7.8</strong></td><td>Group 1 &bull; Expected Cost \(E[3X^2]\)</td><td>\(150\)</td></tr>
+              <tr><td><strong>Ex 7.2 (A&ndash;C)</strong></td><td>Group 2 &bull; U-Phone PDF &amp; CDF</td><td>(A) \(1/2\), &nbsp; (B) \(1 - 10/x\), &nbsp; (C) \(2/7\)</td></tr>
             </tbody>
           </table>
         </div>
@@ -1807,11 +1821,11 @@
             <div id="checklistProgressFill" class="checklist-progress-fill"></div>
           </div>
           <ul class="checklist-items">
-            <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.2 &mdash; U-Phone Tail &amp; CDF</span></label></li>
             <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.3 &mdash; Infinite Expected Value</span></label></li>
             <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.5 &mdash; Two Unknown Constants \(a, b\)</span></label></li>
             <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.6 &mdash; Uniform Parameter \(a = 3\)</span></label></li>
             <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.8 &mdash; Expected Cost \(Y = 3X^2\)</span></label></li>
+            <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.2 &mdash; U-Phone Tail &amp; CDF</span></label></li>
           </ul>
         </div>
 
@@ -1866,7 +1880,7 @@
       var progressText = document.getElementById('checklistProgressText');
       var progressFill = document.getElementById('checklistProgressFill');
       if (boxes.length && progressText && progressFill) {
-        var KEY = 'tutorial3_other_checklist_v2';
+        var KEY = 'tutorial3_other_checklist_v3';
         function sync() {
           var done = 0;
           var state = [];
