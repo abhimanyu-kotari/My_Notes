@@ -359,6 +359,48 @@
     .tutorial-card.cie-important .btn-tutorial-primary:hover {
       background: #15803D !important;
     }
+
+    /* Collapsible Bottom Drawer for Tutorial 3 Part 2 */
+    .hub-part2-drawer {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--acad-border);
+    }
+    .hub-part2-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1rem 1.25rem;
+    }
+    .btn-view-part2 {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border-hover);
+      color: var(--acad-text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-view-part2:hover {
+      border-color: var(--acad-accent);
+      color: var(--acad-accent);
+    }
+    .hub-part2-panel {
+      display: none;
+      margin-top: 1.15rem;
+      max-width: 540px;
+    }
+    .hub-part2-panel.is-open {
+      display: block;
+    }
   </style>
 </head>
 <body>
@@ -527,40 +569,6 @@
         <div class="tutorial-actions">
           <a href="tutorial-3-important-questions.html" class="btn-tutorial-primary">
             Open Important Continuous Qs (7 Qs) &rarr;
-          </a>
-        </div>
-      </article>
-
-      <!-- TUTORIAL 3 CARD 2 (REST OF TUTORIAL 3 — CONTINUOUS ONLY) -->
-      <article class="tutorial-card">
-        <div class="tutorial-card-top">
-          <span class="tutorial-badge">Tutorial 03 &bull; Remaining Continuous</span>
-          <span class="tutorial-time">~20 min &bull; 5 Continuous Qs</span>
-        </div>
-
-        <h3 class="tutorial-title">Tutorial 3 &mdash; Remaining Continuous Concepts, Formulas &amp; Questions</h3>
-        <p class="tutorial-desc">
-          Strictly the remaining Tutorial 3 Continuous Distributions material: full CDF bucket analogy &amp; dummy variable guide, remaining continuous formulas (CDF, Complement, LOTUS), and Ex 7.2, 7.3, 7.5, 7.6, 7.8.
-        </p>
-
-        <ul class="tutorial-highlights">
-          <li>CDF Deep Dive &amp; Dummy <em>t</em></li>
-          <li>Remaining Continuous Formulas</li>
-          <li>Ex 7.2, 7.3, 7.5, 7.6, 7.8</li>
-          <li>Revision &amp; Checklist (0/5)</li>
-        </ul>
-
-        <div class="tutorial-tags">
-          <span class="tutorial-tag">Remaining PDF/CDF</span>
-          <span class="tutorial-tag">Infinite Mean</span>
-          <span class="tutorial-tag">LOTUS (3X&sup2;)</span>
-          <span class="tutorial-tag">Two Constants (a, b)</span>
-          <span class="tutorial-tag">Uniform Parameter</span>
-        </div>
-
-        <div class="tutorial-actions">
-          <a href="tutorial-3-other-topics.html" class="btn-tutorial-primary">
-            Open Remaining Continuous Qs (5 Qs) &rarr;
           </a>
         </div>
       </article>
@@ -740,6 +748,54 @@
         </div>
       </article>
     </div>
+
+    <!-- HIDDEN BY DEFAULT: TUTORIAL 3 PART 2 (REMAINING CONTINUOUS CARD) AT BOTTOM -->
+    <section class="hub-part2-drawer" aria-label="Tutorial 3 Part 2 Optional Archive">
+      <div class="hub-part2-bar">
+        <div>
+          <strong style="color: var(--acad-text-primary); font-size: 0.95rem;">Tutorial 3 &bull; Part 2 (Remaining Topics)</strong>
+          <p style="margin: 0.15rem 0 0; font-size: 0.84rem; color: var(--acad-text-muted);">Hidden to keep focus on the green CIE-1 Priority Card. Click View to reveal the card.</p>
+        </div>
+        <button type="button" id="toggleT3Part2Btn" class="btn-view-part2" aria-expanded="false" aria-controls="t3Part2Panel">
+          View Tutorial 3 Part 2 &darr;
+        </button>
+      </div>
+
+      <div id="t3Part2Panel" class="hub-part2-panel">
+        <article class="tutorial-card">
+          <div class="tutorial-card-top">
+            <span class="tutorial-badge">Tutorial 03 &bull; Remaining Continuous</span>
+            <span class="tutorial-time">~20 min &bull; 5 Continuous Qs</span>
+          </div>
+
+          <h3 class="tutorial-title">Tutorial 3 &mdash; Remaining Continuous Concepts, Formulas &amp; Questions</h3>
+          <p class="tutorial-desc">
+            Strictly the remaining Tutorial 3 Continuous Distributions material: full CDF bucket analogy &amp; dummy variable guide, remaining continuous formulas (CDF, Complement, LOTUS), and Ex 7.2, 7.3, 7.5, 7.6, 7.8.
+          </p>
+
+          <ul class="tutorial-highlights">
+            <li>CDF Deep Dive &amp; Dummy <em>t</em></li>
+            <li>Remaining Continuous Formulas</li>
+            <li>Ex 7.2, 7.3, 7.5, 7.6, 7.8</li>
+            <li>Revision &amp; Checklist (0/5)</li>
+          </ul>
+
+          <div class="tutorial-tags">
+            <span class="tutorial-tag">Remaining PDF/CDF</span>
+            <span class="tutorial-tag">Infinite Mean</span>
+            <span class="tutorial-tag">LOTUS (3X&sup2;)</span>
+            <span class="tutorial-tag">Two Constants (a, b)</span>
+            <span class="tutorial-tag">Uniform Parameter</span>
+          </div>
+
+          <div class="tutorial-actions">
+            <a href="tutorial-3-other-topics.html" class="btn-tutorial-primary">
+              Open Remaining Continuous Qs (5 Qs) &rarr;
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="acad-footer">
@@ -750,5 +806,18 @@
   </footer>
 
   <script src="script.js"></script>
+  <script>
+    (function() {
+      var btn = document.getElementById('toggleT3Part2Btn');
+      var panel = document.getElementById('t3Part2Panel');
+      if (btn && panel) {
+        btn.addEventListener('click', function() {
+          var isOpen = panel.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+          btn.innerHTML = isOpen ? 'Hide Tutorial 3 Part 2 &uarr;' : 'View Tutorial 3 Part 2 &darr;';
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
