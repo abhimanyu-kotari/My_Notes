@@ -335,6 +335,30 @@
       .tutorials-grid { grid-template-columns: 1fr; }
       .tutorial-highlights { grid-template-columns: 1fr; }
     }
+
+    /* Green Highlight Card for CIE-1 Important Tutorial 3 Card */
+    .tutorial-card.cie-important {
+      border: 2px solid #22C55E !important;
+      border-left: 6px solid #22C55E !important;
+      background: linear-gradient(160deg, rgba(34, 197, 94, 0.10) 0%, var(--acad-bg-card) 55%) !important;
+      box-shadow: 0 0 0 1px rgba(34, 197, 94, 0.25), 0 10px 30px rgba(34, 197, 94, 0.12);
+    }
+    .tutorial-card.cie-important .tutorial-badge {
+      color: #4ADE80;
+      background: rgba(34, 197, 94, 0.12);
+      border-color: rgba(34, 197, 94, 0.55);
+    }
+    [data-theme="light"] .tutorial-card.cie-important .tutorial-badge {
+      color: #15803D;
+    }
+    .tutorial-card.cie-important .btn-tutorial-primary {
+      background: #16A34A !important;
+      border-color: #22C55E !important;
+      color: #FFFFFF !important;
+    }
+    .tutorial-card.cie-important .btn-tutorial-primary:hover {
+      background: #15803D !important;
+    }
   </style>
 </head>
 <body>
@@ -473,72 +497,72 @@
         </div>
       </article>
 
-      <!-- TUTORIAL 3 CARD (PART 1 — MAIN NOTES) -->
-      <article class="tutorial-card">
+      <!-- TUTORIAL 3 CARD 1 (GREEN CARD — IMPORTANT QUESTIONS FROM PART 1 & PART 2) -->
+      <article class="tutorial-card cie-important">
         <div class="tutorial-card-top">
-          <span class="tutorial-badge">Tutorial 03 &bull; Part 1</span>
-          <span class="tutorial-time">~35 min &bull; 9 Exercises</span>
+          <span class="tutorial-badge">&#9733; Tutorial 03 &bull; CIE-1 Important (Green)</span>
+          <span class="tutorial-time">~35 min &bull; 9 Green Questions</span>
         </div>
 
-        <h3 class="tutorial-title">Tutorial 3 &mdash; Continuous Probability Distributions</h3>
+        <h3 class="tutorial-title">Tutorial 3 &mdash; Important Concepts, Formulas &amp; Questions</h3>
         <p class="tutorial-desc">
-          Master continuous random variables, Probability Density Functions (PDF), Cumulative Distribution Functions (CDF), expected value, variance, and uniform distributions across Exercises 7.1&ndash;7.9.
+          All green-highlighted CIE-1 exam items from Part 1 &amp; Part 2 combined into one single card: Concept 2 (PDF rule), GP Sir's 4-step method, essential formulas &amp; integration rules, Ex 7.1, 7.4, 7.7, 7.9, and PQ 1&ndash;5.
         </p>
 
         <ul class="tutorial-highlights">
-          <li>Concept Introduction</li>
-          <li>9 Important Formulas</li>
-          <li>9 Worked Exercises (7.1&ndash;7.9)</li>
-          <li>Quick Revision &amp; Answer Sheet</li>
+          <li>Understanding &amp; GP Sir Method</li>
+          <li>CIE-1 Formulas &amp; Calculus Rules</li>
+          <li>Ex 7.1, 7.4, 7.7, 7.9 (Part 1)</li>
+          <li>PQ 1&ndash;5 &amp; Checklist (Part 2)</li>
         </ul>
 
         <div class="tutorial-tags">
+          <span class="tutorial-tag">CIE-1 Priority</span>
           <span class="tutorial-tag">PDF &amp; CDF</span>
-          <span class="tutorial-tag">Expected Value</span>
-          <span class="tutorial-tag">Variance</span>
-          <span class="tutorial-tag">Uniform Distribution</span>
-          <span class="tutorial-tag">Conditional PDF</span>
-          <span class="tutorial-tag">Answer Sheet</span>
+          <span class="tutorial-tag">Mean &amp; Variance</span>
+          <span class="tutorial-tag">Uniform Bus/Pizza</span>
+          <span class="tutorial-tag">Binomial MCQs</span>
+          <span class="tutorial-tag">Help Desk Poisson</span>
         </div>
 
         <div class="tutorial-actions">
-          <a href="tutorial-3-continuous-distributions.html" class="btn-tutorial-primary">
-            Open Tutorial 3 (Part 1) &rarr;
+          <a href="tutorial-3-important-questions.html" class="btn-tutorial-primary">
+            Open Important Questions (9 Qs) &rarr;
           </a>
         </div>
       </article>
 
-      <!-- TUTORIAL 3 CARD (PART 2 — PRACTICE QUESTIONS) -->
+      <!-- TUTORIAL 3 CARD 2 (REST OF TUTORIAL 3 — PART 1 & PART 2) -->
       <article class="tutorial-card">
         <div class="tutorial-card-top">
-          <span class="tutorial-badge">Tutorial 03 &bull; Part 2</span>
-          <span class="tutorial-time">~25 min &bull; 8 Practice Qs</span>
+          <span class="tutorial-badge">Tutorial 03 &bull; Remaining Topics</span>
+          <span class="tutorial-time">~30 min &bull; 8 Remaining Questions</span>
         </div>
 
-        <h3 class="tutorial-title">Tutorial 3 Practice &mdash; Mixed Distributions (PDF pp. 37&ndash;44)</h3>
+        <h3 class="tutorial-title">Tutorial 3 &mdash; Remaining Concepts, Formulas &amp; Questions</h3>
         <p class="tutorial-desc">
-          Improve problem-solving across 8 exam practice questions with step-by-step solutions: Binomial, Poisson, Continuous PDF, Geometric, Chebyshev's Inequality, Joint PMF, Answer Sheet, and Completion Checklist.
+          The rest of Tutorial 3 (Part 1 &amp; Part 2): full CDF bucket analogy &amp; dummy variable guide, remaining formulas (CDF, Complement, Geometric, Chebyshev, Joint PMF), Ex 7.2, 7.3, 7.5, 7.6, 7.8, and PQ 6&ndash;8.
         </p>
 
         <ul class="tutorial-highlights">
-          <li>Binomial &amp; Poisson (PQ 1&ndash;4)</li>
-          <li>Continuous &amp; Geometric (PQ 5&ndash;6)</li>
-          <li>Chebyshev &amp; Joint PMF (PQ 7&ndash;8)</li>
-          <li>Answer Sheet &amp; Checklist (0/8)</li>
+          <li>CDF Deep Dive &amp; Notation</li>
+          <li>Remaining Formulas &amp; Revision</li>
+          <li>Ex 7.2, 7.3, 7.5, 7.6, 7.8</li>
+          <li>PQ 6&ndash;8 &amp; Checklist (0/8)</li>
         </ul>
 
         <div class="tutorial-tags">
-          <span class="tutorial-tag">Binomial</span>
-          <span class="tutorial-tag">Poisson</span>
-          <span class="tutorial-tag">Continuous PDF</span>
+          <span class="tutorial-tag">Remaining PDF/CDF</span>
+          <span class="tutorial-tag">Infinite Mean</span>
+          <span class="tutorial-tag">LOTUS (3X&sup2;)</span>
           <span class="tutorial-tag">Geometric</span>
           <span class="tutorial-tag">Chebyshev</span>
           <span class="tutorial-tag">Joint PMF</span>
         </div>
 
         <div class="tutorial-actions">
-          <a href="tutorial-3-practice-questions.html" class="btn-tutorial-primary">
-            Open Tutorial 3 (Part 2) &rarr;
+          <a href="tutorial-3-other-topics.html" class="btn-tutorial-primary">
+            Open Remaining Notes (8 Qs) &rarr;
           </a>
         </div>
       </article>
