@@ -676,6 +676,91 @@
         font-size: 1.7rem;
       }
     }
+
+    /* Green High-Priority CIE-1 Exam Highlighting */
+    :root {
+      --cie-green: #22C55E;
+      --cie-green-text: #4ADE80;
+      --cie-green-bg: rgba(34, 197, 94, 0.10);
+      --cie-green-bg-soft: rgba(34, 197, 94, 0.06);
+      --cie-green-border: rgba(34, 197, 94, 0.55);
+      --cie-green-glow: 0 0 0 1px rgba(34, 197, 94, 0.25), 0 8px 28px rgba(34, 197, 94, 0.12);
+    }
+    [data-theme="light"] {
+      --cie-green: #16A34A;
+      --cie-green-text: #15803D;
+      --cie-green-bg: rgba(22, 163, 74, 0.10);
+      --cie-green-bg-soft: rgba(22, 163, 74, 0.05);
+      --cie-green-border: rgba(22, 163, 74, 0.55);
+      --cie-green-glow: 0 0 0 1px rgba(22, 163, 74, 0.22), 0 8px 24px rgba(22, 163, 74, 0.10);
+    }
+    .cie-banner {
+      background: linear-gradient(135deg, var(--cie-green-bg) 0%, var(--acad-bg-card) 100%);
+      border: 2px solid var(--cie-green);
+      border-left: 6px solid var(--cie-green);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--cie-green-glow);
+    }
+    .cie-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .cie-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cie-green-text);
+      background: var(--cie-green-bg);
+      border: 1px solid var(--cie-green-border);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+    .concept-block.cie-important,
+    .formula-card.cie-important {
+      background: linear-gradient(180deg, var(--cie-green-bg-soft) 0%, var(--acad-bg-elevated) 70%);
+      border: 2px solid var(--cie-green) !important;
+      border-left: 6px solid var(--cie-green) !important;
+      box-shadow: var(--cie-green-glow);
+    }
+    .exercise-section.cie-important {
+      background: linear-gradient(180deg, var(--cie-green-bg-soft) 0%, var(--acad-bg-card) 30%);
+      border: 2px solid var(--cie-green) !important;
+      border-left: 6px solid var(--cie-green) !important;
+      box-shadow: var(--cie-green-glow);
+    }
+    .exercise-section.cie-important .exercise-badge,
+    .formula-card.cie-important .formula-num {
+      color: var(--cie-green-text);
+      background: var(--cie-green-bg);
+      border-color: var(--cie-green-border);
+    }
+    .jump-pill.cie-important {
+      color: var(--cie-green-text);
+      background: var(--cie-green-bg);
+      border-color: var(--cie-green-border);
+      font-weight: 600;
+    }
+    .jump-pill.cie-important:hover {
+      border-color: var(--cie-green);
+      color: var(--cie-green-text);
+    }
+    .sidebar-link.cie-important {
+      color: var(--cie-green-text) !important;
+      border-left: 2px solid var(--cie-green);
+      padding-left: 0.6rem;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -726,15 +811,15 @@
         <li><a href="#important-formulas" class="sidebar-link">2. Important Formulas</a></li>
 
         <li class="sidebar-group-label">Worked Exercises (9)</li>
-        <li><a href="#ex-7-1" class="sidebar-link">Exercise 7.1 (PDF, CDF, Mean, Var)</a></li>
+        <li><a href="#ex-7-1" class="sidebar-link cie-important">&#9733; Exercise 7.1 (CIE-1 Q9 Pattern)</a></li>
         <li><a href="#ex-7-2" class="sidebar-link">Exercise 7.2 (U-Phone Lifetime)</a></li>
         <li><a href="#ex-7-3" class="sidebar-link">Exercise 7.3 (Infinite Mean)</a></li>
-        <li><a href="#ex-7-4" class="sidebar-link">Exercise 7.4 (Conditional PDF)</a></li>
+        <li><a href="#ex-7-4" class="sidebar-link cie-important">&#9733; Exercise 7.4 (CIE-1 Q10 Exact!)</a></li>
         <li><a href="#ex-7-5" class="sidebar-link">Exercise 7.5 (Unknown Constants)</a></li>
         <li><a href="#ex-7-6" class="sidebar-link">Exercise 7.6 (Mean &amp; Variance)</a></li>
-        <li><a href="#ex-7-7" class="sidebar-link">Exercise 7.7 (Pizza Wait Time)</a></li>
+        <li><a href="#ex-7-7" class="sidebar-link cie-important">&#9733; Exercise 7.7 (CIE-1 Q4 Uniform)</a></li>
         <li><a href="#ex-7-8" class="sidebar-link">Exercise 7.8 (Machine Repair)</a></li>
-        <li><a href="#ex-7-9" class="sidebar-link">Exercise 7.9 (Bus Wait Time)</a></li>
+        <li><a href="#ex-7-9" class="sidebar-link cie-important">&#9733; Exercise 7.9 (CIE-1 Q4 Bus Wait)</a></li>
 
         <li class="sidebar-group-label">Exam Review</li>
         <li><a href="#quick-revision" class="sidebar-link">Quick Revision</a></li>
@@ -779,22 +864,73 @@
         </div>
         <div class="quick-jump-links">
           <a href="#concept-intro" class="jump-pill">Concept Introduction</a>
+          <a href="#cie-1-focus" class="jump-pill cie-important">&#9733; CIE-1 Priority Map</a>
           <a href="#important-formulas" class="jump-pill">Important Formulas</a>
-          <a href="#ex-7-1" class="jump-pill">Exercise 7.1</a>
+          <a href="#ex-7-1" class="jump-pill cie-important">&#9733; Ex 7.1 (Q9)</a>
           <a href="#ex-7-2" class="jump-pill">Exercise 7.2</a>
           <a href="#ex-7-3" class="jump-pill">Exercise 7.3</a>
-          <a href="#ex-7-4" class="jump-pill">Exercise 7.4</a>
+          <a href="#ex-7-4" class="jump-pill cie-important">&#9733; Ex 7.4 (Q10)</a>
           <a href="#ex-7-5" class="jump-pill">Exercise 7.5</a>
           <a href="#ex-7-6" class="jump-pill">Exercise 7.6</a>
-          <a href="#ex-7-7" class="jump-pill">Exercise 7.7</a>
+          <a href="#ex-7-7" class="jump-pill cie-important">&#9733; Ex 7.7 (Q4)</a>
           <a href="#ex-7-8" class="jump-pill">Exercise 7.8</a>
-          <a href="#ex-7-9" class="jump-pill">Exercise 7.9</a>
+          <a href="#ex-7-9" class="jump-pill cie-important">&#9733; Ex 7.9 (Q4)</a>
           <a href="#quick-revision" class="jump-pill">Quick Revision</a>
           <a href="#important-concepts" class="jump-pill">Important Concepts</a>
           <a href="#answer-sheet" class="jump-pill">Answer Sheet</a>
           <a href="tutorial-3-practice-questions.html" class="jump-pill" style="border-color: var(--acad-accent-border); color: var(--acad-accent);">Part 2: Practice Qs &rarr;</a>
         </div>
       </nav>
+
+      <!-- CIE-1 HIGH-PRIORITY GREEN FOCUS GUIDE -->
+      <section id="cie-1-focus" class="cie-banner">
+        <div class="cie-banner-top">
+          <span class="cie-pill">&#9733; CIE-1 Question Paper Focus (8 / 20 Marks from Tutorial 3)</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--cie-green-text);">RV University CS3803</span>
+        </div>
+        <h2 style="margin: 0 0 0.65rem; font-size: 1.25rem; color: var(--acad-text-primary);">Green Cards = Came Directly in Your CIE-1 Paper!</h2>
+        <p style="margin-bottom: 0.85rem; color: var(--acad-text-secondary); font-size: 0.94rem;">
+          In your CIE-1 Question Paper (20 marks total), <strong>4 questions worth 8 marks (40%)</strong> came directly from Tutorial 3. All matching formulas, concepts, and exercises below are highlighted in <strong>green</strong> so you can focus on them first:
+        </p>
+        <div class="table-wrap" style="margin-bottom: 0;">
+          <table class="acad-table">
+            <thead>
+              <tr>
+                <th>CIE-1 Qn</th>
+                <th>Marks</th>
+                <th>Question Type from Paper</th>
+                <th>Matching Green Card in Tutorial 3</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Q4</strong></td>
+                <td>1 Mark</td>
+                <td>Uniform bus waiting time \(X \sim U(0, 4)\): find \(P(1 \lt X \lt 3) = \frac{3-1}{4-0} = \mathbf{\frac{1}{2}}\)</td>
+                <td><a href="#important-formulas" style="color: var(--cie-green-text); font-weight: 600;">Formula 9</a>, <a href="#ex-7-7" style="color: var(--cie-green-text); font-weight: 600;">Ex 7.7</a> &amp; <a href="#ex-7-9" style="color: var(--cie-green-text); font-weight: 600;">Ex 7.9</a></td>
+              </tr>
+              <tr>
+                <td><strong>Q5</strong></td>
+                <td>1 Mark</td>
+                <td>Valid continuous PDF condition: \(\mathbf{\int_{-\infty}^{\infty} f(x)\,dx = 1}\)</td>
+                <td><a href="#concept-intro" style="color: var(--cie-green-text); font-weight: 600;">Concept 2</a> &amp; <a href="#important-formulas" style="color: var(--cie-green-text); font-weight: 600;">Formula 1</a></td>
+              </tr>
+              <tr>
+                <td><strong>Q9</strong></td>
+                <td>3 Marks</td>
+                <td>PDF \(f(x) = 2x\) on \([0, 1]\): find \(E[X] = \mathbf{\frac{2}{3}}\) and \(\operatorname{Var}(X) = \frac{1}{2} - (\frac{2}{3})^2 = \mathbf{\frac{1}{18}}\)</td>
+                <td><a href="#important-formulas" style="color: var(--cie-green-text); font-weight: 600;">Formulas 5&ndash;7</a> &amp; <a href="#ex-7-1" style="color: var(--cie-green-text); font-weight: 600;">Ex 7.1 (D, E)</a></td>
+              </tr>
+              <tr>
+                <td><strong>Q10</strong></td>
+                <td>3 Marks</td>
+                <td>PDF \(f(x) = 3/x^4\) for \(x \ge 1\): find \(P(X \lt 2 \mid X \ge 3/2) = \mathbf{\frac{37}{64}}\)</td>
+                <td><a href="#ex-7-4" style="color: var(--cie-green-text); font-weight: 600;">Ex 7.4 (EXACT COPY!)</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <!-- ================================================================== -->
       <!-- PART A — CONCEPT INTRODUCTION -->
@@ -818,8 +954,11 @@
           <p><strong>Example:</strong> Suppose the waiting time for a bus is between 0 and 20 minutes. The waiting time could be 5 minutes, 5.5 minutes, 5.55 minutes, etc.</p>
         </div>
 
-        <div class="concept-block">
-          <h3>2. Probability Density Function (PDF)</h3>
+        <div class="concept-block cie-important">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.45rem;">
+            <h3 style="margin: 0;">2. Probability Density Function (PDF)</h3>
+            <span class="cie-pill">&#9733; CIE-1 Important &bull; Q5 Exact Rule (1 Mark)</span>
+          </div>
           <p>A Probability Density Function (PDF), represented by \(f(x)\), describes how probability is distributed over the possible values of a continuous random variable.</p>
           <p>A valid PDF must satisfy two conditions:</p>
           <p><strong>Condition 1: Non-negative</strong></p>
@@ -919,10 +1058,13 @@
         <p>These are the main formulas required for Tutorial 3.</p>
 
         <!-- Formula 1 -->
-        <div class="formula-card">
+        <div class="formula-card cie-important">
           <div class="formula-header">
             <h3 class="formula-name">Formula 1: Total Probability of a PDF</h3>
-            <span class="formula-num">Formula 01</span>
+            <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center;">
+              <span class="cie-pill">&#9733; CIE-1 Q5 (1 Mark)</span>
+              <span class="formula-num">Formula 01</span>
+            </div>
           </div>
           <div class="math-block">
             \[
@@ -989,10 +1131,13 @@
         </div>
 
         <!-- Formula 5 -->
-        <div class="formula-card">
+        <div class="formula-card cie-important">
           <div class="formula-header">
             <h3 class="formula-name">Formula 5: Expected Value</h3>
-            <span class="formula-num">Formula 05</span>
+            <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center;">
+              <span class="cie-pill">&#9733; CIE-1 Q9 (3 Marks)</span>
+              <span class="formula-num">Formula 05</span>
+            </div>
           </div>
           <div class="math-block">
             \[
@@ -1005,10 +1150,13 @@
         </div>
 
         <!-- Formula 6 -->
-        <div class="formula-card">
+        <div class="formula-card cie-important">
           <div class="formula-header">
             <h3 class="formula-name">Formula 6: Second Moment</h3>
-            <span class="formula-num">Formula 06</span>
+            <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center;">
+              <span class="cie-pill">&#9733; CIE-1 Q9 (3 Marks)</span>
+              <span class="formula-num">Formula 06</span>
+            </div>
           </div>
           <div class="math-block">
             \[
@@ -1021,10 +1169,13 @@
         </div>
 
         <!-- Formula 7 -->
-        <div class="formula-card">
+        <div class="formula-card cie-important">
           <div class="formula-header">
             <h3 class="formula-name">Formula 7: Variance</h3>
-            <span class="formula-num">Formula 07</span>
+            <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center;">
+              <span class="cie-pill">&#9733; CIE-1 Q9 (3 Marks)</span>
+              <span class="formula-num">Formula 07</span>
+            </div>
           </div>
           <div class="math-block">
             \[
@@ -1053,10 +1204,13 @@
         </div>
 
         <!-- Formula 9 -->
-        <div class="formula-card">
+        <div class="formula-card cie-important">
           <div class="formula-header">
             <h3 class="formula-name">Formula 9: Uniform Distribution</h3>
-            <span class="formula-num">Formula 09</span>
+            <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center;">
+              <span class="cie-pill">&#9733; CIE-1 Q4 (1 Mark)</span>
+              <span class="formula-num">Formula 09</span>
+            </div>
           </div>
           <p>For a uniform random variable over the interval \((a,b)\):</p>
           <div class="math-block">
@@ -1087,10 +1241,13 @@
       <!-- ================================================================== -->
 
       <!-- EXERCISE 7.1 -->
-      <article id="ex-7-1" class="exercise-section">
+      <article id="ex-7-1" class="exercise-section cie-important">
         <div class="exercise-top">
           <div>
-            <span class="exercise-badge">Exercise 7.1 &bull; PDF Page 25</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
+              <span class="exercise-badge" style="margin-bottom: 0;">Exercise 7.1 &bull; PDF Page 25</span>
+              <span class="cie-pill">&#9733; CIE-1 VERY IMPORTANT &bull; Q9 Pattern (3 Marks: Find E[X] &amp; Var(X))</span>
+            </div>
             <h2 class="exercise-title">Probability Density Function, CDF, Mean and Variance</h2>
           </div>
         </div>
@@ -1506,10 +1663,13 @@
       </article>
 
       <!-- EXERCISE 7.4 -->
-      <article id="ex-7-4" class="exercise-section">
+      <article id="ex-7-4" class="exercise-section cie-important">
         <div class="exercise-top">
           <div>
-            <span class="exercise-badge">Exercise 7.4 &bull; PDF Page 29</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
+              <span class="exercise-badge" style="margin-bottom: 0;">Exercise 7.4 &bull; PDF Page 29</span>
+              <span class="cie-pill">&#9733; CIE-1 VERY IMPORTANT &bull; Q10 EXACT SAME QUESTION (3 Marks)</span>
+            </div>
             <h2 class="exercise-title">Conditional Probability Using a PDF</h2>
           </div>
         </div>
@@ -1794,10 +1954,13 @@
       </article>
 
       <!-- EXERCISE 7.7 -->
-      <article id="ex-7-7" class="exercise-section">
+      <article id="ex-7-7" class="exercise-section cie-important">
         <div class="exercise-top">
           <div>
-            <span class="exercise-badge">Exercise 7.7 &bull; PDF Page 33</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
+              <span class="exercise-badge" style="margin-bottom: 0;">Exercise 7.7 &bull; PDF Page 33</span>
+              <span class="cie-pill">&#9733; CIE-1 VERY IMPORTANT &bull; Q4 Uniform Interval Pattern (1 Mark)</span>
+            </div>
             <h2 class="exercise-title">Uniform Distribution: Pizza Waiting Time</h2>
           </div>
         </div>
@@ -1957,10 +2120,13 @@
       </article>
 
       <!-- EXERCISE 7.9 -->
-      <article id="ex-7-9" class="exercise-section">
+      <article id="ex-7-9" class="exercise-section cie-important">
         <div class="exercise-top">
           <div>
-            <span class="exercise-badge">Exercise 7.9 &bull; PDF Page 35</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
+              <span class="exercise-badge" style="margin-bottom: 0;">Exercise 7.9 &bull; PDF Page 35</span>
+              <span class="cie-pill">&#9733; CIE-1 VERY IMPORTANT &bull; Q4 Bus Waiting Time Match (1 Mark)</span>
+            </div>
             <h2 class="exercise-title">Uniform Distribution: Bus Waiting Time</h2>
           </div>
         </div>
