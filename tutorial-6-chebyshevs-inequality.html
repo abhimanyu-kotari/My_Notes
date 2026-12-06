@@ -895,8 +895,8 @@
         <div class="exercise-subblock">
           <span class="subblock-label">1. Question</span>
           <div class="original-question-box">
-            <p>Suppose we extract an individual at random from a population whose members have an average income of $40,000, with a standard deviation of $20,000.</p>
-            <p>What is the probability of extracting an individual whose income is either less than $10,000 or greater than $70,000?</p>
+            <p>Suppose we pick an individual at random from a population whose members have an average income of $40,000, with a standard deviation of $20,000.</p>
+            <p>What is the probability of picking an individual whose income is either less than $10,000 or greater than $70,000?</p>
           </div>
         </div>
 
@@ -905,23 +905,15 @@
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The average income given in the question ($40,000).</p>
             <p><strong>Standard deviation (\(\sigma\)):</strong> How spread out incomes are around the average ($20,000).</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu\) and \(\sigma\). Because of this, we cannot find an exact probability; instead, we find a bound (either a maximum possible probability or a minimum possible probability).</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
             \[
             P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
-            \[
-            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Which formula we use here:</strong> The question asks for income less than $10,000 or greater than $70,000 (values <strong>outside</strong> the range), so we use the <strong>Upper Bound Formula</strong>.</p>
           </div>
         </div>
 
@@ -931,7 +923,10 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Write the given values</h3>
             \[
-            \mu = 40,000 \qquad \sigma = 20,000
+            \mu = 40,000
+            \]
+            \[
+            \sigma = 20,000
             \]
           </div>
 
@@ -946,17 +941,17 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Square \(\sigma\) and \(k\)</h3>
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma\), and \(k\)</h3>
             \[
-            \sigma^2 = (20,000)^2 = 400,000,000
+            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
             \]
             \[
-            k^2 = (30,000)^2 = 900,000,000
+            P(|X - 40,000| \ge 30,000) \le \frac{(20,000)^2}{(30,000)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Upper Bound Formula</h3>
+            <h3 class="step-heading">Step 4: Square the top and bottom, then simplify</h3>
             \[
             P(|X - 40,000| \ge 30,000) \le \frac{400,000,000}{900,000,000}
             \]
@@ -983,7 +978,7 @@
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> When the question asks for income below the lower limit or above the upper limit (outside the range), calculate the distance \(k\) from the mean \(\mu\) and use the Upper Bound Formula \(P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}\).
+          <strong>Important exam understanding:</strong> When the question asks for values below the lower limit or above the upper limit (outside the range), use \(P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}\).
         </div>
       </article>
 
@@ -1011,25 +1006,17 @@
           <span class="subblock-label">2. Definition</span>
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The expected value given in the question (\(E[X] = 0\)).</p>
-            <p><strong>Given probability:</strong> \(P(-3 \lt X \lt 2) = \frac{1}{2}\) (meaning the total probability outside \((-3, 2)\) is also \(1 - \frac{1}{2} = \frac{1}{2}\)).</p>
-            <p><strong>Variance (\(\sigma^2\)):</strong> Unknown &mdash; this is what we need to find a lower bound for.</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu = 0\) and an interval probability. Because of this, we cannot find the exact variance; instead, we use Chebyshev's inequality to find a bound (the minimum possible variance \(\sigma^2\)).</p>
+            <p><strong>Given probability:</strong> \(P(-3 \lt X \lt 2) = \frac{1}{2}\), so the probability outside \((-3, 2)\) is \(1 - \frac{1}{2} = \frac{1}{2}\).</p>
+            <p><strong>Variance (\(\sigma^2\)):</strong> Unknown &mdash; we need to find a lower bound for \(\sigma^2\).</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
             \[
             P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
-            \[
-            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Which formula we use here:</strong> First convert the inside probability \(P(-3 \lt X \lt 2) = \frac{1}{2}\) into an outside event around \(\mu = 0\). Any \(X\) outside \((-3, 2)\) satisfies \(X \le -3\) or \(X \ge 2\), so its distance from \(\mu = 0\) is at least the smaller distance \(k = 2\). Since we now have values at distance at least \(k\) from \(\mu\) (<strong>outside</strong> the symmetric range \((-2, 2)\)), we use the <strong>Upper Bound Formula</strong> \(P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}\).</p>
           </div>
         </div>
 
@@ -1039,47 +1026,50 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Write the given values</h3>
             \[
-            \mu = 0 \qquad P(-3 \lt X \lt 2) = \frac{1}{2} \qquad \sigma^2 = \text{unknown}
+            \mu = 0
             \]
-            <p>Probability outside the interval \((-3, 2)\):</p>
             \[
-            P(X \le -3 \text{ or } X \ge 2) = 1 - P(-3 \lt X \lt 2) = 1 - \frac{1}{2} = \frac{1}{2}
+            P(-3 \lt X \lt 2) = \frac{1}{2} \implies P(X \le -3 \text{ or } X \ge 2) = 1 - \frac{1}{2} = \frac{1}{2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Calculate \(k\) (distance from \(\mu = 0\) to the closer cutoff)</h3>
-            <p>Lower cutoff (\(-3\)): distance from \(0\) is \(| -3 - 0 | = 3\)</p>
-            <p>Upper cutoff (\(2\)): distance from \(0\) is \(| 2 - 0 | = 2\)</p>
-            <p>Every value in \(X \le -3\) or \(X \ge 2\) is at distance at least \(2\) from \(0\), so choose the smaller distance:</p>
+            <h3 class="step-heading">Step 2: Calculate \(k\) (distance from the mean to the closer cutoff)</h3>
+            <p>Lower cutoff (\(-3\)): \(|{-3} - 0| = 3\)</p>
+            <p>Upper cutoff (\(2\)): \(|2 - 0| = 2\)</p>
+            <p>Every point outside \((-3, 2)\) is at distance at least \(2\) from \(0\), so choose the smaller distance:</p>
             \[
             k = 2
             \]
-            <p>Therefore \(P(|X - 0| \ge 2) \ge P(X \le -3 \text{ or } X \ge 2) = \frac{1}{2}\).</p>
+            <p>So \(P(|X - 0| \ge 2) \ge P(X \le -3 \text{ or } X \ge 2) = \frac{1}{2}\).</p>
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Keep \(\sigma^2\) unknown and square \(k\)</h3>
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma^2\), and \(k\)</h3>
             \[
-            \sigma^2 = \text{unknown} \qquad k^2 = (2)^2 = 4
+            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
+            \]
+            \[
+            P(|X - 0| \ge 2) \le \frac{\sigma^2}{(2)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Upper Bound Formula</h3>
+            <h3 class="step-heading">Step 4: Square \(k\), then compare with \(\frac{1}{2}\)</h3>
             \[
             P(|X - 0| \ge 2) \le \frac{\sigma^2}{4}
             \]
-            <p>Since \(P(|X - 0| \ge 2) \ge \frac{1}{2}\), both inequalities together give:</p>
+            <p>Since \(\frac{1}{2} \le P(|X - 0| \ge 2) \le \frac{\sigma^2}{4}\):</p>
             \[
-            \frac{1}{2} \le P(|X - 0| \ge 2) \le \frac{\sigma^2}{4} \implies \frac{1}{2} \le \frac{\sigma^2}{4}
+            \frac{1}{2} \le \frac{\sigma^2}{4}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 5: Solve for \(\sigma^2\) (multiply both sides by \(4\))</h3>
+            <h3 class="step-heading">Step 5: Solve for \(\sigma^2\) at the end</h3>
+            <p>Multiply both sides by \(4\):</p>
             \[
-            \frac{1}{2} \times 4 \le \sigma^2 \implies \sigma^2 \ge \mathbf{2}
+            \sigma^2 \ge \frac{4}{2} = \mathbf{2}
             \]
           </div>
         </div>
@@ -1093,7 +1083,7 @@
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> When the interval around \(\mu\) is asymmetric like \((-3, 2)\), pick the <strong>smaller distance</strong> \(k = 2\) so that the symmetric outside event \(|X - \mu| \ge 2\) completely includes the actual outside event.
+          <strong>Important exam understanding:</strong> When the interval around \(\mu\) is asymmetric like \((-3, 2)\), pick the <strong>smaller distance</strong> \(k = 2\) so that \(|X - \mu| \ge 2\) includes all values outside \((-3, 2)\).
         </div>
       </article>
 
@@ -1118,23 +1108,15 @@
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The expected value given in the question (\(E[X] = 1\)).</p>
             <p><strong>Variance (\(\sigma^2\)):</strong> Already given directly in the question (\(\operatorname{Var}(X) = 1\)).</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu\) and \(\sigma^2\). Because of this, we cannot find an exact probability; instead, we find an upper bound using Chebyshev's Inequality.</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
             \[
             P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
-            \[
-            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Which formula we use here:</strong> The question asks for \(P(X \ge 3)\), which is values <strong>outside</strong> the symmetric range around \(\mu = 1\) (specifically, greater than the upper cutoff \(3\)). Since \(X \ge 3 \implies X - 1 \ge 2 \implies |X - 1| \ge 2\), we bound \(P(X \ge 3)\) by \(P(|X - 1| \ge 2)\) using the <strong>Upper Bound Formula</strong>.</p>
           </div>
         </div>
 
@@ -1144,33 +1126,37 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Write the given values</h3>
             \[
-            \mu = 1 \qquad \sigma^2 = 1
+            \mu = 1
+            \]
+            \[
+            \sigma^2 = 1
             \]
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">Step 2: Calculate \(k\) (distance from the mean to the cutoff \(3\))</h3>
-            <p>Upper cutoff (\(3\)): distance from \(\mu = 1\) is \(3 - 1 = 2\).</p>
-            <p>So we use \(k = 2\). Notice that \(X \ge 3\) is one half of the two-sided event \(|X - 1| \ge 2\) (which is \(X \le -1\) or \(X \ge 3\)), so:</p>
+            <p>Upper cutoff (\(3\)): \(3 - 1 = 2\)</p>
+            <p>So the distance from the mean is:</p>
             \[
-            P(X \ge 3) \le P(|X - 1| \ge 2) \qquad \text{with } k = 2
+            k = 2
+            \]
+            <p>(Notice \(X \ge 3\) is inside the two-sided event \(|X - 1| \ge 2\), so \(P(X \ge 3) \le P(|X - 1| \ge 2)\).)</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma^2\), and \(k\)</h3>
+            \[
+            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
+            \]
+            \[
+            P(X \ge 3) \le P(|X - 1| \ge 2) \le \frac{1}{(2)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Write \(\sigma^2\) and square \(k\)</h3>
+            <h3 class="step-heading">Step 4: Square the bottom, then simplify</h3>
             \[
-            \sigma^2 = 1 \quad (\text{already given as variance})
-            \]
-            \[
-            k^2 = (2)^2 = 4
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Upper Bound Formula</h3>
-            \[
-            P(X \ge 3) \le P(|X - 1| \ge 2) \le \frac{\sigma^2}{k^2} = \frac{1}{4}
+            P(X \ge 3) \le \frac{1}{4}
             \]
           </div>
 
@@ -1187,11 +1173,11 @@
           \[
           \boxed{P(X \ge 3) \le \frac{1}{4} = 0.25}
           \]
-          <p>The upper bound for \(P(X \ge 3)\) is \(0.25\) (or at most \(25\%\)).</p>
+          <p>The upper bound for \(P(X \ge 3)\) is \(0.25\) (at most \(25\%\)).</p>
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> When the question asks for a one-sided tail like \(P(X \ge 3)\), compute the distance \(k = 3 - \mu\) and use \(P(X \ge 3) \le P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}\). Also notice \(\operatorname{Var}(X) = 1\) is already \(\sigma^2\).
+          <strong>Important exam understanding:</strong> Notice \(\operatorname{Var}(X) = 1\) already gives \(\sigma^2 = 1\), so do not square it again. Just square \(k\) in the denominator.
         </div>
       </article>
 
@@ -1216,23 +1202,15 @@
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The average height given in the question (\(5\text{ feet} = 60\text{ inches}\)).</p>
             <p><strong>Standard deviation (\(\sigma\)):</strong> How spread out heights are around the average (\(1\text{ inch}\)).</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu\) and \(\sigma\). Because of this, we cannot find an exact percentage; instead, we find a bound (the minimum possible percentage inside the range).</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
-            \[
-            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
             \[
             P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Which formula we use here:</strong> The question asks for height <strong>between</strong> 4 feet 10 inches and 5 feet 2 inches (&ldquo;at least what percentage&rdquo;, i.e., values <strong>inside</strong> the range), so we use the <strong>Lower Bound Formula</strong>.</p>
           </div>
         </div>
 
@@ -1243,7 +1221,10 @@
             <h3 class="step-heading">Step 1: Write the given values (convert everything to inches first)</h3>
             <p>Since \(1\text{ foot} = 12\text{ inches}\):</p>
             \[
-            \mu = 5 \times 12 = 60\text{ inches} \qquad \sigma = 1\text{ inch}
+            \mu = 5 \times 12 = 60\text{ inches}
+            \]
+            \[
+            \sigma = 1\text{ inch}
             \]
             <p>Lower cutoff: \(4\text{ ft } 10\text{ in} = 4(12) + 10 = 58\text{ inches}\)</p>
             <p>Upper cutoff: \(5\text{ ft } 2\text{ in} = 5(12) + 2 = 62\text{ inches}\)</p>
@@ -1260,28 +1241,28 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Square \(\sigma\) and \(k\)</h3>
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma\), and \(k\)</h3>
             \[
-            \sigma^2 = (1)^2 = 1
+            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
             \[
-            k^2 = (2)^2 = 4
+            P(|X - 60| \lt 2) \ge 1 - \frac{(1)^2}{(2)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Lower Bound Formula</h3>
+            <h3 class="step-heading">Step 4: Square the top and bottom, then simplify</h3>
             \[
             P(|X - 60| \lt 2) \ge 1 - \frac{1}{4}
             \]
-            <p>Subtract using common denominator \(4\):</p>
+            <p>Subtract from \(1\):</p>
             \[
             P \ge \frac{4}{4} - \frac{1}{4} = \frac{3}{4}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 5: Convert to decimal and percentage at the end</h3>
+            <h3 class="step-heading">Step 5: Convert to decimal at the end</h3>
             \[
             3 \div 4 = \mathbf{0.75} \quad (\text{at least } \mathbf{75\%})
             \]
@@ -1297,7 +1278,7 @@
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> Always convert all measurements into the same unit (here, inches) before finding \(k\) and plugging into Chebyshev's Inequality.
+          <strong>Important exam understanding:</strong> Always convert all measurements into the same unit (here, inches) before finding \(k\).
         </div>
       </article>
 
@@ -1322,23 +1303,15 @@
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The expected value given in the question (\(E(X) = 13\)).</p>
             <p><strong>Variance (\(\sigma^2\)):</strong> Already given directly in the question (\(\operatorname{Var}(X) = 25\)).</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu\) and \(\sigma^2\). Because of this, we cannot find an exact probability; instead, we find a bound.</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
-            \[
-            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
             \[
             P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Which formula we use here:</strong> The question asks for \(P(5 \lt X \lt 21)\), which is values <strong>inside</strong> the range (between \(5\) and \(21\)), so we use the <strong>Lower Bound Formula</strong>.</p>
           </div>
         </div>
 
@@ -1348,7 +1321,10 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Write the given values</h3>
             \[
-            \mu = 13 \qquad \sigma^2 = 25
+            \mu = 13
+            \]
+            \[
+            \sigma^2 = 25
             \]
           </div>
 
@@ -1363,17 +1339,17 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Write \(\sigma^2\) and square \(k\)</h3>
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma^2\), and \(k\)</h3>
             \[
-            \sigma^2 = 25 \quad (\text{already given as variance})
+            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
             \[
-            k^2 = (8)^2 = 64
+            P(|X - 13| \lt 8) \ge 1 - \frac{25}{(8)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Lower Bound Formula</h3>
+            <h3 class="step-heading">Step 4: Square \(k\) on the bottom, then simplify</h3>
             \[
             P(|X - 13| \lt 8) \ge 1 - \frac{25}{64}
             \]
@@ -1400,7 +1376,7 @@
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> Since \(P(5 \lt X \lt 21)\) asks for values inside the range, use the Lower Bound Formula \(P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}\). And because \(\operatorname{Var}(X) = 25\) is already \(\sigma^2\), plug \(25\) straight into the numerator!
+          <strong>Important exam understanding:</strong> Because \(\operatorname{Var}(X) = 25\) already gives \(\sigma^2\), plug \(25\) straight into the numerator without squaring it again.
         </div>
       </article>
 
@@ -1429,23 +1405,15 @@
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The average given in the question (\(50\)).</p>
             <p><strong>Variance (\(\sigma^2\)):</strong> Already given directly in the question (\(9\)).</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu\) and \(\sigma^2\). Because of this, we cannot find an exact probability; instead, we find a bound.</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
             \[
             P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
-            \[
-            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Which formula we use here:</strong> The question asks for \(P(|X - 50| \ge 6)\) (values <strong>outside</strong> the range, at distance \(\ge 6\) from the mean), so we use the <strong>Upper Bound Formula</strong>.</p>
           </div>
         </div>
 
@@ -1455,30 +1423,33 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Write the given values</h3>
             \[
-            \mu = 50 \qquad \sigma^2 = 9
+            \mu = 50
+            \]
+            \[
+            \sigma^2 = 9
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Read \(k\) (distance from the mean)</h3>
-            <p>The event \(|X - 50| \ge 6\) already specifies the distance from \(\mu = 50\):</p>
+            <h3 class="step-heading">Step 2: Calculate \(k\) (distance from the mean)</h3>
+            <p>The event \(|X - 50| \ge 6\) already gives the distance from the mean \(\mu = 50\):</p>
             \[
             k = 6
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Write \(\sigma^2\) and square \(k\)</h3>
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma^2\), and \(k\)</h3>
             \[
-            \sigma^2 = 9 \quad (\text{already given as variance})
+            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
             \]
             \[
-            k^2 = (6)^2 = 36
+            P(|X - 50| \ge 6) \le \frac{9}{(6)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Upper Bound Formula</h3>
+            <h3 class="step-heading">Step 4: Square \(k\) on the bottom, then simplify</h3>
             \[
             P(|X - 50| \ge 6) \le \frac{9}{36}
             \]
@@ -1521,24 +1492,16 @@
           <span class="subblock-label">2. Definition</span>
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The average given in the question (\(10\)).</p>
-            <p><strong>Standard deviation (\(\sigma\)):</strong> How spread out values are around the mean (\(2\)).</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu\) and \(\sigma\). Because of this, we cannot find an exact probability; instead, we find a bound.</p>
+            <p><strong>Standard deviation (\(\sigma\)):</strong> How spread out values are around the average (\(2\)).</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
-            \[
-            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
             \[
             P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Which formula we use here:</strong> The question asks for \(P(|X - 10| \lt 4)\) (values <strong>inside</strong> the range, within distance \(4\) of the mean), so we use the <strong>Lower Bound Formula</strong>.</p>
           </div>
         </div>
 
@@ -1548,30 +1511,33 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Write the given values</h3>
             \[
-            \mu = 10 \qquad \sigma = 2
+            \mu = 10
+            \]
+            \[
+            \sigma = 2
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Read \(k\) (distance from the mean)</h3>
-            <p>The event \(|X - 10| \lt 4\) already specifies the distance from \(\mu = 10\):</p>
+            <h3 class="step-heading">Step 2: Calculate \(k\) (distance from the mean)</h3>
+            <p>The event \(|X - 10| \lt 4\) already gives the distance from the mean \(\mu = 10\):</p>
             \[
             k = 4
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Square \(\sigma\) and \(k\)</h3>
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma\), and \(k\)</h3>
             \[
-            \sigma^2 = (2)^2 = 4
+            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
             \[
-            k^2 = (4)^2 = 16
+            P(|X - 10| \lt 4) \ge 1 - \frac{(2)^2}{(4)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Lower Bound Formula</h3>
+            <h3 class="step-heading">Step 4: Square the top and bottom, then simplify</h3>
             \[
             P(|X - 10| \lt 4) \ge 1 - \frac{4}{16}
             \]
@@ -1614,24 +1580,16 @@
           <span class="subblock-label">2. Definition</span>
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The average given in the question (\(100\)).</p>
-            <p><strong>Standard deviation (\(\sigma\)):</strong> How spread out values are around the mean (\(8\)).</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu\) and \(\sigma\). Because of this, we cannot find an exact probability; instead, we find a bound.</p>
+            <p><strong>Standard deviation (\(\sigma\)):</strong> How spread out values are around the average (\(8\)).</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
             \[
             P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
-            \[
-            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Which formula we use here:</strong> The question asks for \(P(|X - 100| \ge 24)\) (values <strong>outside</strong> the range), so we use the <strong>Upper Bound Formula</strong>.</p>
           </div>
         </div>
 
@@ -1641,30 +1599,33 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Write the given values</h3>
             \[
-            \mu = 100 \qquad \sigma = 8
+            \mu = 100
+            \]
+            \[
+            \sigma = 8
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Read \(k\) (distance from the mean)</h3>
-            <p>The event \(|X - 100| \ge 24\) already gives the distance from \(\mu = 100\):</p>
+            <h3 class="step-heading">Step 2: Calculate \(k\) (distance from the mean)</h3>
+            <p>The event \(|X - 100| \ge 24\) already gives the distance from the mean \(\mu = 100\):</p>
             \[
             k = 24
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Square \(\sigma\) and \(k\)</h3>
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma\), and \(k\)</h3>
             \[
-            \sigma^2 = (8)^2 = 64
+            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
             \]
             \[
-            k^2 = (24)^2 = 576
+            P(|X - 100| \ge 24) \le \frac{(8)^2}{(24)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Upper Bound Formula</h3>
+            <h3 class="step-heading">Step 4: Square the top and bottom, then simplify</h3>
             \[
             P(|X - 100| \ge 24) \le \frac{64}{576}
             \]
@@ -1707,24 +1668,16 @@
           <span class="subblock-label">2. Definition</span>
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The average given in the question (\(50\)).</p>
-            <p><strong>Standard deviation (\(\sigma\)):</strong> How spread out values are around the mean (\(5\)).</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu\) and \(\sigma\). Because of this, we cannot find an exact probability; instead, we find a bound.</p>
+            <p><strong>Standard deviation (\(\sigma\)):</strong> How spread out values are around the average (\(5\)).</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
             \[
             P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
-            \[
-            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Which formula we use here:</strong> The question asks for \(P(|X - 50| \ge 10)\) (values <strong>outside</strong> the range), so we use the <strong>Upper Bound Formula</strong>.</p>
           </div>
         </div>
 
@@ -1734,30 +1687,33 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Write the given values</h3>
             \[
-            \mu = 50 \qquad \sigma = 5
+            \mu = 50
+            \]
+            \[
+            \sigma = 5
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Read \(k\) (distance from the mean)</h3>
-            <p>The event \(|X - 50| \ge 10\) already gives the distance from \(\mu = 50\):</p>
+            <h3 class="step-heading">Step 2: Calculate \(k\) (distance from the mean)</h3>
+            <p>The event \(|X - 50| \ge 10\) already gives the distance from the mean \(\mu = 50\):</p>
             \[
             k = 10
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Square \(\sigma\) and \(k\)</h3>
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma\), and \(k\)</h3>
             \[
-            \sigma^2 = (5)^2 = 25
+            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
             \]
             \[
-            k^2 = (10)^2 = 100
+            P(|X - 50| \ge 10) \le \frac{(5)^2}{(10)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Upper Bound Formula</h3>
+            <h3 class="step-heading">Step 4: Square the top and bottom, then simplify</h3>
             \[
             P(|X - 50| \ge 10) \le \frac{25}{100}
             \]
@@ -1810,23 +1766,15 @@
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The expected value given in the question (\(E(X) = 20\)).</p>
             <p><strong>Variance (\(\sigma^2\)):</strong> Already given directly in the question (\(\operatorname{Var}(X) = 16\)).</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu\) and \(\sigma^2\). Because of this, we cannot find an exact probability; instead, we find a bound.</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
-            \[
-            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
             \[
             P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Which formula we use here:</strong> The question asks for \(P(12 \lt X \lt 28)\) (values <strong>inside</strong> the range, between \(12\) and \(28\)), so we use the <strong>Lower Bound Formula</strong>.</p>
           </div>
         </div>
 
@@ -1836,7 +1784,10 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Write the given values</h3>
             \[
-            \mu = 20 \qquad \sigma^2 = 16
+            \mu = 20
+            \]
+            \[
+            \sigma^2 = 16
             \]
           </div>
 
@@ -1851,17 +1802,17 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Write \(\sigma^2\) and square \(k\)</h3>
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma^2\), and \(k\)</h3>
             \[
-            \sigma^2 = 16 \quad (\text{already given as variance})
+            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
             \[
-            k^2 = (8)^2 = 64
+            P(|X - 20| \lt 8) \ge 1 - \frac{16}{(8)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Lower Bound Formula</h3>
+            <h3 class="step-heading">Step 4: Square \(k\) on the bottom, then simplify</h3>
             \[
             P(|X - 20| \lt 8) \ge 1 - \frac{16}{64}
             \]
@@ -1905,23 +1856,15 @@
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The expected value given in the question (\(E(X) = 50\)).</p>
             <p><strong>Variance (\(\sigma^2\)):</strong> Already given directly in the question (\(\operatorname{Var}(X) = 25\)).</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu\) and \(\sigma^2\). Because of this, we cannot find an exact probability; instead, we find a bound.</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
-            \[
-            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
             \[
             P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Which formula we use here:</strong> The question asks for \(P(40 \lt X \lt 60)\) (values <strong>inside</strong> the range, between \(40\) and \(60\)), so we use the <strong>Lower Bound Formula</strong>.</p>
           </div>
         </div>
 
@@ -1931,7 +1874,10 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Write the given values</h3>
             \[
-            \mu = 50 \qquad \sigma^2 = 25
+            \mu = 50
+            \]
+            \[
+            \sigma^2 = 25
             \]
           </div>
 
@@ -1946,17 +1892,17 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Write \(\sigma^2\) and square \(k\)</h3>
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma^2\), and \(k\)</h3>
             \[
-            \sigma^2 = 25 \quad (\text{already given as variance})
+            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
             \[
-            k^2 = (10)^2 = 100
+            P(|X - 50| \lt 10) \ge 1 - \frac{25}{(10)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Lower Bound Formula</h3>
+            <h3 class="step-heading">Step 4: Square \(k\) on the bottom, then simplify</h3>
             \[
             P(|X - 50| \lt 10) \ge 1 - \frac{25}{100}
             \]
@@ -2000,23 +1946,15 @@
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The expected value given in the question (\(E(X) = 100\)).</p>
             <p><strong>Variance (\(\sigma^2\)):</strong> Already given directly in the question (\(\operatorname{Var}(X) = 36\)).</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu\) and \(\sigma^2\). Because of this, we cannot find an exact probability; instead, we find a bound.</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
-            \[
-            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
             \[
             P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Which formula we use here:</strong> The question asks for \(P(88 \lt X \lt 112)\) (values <strong>inside</strong> the range, between \(88\) and \(112\)), so we use the <strong>Lower Bound Formula</strong>.</p>
           </div>
         </div>
 
@@ -2026,7 +1964,10 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Write the given values</h3>
             \[
-            \mu = 100 \qquad \sigma^2 = 36
+            \mu = 100
+            \]
+            \[
+            \sigma^2 = 36
             \]
           </div>
 
@@ -2041,17 +1982,17 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Write \(\sigma^2\) and square \(k\)</h3>
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma^2\), and \(k\)</h3>
             \[
-            \sigma^2 = 36 \quad (\text{already given as variance})
+            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
             \[
-            k^2 = (12)^2 = 144
+            P(|X - 100| \lt 12) \ge 1 - \frac{36}{(12)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Lower Bound Formula</h3>
+            <h3 class="step-heading">Step 4: Square \(k\) on the bottom, then simplify</h3>
             \[
             P(|X - 100| \lt 12) \ge 1 - \frac{36}{144}
             \]
@@ -2095,23 +2036,15 @@
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The expected value given in the question (\(E(X) = 30\)).</p>
             <p><strong>Variance (\(\sigma^2\)):</strong> Already given directly in the question (\(\operatorname{Var}(X) = 49\)).</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu\) and \(\sigma^2\). Because of this, we cannot find an exact probability; instead, we find a bound.</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
-            \[
-            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
             \[
             P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Which formula we use here:</strong> The question asks for \(P(16 \lt X \lt 44)\) (values <strong>inside</strong> the range, between \(16\) and \(44\)), so we use the <strong>Lower Bound Formula</strong>.</p>
           </div>
         </div>
 
@@ -2121,7 +2054,10 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Write the given values</h3>
             \[
-            \mu = 30 \qquad \sigma^2 = 49
+            \mu = 30
+            \]
+            \[
+            \sigma^2 = 49
             \]
           </div>
 
@@ -2136,17 +2072,17 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Write \(\sigma^2\) and square \(k\)</h3>
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma^2\), and \(k\)</h3>
             \[
-            \sigma^2 = 49 \quad (\text{already given as variance})
+            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
             \[
-            k^2 = (14)^2 = 196
+            P(|X - 30| \lt 14) \ge 1 - \frac{49}{(14)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Lower Bound Formula</h3>
+            <h3 class="step-heading">Step 4: Square \(k\) on the bottom, then simplify</h3>
             \[
             P(|X - 30| \lt 14) \ge 1 - \frac{49}{196}
             \]
@@ -2189,24 +2125,16 @@
           <span class="subblock-label">2. Definition</span>
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The average given in the question (\(50\)).</p>
-            <p><strong>Standard deviation (\(\sigma\)):</strong> How spread out the data points are around the mean (\(8\)).</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu\) and \(\sigma\). Because of this, we cannot find an exact probability; instead, we find a bound (minimum probability).</p>
+            <p><strong>Standard deviation (\(\sigma\)):</strong> How spread out the data points are around the average (\(8\)).</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
-            \[
-            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
             \[
             P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Which formula we use here:</strong> The question asks for the minimum probability that a value lies <strong>within</strong> \(34\) and \(66\) (values <strong>inside</strong> the range), so we use the <strong>Lower Bound Formula</strong>.</p>
           </div>
         </div>
 
@@ -2216,7 +2144,10 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Write the given values</h3>
             \[
-            \mu = 50 \qquad \sigma = 8
+            \mu = 50
+            \]
+            \[
+            \sigma = 8
             \]
           </div>
 
@@ -2231,17 +2162,17 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Square \(\sigma\) and \(k\)</h3>
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma\), and \(k\)</h3>
             \[
-            \sigma^2 = (8)^2 = 64
+            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
             \[
-            k^2 = (16)^2 = 256
+            P(|X - 50| \lt 16) \ge 1 - \frac{(8)^2}{(16)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Lower Bound Formula</h3>
+            <h3 class="step-heading">Step 4: Square the top and bottom, then simplify</h3>
             \[
             P(|X - 50| \lt 16) \ge 1 - \frac{64}{256}
             \]
@@ -2285,23 +2216,15 @@
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The average height given in the question (\(170\text{ cm}\)).</p>
             <p><strong>Standard deviation (\(\sigma\)):</strong> How spread out heights are around the average (\(5\text{ cm}\)).</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu\) and \(\sigma\). Because of this, we cannot find an exact probability; instead, we find a bound.</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
-            \[
-            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
             \[
             P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Which formula we use here:</strong> The question asks for height <strong>between</strong> \(160\text{ cm}\) and \(180\text{ cm}\) (values <strong>inside</strong> the range), so we use the <strong>Lower Bound Formula</strong>.</p>
           </div>
         </div>
 
@@ -2311,7 +2234,10 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Write the given values</h3>
             \[
-            \mu = 170 \qquad \sigma = 5
+            \mu = 170
+            \]
+            \[
+            \sigma = 5
             \]
           </div>
 
@@ -2326,17 +2252,17 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Square \(\sigma\) and \(k\)</h3>
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma\), and \(k\)</h3>
             \[
-            \sigma^2 = (5)^2 = 25
+            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
             \[
-            k^2 = (10)^2 = 100
+            P(|X - 170| \lt 10) \ge 1 - \frac{(5)^2}{(10)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Lower Bound Formula</h3>
+            <h3 class="step-heading">Step 4: Square the top and bottom, then simplify</h3>
             \[
             P(|X - 170| \lt 10) \ge 1 - \frac{25}{100}
             \]
@@ -2380,23 +2306,15 @@
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The average test score given in the question (\(80\)).</p>
             <p><strong>Standard deviation (\(\sigma\)):</strong> How spread out test scores are around the average (\(10\)).</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu\) and \(\sigma\). Because of this, we cannot find an exact probability; instead, we find a bound.</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
-            \[
-            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
             \[
             P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Which formula we use here:</strong> The question asks for a test score <strong>between</strong> \(60\) and \(100\) (values <strong>inside</strong> the range), so we use the <strong>Lower Bound Formula</strong>.</p>
           </div>
         </div>
 
@@ -2406,7 +2324,10 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Write the given values</h3>
             \[
-            \mu = 80 \qquad \sigma = 10
+            \mu = 80
+            \]
+            \[
+            \sigma = 10
             \]
           </div>
 
@@ -2421,17 +2342,17 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Square \(\sigma\) and \(k\)</h3>
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma\), and \(k\)</h3>
             \[
-            \sigma^2 = (10)^2 = 100
+            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
             \[
-            k^2 = (20)^2 = 400
+            P(|X - 80| \lt 20) \ge 1 - \frac{(10)^2}{(20)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Lower Bound Formula</h3>
+            <h3 class="step-heading">Step 4: Square the top and bottom, then simplify</h3>
             \[
             P(|X - 80| \lt 20) \ge 1 - \frac{100}{400}
             \]
@@ -2475,23 +2396,15 @@
           <div class="understanding-box">
             <p><strong>Mean (\(\mu\)):</strong> The average operating lifetime given in the question (\(180\text{ hours}\)).</p>
             <p><strong>Variance (\(\sigma^2\)):</strong> Already given directly in the question (\(225\text{ hours}^2\)).</p>
-            <p><strong>Why Chebyshev's Inequality is used:</strong> No PDF \(f(x)\) or distribution shape is given &mdash; only \(\mu\) and \(\sigma^2\). Because of this, we cannot find an exact probability; instead, we find a bound.</p>
           </div>
         </div>
 
         <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula (Upper Bound vs. Lower Bound)</span>
+          <span class="subblock-label">3. Formula</span>
           <div class="understanding-box">
-            <p>Chebyshev's Inequality has two versions (where \(k\) is the distance from the mean \(\mu\) to either cutoff):</p>
-            <p><strong>Upper Bound Formula</strong> &mdash; use when values are <strong>outside</strong> the range (less than lower limit or greater than upper limit):</p>
-            \[
-            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
-            \]
-            <p><strong>Lower Bound Formula</strong> &mdash; use when values are <strong>inside</strong> the range (between the two limits):</p>
             \[
             P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
-            <p><strong>Which formula we use here:</strong> The question asks for a lifetime <strong>between</strong> \(150\) and \(210\) hours (values <strong>inside</strong> the range), so we use the <strong>Lower Bound Formula</strong>.</p>
           </div>
         </div>
 
@@ -2501,7 +2414,10 @@
           <div class="step-item">
             <h3 class="step-heading">Step 1: Write the given values</h3>
             \[
-            \mu = 180 \qquad \sigma^2 = 225
+            \mu = 180
+            \]
+            \[
+            \sigma^2 = 225
             \]
           </div>
 
@@ -2516,17 +2432,17 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Write \(\sigma^2\) and square \(k\)</h3>
+            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma^2\), and \(k\)</h3>
             \[
-            \sigma^2 = 225 \quad (\text{already given as variance})
+            P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}
             \]
             \[
-            k^2 = (30)^2 = 900
+            P(|X - 180| \lt 30) \ge 1 - \frac{225}{(30)^2}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Plug into the Lower Bound Formula</h3>
+            <h3 class="step-heading">Step 4: Square \(k\) on the bottom, then simplify</h3>
             \[
             P(|X - 180| \lt 30) \ge 1 - \frac{225}{900}
             \]
@@ -2553,7 +2469,7 @@
         </div>
 
         <div class="exam-tip-box" style="margin-bottom: 0;">
-          <strong>Important exam understanding:</strong> Questions 5&ndash;12 all follow the exact same 5 steps: write \(\mu\) and \(\sigma\) or \(\sigma^2\), compute the distance \(k\) from the mean, square \(\sigma\) (if needed) and \(k\), plug into \(1 - \frac{\sigma^2}{k^2}\), and divide at the end.
+          <strong>Important exam understanding:</strong> Questions 5&ndash;12 all follow the exact same 5 steps: write the given values, calculate distance \(k\), plug \(\mu\), \(\sigma\) (or \(\sigma^2\)), and \(k\) into \(1 - \frac{\sigma^2}{k^2}\), square and simplify, then convert to decimal.
         </div>
       </section>
 
@@ -2583,8 +2499,8 @@
         <ol style="margin-bottom: 0;">
           <li><strong>Write the given values:</strong> Identify the mean \(\mu\) and either \(\sigma\) or \(\sigma^2\) (convert units first if needed).</li>
           <li><strong>Calculate \(k\):</strong> Find the distance from the mean \(\mu\) to each cutoff (\(\mu - \text{lower}\) or \(\text{upper} - \mu\)).</li>
-          <li><strong>Square \(\sigma\) and \(k\):</strong> Compute \(\sigma^2 = (\sigma)^2\) (if \(\sigma\) was given) and \(k^2 = (k)^2\).</li>
-          <li><strong>Plug into the chosen formula:</strong> Use \(\frac{\sigma^2}{k^2}\) for outside (Upper Bound) or \(1 - \frac{\sigma^2}{k^2}\) for inside (Lower Bound), and simplify the fraction.</li>
+          <li><strong>Write the formula and plug in \(\mu\), \(\sigma\) (or \(\sigma^2\)), and \(k\):</strong> Use \(\frac{\sigma^2}{k^2}\) for outside (Upper Bound) or \(1 - \frac{\sigma^2}{k^2}\) for inside (Lower Bound).</li>
+          <li><strong>Square and simplify:</strong> Square \(\sigma\) (if \(\sigma\) was given) and \(k\), then simplify the fraction.</li>
           <li><strong>Convert to decimal at the end:</strong> Divide on the calculator to get the decimal and percentage.</li>
         </ol>
       </section>
