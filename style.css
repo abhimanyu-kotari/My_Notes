@@ -3121,6 +3121,8 @@ footer {
 
 [data-page="notes"][data-theme="light"] .nav-brand-logo {
   background: #111111;
+  color: #ffffff;
+  border-color: #111111;
   box-shadow: none;
 }
 
