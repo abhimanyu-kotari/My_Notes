@@ -1360,24 +1360,46 @@
 
           <div class="step-item">
             <h3 class="step-heading">(B) Find the cumulative distribution function \(F_X(x)\)</h3>
-            <p><strong>Goal:</strong> Find \(F_X(x) = P(X \le x) = \int_{-\infty}^{x} f(t)\,dt\) &mdash; the running total probability accumulated from \(-\infty\) up to any stopping value \(x\).</p>
+            <p><strong>What is \(F_X(x)\) asking?</strong> Imagine standing at a stopping point \(x\) on the number line and asking: <em>&ldquo;How much total probability lies to my LEFT (all the way from \(-\infty\) up to \(x\))?&rdquo;</em></p>
+            \[
+            F_X(x) = P(X \le x) = \int_{-\infty}^{x} f(t)\,dt
+            \]
 
             <div class="term-calc-card">
-              <div class="term-calc-title">Step 1: Break the number line into 3 regions</div>
-              <p>Because \(f(x) = \frac{6}{125}x(5 - x)\) is nonzero only on \(0 \le x \le 5\) and \(0\) elsewhere, any point \(x\) falls into one of three regions: <strong>Region 1 (\(x \lt 0\))</strong>, <strong>Region 2 (\(0 \le x \le 5\))</strong>, or <strong>Region 3 (\(x \gt 5\))</strong>.</p>
+              <div class="term-calc-title">Step 1: Why do we break the number line into 3 regions?</div>
+              <p>Look at the PDF given in the question:</p>
+              \[
+              f(t) =
+              \begin{cases}
+              0, & \text{when } t \lt 0 \quad\text{(Zone A: Dead/Empty Zone)} \\
+              \frac{6}{125}t(5 - t), & \text{when } 0 \le t \le 5 \quad\text{(Zone B: Active Curve)} \\
+              0, & \text{when } t \gt 5 \quad\text{(Zone C: Dead/Empty Zone)}
+              \end{cases}
+              \]
+              <p>Because the formula for \(f(t)\) switches at \(0\) and again at \(5\), the answer depends on <strong>where your stopping point \(x\) lands</strong>:</p>
+              <ul style="margin-bottom: 0;">
+                <li><strong>Region 1 (\(x \lt 0\)):</strong> Your stopping point is to the left of \(0\) (say \(x = -2\)).</li>
+                <li><strong>Region 2 (\(0 \le x \le 5\)):</strong> Your stopping point is inside the curve (say \(x = 3\)).</li>
+                <li><strong>Region 3 (\(x \gt 5\)):</strong> Your stopping point is past the end (say \(x = 8\)).</li>
+              </ul>
             </div>
 
             <div class="term-calc-card">
-              <div class="term-calc-title">Step 2 (Region 1): When \(x \lt 0\) (before the distribution starts)</div>
-              <p>All values up to \(x\) lie where \(f(t) = 0\), so zero probability has accumulated:</p>
+              <div class="term-calc-title">Step 2 (Region 1): When \(x \lt 0\) &mdash; Why is \(f(t) = 0\) here?</div>
+              <p>The question literally says \(f(x) = 0\) &ldquo;otherwise&rdquo; (meaning outside \(0 \le x \le 5\)). If your stopping point is \(x = -2\), every single number to the left of \(-2\) (from \(-\infty\) to \(-2\)) is negative, so every point is outside \([0, 5]\) and has \(f(t) = 0\):</p>
               \[
               F_X(x) = \int_{-\infty}^{x} 0\,dt = 0
               \]
             </div>
 
             <div class="term-calc-card">
-              <div class="term-calc-title">Step 3 (Region 2): When \(0 \le x \le 5\) (inside the active interval)</div>
-              <p><strong>Why \(f(t)\) instead of \(f(x)\)?</strong> Because \(x\) is the <em>upper limit</em> of the integral, we temporarily replace \(x\) with \(t\) in \(f(x) = \frac{6}{125}x(5-x)\) to get \(f(t) = \frac{6}{125}t(5-t)\). Also, everything before \(0\) integrates to \(0\):</p>
+              <div class="term-calc-title">Step 3 (Region 2): When \(0 \le x \le 5\) &mdash; What exactly happens from \(-\infty\) to \(x\)?</div>
+              <p>Suppose your stopping point is \(x = 3\). You start walking at \(-\infty\) and collect area all the way until you reach \(x\):</p>
+              <ol>
+                <li><strong>Part 1 (From \(-\infty\) to \(0\)):</strong> You are walking through the empty zone where \(f(t) = 0\), so you collect \(0\) area: \(\int_{-\infty}^{0} 0\,dt = 0\).</li>
+                <li><strong>Part 2 (From \(0\) to \(x\)):</strong> Now you are inside \([0, 5]\), where the formula turns ON! Here \(f(t) = \frac{6}{125}t(5 - t)\) (we use the letter \(t\) only because \(x\) is already busy being the top limit of the integral).</li>
+              </ol>
+              <p>Split the integral at \(0\) to add both parts together:</p>
               \[
               F_X(x) = \int_{-\infty}^{x} f(t)\,dt = \underbrace{\int_{-\infty}^{0} 0\,dt}_{=\,0} + \int_{0}^{x} \frac{6}{125}t(5 - t)\,dt = \frac{6}{125}\int_{0}^{x}(5t - t^2)\,dt
               \]
@@ -1396,8 +1418,8 @@
             </div>
 
             <div class="term-calc-card">
-              <div class="term-calc-title">Step 4 (Region 3): When \(x \gt 5\) (past the end of the distribution)</div>
-              <p>By \(x = 5\), all \(100\%\) of the area is already collected, and \(f(t) = 0\) after \(5\):</p>
+              <div class="term-calc-title">Step 4 (Region 3): When \(x \gt 5\) (say \(x = 8\), past the end of the curve)</div>
+              <p>Again walk from \(-\infty\) to \(x\): you cross \((-\infty, 0)\) (adds \(0\)), then cross the <strong>entire</strong> curve \([0, 5]\) (total area \(= 1\)), and finally walk from \(5\) to \(x\) in the second empty zone where \(f(t) = 0\) (adds \(0\)):</p>
               \[
               F_X(x) = \int_{-\infty}^{0} 0\,dt + \int_{0}^{5} f(t)\,dt + \int_{5}^{x} 0\,dt = 0 + 1 + 0 = 1
               \]
