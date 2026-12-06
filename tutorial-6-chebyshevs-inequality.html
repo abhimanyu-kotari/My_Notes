@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tutorial 6 — Chebyshev's Inequality | BSc 5th Sem Notes</title>
-  <meta name="description" content="Master Chebyshev's Inequality (PDF pages 89–106 & Practice p. 43) through 2 core distance-k formulas, 17 worked questions (Examples, Exercises 1–2, and Practice Questions 1–12), and a complete exam revision sheet.">
+  <meta name="description" content="Master Chebyshev's Inequality (PDF pages 89–106 & Practice p. 43) through 2 core distance-k formulas, 15 worked questions (Examples 1, 3, 4 and Practice Questions 1–12), and a complete exam revision sheet.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -725,8 +725,6 @@
 
         <li class="sidebar-group-label">Core Questions (5)</li>
         <li><a href="#ex-1" class="sidebar-link">Example 1 (Income)</a></li>
-        <li><a href="#exer-1" class="sidebar-link">Exercise 1 (Variance Bound)</a></li>
-        <li><a href="#exer-2" class="sidebar-link">Exercise 2 (Upper Bound)</a></li>
         <li><a href="#ex-3" class="sidebar-link">Example 3 (2nd Graders)</a></li>
         <li><a href="#ex-4" class="sidebar-link">Example 4 (Interval Bound)</a></li>
 
@@ -757,14 +755,14 @@
         <div class="tutorial-meta-row">
           <span class="meta-pill accent">Tutorial 6</span>
           <span class="meta-pill">Estimated Reading Time: ~30 min</span>
-          <span class="meta-pill">17 Worked Questions</span>
+          <span class="meta-pill">15 Worked Questions</span>
           <span class="meta-pill">2 Core Formulas</span>
           <span class="meta-pill">RV University &bull; PDF pp. 89&ndash;106 &amp; p. 43</span>
         </div>
 
         <h1 class="tutorial-main-title">Tutorial 6 &mdash; Chebyshev's Inequality</h1>
         <p class="tutorial-lead">
-          Master Chebyshev's Inequality across the 2 core distance-\(k\) formulas (Upper Bound and Lower Bound) and all 17 worked questions (Examples, Exercises 1&ndash;2, and Practice Questions 1&ndash;12 from PDF pages 89&ndash;106 &amp; p. 43).
+          Master Chebyshev's Inequality across the 2 core distance-\(k\) formulas (Upper Bound and Lower Bound) and all 15 worked questions (Examples 1, 3, 4 and Practice Questions 1&ndash;12 from PDF pages 89&ndash;106 &amp; p. 43).
         </p>
       </header>
 
@@ -778,8 +776,6 @@
           <a href="#part-a" class="jump-pill">Concept Intro</a>
           <a href="#part-b" class="jump-pill">Formulas</a>
           <a href="#ex-1" class="jump-pill">Example 1</a>
-          <a href="#exer-1" class="jump-pill">Exercise 1</a>
-          <a href="#exer-2" class="jump-pill">Exercise 2</a>
           <a href="#ex-3" class="jump-pill">Example 3</a>
           <a href="#ex-4" class="jump-pill">Example 4</a>
           <a href="#part-d" class="jump-pill">Practice 1&ndash;4</a>
@@ -849,7 +845,7 @@
           </div>
           <p>Gives the <strong>maximum possible probability</strong> that \(X\) falls outside the interval \((\mu - k,\; \mu + k)\) &mdash; that is, less than the lower limit or greater than the upper limit.</p>
           <div class="formula-when">
-            <strong>When to use:</strong> When values are <strong>outside</strong> the range (e.g., \(|X - \mu| \ge k\), &ldquo;less than lower limit or greater than upper limit&rdquo;, or one-sided tails like \(X \ge c\)).
+            <strong>When to use:</strong> When values are <strong>outside</strong> the range (e.g., \(|X - \mu| \ge k\), &ldquo;less than lower limit or greater than upper limit&rdquo;).
           </div>
         </div>
 
@@ -979,205 +975,6 @@
 
         <div class="exam-tip-box">
           <strong>Important exam understanding:</strong> When the question asks for values below the lower limit or above the upper limit (outside the range), use \(P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}\).
-        </div>
-      </article>
-
-      <!-- EXERCISE 1 -->
-      <article id="exer-1" class="exercise-section">
-        <div class="exercise-top">
-          <div>
-            <span class="exercise-badge">Exercise 1 &bull; PDF Page 92</span>
-            <h2 class="exercise-title">Finding a Lower Bound for Variance</h2>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">1. Question</span>
-          <div class="original-question-box">
-            <p>Let \(X\) be a random variable such that:</p>
-            \[
-            E[X]=0, \qquad P(-3\lt X\lt 2)=\frac12
-            \]
-            <p>Find a lower bound to its variance.</p>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">2. Definition</span>
-          <div class="understanding-box">
-            <p><strong>Mean (\(\mu\)):</strong> The expected value given in the question (\(E[X] = 0\)).</p>
-            <p><strong>Given probability:</strong> \(P(-3 \lt X \lt 2) = \frac{1}{2}\), so the probability outside \((-3, 2)\) is \(1 - \frac{1}{2} = \frac{1}{2}\).</p>
-            <p><strong>Variance (\(\sigma^2\)):</strong> Unknown &mdash; we need to find a lower bound for \(\sigma^2\).</p>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula</span>
-          <div class="understanding-box">
-            \[
-            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
-            \]
-          </div>
-        </div>
-
-        <div class="solution-steps">
-          <span class="subblock-label">4. Step-by-Step Answer</span>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 1: Write the given values</h3>
-            \[
-            \mu = 0
-            \]
-            \[
-            P(-3 \lt X \lt 2) = \frac{1}{2} \implies P(X \le -3 \text{ or } X \ge 2) = 1 - \frac{1}{2} = \frac{1}{2}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 2: Calculate \(k\) (distance from the mean to the closer cutoff)</h3>
-            <p>Lower cutoff (\(-3\)): \(|{-3} - 0| = 3\)</p>
-            <p>Upper cutoff (\(2\)): \(|2 - 0| = 2\)</p>
-            <p>Every point outside \((-3, 2)\) is at distance at least \(2\) from \(0\), so choose the smaller distance:</p>
-            \[
-            k = 2
-            \]
-            <p>So \(P(|X - 0| \ge 2) \ge P(X \le -3 \text{ or } X \ge 2) = \frac{1}{2}\).</p>
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma^2\), and \(k\)</h3>
-            \[
-            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
-            \]
-            \[
-            P(|X - 0| \ge 2) \le \frac{\sigma^2}{(2)^2}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 4: Square \(k\), then compare with \(\frac{1}{2}\)</h3>
-            \[
-            P(|X - 0| \ge 2) \le \frac{\sigma^2}{4}
-            \]
-            <p>Since \(\frac{1}{2} \le P(|X - 0| \ge 2) \le \frac{\sigma^2}{4}\):</p>
-            \[
-            \frac{1}{2} \le \frac{\sigma^2}{4}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 5: Solve for \(\sigma^2\) at the end</h3>
-            <p>Multiply both sides by \(4\):</p>
-            \[
-            \sigma^2 \ge \frac{4}{2} = \mathbf{2}
-            \]
-          </div>
-        </div>
-
-        <div class="final-answer-box">
-          <div class="final-answer-title">Final Answer</div>
-          \[
-          \boxed{\operatorname{Var}(X) = \sigma^2 \ge 2}
-          \]
-          <p>The lower bound for the variance is \(2\).</p>
-        </div>
-
-        <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> When the interval around \(\mu\) is asymmetric like \((-3, 2)\), pick the <strong>smaller distance</strong> \(k = 2\) so that \(|X - \mu| \ge 2\) includes all values outside \((-3, 2)\).
-        </div>
-      </article>
-
-      <!-- EXERCISE 2 -->
-      <article id="exer-2" class="exercise-section">
-        <div class="exercise-top">
-          <div>
-            <span class="exercise-badge">Exercise 2 &bull; PDF Page 93</span>
-            <h2 class="exercise-title">One-Sided Upper Bound Probability</h2>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">1. Question</span>
-          <div class="original-question-box">
-            <p>Let \(X\) be a random variable such that \(E[X]=1\) and \(\operatorname{Var}(X)=1\). Find an upper bound to the probability \(P(X\geq3)\).</p>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">2. Definition</span>
-          <div class="understanding-box">
-            <p><strong>Mean (\(\mu\)):</strong> The expected value given in the question (\(E[X] = 1\)).</p>
-            <p><strong>Variance (\(\sigma^2\)):</strong> Already given directly in the question (\(\operatorname{Var}(X) = 1\)).</p>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">3. Formula</span>
-          <div class="understanding-box">
-            \[
-            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
-            \]
-          </div>
-        </div>
-
-        <div class="solution-steps">
-          <span class="subblock-label">4. Step-by-Step Answer</span>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 1: Write the given values</h3>
-            \[
-            \mu = 1
-            \]
-            \[
-            \sigma^2 = 1
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 2: Calculate \(k\) (distance from the mean to the cutoff \(3\))</h3>
-            <p>Upper cutoff (\(3\)): \(3 - 1 = 2\)</p>
-            <p>So the distance from the mean is:</p>
-            \[
-            k = 2
-            \]
-            <p>(Notice \(X \ge 3\) is inside the two-sided event \(|X - 1| \ge 2\), so \(P(X \ge 3) \le P(|X - 1| \ge 2)\).)</p>
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 3: Write the formula and plug in \(\mu\), \(\sigma^2\), and \(k\)</h3>
-            \[
-            P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}
-            \]
-            \[
-            P(X \ge 3) \le P(|X - 1| \ge 2) \le \frac{1}{(2)^2}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 4: Square the bottom, then simplify</h3>
-            \[
-            P(X \ge 3) \le \frac{1}{4}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 5: Convert to decimal at the end</h3>
-            \[
-            1 \div 4 = \mathbf{0.25} \quad (\text{at most } \mathbf{25\%})
-            \]
-          </div>
-        </div>
-
-        <div class="final-answer-box">
-          <div class="final-answer-title">Final Answer</div>
-          \[
-          \boxed{P(X \ge 3) \le \frac{1}{4} = 0.25}
-          \]
-          <p>The upper bound for \(P(X \ge 3)\) is \(0.25\) (at most \(25\%\)).</p>
-        </div>
-
-        <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> Notice \(\operatorname{Var}(X) = 1\) already gives \(\sigma^2 = 1\), so do not square it again. Just square \(k\) in the denominator.
         </div>
       </article>
 
@@ -2490,7 +2287,6 @@
               <tr><td>Inside a range (&ldquo;between two limits&rdquo;, \(|X - \mu| \lt k\), &ldquo;at least&rdquo;)</td><td>\(P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}\)</td></tr>
               <tr><td>Given \(\sigma\) (standard deviation)</td><td>Compute \(\sigma^2 = (\sigma)^2\)</td></tr>
               <tr><td>Given \(\operatorname{Var}(X)\) or \(\sigma^2\) (variance)</td><td>Use \(\sigma^2\) directly (do not square again)</td></tr>
-              <tr><td>Find lower bound for variance</td><td>Rearrange \(P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}\) to solve for \(\sigma^2\)</td></tr>
             </tbody>
           </table>
         </div>
@@ -2510,7 +2306,7 @@
       <!-- ================================================================== -->
       <section id="part-g" class="note-section content-section">
         <span class="part-eyebrow">Part G</span>
-        <h2>Final Tutorial 6 Answer Sheet &mdash; All 17 Questions</h2>
+        <h2>Final Tutorial 6 Answer Sheet &mdash; All 15 Questions</h2>
 
         <div class="revision-table-wrap" style="margin-bottom: 0;">
           <table class="revision-table">
@@ -2519,8 +2315,6 @@
             </thead>
             <tbody>
               <tr><td>Example 1 &ndash; Income</td><td>Upper bound = \(4/9\)</td></tr>
-              <tr><td>Exercise 1 &ndash; Variance</td><td>\(\text{Variance}\geq2\)</td></tr>
-              <tr><td>Exercise 2 &ndash; Upper bound</td><td>\(1/4\)</td></tr>
               <tr><td>Example 3 &ndash; Student height</td><td>At least \(75\%\)</td></tr>
               <tr><td>Example 4 &ndash; Probability interval</td><td>At least \(0.609375\)</td></tr>
               <tr><td>Practice 1 &ndash; Page 96</td><td>At most \(0.25\)</td></tr>
@@ -2565,8 +2359,6 @@
           <li><input type="checkbox"> <span>Lower-bound formula</span></li>
           <li><input type="checkbox"> <span>Variance and standard deviation conversion</span></li>
           <li><input type="checkbox"> <span>Example 1 &ndash; Income</span></li>
-          <li><input type="checkbox"> <span>Exercise 1 &ndash; Lower bound for variance</span></li>
-          <li><input type="checkbox"> <span>Exercise 2 &ndash; Upper bound</span></li>
           <li><input type="checkbox"> <span>Example 3 &ndash; Student heights</span></li>
           <li><input type="checkbox"> <span>Example 4 &ndash; Probability interval</span></li>
           <li><input type="checkbox"> <span>Practice questions &ndash; PDF pages 96&ndash;99</span></li>
