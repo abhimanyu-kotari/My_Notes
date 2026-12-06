@@ -1021,15 +1021,17 @@
         <li><a href="#cdf-step-by-step" class="sidebar-link cie-important">&#9733; What CDF Means + Live Slider</a></li>
         <li><a href="#important-formulas" class="sidebar-link cie-important">&#9733; Essential Continuous Formulas</a></li>
 
-        <li class="sidebar-group-label">Green Important Questions (5 Continuous Qs)</li>
+        <li class="sidebar-group-label">Green Important Questions (7 Continuous Qs)</li>
         <li><a href="#ex-7-1" class="sidebar-link cie-important">&#9733; Ex 7.1 (PDF, CDF, Mean, Var)</a></li>
-        <li><a href="#ex-7-4" class="sidebar-link cie-important">&#9733; Ex 7.4 (Q10 Exact: 3/x&sup4;)</a></li>
+        <li><a href="#ex-7-4" class="sidebar-link cie-important">&#9733; Ex 7.4 (Conditional PDF 3/x&sup4;)</a></li>
         <li><a href="#ex-7-7" class="sidebar-link cie-important">&#9733; Ex 7.7 (Pizza Uniform Wait)</a></li>
         <li><a href="#ex-7-9" class="sidebar-link cie-important">&#9733; Ex 7.9 (Q4 Match: Bus Wait)</a></li>
         <li><a href="#pq-5" class="sidebar-link cie-important">&#9733; PQ 5 (Continuous PDF cx(3&minus;x))</a></li>
+        <li><a href="#cie-q9" class="sidebar-link cie-important">&#9733; CIE-1 Q9 (f(x)=2x: E[X] &amp; Var)</a></li>
+        <li><a href="#cie-q10" class="sidebar-link cie-important">&#9733; CIE-1 Q10 (f(x)=3/x&sup4;, X&ge;3/2)</a></li>
 
         <li class="sidebar-group-label">Summary &amp; Other Card</li>
-        <li><a href="#answer-sheet" class="sidebar-link">Final Answer Sheet (5 Qs)</a></li>
+        <li><a href="#answer-sheet" class="sidebar-link">Final Answer Sheet (7 Qs)</a></li>
         <li><a href="tutorial-3-other-topics.html" class="sidebar-link" style="color: var(--acad-accent);">Remaining Notes Card &rarr;</a></li>
 
       </ul>
@@ -1049,13 +1051,13 @@
         <div class="tutorial-meta-row">
           <span class="cie-pill">&#9733; Tutorial 3 &bull; Continuous Distributions Only</span>
           <span class="meta-pill">CIE-1 Q4, Q5, Q9, Q10 (8 / 20 Marks)</span>
-          <span class="meta-pill">5 Green Continuous Questions</span>
+          <span class="meta-pill">7 Green Continuous Questions</span>
           <span class="meta-pill">GP Sir 4-Step Method &amp; Integration Rules</span>
         </div>
 
         <h1 class="tutorial-main-title">Tutorial 3 &mdash; Important Concepts, Formulas &amp; Questions (Continuous)</h1>
         <p class="tutorial-lead">
-          Strictly <strong>Continuous Probability Distributions</strong> from Tutorial 3 (Part 1 + Practice Q5): only the green CIE-1 high-priority concepts, essential PDF/Mean/Variance/Uniform formulas, integration rules, and the 5 worked continuous questions (Ex 7.1, 7.4, 7.7, 7.9 &amp; PQ 5).
+          Strictly <strong>Continuous Probability Distributions</strong> from Tutorial 3 (Part 1 + Practice Q5 + CIE-1 Q9 &amp; Q10): only the green CIE-1 high-priority concepts, essential PDF/Mean/Variance/Uniform formulas, integration rules, and 7 worked continuous questions (Ex 7.1, 7.4, 7.7, 7.9, PQ 5, CIE-1 Q9 &amp; CIE-1 Q10).
         </p>
       </header>
 
@@ -1075,7 +1077,9 @@
           <a href="#ex-7-7" class="jump-pill cie-important">Ex 7.7 (Q4)</a>
           <a href="#ex-7-9" class="jump-pill cie-important">Ex 7.9 (Q4 Bus)</a>
           <a href="#pq-5" class="jump-pill cie-important">PQ 5 (PDF cx(3&minus;x))</a>
-          <a href="#answer-sheet" class="jump-pill">Answer Sheet (5 Qs)</a>
+          <a href="#cie-q9" class="jump-pill cie-important">CIE-1 Q9 (2x)</a>
+          <a href="#cie-q10" class="jump-pill cie-important">CIE-1 Q10 (3/x&sup4;)</a>
+          <a href="#answer-sheet" class="jump-pill">Answer Sheet (7 Qs)</a>
         </div>
       </nav>
 
@@ -1087,7 +1091,7 @@
         </div>
         <h2 style="margin: 0 0 0.65rem; font-size: 1.25rem; color: var(--acad-text-primary);">Tutorial 3 Questions That Came in Your CIE-1 Paper (Continuous Only)</h2>
         <p style="margin-bottom: 0.85rem; color: var(--acad-text-secondary); font-size: 0.94rem;">
-          In CIE-1, <strong>4 questions worth 8 marks</strong> came from Tutorial 3 Continuous Distributions (<strong>Q4, Q5, Q9, Q10</strong>). *(Binomial &amp; Poisson belong to Tutorial 2.)* Looking for the remaining Tutorial 3 exercises (Ex 7.2, 7.3, 7.5, 7.6, 7.8) or mixed PDF practice? Check the <a href="tutorial-3-other-topics.html" style="color: var(--acad-accent); font-weight: 600;">Remaining Notes Card &rarr;</a>
+          In CIE-1, <strong>4 questions worth 8 marks</strong> came from Tutorial 3 Continuous Distributions (<strong>Q4, Q5, Q9, Q10</strong>). *(Binomial &amp; Poisson belong to Tutorial 2.)* Looking for the remaining Tutorial 3 Continuous exercises (Ex 7.2, 7.3, 7.5, 7.6, 7.8)? Check the <a href="tutorial-3-other-topics.html" style="color: var(--acad-accent); font-weight: 600;">Remaining Continuous Notes Card &rarr;</a>
         </p>
         <div class="table-wrap" style="margin-bottom: 0;">
           <table class="acad-table">
@@ -1102,8 +1106,8 @@
             <tbody>
               <tr><td><strong>Q4</strong></td><td>1M</td><td>Uniform Bus Wait \(X \sim U(0,4)\), \(P(1 \lt X \lt 3) = \mathbf{1/2}\)</td><td><a href="#important-formulas" style="color: var(--cie-green-text); font-weight: 600;">Formula 9</a>, <a href="#ex-7-7" style="color: var(--cie-green-text); font-weight: 600;">Ex 7.7</a> &amp; <a href="#ex-7-9" style="color: var(--cie-green-text); font-weight: 600;">Ex 7.9</a></td></tr>
               <tr><td><strong>Q5</strong></td><td>1M</td><td>Valid Continuous PDF condition: \(\mathbf{\int_{-\infty}^{\infty} f(x)\,dx = 1}\)</td><td><a href="#understanding-concepts" style="color: var(--cie-green-text); font-weight: 600;">Concept 2</a>, <a href="#important-formulas" style="color: var(--cie-green-text); font-weight: 600;">Formula 1</a> &amp; <a href="#pq-5" style="color: var(--cie-green-text); font-weight: 600;">PQ 5</a></td></tr>
-              <tr><td><strong>Q9</strong></td><td>3M</td><td>\(f(x)=2x\) on \([0,1]\): \(E[X]=\mathbf{2/3}\), \(\operatorname{Var}(X)=\mathbf{1/18}\)</td><td><a href="#important-formulas" style="color: var(--cie-green-text); font-weight: 600;">Formulas 5&ndash;7</a> &amp; <a href="#ex-7-1" style="color: var(--cie-green-text); font-weight: 600;">Ex 7.1 (D, E)</a></td></tr>
-              <tr><td><strong>Q10</strong></td><td>3M</td><td>\(f(x)=3/x^4,\ x\ge 1\), \(P(X\lt 2\mid X\ge 3/2)=\mathbf{37/64}\)</td><td><a href="#ex-7-4" style="color: var(--cie-green-text); font-weight: 600;">Ex 7.4 (EXACT COPY!)</a></td></tr>
+              <tr><td><strong>Q9</strong></td><td>3M</td><td>\(f(x)=2x\) on \([0,1]\): \(E[X]=\mathbf{2/3}\), \(\operatorname{Var}(X)=\mathbf{1/18}\)</td><td><a href="#cie-q9" style="color: var(--cie-green-text); font-weight: 600;">CIE-1 Q9 Exact Worked!</a> &amp; <a href="#ex-7-1" style="color: var(--cie-green-text); font-weight: 600;">Ex 7.1 (D, E)</a></td></tr>
+              <tr><td><strong>Q10</strong></td><td>3M</td><td>\(f(x)=3/x^4,\ x\ge 1\), \(P(X\lt 2\mid X\ge 3/2)=\mathbf{37/64}\)</td><td><a href="#cie-q10" style="color: var(--cie-green-text); font-weight: 600;">CIE-1 Q10 Exact (3/2)!</a> &amp; <a href="#ex-7-4" style="color: var(--cie-green-text); font-weight: 600;">Ex 7.4</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -1453,8 +1457,8 @@
 
       <section id="part-a-questions" class="note-section content-section" style="padding-bottom: 1.25rem;">
         <span class="part-eyebrow">Section 3 &bull; Green Important Continuous Questions</span>
-        <h2>Worked Continuous Distribution Problems (Ex 7.1, 7.4, 7.7, 7.9 &amp; PQ 5)</h2>
-        <p style="margin-bottom: 0;">All 5 green high-priority continuous probability questions from Tutorial 3, using the <a href="#integration-formulas" style="color: var(--cie-green-text); font-weight: 600;">Integration Formulas Toolkit</a> at the top and GP Sir's 4-step workflow.</p>
+        <h2>Worked Continuous Distribution Problems (Ex 7.1, 7.4, 7.7, 7.9, PQ 5, Q9 &amp; Q10)</h2>
+        <p style="margin-bottom: 0;">All 7 green high-priority continuous probability questions from Tutorial 3 Part A, using the <a href="#integration-formulas" style="color: var(--cie-green-text); font-weight: 600;">Integration Formulas Toolkit</a> at the top and GP Sir's 4-step workflow.</p>
       </section>
 
 <article id="ex-7-1" class="exercise-section cie-important">
@@ -2101,9 +2105,233 @@
         </div>
       </article>
 
+<article id="cie-q9" class="exercise-section cie-important">
+        <div class="exercise-top">
+          <div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
+              <span class="exercise-badge" style="margin-bottom: 0;">CIE-1 Exam Question 9 &bull; L4 CO4 &bull; PDF Page 59</span>
+              <span class="cie-pill">&#9733; CIE-1 EXACT QUESTION (3 Marks)</span>
+            </div>
+            <h2 class="exercise-title">Expected Value and Variance for \(f(x) = 2x\) on \([0, 1]\)</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>The probability density function of a continuous random variable \(X\) is:</p>
+            \[
+            f(x)=
+            \begin{cases}
+            2x, & 0 \le x \le 1\\
+            0, & \text{otherwise}
+            \end{cases}
+            \]
+            <p>Find \(E[X]\) and \(\operatorname{Var}(X)\). <em>(3 Marks &bull; L4 CO4)</em></p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>Unlike Exercise 7.1 (where you first had to solve for an unknown constant \(c\)), here the PDF \(f(x) = 2x\) on \(0 \le x \le 1\) is <strong>already complete</strong>! <em>(Quick check: \(\int_0^1 2x\,dx = [x^2]_0^1 = 1\), so total area is already \(1\).)</em></p>
+            <p><strong>Breaking Down the Roadmap:</strong></p>
+            <ul>
+              <li><strong>Find \(E[X]\):</strong> First write the Expected Value formula \(E[X] = \int_{-\infty}^{\infty} x f(x)\,dx\), plug in \([0, 1]\) and \(f(x) = 2x\), and integrate \(2x^2\).</li>
+              <li><strong>Find \(\operatorname{Var}(X)\):</strong> First write the Variance formula \(\operatorname{Var}(X) = E[X^2] - (E[X])^2\) and Second Moment formula \(E[X^2] = \int_{-\infty}^{\infty} x^2 f(x)\,dx\), compute \(E[X^2]\) by integrating \(2x^3\), then subtract \((E[X])^2\)!</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Part 1: Find Expected Value \(E[X]\)</h3>
+            <p><strong>Step 1: Write the Expected Value formula first:</strong></p>
+            \[
+            E[X] = \int_{-\infty}^{\infty} x\,f(x)\,dx
+            \]
+            <p><strong>Step 2: Apply the formula</strong> on the active interval \(0 \le x \le 1\) with \(f(x) = 2x\):</p>
+            \[
+            E[X] = \int_{0}^{1} x\cdot(2x)\,dx = \int_{0}^{1} 2x^2\,dx = 2\int_{0}^{1} x^2\,dx
+            \]
+            <p><strong>Step 3: Integrate using the Power Rule \(\left(\int x^2\,dx = \frac{x^{2+1}}{2+1} = \frac{x^3}{3}\right)\):</strong></p>
+            \[
+            E[X] = 2\left[\frac{x^3}{3}\right]_{0}^{1}
+            \]
+            <p><strong>Step 4: Plug in upper limit (\(x = 1\)) minus lower limit (\(x = 0\)):</strong></p>
+            \[
+            E[X] = 2\left(\frac{1^3}{3} - \frac{0^3}{3}\right) = 2\left(\frac{1}{3} - 0\right) = \mathbf{\frac{2}{3} \approx 0.6667}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Part 2: Find Second Moment \(E[X^2]\)</h3>
+            <p><strong>Step 1: Write the Variance and Second Moment formulas first:</strong></p>
+            \[
+            \operatorname{Var}(X) = E[X^2] - (E[X])^2, \qquad\text{where } E[X^2] = \int_{-\infty}^{\infty} x^2\,f(x)\,dx
+            \]
+            <p><strong>Step 2: Apply the \(E[X^2]\) formula</strong> on \(0 \le x \le 1\) with \(f(x) = 2x\):</p>
+            \[
+            E[X^2] = \int_{0}^{1} x^2\cdot(2x)\,dx = \int_{0}^{1} 2x^3\,dx = 2\int_{0}^{1} x^3\,dx
+            \]
+            <p><strong>Step 3: Integrate using the Power Rule \(\left(\int x^3\,dx = \frac{x^{3+1}}{3+1} = \frac{x^4}{4}\right)\):</strong></p>
+            \[
+            E[X^2] = 2\left[\frac{x^4}{4}\right]_{0}^{1}
+            \]
+            <p><strong>Step 4: Plug in upper limit (\(x = 1\)) minus lower limit (\(x = 0\)):</strong></p>
+            \[
+            E[X^2] = 2\left(\frac{1^4}{4} - \frac{0^4}{4}\right) = 2\left(\frac{1}{4} - 0\right) = \frac{2}{4} = \mathbf{\frac{1}{2}}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Part 3: Find Variance \(\operatorname{Var}(X)\)</h3>
+            <p>Substitute \(E[X^2] = \frac{1}{2}\) and \(E[X] = \frac{2}{3}\) into \(\operatorname{Var}(X) = E[X^2] - (E[X])^2\):</p>
+            \[
+            \begin{aligned}
+            \operatorname{Var}(X) &= \frac{1}{2} - \left(\frac{2}{3}\right)^2 \\
+                                    &= \frac{1}{2} - \frac{4}{9} \\
+                                    &= \frac{9}{18} - \frac{8}{18} \quad\text{(common denominator } 2 \times 9 = 18\text{)} \\
+                                    &= \mathbf{\frac{1}{18} \approx 0.0556}
+            \end{aligned}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>Expected Value: \(\mathbf{E[X] = \frac{2}{3} \approx 0.6667}\)</li>
+            <li>Variance: \(\mathbf{\operatorname{Var}(X) = \frac{1}{18} \approx 0.0556}\)</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Always compute \(E[X]\) first, then compute \(E[X^2]\), and square \(E[X]\) before subtracting in \(\operatorname{Var}(X) = E[X^2] - (E[X])^2\).
+        </div>
+      </article>
+
+<article id="cie-q10" class="exercise-section cie-important">
+        <div class="exercise-top">
+          <div>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
+              <span class="exercise-badge" style="margin-bottom: 0;">CIE-1 Exam Question 10 &bull; L4 CO4</span>
+              <span class="cie-pill">&#9733; CIE-1 EXACT QUESTION (3 Marks &bull; With 3/2 Fraction)</span>
+            </div>
+            <h2 class="exercise-title">Conditional Probability \(P(X \lt 2 \mid X \ge 3/2)\) for \(f(x) = 3/x^4\)</h2>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>The probability density function of a continuous random variable \(X\) is:</p>
+            \[
+            f(x)=
+            \begin{cases}
+            \dfrac{3}{x^4}, & x \ge 1\\
+            0, & \text{otherwise}
+            \end{cases}
+            \]
+            <p>Find \(P\!\left(X \lt 2 \;\middle|\; X \ge \dfrac{3}{2}\right)\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>This is the exact CIE-1 Question 10 version of Exercise 7.4, written with the fraction \(\frac{3}{2}\) (note \(\frac{3}{2} = 1.5\)). We are told \(X \ge \frac{3}{2}\) already happened, and asked for the chance that \(X \lt 2\).</p>
+            <p><strong>Breaking Down the Roadmap:</strong></p>
+            <ul>
+              <li><strong>Conditional Formula:</strong> \(P(X \lt 2 \mid X \ge 3/2) = \dfrac{P(3/2 \le X \lt 2)}{P(X \ge 3/2)}\).</li>
+              <li><strong>Top Interval:</strong> Both \(X \ge \frac{3}{2}\) AND \(X \lt 2\), so integrate from \(\frac{3}{2}\) to \(2\).</li>
+              <li><strong>Bottom Interval:</strong> Only the given condition \(X \ge \frac{3}{2}\), so integrate from \(\frac{3}{2}\) to \(\infty\).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Write the Formula</h3>
+            <p>Use the conditional probability formula:</p>
+            \[
+            P(A \mid B) = \frac{P(A \cap B)}{P(B)}
+            \]
+            <p>Set \(A = (X \lt 2)\) and \(B = (X \ge 3/2)\):</p>
+            \[
+            P\!\left(X \lt 2 \;\middle|\; X \ge \frac{3}{2}\right) = \frac{P\!\left(\frac{3}{2} \le X \lt 2\right)}{P\!\left(X \ge \frac{3}{2}\right)}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Integrate \(f(x)\) Once</h3>
+            <p>Apply \(P(a \le X \le b) = \int_a^b f(x)\,dx\) with Power Rule \(\int x^n\,dx = \frac{x^{n+1}}{n+1}\). Rewrite \(\frac{3}{x^4}\) as \(3x^{-4}\):</p>
+            \[
+            \int \frac{3}{x^4}\,dx = 3\int x^{-4}\,dx = 3\cdot\frac{x^{-3}}{-3} = -\frac{1}{x^3}
+            \]
+            <p style="margin-bottom: 0;">We will plug limits into \(\left[-\dfrac{1}{x^3}\right]\) for both the Top and the Bottom.</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Find the Top &mdash; \(P(3/2 \le X \lt 2)\)</h3>
+            <p>Plug in upper limit (\(2\)) minus lower limit (\(3/2\)):</p>
+            \[
+            P\!\left(\frac{3}{2} \le X \lt 2\right) = \left[-\frac{1}{x^3}\right]_{3/2}^{2} = \left(-\frac{1}{2^3}\right) - \left(-\frac{1}{(3/2)^3}\right)
+            \]
+            <p>The two minuses become a plus:</p>
+            \[
+            = -\frac{1}{2^3} + \frac{1}{(3/2)^3}
+            \]
+            <p>Evaluate each cube and subtract (or use calculator: \(-0.125 + 0.2963 = 0.1713\)):</p>
+            <ul>
+              <li>\(2^3 = 8 \implies -\dfrac{1}{2^3} = -\dfrac{1}{8}\)</li>
+              <li>\(\left(\dfrac{3}{2}\right)^3 = \dfrac{27}{8} \implies \dfrac{1}{(3/2)^3} = \dfrac{8}{27}\)</li>
+            </ul>
+            \[
+            P\!\left(\frac{3}{2} \le X \lt 2\right) = \frac{8}{27} - \frac{1}{8} = \frac{8 \times 8 - 1 \times 27}{27 \times 8} = \frac{64 - 27}{216} = \mathbf{\frac{37}{216} \approx 0.1713}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 4: Find the Bottom &mdash; \(P(X \ge 3/2)\)</h3>
+            <p>Plug in upper limit (\(\infty\)) minus lower limit (\(3/2\)):</p>
+            \[
+            P\!\left(X \ge \frac{3}{2}\right) = \left[-\frac{1}{x^3}\right]_{3/2}^{\infty} = \left(-\frac{1}{\infty^3}\right) - \left(-\frac{1}{(3/2)^3}\right)
+            \]
+            <p>Since \(\frac{1}{\infty^3} = 0\) and two minuses become a plus:</p>
+            \[
+            P\!\left(X \ge \frac{3}{2}\right) = 0 + \frac{8}{27} = \mathbf{\frac{8}{27} \approx 0.2963}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 5: Divide Top by Bottom</h3>
+            \[
+            P\!\left(X \lt 2 \;\middle|\; X \ge \frac{3}{2}\right) = \frac{37/216}{8/27} = \frac{37}{216} \times \frac{27}{8} = \frac{37}{8 \times 8} = \mathbf{\frac{37}{64} = 0.578125 \approx 57.81\%}
+            \]
+            <p style="font-size: 0.92rem; color: var(--acad-text-secondary); margin-bottom: 0;"><em>(Calculator check: \(\frac{0.1713}{0.2963} \approx 0.5781 = 57.81\%\).)</em></p>
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P\!\left(X \lt 2 \;\middle|\; X \ge \frac{3}{2}\right) = \frac{37}{64} = 0.578125 \approx \mathbf{0.5781} \text{ (or } \mathbf{57.81\%}\text{)}}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Notice \(\frac{1}{(3/2)^3} = \left(\frac{2}{3}\right)^3 = \frac{8}{27}\) &mdash; flipping the fraction inside the cube saves time cleanly on paper!
+        </div>
+      </article>
+
       <section id="answer-sheet" class="note-section content-section">
         <span class="part-eyebrow">Section 4 &bull; Quick Reference</span>
-        <h2>Final Answer Sheet &mdash; 5 Important Continuous Questions</h2>
+        <h2>Final Answer Sheet &mdash; 7 Important Continuous Questions</h2>
 
         <div class="revision-table-wrap">
           <table class="revision-table">
@@ -2120,6 +2348,8 @@
               <tr><td><strong>Ex 7.7 (A, B)</strong></td><td>Q4 Uniform Wait Pattern</td><td>(A) \(\frac{2}{3}\), &nbsp; (B) \(\frac{1}{3}\)</td></tr>
               <tr><td><strong>Ex 7.9 (A, B)</strong></td><td>Q4 Bus Wait Exact Setup</td><td>(A) \(\frac{1}{2}\), &nbsp; (B) \(\frac{2}{3}\)</td></tr>
               <tr><td><strong>PQ 5 (i, ii)</strong></td><td>Q5 Normalization &amp; PDF Interval</td><td>(i) \(c = \frac{3}{10}\), &nbsp; (ii) \(\frac{23}{40} = 0.575\)</td></tr>
+              <tr><td><strong>CIE-1 Q9</strong></td><td>Exact Exam Q9 (\(f(x)=2x\))</td><td>\(E[X] = \frac{2}{3} \approx 0.6667\), &nbsp; \(\operatorname{Var}(X) = \frac{1}{18} \approx 0.0556\)</td></tr>
+              <tr><td><strong>CIE-1 Q10</strong></td><td>Exact Exam Q10 (\(X \ge 3/2\))</td><td>\(\frac{37}{64} = 0.578125 \approx 0.5781\) (\(57.81\%\))</td></tr>
             </tbody>
           </table>
         </div>
@@ -2127,17 +2357,19 @@
         <div id="completion-checklist" class="checklist-card">
           <div class="checklist-header">
             <h3 style="margin: 0;">Important Continuous Questions Checklist</h3>
-            <span id="checklistProgressText" class="cie-pill">0 / 5</span>
+            <span id="checklistProgressText" class="cie-pill">0 / 7</span>
           </div>
           <div class="checklist-progress-bar">
             <div id="checklistProgressFill" class="checklist-progress-fill"></div>
           </div>
           <ul class="checklist-items">
             <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.1 &mdash; PDF, CDF, \(E[X]\), \(\operatorname{Var}(X)\)</span></label></li>
-            <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.4 &mdash; Conditional PDF \(3/x^4\) (Q10 Exact!)</span></label></li>
+            <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.4 &mdash; Conditional PDF \(3/x^4\) (1.5)</span></label></li>
             <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.7 &mdash; Pizza Uniform Wait Time</span></label></li>
             <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.9 &mdash; Bus Uniform Wait Time (Q4)</span></label></li>
             <li class="checklist-item"><label><input type="checkbox"> <span>PQ 5 &mdash; Continuous PDF \(cx(3-x)\) &amp; CDF</span></label></li>
+            <li class="checklist-item"><label><input type="checkbox"> <span>CIE-1 Q9 &mdash; \(f(x) = 2x\): \(E[X]\) &amp; \(\operatorname{Var}(X)\)</span></label></li>
+            <li class="checklist-item"><label><input type="checkbox"> <span>CIE-1 Q10 &mdash; \(f(x) = 3/x^4\): \(P(X \lt 2 \mid X \ge 3/2)\)</span></label></li>
           </ul>
         </div>
 
@@ -2192,7 +2424,7 @@
       var progressText = document.getElementById('checklistProgressText');
       var progressFill = document.getElementById('checklistProgressFill');
       if (boxes.length && progressText && progressFill) {
-        var KEY = 'tutorial3_important_checklist_v2';
+        var KEY = 'tutorial3_important_checklist_v3';
         function sync() {
           var done = 0;
           var state = [];
