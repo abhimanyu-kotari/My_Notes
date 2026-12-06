@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tutorial 5 — Joint Probability Distribution | BSc 5th Sem Notes</title>
-  <meta name="description" content="Master discrete and continuous Joint Probability Distributions (PDF pages 72–88 & Practice p. 44) including marginal PMFs/PDFs, conditional probability, independence, expectation, and 8 worked examples.">
+  <meta name="description" content="Master discrete and continuous Joint Probability Distributions (PDF pages 72–88 & Practice p. 44) including marginal PMFs/PDFs, conditional probability, independence, expectation, and 7 worked examples.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -794,8 +794,7 @@
         <li class="sidebar-group-label">Continuous Joint PDF</li>
         <li><a href="#part-e" class="sidebar-link">E. Bivariate Continuous</a></li>
         <li><a href="#ex-5" class="sidebar-link">Example 5 (Double Integral)</a></li>
-        <li><a href="#ex-6" class="sidebar-link">Example 6 (3 Variables)</a></li>
-        <li><a href="#ex-7" class="sidebar-link">Example 7 (Solve Yourself)</a></li>
+        <li><a href="#ex-6" class="sidebar-link">Example 6 (Marginal &amp; Region)</a></li>
 
         <li class="sidebar-group-label">Exam Review</li>
         <li><a href="#part-g" class="sidebar-link">G. Quick Revision</a></li>
@@ -820,7 +819,7 @@
         <div class="tutorial-meta-row">
           <span class="meta-pill accent">Tutorial 5</span>
           <span class="meta-pill">Estimated Reading Time: ~40 min</span>
-          <span class="meta-pill">8 Worked Examples</span>
+          <span class="meta-pill">7 Worked Examples</span>
           <span class="meta-pill">9 Core Formulas</span>
           <span class="meta-pill">RV University &bull; PDF pp. 72&ndash;88 &amp; p. 44</span>
         </div>
@@ -849,7 +848,6 @@
           <a href="#part-e" class="jump-pill">Continuous Joint</a>
           <a href="#ex-5" class="jump-pill">Example 5</a>
           <a href="#ex-6" class="jump-pill">Example 6</a>
-          <a href="#ex-7" class="jump-pill">Example 7</a>
           <a href="#part-g" class="jump-pill">Quick Revision</a>
           <a href="#part-h" class="jump-pill">Answer Sheet</a>
           <a href="#part-i" class="jump-pill">Checklist</a>
@@ -1627,7 +1625,7 @@
 
         <div class="formula-card cie-important" style="margin-bottom: 0;">
           <div class="formula-header">
-            <h3 class="formula-name">Integration Formulas Used in Examples 5&ndash;7</h3>
+            <h3 class="formula-name">Integration Formulas Used in Examples 5&ndash;6</h3>
             <span class="cie-pill">Calculus Toolkit</span>
           </div>
           <p>When integrating with respect to one variable (e.g. \(dx\)), treat every other variable (e.g. \(y\)) like an ordinary constant number, and apply:</p>
@@ -1647,7 +1645,7 @@
       </section>
 
       <!-- ================================================================== -->
-      <!-- PART F — DETAILED CONTINUOUS EXAMPLES (5–7) -->
+      <!-- PART F — DETAILED CONTINUOUS EXAMPLES (5–6) -->
       <!-- ================================================================== -->
 
       <!-- EXAMPLE 5 -->
@@ -1742,26 +1740,30 @@
         </div>
       </article>
 
-      <!-- EXAMPLE 6 -->
+      <!-- EXAMPLE 6 (Exam Joint PDF: Marginal Density + Region Probability) -->
       <article id="ex-6" class="exercise-section">
         <div class="exercise-top">
           <div>
-            <span class="exercise-badge">Example 6 &bull; PDF Page 87</span>
-            <h2 class="exercise-title">Joint Marginal Density of Three Random Variables</h2>
+            <span class="exercise-badge">Example 6 &bull; Continuous Joint PDF &bull; Marginal &amp; Probability</span>
+            <h2 class="exercise-title">Marginal Density \(f_X(x)\) and Region Probability \(P(0 \le X \le 1/4,\; 0 \le Y \le 1/2)\)</h2>
           </div>
         </div>
 
         <div class="exercise-subblock">
           <span class="subblock-label">Original Question</span>
           <div class="original-question-box">
-            <p>Let \(X_1,X_2,X_3\) have density:</p>
+            <p>Let \(X\) and \(Y\) have the joint density:</p>
             \[
-            f(x_1,x_2,x_3)=\begin{cases}kx_1x_2(1-x_3),&0\leq x_i\leq1,\ x_1+x_2+x_3\leq1\\0,&\text{otherwise}\end{cases}
+            f(x, y) =
+            \begin{cases}
+            \dfrac{3}{11}(x + y^2), & 0 \le x \le 1,\; 0 \le y \le 2 \\
+            0, & \text{otherwise}
+            \end{cases}
             \]
-            <p>Find: (a) Compute the joint marginal density function of \(X_1\) and \(X_3\) alone, (b) Find \(P(X_1+X_3\leq0.5)\), (c) Compute the marginal PDF of \(X_1\) alone.</p>
+            <p><strong>(a)</strong> Determine the marginal density \(f_X(x)\).</p>
+            <p><strong>(b)</strong> For this joint density, calculate the probability \(P\!\left(0 \le X \le \dfrac{1}{4},\; 0 \le Y \le \dfrac{1}{2}\right)\).</p>
           </div>
         </div>
-
 
         <div class="solution-steps">
           <span class="subblock-label">Step-by-Step Answer</span>
@@ -1769,285 +1771,99 @@
           <div class="step-item">
             <h3 class="step-heading">1. Definition</h3>
             <ul>
-              <li>\(f(x_1, x_2, x_3) = k x_1 x_2 (1 - x_3)\) is a <strong>3-variable joint PDF</strong> describing three continuous random variables together.</li>
-              <li>Its <strong>active region (domain)</strong> is \(0 \le x_1 \le 1,\; 0 \le x_2 \le 1,\; 0 \le x_3 \le 1\) with the budget rule \(x_1 + x_2 + x_3 \le 1\). Outside this region, \(f(x_1, x_2, x_3) = 0\).</li>
+              <li>\(f(x, y) = \dfrac{3}{11}(x + y^2)\) is a <strong>joint PDF</strong> &mdash; a density function for two continuous random variables (\(X\) and \(Y\)) together.</li>
+              <li>\(0 \le x \le 1,\; 0 \le y \le 2\) is its <strong>active region (domain)</strong>. Outside this rectangle, \(f(x, y) = 0\).</li>
             </ul>
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">2. Formulas</h3>
             <ul>
-              <li><strong>Total Probability (to find \(k\)):</strong> \(\displaystyle \iiint_{\text{active region}} f(x_1, x_2, x_3)\,dx_2\,dx_3\,dx_1 = 1\)</li>
-              <li><strong>Joint Marginal PDF of \((X_1, X_3)\):</strong> \(\displaystyle f_{X_1, X_3}(x_1, x_3) = \int_0^{1 - x_1 - x_3} f(x_1, x_2, x_3)\,dx_2\)</li>
-              <li><strong>Region Probability \(P(X_1 + X_3 \le 0.5)\):</strong> \(\displaystyle \int_0^{0.5}\int_0^{0.5 - x_1} f_{X_1, X_3}(x_1, x_3)\,dx_3\,dx_1\)</li>
-              <li><strong>Marginal PDF of \(X_1\) alone:</strong> \(\displaystyle f_{X_1}(x_1) = \int_0^{1 - x_1} f_{X_1, X_3}(x_1, x_3)\,dx_3\)</li>
+              <li><strong>Marginal PDF of \(X\):</strong> Integrate out \(Y\) over its entire range:
+                \[
+                f_X(x) = \int_{-\infty}^{\infty} f(x, y)\,dy
+                \]
+              </li>
+              <li><strong>Joint Probability Over a Rectangle:</strong> Integrate \(f(x, y)\) over both target intervals:
+                \[
+                P(a \le X \le b,\; c \le Y \le d) = \int_a^b \int_c^d f(x, y)\,dy\,dx
+                \]
+              </li>
             </ul>
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">3. Step-by-Step Calculation &mdash; First Find Constant \(k\)</h3>
-            <p><strong>Step 1: Set up the triple integral</strong> using the limits from \(x_1 + x_2 + x_3 \le 1\): \(0 \le x_2 \le 1 - x_1 - x_3\), then \(0 \le x_3 \le 1 - x_1\), then \(0 \le x_1 \le 1\):</p>
+            <h3 class="step-heading">3(a). Step-by-Step Calculation &mdash; Find Marginal Density \(f_X(x)\)</h3>
+            <p><strong>Step 1: Set up the integral</strong> over the active \(y\)-range \(0 \le y \le 2\) (pull the constant \(\frac{3}{11}\) outside):</p>
             \[
-            k \int_0^1 \int_0^{1-x_1} \int_0^{1-x_1-x_3} x_1 x_2 (1-x_3)\,dx_2\,dx_3\,dx_1 = 1
+            f_X(x) = \int_0^2 \frac{3}{11}(x + y^2)\,dy = \frac{3}{11}\int_0^2 (x + y^2)\,dy
             \]
 
-            <p><strong>Step 2: Integrate the inner part with respect to \(x_2\)</strong> (treat \(x_1\) and \(x_3\) as constants):</p>
+            <p><strong>Step 2: Integrate with respect to \(y\)</strong> (treat \(x\) as a constant! Recall \(\int x\,dy = xy\) and \(\int y^2\,dy = \frac{y^3}{3}\)):</p>
+            \[
+            f_X(x) = \frac{3}{11}\left[xy + \frac{y^3}{3}\right]_{y=0}^{y=2}
+            \]
+
+            <p><strong>Step 3: Plug in upper limit \(y = 2\) minus lower limit \(y = 0\):</strong></p>
             \[
             \begin{aligned}
-            \int_0^{1-x_1-x_3} x_1 x_2 (1-x_3)\,dx_2 &= x_1(1-x_3)\left[\frac{x_2^2}{2}\right]_{x_2=0}^{x_2=1-x_1-x_3} \\
-                                                      &= \frac{x_1}{2}(1-x_3)(1-x_1-x_3)^2
+            f_X(x) &= \frac{3}{11}\left[\left(x(2) + \frac{2^3}{3}\right) - \left(x(0) + \frac{0^3}{3}\right)\right] \\
+                   &= \frac{3}{11}\left(2x + \frac{8}{3}\right)
             \end{aligned}
             \]
 
-            <p><strong>Step 3: Integrate the middle part with respect to \(x_3\)</strong> from \(0\) to \(u = 1 - x_1\) (treat \(x_1\) as a constant):</p>
-            <p>Substitute \(v = u - x_3 = (1 - x_1) - x_3\), so \(dx_3 = -dv\), \(1 - x_3 = x_1 + v\), and limits flip \(v: u \to 0\):</p>
+            <p><strong>Step 4: Combine inside over common denominator \(3\) and cancel the \(3\):</strong></p>
             \[
             \begin{aligned}
-            \int_0^{u} (1-x_3)(u-x_3)^2\,dx_3 &= \int_0^u (x_1 + v)v^2\,dv \\
-                                              &= \int_0^u (x_1 v^2 + v^3)\,dv \\
-                                              &= \left[\frac{x_1 v^3}{3} + \frac{v^4}{4}\right]_0^u \\
-                                              &= \frac{x_1(1-x_1)^3}{3} + \frac{(1-x_1)^4}{4}
+            f_X(x) &= \frac{3}{11}\left(\frac{6x + 8}{3}\right) \quad\left(\text{since } 2x = \frac{6x}{3}\right) \\
+                   &= \frac{\cancel{3}}{11}\cdot\frac{6x + 8}{\cancel{3}} = \mathbf{\frac{6x + 8}{11}}
             \end{aligned}
             \]
-            <p>Multiply by \(\frac{x_1}{2}\) from Step 2:</p>
+            <p style="font-size: 0.92rem; color: var(--acad-text-secondary);"><em>(Quick check: Total integral \(\int_0^1 \frac{6x + 8}{11}\,dx = \frac{1}{11}\left[3x^2 + 8x\right]_0^1 = \frac{3 + 8}{11} = \frac{11}{11} = 1\). Valid!)</em></p>
+            <p>Hence:</p>
             \[
-            = \frac{x_1^2(1-x_1)^3}{6} + \frac{x_1(1-x_1)^4}{8}
-            \]
-
-            <p><strong>Step 4: Integrate with respect to \(x_1\) from \(0\) to \(1\), then solve for \(k\):</strong></p>
-            <p>Using \(\int_0^1 x^a(1-x)^b\,dx = \frac{a!\,b!}{(a+b+1)!}\): \(\int_0^1 x^2(1-x)^3\,dx = \frac{2!\,3!}{6!} = \frac{12}{720} = \frac{1}{60}\) and \(\int_0^1 x(1-x)^4\,dx = \frac{1!\,4!}{6!} = \frac{24}{720} = \frac{1}{30}\).</p>
-            \[
-            \begin{aligned}
-            k\left(\frac{1}{6}\cdot\frac{1}{60} + \frac{1}{8}\cdot\frac{1}{30}\right) &= 1 \\
-            k\left(\frac{1}{360} + \frac{1}{240}\right) &= 1 \\
-            k\left(\frac{2 + 3}{720}\right) &= 1 \\
-            \frac{5k}{720} = \frac{k}{144} &= 1 \implies \boxed{k = 144}
-            \end{aligned}
+            \boxed{
+            f_X(x) =
+            \begin{cases}
+            \dfrac{6x + 8}{11}, & 0 \le x \le 1 \\
+            0, & \text{otherwise}
+            \end{cases}
+            }
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">3(a). Step-by-Step Calculation &mdash; Joint Marginal Density \(f_{X_1, X_3}(x_1, x_3)\)</h3>
-            <p><strong>Step 1: Set up the integral</strong> by substituting \(k = 144\) and integrating out \(x_2\) over \([0, 1 - x_1 - x_3]\):</p>
+            <h3 class="step-heading">3(b). Step-by-Step Calculation &mdash; Find \(P\!\left(0 \le X \le \dfrac{1}{4},\; 0 \le Y \le \dfrac{1}{2}\right)\)</h3>
+            <p><strong>Step 1: Set up the double integral</strong> with \(x\) from \(0\) to \(\frac{1}{4}\) and \(y\) from \(0\) to \(\frac{1}{2}\) (pull \(\frac{3}{11}\) outside):</p>
             \[
-            f_{X_1,X_3}(x_1,x_3) = \int_0^{1-x_1-x_3} 144 x_1 x_2 (1-x_3)\,dx_2
-            \]
-            <p><strong>Step 2: Integrate with respect to \(x_2\)</strong> (treat \(x_1\) and \(x_3\) as constants):</p>
-            \[
-            \begin{aligned}
-            f_{X_1,X_3}(x_1,x_3) &= 144 x_1 (1-x_3) \left[\frac{x_2^2}{2}\right]_{x_2=0}^{x_2=1-x_1-x_3} \\
-                                 &= \frac{144}{2} x_1 (1-x_3)(1-x_1-x_3)^2 \\
-                                 &= \boxed{72 x_1 (1-x_3)(1-x_1-x_3)^2}
-            \end{aligned}
-            \]
-            <p>Valid for \(x_1 \ge 0,\; x_3 \ge 0,\; x_1 + x_3 \le 1\) (otherwise \(0\)).</p>
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">3(b). Step-by-Step Calculation &mdash; \(P(X_1 + X_3 \le 0.5)\)</h3>
-            <p><strong>Step 1: Set up the double integral</strong> using limits \(0 \le x_1 \le 0.5\) and \(0 \le x_3 \le 0.5 - x_1\):</p>
-            \[
-            P(X_1+X_3\leq0.5) = 72 \int_0^{0.5} x_1 \left[\int_0^{0.5-x_1}(1-x_3)(1-x_1-x_3)^2\,dx_3\right] dx_1
-            \]
-            <p><strong>Step 2: Integrate the inner integral with respect to \(x_3\)</strong> using \(t = 1 - x_1 - x_3\) (\(x_3 = 0 \implies t = 1 - x_1\), \(x_3 = 0.5 - x_1 \implies t = 0.5\)):</p>
-            \[
-            \begin{aligned}
-            \int_{0.5}^{1-x_1} (x_1+t)t^2\,dt &= \left[\frac{x_1 t^3}{3} + \frac{t^4}{4}\right]_{0.5}^{1-x_1} \\
-                                                &= \left(\frac{x_1(1-x_1)^3}{3}+\frac{(1-x_1)^4}{4}\right) - \left(\frac{x_1(1/8)}{3} + \frac{1/16}{4}\right) \\
-                                                &= \left(\frac{x_1(1-x_1)^3}{3}+\frac{(1-x_1)^4}{4}\right) - \left(\frac{x_1}{24} + \frac{1}{64}\right)
-            \end{aligned}
-            \]
-            <p><strong>Step 3: Multiply by \(72x_1\) and combine powers of \(x_1\):</strong></p>
-            \[
-            \begin{aligned}
-            \text{First part: } 72x_1\left(\frac{x_1(1-x_1)^3}{3}+\frac{(1-x_1)^4}{4}\right) &= 18x_1 - 48x_1^2 + 36x_1^3 - 6x_1^5 \\
-            \text{Second part: } -72x_1\left(\frac{x_1}{24} + \frac{1}{64}\right) &= -3x_1^2 - \frac{9}{8}x_1
-            \end{aligned}
-            \]
-            <p>Combine like terms inside the integral: \(\left(18 - \frac{9}{8}\right)x_1 = \frac{135}{8}x_1\) and \((-48 - 3)x_1^2 = -51x_1^2\):</p>
-            \[
-            P = \int_0^{1/2}\left(\frac{135}{8}x_1 - 51x_1^2 + 36x_1^3 - 6x_1^5\right)dx_1
-            \]
-            <p><strong>Step 4: Integrate with respect to \(x_1\) and plug in \(x_1 = \frac{1}{2}\) minus \(0\):</strong></p>
-            \[
-            \begin{aligned}
-            P &= \left[\frac{135}{16}x_1^2 - 17x_1^3 + 9x_1^4 - x_1^6\right]_0^{1/2} \\
-              &= \frac{135}{16}\left(\frac{1}{4}\right) - 17\left(\frac{1}{8}\right) + 9\left(\frac{1}{16}\right) - \frac{1}{64} \\
-              &= \frac{135}{64} - \frac{136}{64} + \frac{36}{64} - \frac{1}{64} = \frac{34}{64} = \frac{17}{32}
-            \end{aligned}
-            \]
-            <p>Convert to decimal on the calculator:</p>
-            \[
-            17 \div 32 = \mathbf{0.53125}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">3(c). Step-by-Step Calculation &mdash; Marginal PDF \(f_{X_1}(x_1)\)</h3>
-            <p><strong>Step 1: Set up the integral</strong> over \(0 \le x_3 \le 1 - x_1\):</p>
-            \[
-            f_{X_1}(x_1)=\int_0^{1-x_1}72x_1(1-x_3)(1-x_1-x_3)^2\,dx_3
-            \]
-            <p><strong>Step 2: Reuse the inner integral from finding \(k\)</strong> and multiply by \(72x_1\):</p>
-            \[
-            f_{X_1}(x_1) = 72x_1\left(\frac{x_1(1-x_1)^3}{3} + \frac{(1-x_1)^4}{4}\right) = 24x_1^2(1-x_1)^3 + 18x_1(1-x_1)^4
-            \]
-            <p><strong>Step 3: Expand and combine like powers</strong> (\((1-x_1)^3 = 1 - 3x_1 + 3x_1^2 - x_1^3\) and \((1-x_1)^4 = 1 - 4x_1 + 6x_1^2 - 4x_1^3 + x_1^4\)):</p>
-            \[
-            \begin{aligned}
-            f_{X_1}(x_1) &= (24x_1^2 - 72x_1^3 + 72x_1^4 - 24x_1^5) + (18x_1 - 72x_1^2 + 108x_1^3 - 72x_1^4 + 18x_1^5) \\
-                         &= \boxed{18x_1 - 48x_1^2 + 36x_1^3 - 6x_1^5}, \quad 0\leq x_1\leq 1 \text{ (otherwise } 0\text{)}
-            \end{aligned}
-            \]
-          </div>
-        </div>
-
-        <div class="final-answer-box">
-          <div class="final-answer-title">Final Answers</div>
-          <div class="revision-table-wrap" style="margin: 0.5rem 0 0;">
-            <table class="revision-table">
-              <thead><tr><th>Part</th><th>Answer</th></tr></thead>
-              <tbody>
-                <tr><td>Normalization constant</td><td>\(k=144\)</td></tr>
-                <tr><td>(a)</td><td>\(72x_1(1-x_3)(1-x_1-x_3)^2\)</td></tr>
-                <tr><td>(b)</td><td>\(0.53125\)</td></tr>
-                <tr><td>(c)</td><td>\(18x_1-48x_1^2+36x_1^3-6x_1^5\)</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> To find a marginal density, integrate out the variable that is not required. Pay close attention to the integration limits because they depend on the given region.
-        </div>
-      </article>
-
-      <!-- EXAMPLE 7 -->
-      <article id="ex-7" class="exercise-section">
-        <div class="exercise-top">
-          <div>
-            <span class="exercise-badge">Example 7 &bull; PDF Page 88 (Solve Yourself)</span>
-            <h2 class="exercise-title">Joint Continuous Distribution</h2>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">Original Question</span>
-          <div class="original-question-box">
-            <p>Let \(X\) and \(Y\) be two jointly continuous random variables with joint PDF:</p>
-            \[
-            f_{XY}(x,y)=\begin{cases}\frac12e^{-x}+\frac{cy}{(1+x)^2},&0\leq x,\ 0\leq y\leq1\\0,&\text{otherwise}\end{cases}
-            \]
-            <p>Find: (a) the constant \(c\), (b) \(P(0\leq X\leq1,\ 0\leq Y\leq\tfrac12)\), (c) \(P(0\leq X\leq1)\).</p>
-          </div>
-        </div>
-
-
-        <div class="solution-steps">
-          <span class="subblock-label">Step-by-Step Answer</span>
-
-          <div class="step-item">
-            <h3 class="step-heading">1. Definition</h3>
-            <ul>
-              <li>\(f_{XY}(x,y) = \dfrac{1}{2}e^{-x} + \dfrac{cy}{(1+x)^2}\) is a <strong>joint PDF</strong> for two continuous random variables (\(X\) and \(Y\)) together.</li>
-              <li>\(x \ge 0\) (i.e. \(0 \le x \lt \infty\)) and \(0 \le y \le 1\) is its <strong>active region (domain)</strong>. Outside this strip, \(f_{XY}(x, y) = 0\).</li>
-            </ul>
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">2. Formulas</h3>
-            <ul>
-              <li><strong>Total Probability Condition (for \(c\)):</strong> \(\displaystyle \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} f_{XY}(x, y)\,dy\,dx = 1\)</li>
-              <li><strong>Rectangular Probability:</strong> \(\displaystyle P(a \le X \le b,\; c \le Y \le d) = \int_a^b \int_c^d f_{XY}(x, y)\,dy\,dx\)</li>
-              <li><strong>Single-Variable Interval (Y unrestricted):</strong> Integrate \(y\) over its <strong>full range</strong> \([0, 1]\), and \(x\) over \([0, 1]\).</li>
-            </ul>
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">3(a). Step-by-Step Calculation &mdash; Find Constant \(c\)</h3>
-            <p><strong>Step 1: Set up the integral</strong> over the entire active strip (\(0 \le x \lt \infty,\; 0 \le y \le 1\)):</p>
-            \[
-            \int_0^\infty \int_0^1 \left(\frac{1}{2}e^{-x} + \frac{cy}{(1+x)^2}\right) dy\,dx = 1
+            P\!\left(0 \le X \le \frac{1}{4},\; 0 \le Y \le \frac{1}{2}\right) = \frac{3}{11}\int_0^{1/4}\int_0^{1/2} (x + y^2)\,dy\,dx
             \]
 
             <p><strong>Step 2: Integrate the inner part with respect to \(y\)</strong> (treat \(x\) as a constant):</p>
             \[
-            \begin{aligned}
-            \int_0^1 \left(\frac{1}{2}e^{-x} + \frac{cy}{(1+x)^2}\right) dy &= \left[\frac{1}{2}e^{-x}y + \frac{cy^2}{2(1+x)^2}\right]_{y=0}^{y=1} \\
-                                                                              &= \left(\frac{1}{2}e^{-x}(1) + \frac{c(1)^2}{2(1+x)^2}\right) - 0 \\
-                                                                              &= \frac{1}{2}e^{-x} + \frac{c}{2(1+x)^2}
-            \end{aligned}
+            \int_0^{1/2} (x + y^2)\,dy = \left[xy + \frac{y^3}{3}\right]_{y=0}^{y=1/2}
+            \]
+            <p>Plug in upper limit \(y = \frac{1}{2}\) minus lower limit \(y = 0\) \(\left(\text{note } \left(\frac{1}{2}\right)^3 = \frac{1}{8}, \text{ and } \frac{1/8}{3} = \frac{1}{24}\right)\):</p>
+            \[
+            = \left(x\cdot\frac{1}{2} + \frac{(1/2)^3}{3}\right) - 0 = \frac{x}{2} + \frac{1/8}{3} = \frac{x}{2} + \frac{1}{24}
             \]
 
-            <p><strong>Step 3: Integrate with respect to \(x\) from \(0\) to \(\infty\):</strong></p>
+            <p><strong>Step 3: Integrate the result with respect to \(x\) from \(0\) to \(\frac{1}{4}\):</strong></p>
             \[
-            \frac{1}{2}\int_0^\infty e^{-x}\,dx + \frac{c}{2}\int_0^\infty \frac{1}{(1+x)^2}\,dx = 1
+            \int_0^{1/4} \left(\frac{x}{2} + \frac{1}{24}\right) dx = \left[\frac{x^2}{4} + \frac{x}{24}\right]_{x=0}^{x=1/4}
             \]
-            <p>Evaluate each \(x\)-integral separately:</p>
+            <p>Plug in upper limit \(x = \frac{1}{4}\) minus lower limit \(x = 0\):</p>
             \[
-            \begin{aligned}
-            \int_0^\infty e^{-x}\,dx &= \left[-e^{-x}\right]_0^\infty = 0 - (-e^0) = 0 - (-1) = 1 \\
-            \int_0^\infty (1+x)^{-2}\,dx &= \left[-\frac{1}{1+x}\right]_0^\infty = 0 - \left(-\frac{1}{1+0}\right) = 0 - (-1) = 1
-            \end{aligned}
+            = \left(\frac{(1/4)^2}{4} + \frac{1/4}{24}\right) - 0 = \frac{1/16}{4} + \frac{1}{96} = \frac{1}{64} + \frac{1}{96}
             \]
-
-            <p><strong>Step 4: Solve for \(c\):</strong></p>
+            <p>Combine with common denominator \(192\) (\(64 \times 3 = 192\) and \(96 \times 2 = 192\)):</p>
             \[
-            \frac{1}{2}(1) + \frac{c}{2}(1) = 1 \implies \frac{1}{2} + \frac{c}{2} = 1 \implies \frac{c}{2} = \frac{1}{2} \implies \boxed{c = 1}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">3(b). Step-by-Step Calculation &mdash; \(P(0 \le X \le 1,\; 0 \le Y \le 1/2)\)</h3>
-            <p><strong>Step 1: Set up the integral</strong> with \(c = 1\), \(0 \le x \le 1\), and \(0 \le y \le \frac{1}{2}\):</p>
-            \[
-            P = \int_0^1 \int_0^{1/2} \left(\frac{1}{2}e^{-x} + \frac{y}{(1+x)^2}\right) dy\,dx
+            = \frac{3}{192} + \frac{2}{192} = \frac{5}{192}
             \]
 
-            <p><strong>Step 2: Integrate the inner part with respect to \(y\)</strong> (plug in \(y = \frac{1}{2}\) minus \(0\), using \(\frac{(1/2)^2}{2} = \frac{1}{8}\)):</p>
+            <p><strong>Step 4: Multiply by \(\dfrac{3}{11}\) and simplify:</strong></p>
             \[
-            \begin{aligned}
-            \int_0^{1/2} \left(\frac{1}{2}e^{-x} + \frac{y}{(1+x)^2}\right) dy &= \left[\frac{1}{2}e^{-x}y + \frac{y^2}{2(1+x)^2}\right]_{y=0}^{y=1/2} \\
-                                                                                  &= \frac{1}{4}e^{-x} + \frac{1}{8(1+x)^2}
-            \end{aligned}
-            \]
-
-            <p><strong>Step 3: Integrate with respect to \(x\) from \(0\) to \(1\):</strong></p>
-            \[
-            \begin{aligned}
-            P &= \int_0^1 \left(\frac{1}{4}e^{-x} + \frac{1}{8(1+x)^2}\right) dx \\
-              &= \frac{1}{4}\left[-e^{-x}\right]_0^1 + \frac{1}{8}\left[-\frac{1}{1+x}\right]_0^1 \\
-              &= \frac{1}{4}\left(-e^{-1} - (-1)\right) + \frac{1}{8}\left(-\frac{1}{2} - (-1)\right) \\
-              &= \frac{1}{4}(1 - e^{-1}) + \frac{1}{8}\left(\frac{1}{2}\right) = \frac{1}{4}(1 - e^{-1}) + \frac{1}{16}
-            \end{aligned}
-            \]
-
-            <p><strong>Step 4: Compute on the calculator</strong> (using \(e^{-1} \approx 0.36788\), so \(1 - e^{-1} \approx 0.63212\)):</p>
-            \[
-            P \approx 0.25(0.63212) + 0.0625 = 0.15803 + 0.0625 = \mathbf{0.22053}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">3(c). Step-by-Step Calculation &mdash; \(P(0 \le X \le 1)\)</h3>
-            <p><strong>Step 1: Set up the integral</strong> over \(0 \le x \le 1\) and the full range \(0 \le y \le 1\):</p>
-            \[
-            P = \int_0^1 \int_0^1 \left(\frac{1}{2}e^{-x} + \frac{y}{(1+x)^2}\right) dy\,dx
-            \]
-
-            <p><strong>Step 2: Integrate the inner part with respect to \(y\)</strong> (from \(0\) to \(1\)):</p>
-            \[
-            \left[\frac{1}{2}e^{-x}y + \frac{y^2}{2(1+x)^2}\right]_{y=0}^{y=1} = \frac{1}{2}e^{-x} + \frac{1}{2(1+x)^2}
-            \]
-
-            <p><strong>Step 3: Integrate with respect to \(x\) from \(0\) to \(1\):</strong></p>
-            \[
-            P = \frac{1}{2}(1 - e^{-1}) + \frac{1}{2}\left(\frac{1}{2}\right) = \frac{1}{2}(1 - e^{-1}) + \frac{1}{4}
-            \]
-
-            <p><strong>Step 4: Compute on the calculator:</strong></p>
-            \[
-            P \approx 0.5(0.63212) + 0.25 = 0.31606 + 0.25 = \mathbf{0.56606}
+            P = \frac{3}{11} \times \frac{5}{192} = \frac{\cancel{3} \times 5}{11 \times (\cancel{3} \times 64)} = \frac{5}{11 \times 64} = \boxed{\frac{5}{704} \approx 0.0071}
             \]
           </div>
         </div>
@@ -2058,16 +1874,15 @@
             <table class="revision-table">
               <thead><tr><th>Part</th><th>Answer</th></tr></thead>
               <tbody>
-                <tr><td>(a)</td><td>\(c=1\)</td></tr>
-                <tr><td>(b)</td><td>\(0.22053\)</td></tr>
-                <tr><td>(c)</td><td>\(0.56606\)</td></tr>
+                <tr><td>(a) Marginal PDF \(f_X(x)\)</td><td>\(\dfrac{6x + 8}{11}\) for \(0 \le x \le 1\) (and \(0\) otherwise)</td></tr>
+                <tr><td>(b) Probability \(P(0 \le X \le 1/4,\; 0 \le Y \le 1/2)\)</td><td>\(\dfrac{5}{704} \approx 0.0071\)</td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
         <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> When finding a constant in a continuous joint PDF, the double integral over the entire valid region must equal 1.
+          <strong>Important exam understanding:</strong> To find \(f_X(x)\), always integrate out \(y\) over \(Y\)&rsquo;s <em>full</em> active range (\(0 \le y \le 2\)), and remember to write &ldquo;for \(0 \le x \le 1\), and \(0\) otherwise.&rdquo;
         </div>
       </article>
 
@@ -2106,7 +1921,7 @@
       <!-- ================================================================== -->
       <section id="part-h" class="note-section content-section">
         <span class="part-eyebrow">Part H</span>
-        <h2>Final Tutorial 5 Answer Sheet &mdash; All 8 Examples at a Glance</h2>
+        <h2>Final Tutorial 5 Answer Sheet &mdash; All 7 Examples at a Glance</h2>
 
         <h3>Discrete Joint Distribution (Examples 1&ndash;4 &amp; 8)</h3>
         <div class="revision-table-wrap">
@@ -2135,20 +1950,16 @@
           </table>
         </div>
 
-        <h3>Continuous Joint Distribution (Examples 5&ndash;7)</h3>
+        <h3>Continuous Joint Distribution (Examples 5&ndash;6)</h3>
         <div class="revision-table-wrap" style="margin-bottom: 0;">
           <table class="revision-table">
             <thead>
               <tr><th>Example</th><th>Question</th><th>Final Answer</th></tr>
             </thead>
             <tbody>
-              <tr><td>5</td><td>Probability over a region</td><td>\(7/640\)</td></tr>
-              <tr><td>6(a)</td><td>Joint marginal density</td><td>\(72x_1(1-x_3)(1-x_1-x_3)^2\)</td></tr>
-              <tr><td>6(b)</td><td>Joint probability</td><td>\(0.53125\)</td></tr>
-              <tr><td>6(c)</td><td>Marginal density of \(X_1\)</td><td>\(18x_1-48x_1^2+36x_1^3-6x_1^5\)</td></tr>
-              <tr><td>7(a)</td><td>Find \(c\)</td><td>\(1\)</td></tr>
-              <tr><td>7(b)</td><td>Joint probability</td><td>\(0.22053\)</td></tr>
-              <tr><td>7(c)</td><td>Probability of \(X\) interval</td><td>\(0.56606\)</td></tr>
+              <tr><td>5</td><td>Probability over a region</td><td>\(7/640 \approx 0.0109\)</td></tr>
+              <tr><td>6(a)</td><td>Marginal density \(f_X(x)\)</td><td>\(\frac{6x+8}{11},\; 0 \le x \le 1\)</td></tr>
+              <tr><td>6(b)</td><td>Region probability</td><td>\(5/704 \approx 0.0071\)</td></tr>
             </tbody>
           </table>
         </div>
@@ -2187,12 +1998,11 @@
           <li><input type="checkbox"> <span>Example 8 &ndash; Joint &amp; conditional PMF (PDF p. 44)</span></li>
           <li><input type="checkbox"> <span>Bivariate continuous distributions</span></li>
           <li><input type="checkbox"> <span>Example 5 &ndash; Double integration</span></li>
-          <li><input type="checkbox"> <span>Example 6 &ndash; Three-variable marginal density</span></li>
-          <li><input type="checkbox"> <span>Example 7 &ndash; Continuous joint PDF</span></li>
+          <li><input type="checkbox"> <span>Example 6 &ndash; Marginal density \(f_X(x)\) &amp; region probability</span></li>
         </ul>
 
         <div class="key-idea-box" style="margin-bottom: 0;">
-          <strong>Revision recommendation:</strong> Give extra attention to <strong>Examples 1, 2, 3, 4 and 5</strong>. They cover marginal distributions, conditional probability, independence, expected value and double integration. Then practise <strong>Examples 6 and 7</strong> to become comfortable with continuous joint distributions.
+          <strong>Revision recommendation:</strong> Give extra attention to <strong>Examples 1, 2, 3, 4 and 5</strong>. They cover marginal distributions, conditional probability, independence, expected value and double integration. Then practise <strong>Example 6</strong> to become comfortable with continuous marginal densities and double integration.
         </div>
 
         <div class="tutorial-bottom-nav">
