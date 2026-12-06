@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tutorial 4 — Geometric Distribution | BSc 5th Sem Notes</title>
-  <meta name="description" content="Master the Geometric Probability Distribution (PDF pages 61–71) through 5 core formulas, 4 worked problems, and a complete exam revision sheet.">
+  <meta name="description" content="Master the Geometric Probability Distribution (PDF pages 61–71 & Practice p. 42) through 5 core formulas, 5 worked problems, and a complete exam revision sheet.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -708,11 +708,12 @@
         <li><a href="#concept-intro" class="sidebar-link">1. Concept Introduction</a></li>
         <li><a href="#important-formulas" class="sidebar-link">2. Important Formulas</a></li>
 
-        <li class="sidebar-group-label">Worked Problems (4)</li>
+        <li class="sidebar-group-label">Worked Problems (5)</li>
         <li><a href="#prob-1" class="sidebar-link">Problem 1 (Blood Donors)</a></li>
         <li><a href="#prob-2" class="sidebar-link">Problem 2 (Darts Bullseye)</a></li>
         <li><a href="#prob-3" class="sidebar-link">Problem 3 (Defective Bulb)</a></li>
         <li><a href="#prob-4" class="sidebar-link">Problem 4 (Var &amp; Std Dev)</a></li>
+        <li><a href="#prob-5" class="sidebar-link">Problem 5 (Signal Sensor)</a></li>
 
         <li class="sidebar-group-label">Exam Review</li>
         <li><a href="#quick-revision" class="sidebar-link">Quick Revision</a></li>
@@ -736,14 +737,14 @@
         <div class="tutorial-meta-row">
           <span class="meta-pill accent">Tutorial 4</span>
           <span class="meta-pill">Estimated Reading Time: ~20 min</span>
-          <span class="meta-pill">4 Worked Problems</span>
+          <span class="meta-pill">5 Worked Problems</span>
           <span class="meta-pill">5 Core Formulas</span>
-          <span class="meta-pill">RV University &bull; PDF pp. 61&ndash;71</span>
+          <span class="meta-pill">RV University &bull; PDF pp. 61&ndash;71 &amp; p. 42</span>
         </div>
 
         <h1 class="tutorial-main-title">Tutorial 4 &mdash; Geometric Distribution</h1>
         <p class="tutorial-lead">
-          Master the Geometric Probability Distribution through 5 core formulas, 4 worked problems (PDF pages 61&ndash;71), and a complete exam revision summary.
+          Master the Geometric Probability Distribution through 5 core formulas, 5 worked problems (PDF pages 61&ndash;71 plus PDF Practice p. 42), and a complete exam revision summary.
         </p>
       </header>
 
@@ -751,7 +752,7 @@
       <nav class="quick-jump-card" aria-label="Tutorial Navigation">
         <div class="quick-jump-label">
           <span>Jump to Section</span>
-          <a href="tutorial-3-other-topics.html" style="color: var(--acad-accent); text-decoration: none; text-transform: none; letter-spacing: 0;">&larr; Tutorial 3 (Remaining Notes)</a>
+          <a href="tutorial-3-other-topics.html" style="color: var(--acad-accent); text-decoration: none; text-transform: none; letter-spacing: 0;">&larr; Tutorial 3 (Continuous Notes)</a>
         </div>
         <div class="quick-jump-links">
           <a href="#concept-intro" class="jump-pill">Concept Introduction</a>
@@ -760,6 +761,7 @@
           <a href="#prob-2" class="jump-pill">Problem 2</a>
           <a href="#prob-3" class="jump-pill">Problem 3</a>
           <a href="#prob-4" class="jump-pill">Problem 4</a>
+          <a href="#prob-5" class="jump-pill">Problem 5 (p. 42)</a>
           <a href="#quick-revision" class="jump-pill">Quick Revision</a>
           <a href="#answer-sheet" class="jump-pill">Answer Sheet</a>
         </div>
@@ -1193,6 +1195,79 @@
         </div>
       </article>
 
+      <!-- PROBLEM 5 (FROM PDF PAGE 42 PRACTICE QUESTION 6) -->
+      <article id="prob-5" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Problem 5 &bull; PDF Practice Page 42</span>
+            <h2 class="exercise-title">First Successful Signal Detection</h2>
+          </div>
+          <span class="exercise-ref">Signal Sensor</span>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A sensor successfully detects a signal with probability \(0.25\) on each independent attempt. Let \(X\) be the number of attempts required for the first successful detection. Calculate: (i) \(P(X = 4)\), and (ii) \(E(X)\).</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>Unlike Binomial (which fixes \(n\) attempts and counts successes), here we keep trying <strong>until the very first success</strong>!</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>Why Geometric Distribution?</strong> The keyword &ldquo;first successful detection on attempt \(x\)&rdquo; means the first \(x - 1\) attempts <em>all failed</em>, and attempt \(x\) <em>succeeded</em>.</li>
+              <li>For \(X = 4\): Attempts \(1, 2, 3\) must fail (\(q^3\)), and Attempt \(4\) must succeed (\(p^1\)).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify \(p\) and \(q\)</h3>
+            \[
+            p = 0.25, \qquad q = 1 - p = 1 - 0.25 = 0.75
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Calculate (i) \(P(X = 4)\)</h3>
+            <p>Apply the Geometric PMF formula \(P(X = x) = q^{x - 1} p\):</p>
+            \[
+            P(X = 4) = (0.75)^{4 - 1}(0.25) = (0.75)^3(0.25)
+            \]
+            <p>Compute \((0.75)^3 = 0.75 \times 0.75 \times 0.75 = 0.421875\), then multiply by \(0.25\):</p>
+            \[
+            P(X = 4) = 0.421875 \times 0.25 = 0.10546875
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Calculate (ii) Expected Value \(E[X]\)</h3>
+            <p>For a Geometric random variable, \(E[X] = \frac{1}{p}\):</p>
+            \[
+            E[X] = \frac{1}{0.25} = \frac{100}{25} = 4\text{ attempts}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>(i) \(P(X = 4) = \mathbf{0.10546875 \text{ (or } 10.55\%\text{)}}\)</li>
+            <li>(ii) \(E(X) = \mathbf{4\text{ attempts}}\)</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> &ldquo;First success on trial \(x\)&rdquo; always signals Geometric Distribution &mdash; remember the failure exponent is \(x - 1\), not \(x\).
+        </div>
+      </article>
+
       <!-- ================================================================== -->
       <!-- PART D — QUICK REVISION -->
       <!-- ================================================================== -->
@@ -1225,7 +1300,7 @@
       <!-- ================================================================== -->
       <section id="answer-sheet" class="note-section content-section">
         <span class="part-eyebrow">Part E</span>
-        <h2>All Four Problems &mdash; Final Answer Sheet</h2>
+        <h2>All Five Problems &mdash; Final Answer Sheet</h2>
 
         <div class="revision-table-wrap">
           <table class="revision-table">
@@ -1243,6 +1318,8 @@
               <tr><td>4</td><td>Expected number of trials</td><td>\(2.5\)</td></tr>
               <tr><td>4</td><td>Variance</td><td>\(3.75\)</td></tr>
               <tr><td>4</td><td>Standard deviation</td><td>\(1.94\)</td></tr>
+              <tr><td>5 (p. 42)</td><td>Signal detection \(P(X=4)\)</td><td>\(0.10546875\)</td></tr>
+              <tr><td>5 (p. 42)</td><td>Expected attempts \(E(X)\)</td><td>\(4\)</td></tr>
             </tbody>
           </table>
         </div>

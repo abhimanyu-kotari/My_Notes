@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tutorial 3 — Remaining Concepts, Formulas & Questions | BSc 5th Sem Notes</title>
-  <meta name="description" content="All remaining Tutorial 3 Part 1 & Part 2 concepts (CDF bucket analogy, dummy variable t), formulas (CDF, Geometric, Chebyshev, Joint PMF), and 8 worked questions.">
+  <title>Tutorial 3 — Remaining Continuous Concepts, Formulas & Questions | BSc 5th Sem Notes</title>
+  <meta name="description" content="All remaining Tutorial 3 Continuous Distribution concepts (CDF bucket analogy, dummy variable t), formulas (CDF, Complement, LOTUS, Calculus Rules), and 5 worked continuous exercises (Ex 7.2, 7.3, 7.5, 7.6, 7.8).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -882,7 +882,7 @@
       <div class="sidebar-header">
         <div class="sidebar-title">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-          Remaining Card (8 Qs)
+          Remaining Card (5 Continuous Qs)
         </div>
         <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -894,25 +894,20 @@
         <li><a href="tutorial-3-important-questions.html" class="sidebar-link cie-important">&#9733; Back to CIE-1 Important Card</a></li>
 
         <li class="sidebar-group-label">Remaining Foundations</li>
-        <li><a href="#remaining-concepts" class="sidebar-link">Concepts 1, 3, 4, 5 &amp; Notation</a></li>
-        <li><a href="#remaining-formulas" class="sidebar-link">Remaining Formulas &amp; Rules</a></li>
+        <li><a href="#remaining-concepts" class="sidebar-link">Concepts 1, 3, 4, 5 &amp; CDF Guide</a></li>
+        <li><a href="#remaining-formulas" class="sidebar-link">Remaining Continuous Formulas</a></li>
 
-        <li class="sidebar-group-label">Part 1 &bull; Remaining Exercises</li>
+        <li class="sidebar-group-label">Remaining Continuous Exercises (5)</li>
         <li><a href="#ex-7-2" class="sidebar-link">Ex 7.2 (U-Phone Lifetime)</a></li>
         <li><a href="#ex-7-3" class="sidebar-link">Ex 7.3 (Infinite Mean)</a></li>
         <li><a href="#ex-7-5" class="sidebar-link">Ex 7.5 (Unknown Constants)</a></li>
         <li><a href="#ex-7-6" class="sidebar-link">Ex 7.6 (Mean &amp; Variance Param)</a></li>
         <li><a href="#ex-7-8" class="sidebar-link">Ex 7.8 (Machine Repair Cost)</a></li>
 
-        <li class="sidebar-group-label">Part 2 &bull; Remaining Practice Qs</li>
-        <li><a href="#pq-6" class="sidebar-link">PQ 6 (Geometric Signal)</a></li>
-        <li><a href="#pq-7" class="sidebar-link">PQ 7 (Chebyshev Lifetime)</a></li>
-        <li><a href="#pq-8" class="sidebar-link">PQ 8 (Joint PMF)</a></li>
-
         <li class="sidebar-group-label">Exam Review</li>
         <li><a href="#quick-revision" class="sidebar-link">Quick Revision &amp; Reminders</a></li>
         <li><a href="#important-concepts" class="sidebar-link">5 Key Concept Cards</a></li>
-        <li><a href="#answer-sheet" class="sidebar-link">Final Answer Sheet (8 Qs)</a></li>
+        <li><a href="#answer-sheet" class="sidebar-link">Final Answer Sheet (5 Qs)</a></li>
 
       </ul>
     </aside>
@@ -925,19 +920,18 @@
           <span>/</span>
           <a href="probability-bsc-5th-sem.html">Tutorials</a>
           <span>/</span>
-          <span class="current">Tutorial 3 &bull; Remaining Notes &amp; Questions</span>
+          <span class="current">Tutorial 3 &bull; Remaining Continuous Notes &amp; Questions</span>
         </nav>
 
         <div class="tutorial-meta-row">
-          <span class="meta-pill accent">Tutorial 3 &bull; Remaining Topics</span>
-          <span class="meta-pill">Part 1 + Part 2 Complete Coverage</span>
-          <span class="meta-pill">8 Remaining Exercises (Ex 7.2, 7.3, 7.5, 7.6, 7.8 &amp; PQ 6&ndash;8)</span>
-          <span class="meta-pill">Full CDF Deep Dive &amp; Mixed Formulas</span>
+          <span class="meta-pill accent">Tutorial 3 &bull; Continuous Distributions Only</span>
+          <span class="meta-pill">5 Remaining Exercises (Ex 7.2, 7.3, 7.5, 7.6, 7.8)</span>
+          <span class="meta-pill">Full CDF Deep Dive &amp; Integration Rules</span>
         </div>
 
-        <h1 class="tutorial-main-title">Tutorial 3 &mdash; Remaining Concepts, Formulas &amp; Questions</h1>
+        <h1 class="tutorial-main-title">Tutorial 3 &mdash; Remaining Continuous Concepts, Formulas &amp; Questions</h1>
         <p class="tutorial-lead">
-          Everything else from <strong>Tutorial 3 Part 1</strong> and <strong>Tutorial 3 Part 2</strong> that isn't inside the green CIE-1 Priority Card: deep-dive CDF intuition, remaining formulas (CDF, Complement, LOTUS, Geometric, Chebyshev, Joint PMF), and complete solutions for Ex 7.2, 7.3, 7.5, 7.6, 7.8, and PQ 6&ndash;8.
+          Strictly the remaining <strong>Continuous Probability Distributions</strong> material from Tutorial 3 (PDF pp. 26&ndash;34) that isn't inside the green CIE-1 Priority Card: deep-dive CDF intuition (bucket analogy &amp; dummy variable \(t\)), remaining continuous formulas (CDF, Complement, LOTUS, Integration Rules), and worked solutions for Ex 7.2, 7.3, 7.5, 7.6, and 7.8. <em>(Mixed practice questions from PDF pp. 37&ndash;44 now live inside their own matching tutorials: Tutorial 2, 4, 5, and 6.)</em>
         </p>
       </header>
 
@@ -955,9 +949,6 @@
           <a href="#ex-7-5" class="jump-pill">Ex 7.5</a>
           <a href="#ex-7-6" class="jump-pill">Ex 7.6</a>
           <a href="#ex-7-8" class="jump-pill">Ex 7.8</a>
-          <a href="#pq-6" class="jump-pill">PQ 6 (Geometric)</a>
-          <a href="#pq-7" class="jump-pill">PQ 7 (Chebyshev)</a>
-          <a href="#pq-8" class="jump-pill">PQ 8 (Joint PMF)</a>
           <a href="#quick-revision" class="jump-pill">Quick Revision</a>
           <a href="#answer-sheet" class="jump-pill">Answer Sheet</a>
         </div>
@@ -967,7 +958,7 @@
       <section id="remaining-concepts" class="note-section content-section">
         <span class="part-eyebrow">Section 1 &bull; Concepts &amp; Background</span>
         <h2>Remaining Concepts &amp; CDF Deep Dive</h2>
-        <p>Full conceptual background from Tutorial 3 Part 1 (Concepts 1, 3, 4, 5) and Part 2 notation &amp; exam habits.</p>
+        <p>Full conceptual background from Tutorial 3 Continuous Probability Distributions (Concepts 1, 3, 4, 5).</p>
 
 <div class="concept-block">
           <h3>1. What are Continuous Probability Distributions?</h3>
@@ -1059,39 +1050,11 @@
           E[X^2]=\int_{-\infty}^{\infty}x^2f(x)\,dx
           \]
         </div>
-
-        <div class="concept-block">
-          <h3>Part 2 Notation &amp; Three Exam Habits</h3>
-<ul class="notation-list">
-          <li>\(n, p, q\): Number of independent trials (\(n\)), single-trial success probability (\(p\)), and failure probability (\(q = 1 - p\)).</li>
-          <li>\(\lambda\): Expected number of events inside the target time interval for a Poisson process (\(\lambda = \text{rate} \times \text{interval duration}\)).</li>
-          <li>\(f(x), c\): Continuous probability density function \(f(x)\) and normalization constant \(c\) ensuring \(\int_{-\infty}^{\infty} f(x)\,dx = 1\).</li>
-          <li>\(\mu, \sigma^2, \sigma\): Population mean (\(\mu\)), variance (\(\sigma^2\)), and standard deviation (\(\sigma = \sqrt{\sigma^2}\)) used in Chebyshev&rsquo;s Inequality.</li>
-          <li>\(P_{X,Y}(x, y),\, P_X(x),\, P_Y(y)\): Joint PMF of \((X, Y)\) and marginal PMFs obtained by summing across rows or down columns.</li>
-          <li>\(P(X = x \mid Y = y)\): Conditional probability given by \(\dfrac{P(X = x,\, Y = y)}{P_Y(y)}\).</li>
-        </ul>
-          <div style="margin-top: 1rem;">
-<div class="ideas-grid">
-          <div class="idea-card">
-            <div class="idea-card-title">1. Always Scale \(\lambda\) First</div>
-            <p>Poisson problems give a rate per 1 hour (e.g., 2/hr over 1.5 hours). Compute \(\lambda = \text{rate} \times \text{time}\) before substituting into \(e^{-\lambda}\lambda^x / x!\).</p>
-          </div>
-          <div class="idea-card">
-            <div class="idea-card-title">2. Binomial vs. Geometric</div>
-            <p>Binomial counts <strong>how many successes</strong> occur in \(n\) trials. Geometric counts <strong>which trial number</strong> gives the very first success.</p>
-          </div>
-          <div class="idea-card">
-            <div class="idea-card-title">3. Convert Variance to \(\sigma\)</div>
-            <p>Chebyshev questions give variance \(\sigma^2\) (like \(225\)). Always take the square root \(\sigma = 15\) before solving \(k = \text{distance} / \sigma\).</p>
-          </div>
-        </div>
-          </div>
-        </div>
       </section>
 
       <section id="remaining-formulas" class="note-section content-section">
         <span class="part-eyebrow">Section 2 &bull; Formulas</span>
-        <h2>Remaining Formulas (CDF, Complement, Function Expectation &amp; Mixed Models)</h2>
+        <h2>Remaining Continuous Formulas (CDF, Complement, Function Expectation &amp; Calculus Rules)</h2>
 
 <div class="formula-card">
           <div class="formula-header">
@@ -1157,19 +1120,6 @@
           <div class="formula-when">
             <strong>When to use:</strong> When a new random variable is defined using a function of \(X\), such as \(Y=3X^2\).
           </div>
-        </div>
-
-
-        <div class="formula-card">
-          <div class="formula-header">
-            <h3 class="formula-name">Additional Mixed Distribution Formulas (Geometric, Chebyshev &amp; Joint PMF)</h3>
-            <span class="formula-num">Part 2 (PQ 6&ndash;8)</span>
-          </div>
-          <ol style="margin-bottom: 0;">
-            <li><strong>Geometric Distribution:</strong> \(P(X = x) = (1 - p)^{x - 1}p, \quad E[X] = \frac{1}{p}\)</li>
-            <li><strong>Chebyshev's Inequality:</strong> \(P(|X - \mu| \lt k\sigma) \ge 1 - \frac{1}{k^2}\)</li>
-            <li><strong>Joint &amp; Conditional PMF:</strong> \(P_X(x) = \sum_y P(X=x, Y=y), \quad P_Y(y) = \sum_x P(X=x, Y=y), \quad P(X=x \mid Y=y) = \frac{P(X=x, Y=y)}{P_Y(y)}\)</li>
-          </ol>
         </div>
 
 
@@ -1710,240 +1660,6 @@
           <strong>Important exam understanding:</strong> When a question defines a new variable such as \(Y=3X^2\), use the expected value of a function: \(E[Y]=\int g(x)f(x)\,dx\).
         </div>
       </article>
-
-      <section id="part-b-remaining" class="note-section content-section" style="padding-bottom: 1.25rem;">
-        <span class="part-eyebrow">Section 4 &bull; Part 2 Remaining Practice Questions</span>
-        <h2>Remaining Mixed Practice Questions (PQ 6&ndash;8)</h2>
-        <p style="margin-bottom: 0;">Complete worked solutions for Geometric Distribution (PQ 6), Chebyshev's Inequality (PQ 7), and Joint &amp; Marginal PMFs (PQ 8).</p>
-      </section>
-
-<article id="pq-6" class="exercise-section">
-        <div class="exercise-top">
-          <div>
-            <span class="exercise-badge">Part D &bull; Practice Question 6 &bull; PDF Page 42</span>
-            <h2 class="exercise-title">First Successful Signal Detection (Geometric)</h2>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">Original Question</span>
-          <div class="original-question-box">
-            <p>A sensor successfully detects a signal with probability \(0.25\) on each independent attempt. Let \(X\) be the number of attempts required for the first successful detection. Calculate: (i) \(P(X = 4)\), and (ii) \(E(X)\).</p>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">Understanding the Question</span>
-          <div class="understanding-box">
-            <p>Unlike Binomial (which fixes \(n\) attempts and counts successes), here we keep trying <strong>until the very first success</strong>!</p>
-            <p><strong>Breaking Down the Story:</strong></p>
-            <ul>
-              <li><strong>Why Geometric Distribution?</strong> The keyword &ldquo;first successful detection on attempt \(x\)&rdquo; means the first \(x - 1\) attempts <em>all failed</em>, and attempt \(x\) <em>succeeded</em>.</li>
-              <li>For \(X = 4\): Attempts \(1, 2, 3\) must fail (\(q^3\)), and Attempt \(4\) must succeed (\(p^1\)).</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="solution-steps">
-          <span class="subblock-label">Step-by-Step Solution</span>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 1: Identify \(p\) and \(q\)</h3>
-            \[
-            p = 0.25, \qquad q = 1 - p = 1 - 0.25 = 0.75
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">(i) Calculate \(P(X = 4)\)</h3>
-            <p>Apply the Geometric PMF formula \(P(X = x) = q^{x - 1} p\):</p>
-            \[
-            P(X = 4) = (0.75)^{4 - 1}(0.25) = (0.75)^3(0.25)
-            \]
-            <p>Compute \((0.75)^3 = 0.75 \times 0.75 \times 0.75 = 0.421875\), then multiply by \(0.25\):</p>
-            \[
-            P(X = 4) = 0.421875 \times 0.25 = 0.10546875
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">(ii) Calculate Expected Value \(E[X]\)</h3>
-            <p>For a Geometric random variable, \(E[X] = \frac{1}{p}\):</p>
-            \[
-            E[X] = \frac{1}{0.25} = \frac{100}{25} = 4\text{ attempts}
-            \]
-          </div>
-        </div>
-
-        <div class="final-answer-box">
-          <div class="final-answer-title">Final Answers</div>
-          <ul>
-            <li>(i) \(P(X = 4) = \mathbf{0.10546875 \text{ (or } 10.55\%\text{)}}\)</li>
-            <li>(ii) \(E(X) = \mathbf{4\text{ attempts}}\)</li>
-          </ul>
-        </div>
-
-        <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> &ldquo;First success on trial \(x\)&rdquo; always signals Geometric Distribution &mdash; remember the failure exponent is \(x - 1\), not \(x\).
-        </div>
-      </article>
-
-<article id="pq-7" class="exercise-section">
-        <div class="exercise-top">
-          <div>
-            <span class="exercise-badge">Part E &bull; Practice Question 7 &bull; PDF Page 43</span>
-            <h2 class="exercise-title">Operating Lifetime of a Component (Chebyshev's Inequality)</h2>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">Original Question</span>
-          <div class="original-question-box">
-            <p>The operating lifetime of a component has mean \(180\) hours and variance \(225\text{ hours}^2\). Using Chebyshev's Inequality, determine a lower bound for the probability that its lifetime lies between \(150\) and \(210\) hours.</p>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">Understanding the Question</span>
-          <div class="understanding-box">
-            <p>Notice we are <strong>not given any PDF or named distribution</strong> (not Normal, not Uniform) &mdash; only the mean (\(\mu = 180\)) and variance (\(\operatorname{Var}(X) = 225\))!</p>
-            <p><strong>Breaking Down the Story:</strong></p>
-            <ul>
-              <li><strong>Why Chebyshev's Inequality?</strong> Chebyshev works for <em>any</em> distribution with finite variance when you want a guaranteed minimum probability (lower bound) inside an interval symmetric around the mean.</li>
-              <li><strong>Watch the Trap:</strong> The problem gives <strong>variance (\(225\))</strong>, not standard deviation! Take \(\sigma = \sqrt{225} = 15\) first before finding \(k\).</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="solution-steps">
-          <span class="subblock-label">Step-by-Step Solution</span>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 1: Find the standard deviation \(\sigma\)</h3>
-            \[
-            \mu = 180, \qquad \operatorname{Var}(X) = 225 \implies \sigma = \sqrt{225} = \boxed{15}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 2: Measure the symmetric distance from \(\mu\) to find \(k\)</h3>
-            <p>Check both interval endpoints relative to \(\mu = 180\):</p>
-            \[
-            180 - 150 = 30, \qquad 210 - 180 = 30
-            \]
-            <p>Since the half-width is \(k\sigma = 30\), divide by \(\sigma = 15\):</p>
-            \[
-            k = \frac{30}{15} = \boxed{2}
-            \]
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 3: Apply Chebyshev's Inequality</h3>
-            \[
-            P(|X - \mu| \lt k\sigma) \ge 1 - \frac{1}{k^2}
-            \]
-            <p>Substitute \(\mu = 180, k = 2, k\sigma = 30\):</p>
-            \[
-            P(150 \lt X \lt 210) \ge 1 - \frac{1}{2^2} = 1 - \frac{1}{4} = \frac{3}{4} = 0.75
-            \]
-          </div>
-        </div>
-
-        <div class="final-answer-box">
-          <div class="final-answer-title">Final Answer</div>
-          \[
-          \boxed{P(150 \lt X \lt 210) \ge 0.75 \text{ (at least } 75\%\text{)}}
-          \]
-        </div>
-
-        <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> Always take the square root of variance to get \(\sigma\) first, verify the interval is centered at \(\mu\), and use \(1 - 1/k^2\) for an inside-interval lower bound.
-        </div>
-      </article>
-
-<article id="pq-8" class="exercise-section">
-        <div class="exercise-top">
-          <div>
-            <span class="exercise-badge">Part F &bull; Practice Question 8 &bull; PDF Page 44</span>
-            <h2 class="exercise-title">Joint PMF, Marginal PMFs &amp; Conditional Probability</h2>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">Original Question</span>
-          <div class="original-question-box">
-            <p>The joint PMF of discrete random variables \(X\) and \(Y\) is given below. Determine the marginal PMFs of \(X\) and \(Y\), and calculate \(P(X = 2 \mid Y = 2)\).</p>
-            <div class="revision-table-wrap" style="margin: 0.75rem 0 0;">
-              <table class="revision-table">
-                <thead>
-                  <tr><th>\(X \backslash Y\)</th><th>\(Y = 1\)</th><th>\(Y = 2\)</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>\(X = 0\)</td><td>\(1/10\)</td><td>\(1/5\)</td></tr>
-                  <tr><td>\(X = 1\)</td><td>\(1/5\)</td><td>\(1/10\)</td></tr>
-                  <tr><td>\(X = 2\)</td><td>\(1/10\)</td><td>\(3/10\)</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-
-        <div class="exercise-subblock">
-          <span class="subblock-label">Understanding the Question</span>
-          <div class="understanding-box">
-            <p>Each cell inside the table gives the probability that \(X\) and \(Y\) happen <strong>together</strong> (for instance, \(P(X = 2, Y = 2) = 3/10\)).</p>
-            <p><strong>Three-Step Strategy:</strong></p>
-            <ol style="margin-bottom: 0;">
-              <li><strong>Marginal PMF of \(X\):</strong> Add across each <em>row</em>.</li>
-              <li><strong>Marginal PMF of \(Y\):</strong> Add down each <em>column</em>.</li>
-              <li><strong>Conditional \(P(X = 2 \mid Y = 2)\):</strong> Divide the intersection entry \((2, 2)\) by the column total \(P_Y(2)\).</li>
-            </ol>
-          </div>
-        </div>
-
-        <div class="solution-steps">
-          <span class="subblock-label">Step-by-Step Solution</span>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 1: Find the marginal PMF of \(X\) (sum across rows)</h3>
-            <ul>
-              <li><strong>For \(X = 0\):</strong> \(P_X(0) = \frac{1}{10} + \frac{1}{5} = \frac{1}{10} + \frac{2}{10} = \frac{3}{10} = 0.3\)</li>
-              <li><strong>For \(X = 1\):</strong> \(P_X(1) = \frac{1}{5} + \frac{1}{10} = \frac{2}{10} + \frac{1}{10} = \frac{3}{10} = 0.3\)</li>
-              <li><strong>For \(X = 2\):</strong> \(P_X(2) = \frac{1}{10} + \frac{3}{10} = \frac{4}{10} = 0.4\)</li>
-            </ul>
-            <p>(Check: \(0.3 + 0.3 + 0.4 = 1.0\).)</p>
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 2: Find the marginal PMF of \(Y\) (sum down columns)</h3>
-            <ul>
-              <li><strong>For \(Y = 1\):</strong> \(P_Y(1) = \frac{1}{10} + \frac{1}{5} + \frac{1}{10} = \frac{1}{10} + \frac{2}{10} + \frac{1}{10} = \frac{4}{10} = 0.4\)</li>
-              <li><strong>For \(Y = 2\):</strong> \(P_Y(2) = \frac{1}{5} + \frac{1}{10} + \frac{3}{10} = \frac{2}{10} + \frac{1}{10} + \frac{3}{10} = \frac{6}{10} = 0.6\)</li>
-            </ul>
-            <p>(Check: \(0.4 + 0.6 = 1.0\).)</p>
-          </div>
-
-          <div class="step-item">
-            <h3 class="step-heading">Step 3: Calculate conditional probability \(P(X = 2 \mid Y = 2)\)</h3>
-            \[
-            P(X = 2 \mid Y = 2) = \frac{P(X = 2, Y = 2)}{P_Y(2)} = \frac{3/10}{6/10} = \frac{3}{10} \times \frac{10}{6} = \frac{3}{6} = \boxed{0.5}
-            \]
-          </div>
-        </div>
-
-        <div class="final-answer-box">
-          <div class="final-answer-title">Final Answers</div>
-          <ul>
-            <li>Marginal PMF of \(X\): \(P_X(0) = \mathbf{0.3},\; P_X(1) = \mathbf{0.3},\; P_X(2) = \mathbf{0.4}\)</li>
-            <li>Marginal PMF of \(Y\): \(P_Y(1) = \mathbf{0.4},\; P_Y(2) = \mathbf{0.6}\)</li>
-            <li>Conditional Probability: \(P(X = 2 \mid Y = 2) = \mathbf{0.5}\)</li>
-          </ul>
-        </div>
-
-        <div class="exam-tip-box">
-          <strong>Important exam understanding:</strong> Add rows for \(P_X(x)\), add columns for \(P_Y(y)\), and always verify both marginals sum to \(1\).
-        </div>
-      </article>
 <section id="quick-revision" class="note-section content-section">
         <span class="part-eyebrow">Part D</span>
         <h2>Quick Revision &mdash; How to Identify the Correct Formula</h2>
@@ -2049,8 +1765,8 @@
         </div>
       </section>
       <section id="answer-sheet" class="note-section content-section">
-        <span class="part-eyebrow">Section 5 &bull; Quick Reference</span>
-        <h2>Final Answer Sheet &mdash; Remaining 8 Questions</h2>
+        <span class="part-eyebrow">Section 4 &bull; Quick Reference</span>
+        <h2>Final Answer Sheet &mdash; Remaining 5 Continuous Questions</h2>
 
         <div class="revision-table-wrap">
           <table class="revision-table">
@@ -2067,17 +1783,14 @@
               <tr><td><strong>Ex 7.5</strong></td><td>Two Unknown Constants</td><td>\(a = 1/5,\; b = 12/5\)</td></tr>
               <tr><td><strong>Ex 7.6</strong></td><td>Uniform Parameter Recovery</td><td>\(a = 3\)</td></tr>
               <tr><td><strong>Ex 7.8</strong></td><td>Expected Repair Cost \(E[3X^2]\)</td><td>\(150\)</td></tr>
-              <tr><td><strong>PQ 6 (i, ii)</strong></td><td>Geometric Distribution</td><td>(i) \(0.10546875\), &nbsp; (ii) \(E[X] = 4\)</td></tr>
-              <tr><td><strong>PQ 7</strong></td><td>Chebyshev's Inequality</td><td>At least \(3/4 = 0.75\) (\(75\%\))</td></tr>
-              <tr><td><strong>PQ 8</strong></td><td>Joint PMF &amp; Marginals</td><td>\(P_X: \{0.3, 0.3, 0.4\}\); \(P_Y: \{0.4, 0.6\}\); \(P(X=2\mid Y=2)=0.5\)</td></tr>
             </tbody>
           </table>
         </div>
 
         <div id="completion-checklist" class="checklist-card">
           <div class="checklist-header">
-            <h3 style="margin: 0;">Remaining Topics Checklist</h3>
-            <span id="checklistProgressText" class="formula-num">0 / 8</span>
+            <h3 style="margin: 0;">Remaining Continuous Checklist</h3>
+            <span id="checklistProgressText" class="formula-num">0 / 5</span>
           </div>
           <div class="checklist-progress-bar">
             <div id="checklistProgressFill" class="checklist-progress-fill"></div>
@@ -2088,9 +1801,6 @@
             <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.5 &mdash; Two Unknown Constants \(a, b\)</span></label></li>
             <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.6 &mdash; Uniform Parameter \(a = 3\)</span></label></li>
             <li class="checklist-item"><label><input type="checkbox"> <span>Ex 7.8 &mdash; Expected Cost \(Y = 3X^2\)</span></label></li>
-            <li class="checklist-item"><label><input type="checkbox"> <span>PQ 6 &mdash; Geometric Distribution</span></label></li>
-            <li class="checklist-item"><label><input type="checkbox"> <span>PQ 7 &mdash; Chebyshev's Inequality</span></label></li>
-            <li class="checklist-item"><label><input type="checkbox"> <span>PQ 8 &mdash; Joint &amp; Conditional PMF</span></label></li>
           </ul>
         </div>
 
@@ -2109,7 +1819,7 @@
 
   <footer class="acad-footer">
     <div class="acad-footer-inner">
-      <span><strong style="color: var(--acad-text-primary);">Tech Notes</strong> &mdash; Tutorial 3: Remaining Notes &amp; Questions (Part 1 + Part 2)</span>
+      <span><strong style="color: var(--acad-text-primary);">Tech Notes</strong> &mdash; Tutorial 3: Remaining Continuous Notes &amp; Questions</span>
       <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
         <a href="index.html" style="color: var(--acad-text-secondary); text-decoration: none;">Home</a>
         <a href="probability-bsc-5th-sem.html" style="color: var(--acad-text-secondary); text-decoration: none;">Tutorials</a>
@@ -2145,7 +1855,7 @@
       var progressText = document.getElementById('checklistProgressText');
       var progressFill = document.getElementById('checklistProgressFill');
       if (boxes.length && progressText && progressFill) {
-        var KEY = 'tutorial3_other_checklist_v1';
+        var KEY = 'tutorial3_other_checklist_v2';
         function sync() {
           var done = 0;
           var state = [];

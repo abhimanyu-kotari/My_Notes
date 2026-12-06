@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tutorial 2 — Binomial &amp; Poisson Distributions | BSc 5th Sem Notes</title>
-  <meta name="description" content="Learn discrete probability distributions (Binomial and Poisson), PMFs, complement shortcuts, and interval scaling through 8 worked exercises (6.1 to 6.8) and short theory questions.">
+  <meta name="description" content="Learn discrete probability distributions (Binomial and Poisson), PMFs, complement shortcuts, and interval scaling through 8 worked exercises (6.1 to 6.8), 4 PDF practice questions (pp. 37–40), and short theory questions.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -784,6 +784,12 @@
         <li><a href="#ex-6-7" class="sidebar-link">Exercise 6.7 (Burglaries)</a></li>
         <li><a href="#ex-6-8" class="sidebar-link">Exercise 6.8 (Shipyard)</a></li>
 
+        <li class="sidebar-group-label">PDF Practice Qs (pp. 37&ndash;40)</li>
+        <li><a href="#pq-1" class="sidebar-link">PQ 1 (Quiz Binomial)</a></li>
+        <li><a href="#pq-2" class="sidebar-link">PQ 2 (MCQ Binomial)</a></li>
+        <li><a href="#pq-3" class="sidebar-link">PQ 3 (Help Desk 1.5h)</a></li>
+        <li><a href="#pq-4" class="sidebar-link">PQ 4 (Help Desk 2h)</a></li>
+
         <li class="sidebar-group-label">Exam Review</li>
         <li><a href="#quick-revision" class="sidebar-link">Quick Revision</a></li>
         <li><a href="#expected-theory" class="sidebar-link">Short Theory Questions</a></li>
@@ -806,14 +812,14 @@
         <div class="tutorial-meta-row">
           <span class="meta-pill accent">Tutorial 2</span>
           <span class="meta-pill">Estimated Reading Time: ~25 min</span>
-          <span class="meta-pill">8 Worked Exercises</span>
+          <span class="meta-pill">8 Worked Exercises + 4 Practice Qs</span>
           <span class="meta-pill">5 Core Formulas</span>
           <span class="meta-pill">2 Theory Questions</span>
         </div>
 
         <h1 class="tutorial-main-title">Tutorial 2 &mdash; Binomial &amp; Poisson Distributions</h1>
         <p class="tutorial-lead">
-          Master discrete counting distributions (Binomial and Poisson), cumulative range probabilities, complement shortcuts, and interval scaling through 8 worked exercises and expected short theory questions.
+          Master discrete counting distributions (Binomial and Poisson), cumulative range probabilities, complement shortcuts, and interval scaling through 8 worked exercises (6.1&ndash;6.8), 4 extra PDF practice questions (pp. 37&ndash;40), and expected short theory questions.
         </p>
       </header>
 
@@ -834,6 +840,10 @@
           <a href="#ex-6-6" class="jump-pill">Exercise 6.6</a>
           <a href="#ex-6-7" class="jump-pill">Exercise 6.7</a>
           <a href="#ex-6-8" class="jump-pill">Exercise 6.8</a>
+          <a href="#pq-1" class="jump-pill">PQ 1 (Quiz)</a>
+          <a href="#pq-2" class="jump-pill">PQ 2 (MCQ)</a>
+          <a href="#pq-3" class="jump-pill">PQ 3 (Help Desk)</a>
+          <a href="#pq-4" class="jump-pill">PQ 4 (Help Desk 2h)</a>
           <a href="#quick-revision" class="jump-pill">Quick Revision</a>
           <a href="#expected-theory" class="jump-pill">Theory Questions</a>
         </div>
@@ -1841,6 +1851,301 @@
 
         <div class="exam-tip-box">
           <strong>Important exam understanding:</strong> Always check if the time interval in the question matches the time interval of the given \(\lambda\). Scale \(\lambda_{\text{new}} = \lambda \times t\) before plugging into the Poisson PMF.
+        </div>
+      </article>
+
+      <!-- ================================================================== -->
+      <!-- EXTRA PDF PRACTICE QUESTIONS (BINOMIAL & POISSON — PDF pp. 37–40) -->
+      <!-- ================================================================== -->
+      <section class="note-section content-section" style="padding-bottom: 1.25rem;">
+        <span class="part-eyebrow">Extra PDF Practice &bull; Pages 37&ndash;40</span>
+        <h2>Additional Binomial &amp; Poisson Practice Questions</h2>
+        <p style="margin-bottom: 0;">These four practice questions appear on PDF pages 37&ndash;40 and test Binomial exact probability and Poisson time-interval scaling.</p>
+      </section>
+
+      <!-- PRACTICE QUESTION 1 (PDF p. 37) -->
+      <article id="pq-1" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">PDF Practice 1 &bull; Binomial &bull; PDF Page 37</span>
+            <h2 class="exercise-title">Student Answering Quiz Questions</h2>
+          </div>
+          <span class="exercise-ref">Binomial Distribution</span>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A student answers each question in a quiz correctly with probability \(0.3\), independently of other questions. If the student answers \(8\) questions, calculate the probability of answering exactly \(3\) questions correctly.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>The question asks for the probability of getting <strong>exactly \(3\) correct answers out of \(8\) quiz questions</strong>.</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>Fixed Number of Questions (\(n = 8\)):</strong> Each question is an independent Bernoulli trial.</li>
+              <li><strong>Only Two Outcomes:</strong> Correct (success, \(p = 0.3\)) or incorrect (failure, \(q = 1 - 0.3 = 0.7\)).</li>
+              <li><strong>Target:</strong> Exact count \(x = 3\), so apply the Binomial PMF \(P(X = x) = \binom{n}{x} p^x q^{n-x}\).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify the given values</h3>
+            <ul>
+              <li>\(n = 8,\; x = 3,\; p = 0.3,\; q = 1 - 0.3 = 0.7\)</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Directly apply the Binomial formula</h3>
+            \[
+            P(X = 3) = \binom{8}{3} (0.3)^3 (0.7)^{8 - 3} = \binom{8}{3} (0.3)^3 (0.7)^5
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Calculate \(\binom{8}{3} = \frac{n!}{x!(n-x)!}\)</h3>
+            \[
+            \binom{8}{3} = \frac{8!}{3!\,5!} = \frac{8 \times 7 \times 6 \times 5!}{3 \times 2 \times 1 \times 5!} = \frac{8 \times 7 \times 6}{6} = 56
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 4: Compute the powers and multiply step by step</h3>
+            \[
+            (0.3)^3 = 0.027, \qquad (0.7)^5 = 0.16807
+            \]
+            \[
+            P(X = 3) = 56 \times 0.027 \times 0.16807 = 56 \times 0.00453789 = 0.25412184
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P(X = 3) = 0.25412184 \approx 0.25412 \text{ (or } 25.412\%\text{)}}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> When a question asks for <em>exactly</em> \(x\) successes in \(n\) fixed independent trials, use the Binomial Distribution.
+        </div>
+      </article>
+
+      <!-- PRACTICE QUESTION 2 (PDF p. 38) -->
+      <article id="pq-2" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">PDF Practice 2 &bull; Binomial &bull; PDF Page 38</span>
+            <h2 class="exercise-title">Multiple-Choice Questions</h2>
+          </div>
+          <span class="exercise-ref">Binomial Distribution</span>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A student answers each multiple-choice question correctly with probability \(0.25\), independently of other questions. If the student answers \(10\) questions, calculate the probability of answering exactly \(2\) questions correctly.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>The student takes a \(10\)-question multiple-choice quiz where every single question has probability \(0.25\) of being answered correctly.</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>Trials:</strong> \(n = 10\) independent questions.</li>
+              <li><strong>Success vs Failure:</strong> \(p = 0.25\), so \(q = 1 - 0.25 = 0.75\).</li>
+              <li><strong>Target:</strong> Exactly \(x = 2\) correct answers (leaving \(10 - 2 = 8\) wrong).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify the given values</h3>
+            \[
+            n = 10, \quad x = 2, \quad p = 0.25, \quad q = 1 - 0.25 = 0.75
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Directly apply the Binomial formula</h3>
+            \[
+            P(X = 2) = \binom{10}{2} (0.25)^2 (0.75)^{10 - 2} = \binom{10}{2} (0.25)^2 (0.75)^8
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Calculate \(\binom{10}{2}\)</h3>
+            \[
+            \binom{10}{2} = \frac{10!}{2!\,8!} = \frac{10 \times 9 \times 8!}{2 \times 1 \times 8!} = \frac{90}{2} = 45
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 4: Compute powers and multiply step by step</h3>
+            \[
+            (0.25)^2 = 0.0625, \qquad (0.75)^8 \approx 0.100112915
+            \]
+            \[
+            P(X = 2) = 45 \times 0.0625 \times 0.100112915 = 2.8125 \times 0.100112915 \approx 0.28156757
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P(X = 2) = 0.28156757 \approx 0.28157 \text{ (or } 28.157\%\text{)}}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Practice 1 and 2 use the exact same Binomial PMF formula &mdash; only \(n, x,\) and \(p\) change.
+        </div>
+      </article>
+
+      <!-- PRACTICE QUESTION 3 (PDF p. 39) -->
+      <article id="pq-3" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">PDF Practice 3 &bull; Poisson &bull; PDF Page 39</span>
+            <h2 class="exercise-title">Service Requests at a Help Desk (1.5 Hours)</h2>
+          </div>
+          <span class="exercise-ref">Poisson Distribution</span>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A help desk receives service requests according to a Poisson process at an average rate of \(2\) requests per hour. Calculate the probability that at most \(2\) requests are received in a \(1.5\)-hour period.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>We count random service requests arriving in a \(1.5\)-hour window when the hourly rate is \(2\) requests per hour.</p>
+            <p><strong>Breaking Down the Story &amp; The Time Trap:</strong></p>
+            <ul>
+              <li><strong>Scale \(\lambda\) First!</strong> \(\lambda = \text{Rate} \times \text{Time} = 2 \times 1.5 = 3\) requests.</li>
+              <li><strong>Keyword &ldquo;At Most 2&rdquo;:</strong> \(P(X \le 2) = P(X = 0) + P(X = 1) + P(X = 2)\).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Scale \(\lambda\) for the \(1.5\)-hour window</h3>
+            \[
+            \text{Rate} = 2\text{ requests/hour}, \quad t = 1.5\text{ hours} \implies \lambda = 2 \times 1.5 = \boxed{3}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Apply the Poisson formula for &ldquo;at most 2&rdquo; and factor out \(e^{-3}\)</h3>
+            \[
+            P(X \le 2) = P(0) + P(1) + P(2) = \frac{e^{-3}\,3^0}{0!} + \frac{e^{-3}\,3^1}{1!} + \frac{e^{-3}\,3^2}{2!} = e^{-3}\left[1 + 3 + \frac{9}{2}\right] = e^{-3}(8.5)
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Multiply using \(e^{-3} \approx 0.04978707\)</h3>
+            \[
+            P(X \le 2) = 0.04978707 \times 8.5 \approx 0.42319008
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P(X \le 2) \approx 0.42319 \text{ (or } 42.319\%\text{)}}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Always scale \(\lambda = \text{Rate} \times \text{Time}\) when the observation window differs from \(1\) hour.
+        </div>
+      </article>
+
+      <!-- PRACTICE QUESTION 4 (PDF p. 40) -->
+      <article id="pq-4" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">PDF Practice 4 &bull; Poisson &bull; PDF Page 40</span>
+            <h2 class="exercise-title">Service Requests Over Two Hours</h2>
+          </div>
+          <span class="exercise-ref">Poisson Distribution</span>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A help desk receives service requests according to a Poisson process at an average rate of \(1.5\) requests per hour. Calculate the probability that at most \(3\) requests are received in a \(2\)-hour period.</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>The hourly arrival rate is \(1.5\) requests/hr over a \(2\)-hour period.</p>
+            <p><strong>Breaking Down the Story:</strong></p>
+            <ul>
+              <li><strong>New Mean \(\lambda\):</strong> \(\lambda = 1.5 \times 2 = 3\) requests.</li>
+              <li><strong>&ldquo;At Most 3&rdquo;:</strong> \(P(X \le 3) = P(0) + P(1) + P(2) + P(3)\).</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Scale \(\lambda\) for the \(2\)-hour window</h3>
+            \[
+            \text{Rate} = 1.5\text{ requests/hour}, \quad t = 2\text{ hours} \implies \lambda = 1.5 \times 2 = \boxed{3}
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Apply the Poisson formula for &ldquo;at most 3&rdquo;</h3>
+            \[
+            P(X \le 3) = e^{-3}\left[\frac{3^0}{0!} + \frac{3^1}{1!} + \frac{3^2}{2!} + \frac{3^3}{3!}\right] = e^{-3}\left[1 + 3 + 4.5 + 4.5\right] = e^{-3}(13)
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Multiply using \(e^{-3} \approx 0.04978707\)</h3>
+            \[
+            P(X \le 3) = 0.04978707 \times 13 \approx 0.64723189
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P(X \le 3) \approx 0.64723 \text{ (or } 64.723\%\text{)}}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> For &ldquo;at most \(3\)&rdquo;, add \(P(0) + P(1) + P(2) + P(3)\) &mdash; do not compute only \(P(X = 3)\).
         </div>
       </article>
 

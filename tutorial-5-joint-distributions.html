@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tutorial 5 — Joint Probability Distribution | BSc 5th Sem Notes</title>
-  <meta name="description" content="Master discrete and continuous Joint Probability Distributions (PDF pages 72–88) including marginal PMFs/PDFs, conditional probability, independence, expectation, and 7 worked examples.">
+  <meta name="description" content="Master discrete and continuous Joint Probability Distributions (PDF pages 72–88 & Practice p. 44) including marginal PMFs/PDFs, conditional probability, independence, expectation, and 8 worked examples.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -784,11 +784,12 @@
         <li><a href="#part-b" class="sidebar-link">B. Joint PMF &amp; Marginals</a></li>
         <li><a href="#part-c" class="sidebar-link">C. Important Formulas</a></li>
 
-        <li class="sidebar-group-label">Discrete Examples (1&ndash;4)</li>
+        <li class="sidebar-group-label">Discrete Examples (1&ndash;4 &amp; p. 44)</li>
         <li><a href="#ex-1" class="sidebar-link">Example 1 (Joint PMF)</a></li>
         <li><a href="#ex-2" class="sidebar-link">Example 2 (Conditional PMF)</a></li>
         <li><a href="#ex-3" class="sidebar-link">Example 3 (Traffic Signal)</a></li>
         <li><a href="#ex-4" class="sidebar-link">Example 4 (Solve Yourself)</a></li>
+        <li><a href="#ex-8" class="sidebar-link">Example 8 (PDF p. 44 Practice)</a></li>
 
         <li class="sidebar-group-label">Continuous Joint PDF</li>
         <li><a href="#part-e" class="sidebar-link">E. Bivariate Continuous</a></li>
@@ -819,14 +820,14 @@
         <div class="tutorial-meta-row">
           <span class="meta-pill accent">Tutorial 5</span>
           <span class="meta-pill">Estimated Reading Time: ~40 min</span>
-          <span class="meta-pill">7 Worked Examples</span>
+          <span class="meta-pill">8 Worked Examples</span>
           <span class="meta-pill">9 Core Formulas</span>
-          <span class="meta-pill">RV University &bull; PDF pp. 72&ndash;88</span>
+          <span class="meta-pill">RV University &bull; PDF pp. 72&ndash;88 &amp; p. 44</span>
         </div>
 
         <h1 class="tutorial-main-title">Tutorial 5 &mdash; Joint Probability Distribution</h1>
         <p class="tutorial-lead">
-          Study two or more random variables simultaneously across discrete Joint PMFs, marginal distributions, conditional probability, independence, expected values, and bivariate continuous Joint PDFs (PDF pages 72&ndash;88).
+          Study two or more random variables simultaneously across discrete Joint PMFs, marginal distributions, conditional probability, independence, expected values, and bivariate continuous Joint PDFs (PDF pages 72&ndash;88 plus PDF Practice p. 44).
         </p>
       </header>
 
@@ -844,6 +845,7 @@
           <a href="#ex-2" class="jump-pill">Example 2</a>
           <a href="#ex-3" class="jump-pill">Example 3</a>
           <a href="#ex-4" class="jump-pill">Example 4</a>
+          <a href="#ex-8" class="jump-pill">Example 8 (p. 44)</a>
           <a href="#part-e" class="jump-pill">Continuous Joint</a>
           <a href="#ex-5" class="jump-pill">Example 5</a>
           <a href="#ex-6" class="jump-pill">Example 6</a>
@@ -1543,6 +1545,92 @@
         </div>
       </article>
 
+      <!-- EXAMPLE 8 (FROM PDF PAGE 44 PRACTICE QUESTION 8) -->
+      <article id="ex-8" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Example 8 &bull; PDF Practice Page 44</span>
+            <h2 class="exercise-title">Joint PMF, Marginal PMFs &amp; Conditional Probability</h2>
+          </div>
+          <span class="exercise-ref">Discrete Joint Practice</span>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>The joint PMF of discrete random variables \(X\) and \(Y\) is given below. Determine the marginal PMFs of \(X\) and \(Y\), and calculate \(P(X = 2 \mid Y = 2)\).</p>
+            <div class="revision-table-wrap" style="margin: 0.75rem 0 0;">
+              <table class="revision-table">
+                <thead>
+                  <tr><th>\(X \backslash Y\)</th><th>\(Y = 1\)</th><th>\(Y = 2\)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>\(X = 0\)</td><td>\(1/10\)</td><td>\(1/5\)</td></tr>
+                  <tr><td>\(X = 1\)</td><td>\(1/5\)</td><td>\(1/10\)</td></tr>
+                  <tr><td>\(X = 2\)</td><td>\(1/10\)</td><td>\(3/10\)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>Each cell inside the table gives the probability that \(X\) and \(Y\) happen <strong>together</strong> (for instance, \(P(X = 2, Y = 2) = 3/10\)).</p>
+            <p><strong>Three-Step Strategy:</strong></p>
+            <ol style="margin-bottom: 0;">
+              <li><strong>Marginal PMF of \(X\):</strong> Add across each <em>row</em>.</li>
+              <li><strong>Marginal PMF of \(Y\):</strong> Add down each <em>column</em>.</li>
+              <li><strong>Conditional \(P(X = 2 \mid Y = 2)\):</strong> Divide the intersection entry \((2, 2)\) by the column total \(P_Y(2)\).</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Find the marginal PMF of \(X\) (sum across rows)</h3>
+            <ul>
+              <li><strong>For \(X = 0\):</strong> \(P_X(0) = \frac{1}{10} + \frac{1}{5} = \frac{1}{10} + \frac{2}{10} = \frac{3}{10} = 0.3\)</li>
+              <li><strong>For \(X = 1\):</strong> \(P_X(1) = \frac{1}{5} + \frac{1}{10} = \frac{2}{10} + \frac{1}{10} = \frac{3}{10} = 0.3\)</li>
+              <li><strong>For \(X = 2\):</strong> \(P_X(2) = \frac{1}{10} + \frac{3}{10} = \frac{4}{10} = 0.4\)</li>
+            </ul>
+            <p>(Check: \(0.3 + 0.3 + 0.4 = 1.0\).)</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Find the marginal PMF of \(Y\) (sum down columns)</h3>
+            <ul>
+              <li><strong>For \(Y = 1\):</strong> \(P_Y(1) = \frac{1}{10} + \frac{1}{5} + \frac{1}{10} = \frac{1}{10} + \frac{2}{10} + \frac{1}{10} = \frac{4}{10} = 0.4\)</li>
+              <li><strong>For \(Y = 2\):</strong> \(P_Y(2) = \frac{1}{5} + \frac{1}{10} + \frac{3}{10} = \frac{2}{10} + \frac{1}{10} + \frac{3}{10} = \frac{6}{10} = 0.6\)</li>
+            </ul>
+            <p>(Check: \(0.4 + 0.6 = 1.0\).)</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Calculate conditional probability \(P(X = 2 \mid Y = 2)\)</h3>
+            \[
+            P(X = 2 \mid Y = 2) = \frac{P(X = 2, Y = 2)}{P_Y(2)} = \frac{3/10}{6/10} = \frac{3}{10} \times \frac{10}{6} = \frac{3}{6} = \boxed{0.5}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answers</div>
+          <ul>
+            <li>Marginal PMF of \(X\): \(P_X(0) = \mathbf{0.3},\; P_X(1) = \mathbf{0.3},\; P_X(2) = \mathbf{0.4}\)</li>
+            <li>Marginal PMF of \(Y\): \(P_Y(1) = \mathbf{0.4},\; P_Y(2) = \mathbf{0.6}\)</li>
+            <li>Conditional Probability: \(P(X = 2 \mid Y = 2) = \mathbf{0.5}\)</li>
+          </ul>
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Add rows for \(P_X(x)\), add columns for \(P_Y(y)\), and always verify both marginals sum to \(1\).
+        </div>
+      </article>
+
       <!-- ================================================================== -->
       <!-- PART E — CONTINUOUS JOINT PROBABILITY DISTRIBUTION -->
       <!-- ================================================================== -->
@@ -1998,9 +2086,9 @@
       <!-- ================================================================== -->
       <section id="part-h" class="note-section content-section">
         <span class="part-eyebrow">Part H</span>
-        <h2>Final Tutorial 5 Answer Sheet &mdash; All 7 Examples at a Glance</h2>
+        <h2>Final Tutorial 5 Answer Sheet &mdash; All 8 Examples at a Glance</h2>
 
-        <h3>Discrete Joint Distribution (Examples 1&ndash;4)</h3>
+        <h3>Discrete Joint Distribution (Examples 1&ndash;4 &amp; 8)</h3>
         <div class="revision-table-wrap">
           <table class="revision-table">
             <thead>
@@ -2022,6 +2110,7 @@
               <tr><td>4(b)</td><td>Marginal PMFs</td><td>\(5/12, 1/6, 5/12;\; 7/12, 5/12\)</td></tr>
               <tr><td>4(c)</td><td>Conditional probability</td><td>\(1/5\)</td></tr>
               <tr><td>4(d)</td><td>Independence</td><td>Not independent</td></tr>
+              <tr><td>8 (p. 44)</td><td>Marginals &amp; \(P(X=2\mid Y=2)\)</td><td>\(P_X:\{0.3,0.3,0.4\},\; P_Y:\{0.4,0.6\},\; 0.5\)</td></tr>
             </tbody>
           </table>
         </div>
@@ -2075,6 +2164,7 @@
           <li><input type="checkbox"> <span>Example 2 &ndash; Marginal &amp; conditional PMF</span></li>
           <li><input type="checkbox"> <span>Example 3 &ndash; Expected vehicle spaces</span></li>
           <li><input type="checkbox"> <span>Example 4 &ndash; Solve yourself</span></li>
+          <li><input type="checkbox"> <span>Example 8 &ndash; Joint &amp; conditional PMF (PDF p. 44)</span></li>
           <li><input type="checkbox"> <span>Bivariate continuous distributions</span></li>
           <li><input type="checkbox"> <span>Example 5 &ndash; Double integration</span></li>
           <li><input type="checkbox"> <span>Example 6 &ndash; Three-variable marginal density</span></li>
