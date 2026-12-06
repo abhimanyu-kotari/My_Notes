@@ -1285,6 +1285,24 @@
       <!-- PART C — DETAILED QUESTIONS WITH STEP-BY-STEP SOLUTIONS (9 EXERCISES) -->
       <!-- ================================================================== -->
 
+      <!-- GP SIR'S EASY 4-STEP METHOD BANNER -->
+      <section class="cie-banner" style="margin-bottom: 2rem;">
+        <div class="cie-banner-top">
+          <span class="cie-pill">&#9733; GP Sir's Easy 4-Step Method (Continuous PDF &amp; CDF)</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--cie-green-text);">Standard Exam Workflow</span>
+        </div>
+        <h2 style="margin: 0 0 0.55rem; font-size: 1.18rem; color: var(--acad-text-primary);">Follow These 4 Simple Steps on Every Continuous PDF Problem</h2>
+        <ol style="margin: 0; padding-left: 1.25rem; color: var(--acad-text-secondary); font-size: 0.94rem;">
+          <li><strong>Step 1 &mdash; Find Constant \(c\) (or \(k\)):</strong> Set \(\int_a^b f(x)\,dx = 1\) (only integrate over the active interval \((a, b)\) where \(f(x) \neq 0\)), and solve for \(c\).</li>
+          <li><strong>Step 2 &mdash; Build CDF \(F_X(x)\) in 3 Simple Cases:</strong>
+            <br>&bull; <strong>Case 1 (\(x \lt a\), before start):</strong> \(F_X(x) = 0\).
+            <br>&bull; <strong>Case 2 (\(a \le x \le b\), inside curve):</strong> \(F_X(x) = \int_a^x f(t)\,dt\) (just start at \(a\) and integrate up to \(x\)! Before \(a\) the height is \(0\), so you don&rsquo;t need \(-\infty\)).
+            <br>&bull; <strong>Case 3 (\(x \gt b\), past finite end):</strong> \(F_X(x) = 1\) (skip Case 3 if the interval goes to \(+\infty\)).</li>
+          <li><strong>Step 3 &mdash; Find \(P(p \le X \le q)\):</strong> Either plug into your CDF: \(\mathbf{F_X(q) - F_X(p)}\), or integrate the PDF directly: \(\mathbf{\int_p^q f(x)\,dx}\). Both always give the exact same answer!</li>
+          <li><strong>Step 4 &mdash; 5-Second Exam Check:</strong> Plug in left edge \(F_X(a) = 0\) and right edge \(F_X(b) = 1\). If differentiating \(F_X(x)\) gives back \(f(x)\), your answer is \(100\%\) right!</li>
+        </ol>
+      </section>
+
       <!-- EXERCISE 7.1 -->
       <article id="ex-7-1" class="exercise-section cie-important">
         <div class="exercise-top">
@@ -1359,75 +1377,50 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(B) Find the cumulative distribution function \(F_X(x)\)</h3>
-            <p><strong>What is \(F_X(x)\) asking?</strong> Imagine standing at a stopping point \(x\) on the number line and asking: <em>&ldquo;How much total probability lies to my LEFT (all the way from \(-\infty\) up to \(x\))?&rdquo;</em></p>
+            <h3 class="step-heading">(B) Find the cumulative distribution function \(F_X(x)\) &mdash; GP Sir's Easy 3-Case Method</h3>
+            <p><strong>What is \(F_X(x)\) asking?</strong> Imagine standing at any point \(x\) on the number line and asking: <em>&ldquo;How much total probability lies to my LEFT (from \(-\infty\) up to \(x\))?&rdquo;</em></p>
             \[
             F_X(x) = P(X \le x) = \int_{-\infty}^{x} f(t)\,dt
             \]
 
             <div class="term-calc-card">
-              <div class="term-calc-title">Step 1: Why do we break the number line into 3 regions?</div>
-              <p>Look at the PDF given in the question:</p>
-              \[
-              f(t) =
-              \begin{cases}
-              0, & \text{when } t \lt 0 \quad\text{(Zone A: Dead/Empty Zone)} \\
-              \frac{6}{125}t(5 - t), & \text{when } 0 \le t \le 5 \quad\text{(Zone B: Active Curve)} \\
-              0, & \text{when } t \gt 5 \quad\text{(Zone C: Dead/Empty Zone)}
-              \end{cases}
-              \]
-              <p>Because the formula for \(f(t)\) switches at \(0\) and again at \(5\), the answer depends on <strong>where your stopping point \(x\) lands</strong>:</p>
-              <ul style="margin-bottom: 0;">
-                <li><strong>Region 1 (\(x \lt 0\)):</strong> Your stopping point is to the left of \(0\) (say \(x = -2\)).</li>
-                <li><strong>Region 2 (\(0 \le x \le 5\)):</strong> Your stopping point is inside the curve (say \(x = 3\)).</li>
-                <li><strong>Region 3 (\(x \gt 5\)):</strong> Your stopping point is past the end (say \(x = 8\)).</li>
-              </ul>
+              <div class="term-calc-title">Why 3 Cases? (Look at the Limits \(0\) and \(5\))</div>
+              <p>Because \(f(x) = \frac{6}{125}x(5 - x)\) is ONLY turned on between \(0\) and \(5\) (and is \(0\) everywhere outside \([0, 5]\)), the integral depends on <strong>where \(x\) sits relative to \(0\) and \(5\)</strong>: before \(0\) (Case 1), inside \([0, 5]\) (Case 2), or past \(5\) (Case 3).</p>
             </div>
 
             <div class="term-calc-card">
-              <div class="term-calc-title">Step 2 (Region 1): When \(x \lt 0\) &mdash; Why is \(f(t) = 0\) here?</div>
-              <p>The question literally says \(f(x) = 0\) &ldquo;otherwise&rdquo; (meaning outside \(0 \le x \le 5\)). If your stopping point is \(x = -2\), every single number to the left of \(-2\) (from \(-\infty\) to \(-2\)) is negative, so every point is outside \([0, 5]\) and has \(f(t) = 0\):</p>
+              <div class="term-calc-title">Case 1: When \(x \lt 0\) (Before the curve starts &mdash; e.g. \(x = -2\))</div>
+              <p>Since \(f(t) = 0\) for every number smaller than \(0\), zero probability exists to the left of \(x\):</p>
               \[
-              F_X(x) = \int_{-\infty}^{x} 0\,dt = 0
+              F_X(x) = \int_{-\infty}^{x} 0\,dt = \mathbf{0}
               \]
             </div>
 
             <div class="term-calc-card">
-              <div class="term-calc-title">Step 3 (Region 2): When \(0 \le x \le 5\) &mdash; What exactly happens from \(-\infty\) to \(x\)?</div>
-              <p>Suppose your stopping point is \(x = 3\). You start walking at \(-\infty\) and collect area all the way until you reach \(x\):</p>
-              <ol>
-                <li><strong>Part 1 (From \(-\infty\) to \(0\)):</strong> You are walking through the empty zone where \(f(t) = 0\), so you collect \(0\) area: \(\int_{-\infty}^{0} 0\,dt = 0\).</li>
-                <li><strong>Part 2 (From \(0\) to \(x\)):</strong> Now you are inside \([0, 5]\), where the formula turns ON! Here \(f(t) = \frac{6}{125}t(5 - t)\) (we use the letter \(t\) only because \(x\) is already busy being the top limit of the integral).</li>
-              </ol>
-              <p>Split the integral at \(0\) to add both parts together:</p>
-              \[
-              F_X(x) = \int_{-\infty}^{x} f(t)\,dt = \underbrace{\int_{-\infty}^{0} 0\,dt}_{=\,0} + \int_{0}^{x} \frac{6}{125}t(5 - t)\,dt = \frac{6}{125}\int_{0}^{x}(5t - t^2)\,dt
-              \]
-              <p>Integrate term by term with respect to \(t\), then plug in upper limit \(t = x\) minus lower limit \(t = 0\):</p>
+              <div class="term-calc-title">Case 2: When \(0 \le x \le 5\) (Inside the active interval &mdash; e.g. \(x = 3\))</div>
+              <p>Everything before \(0\) has height \(0\) (\(\int_{-\infty}^0 0\,dt = 0\)), so <strong>just start integrating at the left edge \(0\) and stop at \(x\)!</strong> (We swap \(x \to t\) inside only because \(x\) is already at the top limit \(\int_0^x\)):</p>
               <div class="integration-rule-box">
                 <span class="integration-rule-label">Integration Formula Used</span>
                 <div>\(\displaystyle \int t^n\,dt = \frac{t^{n+1}}{n+1} \implies \int 5t\,dt = \frac{5t^2}{2},\quad \int t^2\,dt = \frac{t^3}{3}\)</div>
               </div>
               \[
-              F_X(x) = \frac{6}{125}\left[\frac{5t^2}{2} - \frac{t^3}{3}\right]_{0}^{x} = \frac{6}{125}\left[\left(\frac{5x^2}{2} - \frac{x^3}{3}\right) - \left(\frac{5(0)^2}{2} - \frac{(0)^3}{3}\right)\right] = \frac{6}{125}\left(\frac{5x^2}{2} - \frac{x^3}{3}\right)
+              F_X(x) = \int_{0}^{x} f(t)\,dt = \frac{6}{125}\int_{0}^{x} t(5 - t)\,dt = \frac{6}{125}\int_{0}^{x}(5t - t^2)\,dt
               \]
-              <p>Combine over common denominator \(6\) inside the brackets, then cancel the \(6\) with the leading \(\frac{6}{125}\):</p>
               \[
-              F_X(x) = \frac{6}{125}\left(\frac{15x^2 - 2x^3}{6}\right) = \frac{15x^2 - 2x^3}{125} = \frac{x^2(15 - 2x)}{125}
+              = \frac{6}{125}\left[\frac{5t^2}{2} - \frac{t^3}{3}\right]_{0}^{x} = \frac{6}{125}\left[\left(\frac{5x^2}{2} - \frac{x^3}{3}\right) - 0\right] = \frac{6}{125}\left(\frac{15x^2 - 2x^3}{6}\right) = \mathbf{\frac{15x^2 - 2x^3}{125}}
               \]
             </div>
 
             <div class="term-calc-card">
-              <div class="term-calc-title">Step 4 (Region 3): When \(x \gt 5\) (say \(x = 8\), past the end of the curve)</div>
-              <p>Again walk from \(-\infty\) to \(x\): you cross \((-\infty, 0)\) (adds \(0\)), then cross the <strong>entire</strong> curve \([0, 5]\) (total area \(= 1\)), and finally walk from \(5\) to \(x\) in the second empty zone where \(f(t) = 0\) (adds \(0\)):</p>
+              <div class="term-calc-title">Case 3: When \(x \gt 5\) (Past the end of the curve &mdash; e.g. \(x = 8\))</div>
+              <p>You already passed the whole active curve \([0, 5]\) (total area \(= 1\)), and after \(5\) the curve is \(0\) again, so:</p>
               \[
-              F_X(x) = \int_{-\infty}^{0} 0\,dt + \int_{0}^{5} f(t)\,dt + \int_{5}^{x} 0\,dt = 0 + 1 + 0 = 1
+              F_X(x) = \int_{0}^{5} f(t)\,dt + \int_{5}^{x} 0\,dt = 1 + 0 = \mathbf{1}
               \]
             </div>
 
             <div class="term-calc-card">
-              <div class="term-calc-title">Step 5: Final Piecewise CDF &amp; Quick Sanity Check</div>
-              <p>Combine all three regions into one piecewise function:</p>
+              <div class="term-calc-title">Final Piecewise CDF &amp; 5-Second Sanity Check</div>
               \[
               \boxed{
               F_X(x)=
@@ -1438,25 +1431,22 @@
               \end{cases}
               }
               \]
-              <p><strong>Sanity Check:</strong> At the left edge \(x = 0\): \(\frac{15(0)^2 - 2(0)^3}{125} = 0\). At the right edge \(x = 5\): \(\frac{15(25) - 2(125)}{125} = \frac{375 - 250}{125} = 1\). Differentiating \(\frac{15x^2 - 2x^3}{125}\) gives \(\frac{30x - 6x^2}{125} = \frac{6}{125}x(5-x) = f(x)\). Everything matches!</p>
+              <p><strong>Sanity Check:</strong> Plug in \(x = 0 \implies \frac{0}{125} = 0\). Plug in \(x = 5 \implies \frac{15(25) - 2(125)}{125} = \frac{375 - 250}{125} = 1\). Differentiating \(\frac{15x^2 - 2x^3}{125}\) gives \(\frac{30x - 6x^2}{125} = \frac{6}{125}x(5-x) = f(x)\). Matches \(100\%\)!</p>
             </div>
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(C) Find \(P(2\leq X\leq3)\) using part (B)</h3>
-            <p><strong>Why does \(F_X(3) - F_X(2)\) work?</strong> \(F_X(3)\) gives the entire accumulated probability from \(0\) to \(3\), and \(F_X(2)\) gives the accumulated probability from \(0\) to \(2\). Subtracting removes \([0, 2]\) and leaves exactly \([2, 3]\):</p>
+            <h3 class="step-heading">(C) Find \(P(2\leq X\leq3)\) using part (B) &amp; Verify via PDF</h3>
+            <p><strong>Method 1 &mdash; Using CDF \(F_X(3) - F_X(2)\) (Fastest! Both \(2\) and \(3\) lie inside Case 2):</strong></p>
             \[
-            F_X(3)=\frac{15(3^2)-2(3^3)}{125} = \frac{15(9)-2(27)}{125} = \frac{135-54}{125} = \frac{81}{125}
+            F_X(3)=\frac{15(3^2)-2(3^3)}{125} = \frac{135-54}{125} = \frac{81}{125}, \qquad F_X(2)=\frac{15(2^2)-2(2^3)}{125} = \frac{60-16}{125} = \frac{44}{125}
             \]
             \[
-            F_X(2)=\frac{15(2^2)-2(2^3)}{125} = \frac{15(4)-2(8)}{125} = \frac{60-16}{125} = \frac{44}{125}
+            P(2\leq X\leq3) = F_X(3) - F_X(2) = \frac{81}{125}-\frac{44}{125} = \boxed{\frac{37}{125}=0.296}
             \]
-            <p><strong>Subtract:</strong></p>
+            <p><strong>Method 2 &mdash; Verification by Direct PDF Integration \(\int_2^3 f(x)\,dx\):</strong></p>
             \[
-            P(2\leq X\leq3)=\frac{81}{125}-\frac{44}{125} = \frac{81 - 44}{125} = \frac{37}{125}
-            \]
-            \[
-            \boxed{P(2\leq X\leq3)=\frac{37}{125}=0.296}
+            \int_2^3 \frac{6}{125}(5x - x^2)\,dx = \frac{6}{125}\left[\frac{5x^2}{2} - \frac{x^3}{3}\right]_2^3 = \frac{6}{125}\left[\left(\frac{45}{2} - 9\right) - \left(10 - \frac{8}{3}\right)\right] = \frac{6}{125}\left(\frac{27}{2} - \frac{22}{3}\right) = \frac{6}{125}\left(\frac{37}{6}\right) = \frac{37}{125}
             \]
           </div>
 
@@ -1597,36 +1587,31 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(B) Find the CDF \(F_X(x)\)</h3>
-            <p><strong>Goal:</strong> Find \(F_X(x) = P(X \le x) = \int_{-\infty}^{x} f(t)\,dt\).</p>
+            <h3 class="step-heading">(B) Find the CDF \(F_X(x)\) &mdash; GP Sir's Clean 2-Case Method</h3>
+            <p><strong>Why ONLY 2 Cases instead of 3?</strong> Here \(f(x) = \frac{10}{x^2}\) starts at \(10\) and keeps going forever to \(+\infty\). Since it never stops at a finite right endpoint, there is <strong>no Case 3</strong>!</p>
 
             <div class="term-calc-card">
-              <div class="term-calc-title">Step 1: Break the number line into regions</div>
-              <p>Here \(f(x) = \frac{10}{x^2}\) starts at \(x = 10\) and keeps going forever to \(+\infty\). Because there is no finite right endpoint, there are <strong>only 2 regions</strong>: <strong>Region 1 (\(x \lt 10\))</strong> and <strong>Region 2 (\(x \ge 10\))</strong>.</p>
-            </div>
-
-            <div class="term-calc-card">
-              <div class="term-calc-title">Step 2 (Region 1): When \(x \lt 10\) (before the minimum lifetime)</div>
-              <p>No phone dies before \(10\) hours (\(f(t) = 0\) for \(t \le 10\)), so zero probability has accumulated:</p>
+              <div class="term-calc-title">Case 1: When \(x \lt 10\) (Before the minimum lifetime)</div>
+              <p>Because \(f(t) = 0\) everywhere below \(10\), zero probability has accumulated:</p>
               \[
-              F_X(x) = \int_{-\infty}^{x} 0\,dt = 0
+              F_X(x) = \int_{-\infty}^{x} 0\,dt = \mathbf{0}
               \]
             </div>
 
             <div class="term-calc-card">
-              <div class="term-calc-title">Step 3 (Region 2): When \(x \ge 10\) (inside the active interval)</div>
-              <p>Replace \(x\) with the dummy variable \(t\) in \(f(x) = \frac{10}{x^2}\) to get \(f(t) = \frac{10}{t^2}\). Because \(f(t) = 0\) up to \(10\), the integral starts at \(10\) (not \(0\)!) and stops at the upper limit \(x\):</p>
+              <div class="term-calc-title">Case 2: When \(x \ge 10\) (Start at \(10\) and integrate up to \(x\))</div>
+              <p>Everything before \(10\) is \(0\), so start integrating at \(10\) and stop at \(x\) (using \(\int t^{-2}\,dt = -\frac{1}{t}\)):</p>
+              <div class="integration-rule-box">
+                <span class="integration-rule-label">Integration Formula Used</span>
+                <div>\(\displaystyle \int t^{-2}\,dt = \frac{t^{-2+1}}{-2+1} = -\frac{1}{t}\)</div>
+              </div>
               \[
-              F_X(x) = \int_{-\infty}^{x} f(t)\,dt = \underbrace{\int_{-\infty}^{10} 0\,dt}_{=\,0} + \int_{10}^{x} \frac{10}{t^2}\,dt = 10\int_{10}^{x} t^{-2}\,dt
-              \]
-              <p>Using \(\int t^{-2}\,dt = -\frac{1}{t}\), evaluate upper limit \(t = x\) minus lower limit \(t = 10\):</p>
-              \[
-              F_X(x) = 10\left[-\frac{1}{t}\right]_{10}^{x} = 10\left[\left(-\frac{1}{x}\right) - \left(-\frac{1}{10}\right)\right] = 10\left(\frac{1}{10} - \frac{1}{x}\right) = 1 - \frac{10}{x}
+              F_X(x) = \int_{10}^{x} \frac{10}{t^2}\,dt = 10\int_{10}^{x} t^{-2}\,dt = 10\left[-\frac{1}{t}\right]_{10}^{x} = 10\left(-\frac{1}{x} - \left(-\frac{1}{10}\right)\right) = 10\left(\frac{1}{10} - \frac{1}{x}\right) = \mathbf{1 - \frac{10}{x}}
               \]
             </div>
 
             <div class="term-calc-card">
-              <div class="term-calc-title">Step 4: Final Piecewise CDF &amp; Quick Sanity Check</div>
+              <div class="term-calc-title">Final Piecewise CDF &amp; 5-Second Sanity Check</div>
               \[
               \boxed{
               F_X(x)=
@@ -1636,19 +1621,20 @@
               \end{cases}
               }
               \]
-              <p><strong>Sanity Check:</strong> At the start \(x = 10\): \(F_X(10) = 1 - \frac{10}{10} = 0\). As \(x \to \infty\): \(1 - \frac{10}{x} \to 1 - 0 = 1\). Differentiating \(1 - 10x^{-1}\) gives \(10x^{-2} = f(x)\). Verified!</p>
+              <p><strong>Sanity Check:</strong> Start point \(x = 10 \implies F_X(10) = 1 - \frac{10}{10} = 0\). As \(x \to \infty \implies 1 - 0 = 1\). Derivative of \(1 - 10x^{-1}\) is \(10x^{-2} = f(x)\). Matches \(100\%\)!</p>
             </div>
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(C) Find \(P(X\geq 35)\)</h3>
-            <p><strong>Why does \(1 - F_X(35)\) work?</strong> For any continuous random variable, \(P(X = 35) = 0\), so \(P(X \ge 35) = P(X \gt 35)\). Since \(F_X(35) = P(X \le 35)\) already accounts for everything up to \(35\), the remaining probability above \(35\) is \(1 - F_X(35)\):</p>
+            <h3 class="step-heading">(C) Find \(P(X\geq 35)\) (Both Methods!)</h3>
+            <p><strong>Anti-Confusion Rule:</strong> For any continuous RV, the probability of hitting one exact point is \(0\) (\(P(X = 35) = 0\)), so \(P(X \ge 35)\) and \(P(X \gt 35)\) are <strong>identical</strong>!</p>
+            <p><strong>Method 1 &mdash; GP Sir's CDF Shortcut \(1 - F_X(35)\):</strong></p>
             \[
-            P(X\geq 35)=1-F_X(35) = 1-\left(1-\frac{10}{35}\right) = 1 - 1 + \frac{10}{35} = \frac{10}{35}
+            P(X\geq 35)=1-F_X(35) = 1-\left(1-\frac{10}{35}\right) = \frac{10}{35} = \boxed{\frac{2}{7}\approx 0.2857}
             \]
-            <p>Divide numerator and denominator by \(5\):</p>
+            <p><strong>Method 2 &mdash; Verification by Direct PDF Integration \(\int_{35}^\infty f(x)\,dx\):</strong></p>
             \[
-            \boxed{P(X\geq 35)=\frac{10 \div 5}{35 \div 5} = \frac27\approx0.2857}
+            \int_{35}^{\infty}\frac{10}{x^2}\,dx = 10\left[-\frac{1}{x}\right]_{35}^{\infty} = 10\left(0 - \left(-\frac{1}{35}\right)\right) = \frac{10}{35} = \frac{2}{7}
             \]
           </div>
         </div>
@@ -2091,24 +2077,22 @@
 
           <div class="step-item">
             <h3 class="step-heading">(A) Probability of waiting longer than 10 minutes</h3>
-            <p><strong>Step 1:</strong> Write the uniform distribution formula.</p>
+            <p><strong>Step 1:</strong> Write the uniform distribution PDF \(f(x) = \frac{1}{30 - 0} = \frac{1}{30}\) for \(0 \lt x \lt 30\).</p>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Shortcut + Integral Connection</span>
+              <div>Integrating a constant PDF \(\int_{10}^{30} \frac{1}{30}\,dx = \frac{30 - 10}{30} = \frac{\text{Favourable interval}}{\text{Total interval}}\)</div>
+            </div>
             \[
-            P(X\gt 10)=\frac{\text{Favourable interval}}{\text{Total interval}}
-            \]
-            <p>Total interval: \(30-0=30\). Favourable interval: \(30-10=20\).</p>
-            <p><strong>Step 2:</strong> Substitute and simplify.</p>
-            \[
-            P(X\gt 10)=\frac{20}{30} \implies \boxed{P(X\gt 10)=\frac23}
+            P(X\gt 10)=\frac{\text{Favourable interval}}{\text{Total interval}} = \frac{30 - 10}{30 - 0} = \frac{20}{30} \implies \boxed{P(X\gt 10)=\frac23}
             \]
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(B) Probability of waiting at least 10 additional minutes given it has not arrived by 7:15 pm</h3>
-            <p><strong>Step 1:</strong> Understand the condition. At 7:15 pm, the pizza has still not arrived, so \(X\gt 15\). We need the probability that it arrives at or after 7:25 pm (\(X\geq25\)).</p>
-            <p><strong>Step 2:</strong> Apply conditional probability using interval lengths.</p>
-            <p>Remaining interval after 7:15 pm: \(30-15=15\). Favourable interval after 7:25 pm: \(30-25=5\).</p>
+            <p><strong>Step 1 (Avoid the Trap!):</strong> At 7:15 pm (\(t = 15\)), the pizza has <em>not</em> arrived yet, so we know \(X \gt 15\). Now waiting &ldquo;at least 10 more minutes&rdquo; from 7:15 pm means arriving at or after 7:25 pm (\(X \ge 15 + 10 = 25\)).</p>
+            <p><strong>Step 2:</strong> Because we are given \(X \gt 15\), the possible time left shrinks from \((0, 30)\) to <strong>\((15, 30)\)</strong> (length \(30 - 15 = 15\)), and the favourable interval is \((25, 30)\) (length \(30 - 25 = 5\)):</p>
             \[
-            P(X\geq25\mid X\gt 15)=\frac{5}{15} \implies \boxed{P(X\geq25\mid X\gt 15)=\frac13}
+            P(X\geq25\mid X\gt 15)=\frac{30 - 25}{30 - 15} = \frac{5}{15} \implies \boxed{P(X\geq25\mid X\gt 15)=\frac13}
             \]
           </div>
         </div>
@@ -2261,7 +2245,11 @@
 
           <div class="step-item">
             <h3 class="step-heading">(A) Probability of waiting at least 5 minutes</h3>
-            <p>We arrive at 10:05, so to wait at least 5 minutes the bus must arrive at or after 10:10 (\(X\geq10\)).</p>
+            <p>Since \(X \sim U(0, 20)\), the PDF is \(f(x) = \frac{1}{20 - 0} = \frac{1}{20}\). You reach the stop at 10:05 (\(t = 5\)), so waiting &ldquo;at least 5 minutes&rdquo; means the bus comes at or after 10:10 (\(X \ge 10\)).</p>
+            <div class="integration-rule-box">
+              <span class="integration-rule-label">Shortcut + Integral Connection</span>
+              <div>\(\displaystyle P(X \ge 10) = \int_{10}^{20} \frac{1}{20}\,dx = \frac{20 - 10}{20} = \frac{\text{Favourable interval}}{\text{Total interval}}\)</div>
+            </div>
             <p>Total interval: \(20-0=20\text{ minutes}\). Favourable interval (10:10 to 10:20): \(20-10=10\text{ minutes}\).</p>
             \[
             P(X\geq10)=\frac{10}{20} \implies \boxed{P(X\geq10)=\frac12}
@@ -2270,10 +2258,10 @@
 
           <div class="step-item">
             <h3 class="step-heading">(B) Conditional probability that you wait at least 5 minutes</h3>
-            <p>We already know that the bus has not arrived by 10:05 (\(X\gt 5\)). We want \(P(X\geq10\mid X\gt 5)\).</p>
-            <p>Remaining interval (10:05 to 10:20): \(20-5=15\text{ minutes}\). Favourable interval (10:10 to 10:20): \(20-10=10\text{ minutes}\).</p>
+            <p><strong>Why does (B) give \(\frac{2}{3}\) instead of \(\frac{1}{2}\)?</strong> Because you look at the empty bus stop at 10:05 and see the bus hasn't come yet (\(X \gt 5\))! You can cross out \((0, 5)\), shrinking your total possible interval from \((0, 20)\) (length \(20\)) down to <strong>\((5, 20)\)</strong> (length \(15\)).</p>
+            <p>Favourable interval (10:10 to 10:20) is still \(20-10=10\text{ minutes}\):</p>
             \[
-            P(X\geq10\mid X\gt 5)=\frac{10}{15} \implies \boxed{P(X\geq10\mid X\gt 5)=\frac23}
+            P(X\geq10\mid X\gt 5)=\frac{P(X \ge 10 \cap X \gt 5)}{P(X \gt 5)} = \frac{10/20}{15/20} = \frac{10}{15} \implies \boxed{P(X\geq10\mid X\gt 5)=\frac23}
             \]
           </div>
         </div>
