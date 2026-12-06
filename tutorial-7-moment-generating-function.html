@@ -781,9 +781,9 @@
         <div class="sidebar-group">
           <div class="sidebar-group-title">Foundations &amp; Reference</div>
           <a href="#part-a" class="sidebar-link active">Part A &bull; Concept Introduction</a>
-          <a href="#part-b" class="sidebar-link">Part B &bull; Important Formulas (1&ndash;8)</a>
-          <a href="#part-c" class="sidebar-link">Part C &bull; Common Distribution MGFs</a>
-          <a href="#part-d" class="sidebar-link">Part D &bull; Properties of MGFs</a>
+          <a href="#part-b" class="sidebar-link">Part B &bull; Formulas Used (1&ndash;7)</a>
+          <a href="#part-c" class="sidebar-link">Part C &bull; Poisson MGF Used</a>
+          <a href="#part-d" class="sidebar-link">Part D &bull; Independence Property</a>
         </div>
 
         <div class="sidebar-group">
@@ -908,22 +908,21 @@
       <!-- ================================================================== -->
       <section id="part-b" class="note-section content-section">
         <span class="part-eyebrow">Part B</span>
-        <h2>Important Formulas</h2>
-        <p>These are the main formulas from your Tutorial 7 slides.</p>
+        <h2>Formulas Used in Tutorial 7(a)</h2>
+        <p>Only the formulas actually used across Exercises 13.1&ndash;13.5 are listed below.</p>
 
         <div class="formula-card">
           <div class="formula-header">
             <h3 class="formula-name">MGF for a Discrete Random Variable</h3>
             <span class="formula-num">Formula 1</span>
           </div>
-          <p>If \(X\) is a discrete random variable with PMF \(P_X(x)\):</p>
           <div class="math-block">
             \[
-            \boxed{M_X(t)=\sum_x e^{tx}P_X(x)}
+            \boxed{M_X(t)=\sum_x e^{tx}P(X=x)}
             \]
           </div>
           <div class="formula-when">
-            <strong>When to use:</strong> When the random variable takes countable values, such as dice outcomes.
+            <strong>Used in:</strong> Exercise 13.1 (a) &mdash; discrete outcomes with probabilities \(P(X=x)\).
           </div>
         </div>
 
@@ -932,135 +931,102 @@
             <h3 class="formula-name">MGF for a Continuous Random Variable</h3>
             <span class="formula-num">Formula 2</span>
           </div>
-          <p>If \(X\) is a continuous random variable with PDF \(f_X(x)\):</p>
           <div class="math-block">
             \[
             \boxed{M_X(t)=\int_{-\infty}^{\infty}e^{tx}f_X(x)\,dx}
             \]
           </div>
           <div class="formula-when">
-            <strong>When to use:</strong> When the question provides a continuous probability density function.
+            <strong>Used in:</strong> Exercise 13.2 (a) &mdash; continuous PDF \(f_X(x)\).
           </div>
         </div>
 
         <div class="formula-card">
           <div class="formula-header">
-            <h3 class="formula-name">First Derivative &mdash; Mean</h3>
+            <h3 class="formula-name">First Moment (Mean)</h3>
             <span class="formula-num">Formula 3</span>
           </div>
           <div class="math-block">
             \[
-            \boxed{E[X]=M'_X(0)}
+            \boxed{E(X)=M'_X(0)}
             \]
           </div>
           <div class="formula-when">
-            <strong>When to use:</strong> When finding the mean or expected value using MGF.
+            <strong>Used in:</strong> Exercises 13.1 (b), 13.2 (b), and 13.3 &mdash; differentiate once, then set \(t=0\).
           </div>
         </div>
 
         <div class="formula-card">
           <div class="formula-header">
-            <h3 class="formula-name">Second Derivative &mdash; Second Moment</h3>
+            <h3 class="formula-name">Second Moment</h3>
             <span class="formula-num">Formula 4</span>
           </div>
           <div class="math-block">
             \[
-            \boxed{E[X^2]=M''_X(0)}
+            \boxed{E(X^2)=M''_X(0)}
             \]
           </div>
           <div class="formula-when">
-            <strong>When to use:</strong> When finding the second raw moment.
+            <strong>Used in:</strong> Exercises 13.1 (b), 13.2 (b), 13.3, and 13.4 &mdash; differentiate twice, then set \(t=0\).
           </div>
         </div>
 
         <div class="formula-card">
           <div class="formula-header">
-            <h3 class="formula-name">Variance</h3>
+            <h3 class="formula-name">Variance &amp; Standard Deviation</h3>
             <span class="formula-num">Formula 5</span>
           </div>
           <div class="math-block">
             \[
-            \boxed{\operatorname{Var}(X)=M''_X(0)-[M'_X(0)]^2}
+            \boxed{\operatorname{Var}(X)=E(X^2)-[E(X)]^2} \qquad\text{and}\qquad \boxed{\operatorname{SD}(X)=\sqrt{\operatorname{Var}(X)}}
             \]
           </div>
           <div class="formula-when">
-            <strong>When to use:</strong> When calculating variance using the MGF.
-          </div>
-        </div>
-
-        <div class="formula-card cie-important">
-          <div class="formula-header">
-            <h3 class="formula-name">Integration Formula for Continuous MGFs</h3>
-            <span class="formula-num" style="color: var(--cie-green-text); background: var(--cie-green-bg); border-color: var(--cie-green-border);">Calculus Rule</span>
-          </div>
-          <div class="math-block">
-            \[
-            \boxed{\int e^{ax}\,dx = \frac{e^{ax}}{a}} \qquad\text{and}\qquad \int_0^\infty e^{ax}\,dx = -\frac{1}{a} \quad(\text{valid when } a \lt 0)
-            \]
-          </div>
-          <div class="formula-when" style="color: var(--cie-green-text);">
-            <strong>When to use:</strong> Whenever integrating \(e^{tx}e^{-kx} = e^{(t-k)x}\) in continuous MGF questions (such as Exercise 13.2).
-          </div>
-        </div>
-
-        <div class="formula-card">
-          <div class="formula-header">
-            <h3 class="formula-name">Standard Deviation</h3>
-            <span class="formula-num">Formula 6</span>
-          </div>
-          <div class="math-block">
-            \[
-            \boxed{\sigma=\sqrt{\operatorname{Var}(X)}}
-            \]
-          </div>
-          <div class="formula-when">
-            <strong>When to use:</strong> When finding the standard deviation.
-          </div>
-        </div>
-
-        <div class="formula-card">
-          <div class="formula-header">
-            <h3 class="formula-name">MGF of a Linear Transformation</h3>
-            <span class="formula-num">Formula 7</span>
-          </div>
-          <p>If \(Y=aX+b\), then:</p>
-          <div class="math-block">
-            \[
-            \boxed{M_Y(t)=e^{bt}M_X(at)}
-            \]
-          </div>
-          <div class="formula-when">
-            <strong>When to use:</strong> When a new random variable is defined using a linear transformation of \(X\).
+            <strong>Used in:</strong> Exercise 13.3 &mdash; compute \(\operatorname{Var}(X)\) from \(E(X)\) and \(E(X^2)\), then take the square root.
           </div>
         </div>
 
         <div class="formula-card">
           <div class="formula-header">
             <h3 class="formula-name">MGF of the Sum of Independent Variables</h3>
-            <span class="formula-num">Formula 8</span>
+            <span class="formula-num">Formula 6</span>
           </div>
-          <p>If \(X\) and \(Y\) are independent:</p>
           <div class="math-block">
             \[
             \boxed{M_{X+Y}(t)=M_X(t)M_Y(t)}
             \]
           </div>
           <div class="formula-when">
-            <strong>When to use:</strong> When finding the MGF of the sum of independent random variables.
+            <strong>Used in:</strong> Exercises 13.4 and 13.5 &mdash; multiply MGFs when \(X\) and \(Y\) are independent.
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <div class="formula-header">
+            <h3 class="formula-name">Poisson MGF</h3>
+            <span class="formula-num">Formula 7</span>
+          </div>
+          <div class="math-block">
+            \[
+            \boxed{M_X(t)=e^{\lambda(e^t-1)}}
+            \]
+          </div>
+          <div class="formula-when">
+            <strong>Used in:</strong> Exercise 13.5 &mdash; finding the distribution of \(X+Y\) for independent Poisson variables.
           </div>
         </div>
 
         <div id="integration-formulas" class="formula-card cie-important" style="margin-bottom: 0;">
           <div class="formula-header">
-            <h3 class="formula-name">Integration Formulas Used in Tutorial 7(a)</h3>
-            <span class="cie-pill">Calculus Toolkit</span>
+            <h3 class="formula-name">Calculus &amp; Exponent Rules Used in Tutorial 7(a)</h3>
+            <span class="cie-pill">Toolkit</span>
           </div>
-          <p>Use these standard exponential integration rules when finding continuous MGFs:</p>
           <div class="math-block" style="margin-bottom: 0;">
             \[
             \begin{aligned}
-            \textbf{1. Exponential Rule }(a \neq 0):\quad & \int e^{ax}\,dx = \frac{e^{ax}}{a} \qquad\text{(e.g. }\int e^{(t-2)x}\,dx = \frac{e^{(t-2)x}}{t-2}\text{)} \\
-            \textbf{2. Definite Integral Limits:}\quad & \int_a^b f(x)\,dx = \Big[F(x)\Big]_a^b = F(b) - F(a)
+            \textbf{1. Differentiation of } e^{at}:\quad & \frac{d}{dt}(e^{at}) = a e^{at} \qquad (\text{Used in Ex. 13.1}) \\
+            \textbf{2. Integration of } e^{ax}:\quad & \int e^{ax}\,dx = \frac{e^{ax}}{a}, \quad a \neq 0 \qquad (\text{Used in Ex. 13.2}) \\
+            \textbf{3. Exponent Multiplication:}\quad & e^a \times e^b = e^{a+b} \qquad (\text{Used in Ex. 13.2, 13.4, 13.5})
             \end{aligned}
             \]
           </div>
@@ -1072,41 +1038,26 @@
       <!-- ================================================================== -->
       <section id="part-c" class="note-section content-section">
         <span class="part-eyebrow">Part C</span>
-        <h2>MGF of Common Probability Distributions</h2>
-        <p>Your PDF also provides a table of MGFs for common distributions. These are worth adding to your formula notes.</p>
+        <h2>Distribution MGF Used in Tutorial 7(a)</h2>
+        <p>Only the Poisson distribution MGF appears in the worked Tutorial 7(a) exercises.</p>
 
-        <div class="table-wrap">
+        <div class="table-wrap" style="margin-bottom: 0;">
           <table class="acad-table">
             <thead>
               <tr>
                 <th>Distribution</th>
                 <th>Moment Generating Function</th>
+                <th>Used In</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td><strong>Bernoulli</strong></td>
-                <td>\(pe^t+(1-p)\)</td>
-              </tr>
-              <tr>
-                <td><strong>Binomial</strong></td>
-                <td>\((pe^t+1-p)^n\)</td>
-              </tr>
-              <tr>
-                <td><strong>Geometric</strong></td>
-                <td>\(\dfrac{pe^t}{1-(1-p)e^t}\)</td>
-              </tr>
-              <tr>
-                <td><strong>Poisson</strong></td>
-                <td>\(e^{\lambda(e^t-1)}\)</td>
+                <td><strong>Poisson (\(\lambda\))</strong></td>
+                <td>\(M_X(t)=e^{\lambda(e^t-1)}\)</td>
+                <td>Exercise 13.5</td>
               </tr>
             </tbody>
           </table>
-        </div>
-
-        <p>For the geometric distribution, \(X\) counts the number of trials including the first successful trial.</p>
-        <div class="key-idea-box" style="margin-bottom: 0;">
-          <strong>Important:</strong> Remember the Poisson and Binomial MGFs because they are useful in the exercises involving independent random variables.
         </div>
       </section>
 
@@ -1115,44 +1066,17 @@
       <!-- ================================================================== -->
       <section id="part-d" class="note-section content-section">
         <span class="part-eyebrow">Part D</span>
-        <h2>Properties of Moment Generating Functions</h2>
-        <p>Your PDF explains three useful properties.</p>
+        <h2>MGF Property Used in Tutorial 7(a)</h2>
 
-        <div class="formula-card">
+        <div class="formula-card" style="margin-bottom: 0;">
           <div class="formula-header">
-            <h3 class="formula-name">Linear Transformation</h3>
-            <span class="formula-num">Property 1</span>
-          </div>
-          <p>If \(Y=aX+b\), then:</p>
-          <div class="math-block">
-            \[
-            \boxed{M_Y(t)=e^{bt}M_X(at)}
-            \]
-          </div>
-        </div>
-
-        <div class="formula-card">
-          <div class="formula-header">
-            <h3 class="formula-name">Independent Random Variables</h3>
-            <span class="formula-num">Property 2</span>
+            <h3 class="formula-name">Sum of Independent Random Variables</h3>
+            <span class="formula-num">Core Property</span>
           </div>
           <p>If \(X\) and \(Y\) are independent:</p>
-          <div class="math-block">
+          <div class="math-block" style="margin-bottom: 0;">
             \[
             \boxed{M_{X+Y}(t)=M_X(t)M_Y(t)}
-            \]
-          </div>
-        </div>
-
-        <div class="formula-card">
-          <div class="formula-header">
-            <h3 class="formula-name">Mixture of Two Random Variables</h3>
-            <span class="formula-num">Property 3</span>
-          </div>
-          <p>Suppose \(Z\) equals \(X\) with probability \(p\) and equals \(Y\) with probability \(1-p\). Then:</p>
-          <div class="math-block">
-            \[
-            \boxed{M_Z(t)=pM_X(t)+(1-p)M_Y(t)}
             \]
           </div>
         </div>
@@ -1273,67 +1197,139 @@
             </div>
           </div>
 
-          <p style="margin-top: 1.5rem;"><strong>Now we'll solve (b): Find the first and second moments</strong></p>
+          <p style="margin-top: 1.5rem;"><strong>Exercise 13.1 &ndash; Part (b)</strong></p>
+          <p><strong>Question:</strong> Use the moment generating function to compute the first and second moments of \(X\).</p>
+          <p>We already found Part (a):</p>
+          <div class="math-block">
+            \[
+            M_X(t)=\frac14(e^t+e^{2t}+e^{3t}+e^{4t})
+            \]
+          </div>
 
           <div class="step-item">
-            <div class="step-title">Step 1: Differentiate the MGF once</div>
-            <p>Using \(\frac{d}{dt}(e^{at}) = a e^{at}\) on each term:</p>
+            <div class="step-title">Step 1: Remember the two formulas</div>
+            <p>For MGF:</p>
+            <p>First moment:</p>
             <div class="math-block">
               \[
-              M'_X(t)=\frac{1}{4}(e^t+2e^{2t}+3e^{3t}+4e^{4t})
+              \boxed{E(X)=M'_X(0)}
+              \]
+            </div>
+            <p>Second moment:</p>
+            <div class="math-block">
+              \[
+              \boxed{E(X^2)=M''_X(0)}
+              \]
+            </div>
+            <p>What does this mean?</p>
+            <ul style="margin-bottom: 0;">
+              <li>First derivative &rarr; Mean.</li>
+              <li>Second derivative &rarr; Expected value of \(X^2\).</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 2: Find the first derivative</div>
+            <p>We have:</p>
+            <div class="math-block">
+              \[
+              M_X(t)=\frac14(e^t+e^{2t}+e^{3t}+e^{4t})
+              \]
+            </div>
+            <p>Differentiate each term. Remember this differentiation rule:</p>
+            <div class="math-block">
+              \[
+              \frac{d}{dt}(e^{at})=ae^{at}
+              \]
+            </div>
+            <p>Therefore:</p>
+            <div class="math-block">
+              \[
+              M'_X(t)=\frac14\left[e^t+2e^{2t}+3e^{3t}+4e^{4t}\right]
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 2: Substitute \(t=0\) to find \(E[X]\)</div>
-            <p>Remember: \(E[X]=M'_X(0)\), and \(e^0 = 1\):</p>
+            <div class="step-title">Step 3: Put \(t = 0\)</div>
+            <p>Our formula is:</p>
             <div class="math-block">
               \[
-              E[X]=\frac{1}{4}(e^0+2e^0+3e^0+4e^0)=\frac{1}{4}(1+2+3+4)=\frac{10}{4}
+              E(X)=M'_X(0)
+              \]
+            </div>
+            <p>Substitute \(t=0\):</p>
+            <div class="math-block">
+              \[
+              =\frac14\left[e^0+2e^0+3e^0+4e^0\right]
+              \]
+            </div>
+            <p>We know \(e^0=1\), therefore:</p>
+            <div class="math-block">
+              \[
+              =\frac14(1+2+3+4)=\frac{10}{4}
               \]
               \[
-              \boxed{E[X]=\frac{5}{2}=2.5}
+              \boxed{E(X)=\frac52}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 3: Differentiate the MGF a second time</div>
+            <div class="step-title">Step 4: Find the second derivative</div>
+            <p>We already have the first derivative:</p>
             <div class="math-block">
               \[
-              M''_X(t)=\frac{1}{4}(e^t+4e^{2t}+9e^{3t}+16e^{4t})
+              M'_X(t)=\frac14\left[e^t+2e^{2t}+3e^{3t}+4e^{4t}\right]
               \]
             </div>
+            <p>Differentiate again using the same rule:</p>
+            <div class="math-block">
+              \[
+              M''_X(t)=\frac14\left[e^t+4e^{2t}+9e^{3t}+16e^{4t}\right]
+              \]
+            </div>
+            <p>Why \(4\), \(9\), and \(16\)? For example: \(\frac{d}{dt}(2e^{2t})=4e^{2t}\) and \(\frac{d}{dt}(3e^{3t})=9e^{3t}\). We multiply the coefficient again by the exponent.</p>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 4: Substitute \(t=0\) to find \(E[X^2]\)</div>
+            <div class="step-title">Step 5: Put \(t = 0\)</div>
+            <p>Our formula:</p>
             <div class="math-block">
               \[
-              E[X^2]=M''_X(0)=\frac{1}{4}(e^0+4e^0+9e^0+16e^0)=\frac{1}{4}(1+4+9+16)=\frac{30}{4}
+              E(X^2)=M''_X(0)
+              \]
+            </div>
+            <p>Substitute \(t=0\):</p>
+            <div class="math-block">
+              \[
+              =\frac14\left[1+4+9+16\right]=\frac14(30)
               \]
               \[
-              \boxed{E[X^2]=\frac{15}{2}=7.5}
+              \boxed{E(X^2)=\frac{15}{2}}
               \]
             </div>
           </div>
         </div>
 
         <div class="answer-box">
-          <div class="answer-label">Final Answers</div>
-          <div class="math-block">
-            \[
-            \text{(a) }\boxed{M_X(t)=\frac{1}{4}(e^t+e^{2t}+e^{3t}+e^{4t})}
-            \]
-            \[
-            \text{(b) }\boxed{E[X]=2.5},\qquad \boxed{E[X^2]=7.5}
-            \]
+          <div class="answer-label">Final answers &ndash; Exercise 13.1</div>
+          <div class="table-wrap" style="margin-bottom: 0;">
+            <table class="acad-table">
+              <thead>
+                <tr><th>Part</th><th>Answer</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>(a) MGF</td><td>\(\dfrac14(e^t+e^{2t}+e^{3t}+e^{4t})\)</td></tr>
+                <tr><td>(b) First moment</td><td>\(\dfrac52\)</td></tr>
+                <tr><td>(b) Second moment</td><td>\(\dfrac{15}{2}\)</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
         <div class="key-idea-box" style="margin-bottom: 0;">
-          <strong>Important exam understanding:</strong> For a discrete random variable, multiply each exponential term by its corresponding probability, then differentiate the MGF to obtain the moments.
+          <strong>One important distinction:</strong> The second moment \(E(X^2)\) is <em>not</em> the variance. Variance is calculated using \(E(X^2)-[E(X)]^2\).
         </div>
       </article>
 
@@ -1361,64 +1357,62 @@
           <p style="margin-bottom: 0;">(b) Use this moment generating function to compute the first and second moments of \(X\).</p>
         </div>
 
-        <div class="concept-block">
-          <h4>Understanding the Question</h4>
-          <p>
-            We are given a continuous probability density function. Unlike Exercise 13.1, where we used summation, here we must use integration to calculate the MGF. After obtaining the MGF, we differentiate it to find the first and second moments.
-          </p>
-        </div>
-
         <div class="solution-steps">
           <h4>Step-by-Step Solution</h4>
 
-          <p><strong>We'll solve (a) first.</strong></p>
+          <p><strong>Part (a): Find the Moment Generating Function</strong></p>
 
           <div class="step-item">
-            <div class="step-title">Step 1: Understand the question</div>
-            <p>We have a continuous random variable \(X\) with PDF:</p>
+            <div class="step-title">Step 1: Apply the continuous MGF formula</div>
             <div class="math-block">
               \[
-              f_X(x)=e^{-2x}+\frac{1}{2}e^{-x} \quad \text{for } x \gt 0 \quad (\text{and } 0 \text{ otherwise})
+              M_X(t)=\int_0^{\infty}e^{tx}f_X(x)\,dx
               \]
             </div>
-            <p>So the integral only runs over the active region \(x \in (0, \infty)\).</p>
-          </div>
-
-          <div class="step-item">
-            <div class="step-title">Step 2: Identify the formula</div>
-            <p>Since this is a continuous random variable, we use:</p>
+            <p>Substituting the PDF:</p>
             <div class="math-block">
               \[
-              \boxed{M_X(t)=\int_{-\infty}^{\infty}e^{tx}f_X(x)\,dx}
+              M_X(t)=\int_0^{\infty}e^{tx}\left(e^{-2x}+\frac12 e^{-x}\right)dx
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 3: Substitute the values</div>
-            <p>Substitute \(f_X(x)=e^{-2x}+\frac{1}{2}e^{-x}\) and limits \(0\) to \(\infty\):</p>
+            <div class="step-title">Step 2: Separate the integration</div>
             <div class="math-block">
               \[
-              M_X(t)=\int_0^\infty e^{tx}\left(e^{-2x}+\frac{1}{2}e^{-x}\right)dx
-              \]
-            </div>
-            <p>Multiply \(e^{tx}\) into both terms and split into two integrals:</p>
-            <div class="math-block">
-              \[
-              M_X(t)=\int_0^\infty e^{(t-2)x}\,dx+\frac{1}{2}\int_0^\infty e^{(t-1)x}\,dx
+              =\int_0^{\infty}e^{(t-2)x}\,dx+\frac12\int_0^{\infty}e^{(t-1)x}\,dx
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 4: Simplify (integrate and evaluate limits)</div>
-            <p>Using \(\int e^{ax}\,dx=\frac{e^{ax}}{a}\) (requiring \(t-2 \lt 0\) and \(t-1 \lt 0\), i.e. \(t \lt 1\), so the upper limit \(\infty\) goes to \(0\)):</p>
+            <div class="step-title">Step 3: Integrate</div>
             <div class="math-block">
               \[
-              M_X(t)=\left[\frac{e^{(t-2)x}}{t-2}\right]_0^\infty+\frac{1}{2}\left[\frac{e^{(t-1)x}}{t-1}\right]_0^\infty
+              =\left[\frac{e^{(t-2)x}}{t-2}\right]_0^{\infty}+\frac12\left[\frac{e^{(t-1)x}}{t-1}\right]_0^{\infty}
+              \]
+            </div>
+            <p>For convergence, \(t\lt 1\).</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 4: Apply the limits</div>
+            <div class="math-block">
+              \[
+              =\left(0-\frac{1}{t-2}\right)+\frac12\left(0-\frac{1}{t-1}\right)
               \]
               \[
-              =\left(0-\frac{1}{t-2}\right)+\frac{1}{2}\left(0-\frac{1}{t-1}\right)=\frac{1}{2-t}+\frac{1}{2(1-t)}
+              =\frac{1}{2-t}+\frac{1}{2(1-t)}
+              \]
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 5: Take the LCM</div>
+            <div class="math-block">
+              \[
+              =\frac{2(1-t)+(2-t)}{2(2-t)(1-t)}=\frac{2-2t+2-t}{2(2-t)(1-t)}
               \]
             </div>
           </div>
@@ -1427,16 +1421,28 @@
             <div class="answer-label">Final answer &ndash; Part (a)</div>
             <div class="math-block" style="margin-bottom: 0;">
               \[
-              \boxed{M_X(t)=\frac{1}{2-t}+\frac{1}{2(1-t)},\quad t\lt 1}
+              \boxed{M_X(t)=\frac{4-3t}{2(2-t)(1-t)},\quad t\lt 1}
               \]
             </div>
           </div>
 
-          <p style="margin-top: 1.5rem;"><strong>Now we'll solve (b): Find the first and second moments</strong></p>
+          <p style="margin-top: 1.5rem;"><strong>Part (b): Find the First and Second Moments</strong></p>
+          <p>We know:</p>
+          <div class="math-block">
+            \[
+            E(X)=M'_X(0), \qquad E(X^2)=M''_X(0)
+            \]
+          </div>
 
           <div class="step-item">
-            <div class="step-title">Step 1: Differentiate once</div>
-            <p>Rewrite \(M_X(t)=(2-t)^{-1}+\frac{1}{2}(1-t)^{-1}\) and differentiate:</p>
+            <div class="step-title">Step 1: Find the first derivative</div>
+            <p>From Part (a):</p>
+            <div class="math-block">
+              \[
+              M_X(t)=\frac{1}{2-t}+\frac{1}{2(1-t)}
+              \]
+            </div>
+            <p>Differentiating:</p>
             <div class="math-block">
               \[
               M'_X(t)=\frac{1}{(2-t)^2}+\frac{1}{2(1-t)^2}
@@ -1445,19 +1451,21 @@
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 2: Substitute \(t=0\) to find \(E[X]\)</div>
+            <div class="step-title">Step 2: Calculate the first moment</div>
+            <p>Put \(t=0\):</p>
             <div class="math-block">
               \[
-              E[X]=M'_X(0)=\frac{1}{2^2}+\frac{1}{2(1)^2}=\frac{1}{4}+\frac{1}{2}=\frac{1}{4}+\frac{2}{4}
+              E(X)=M'_X(0)=\frac{1}{(2-0)^2}+\frac{1}{2(1-0)^2}=\frac14+\frac12
               \]
               \[
-              \boxed{E[X]=\frac{3}{4}}
+              \boxed{E(X)=\frac34}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 3: Differentiate the MGF a second time</div>
+            <div class="step-title">Step 3: Find the second derivative</div>
+            <p>Differentiating again:</p>
             <div class="math-block">
               \[
               M''_X(t)=\frac{2}{(2-t)^3}+\frac{1}{(1-t)^3}
@@ -1466,32 +1474,37 @@
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 4: Substitute \(t=0\) to find \(E[X^2]\)</div>
+            <div class="step-title">Step 4: Calculate the second moment</div>
+            <p>Put \(t=0\):</p>
             <div class="math-block">
               \[
-              E[X^2]=M''_X(0)=\frac{2}{2^3}+\frac{1}{1^3}=\frac{2}{8}+1=\frac{1}{4}+\frac{4}{4}
+              E(X^2)=M''_X(0)=\frac{2}{(2-0)^3}+\frac{1}{(1-0)^3}=\frac28+1=\frac14+1
               \]
               \[
-              \boxed{E[X^2]=\frac{5}{4}}
+              \boxed{E(X^2)=\frac54}
               \]
             </div>
           </div>
         </div>
 
         <div class="answer-box">
-          <div class="answer-label">Final Answers</div>
-          <div class="math-block">
-            \[
-            \text{(a) }\boxed{M_X(t)=\frac{1}{2-t}+\frac{1}{2(1-t)}}
-            \]
-            \[
-            \text{(b) }\boxed{E[X]=\frac{3}{4}},\qquad \boxed{E[X^2]=\frac{5}{4}}
-            \]
+          <div class="answer-label">Final Answers &ndash; Exercise 13.2</div>
+          <div class="table-wrap" style="margin-bottom: 0;">
+            <table class="acad-table">
+              <thead>
+                <tr><th>Part</th><th>Result</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>(a) MGF</td><td>\(\dfrac{4-3t}{2(2-t)(1-t)}\)</td></tr>
+                <tr><td>(b) First moment</td><td>\(\dfrac34\)</td></tr>
+                <tr><td>(b) Second moment</td><td>\(\dfrac54\)</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
         <div class="key-idea-box" style="margin-bottom: 0;">
-          <strong>Important exam understanding:</strong> For continuous random variables, integrate \(e^{tx}f(x)\) first. Then differentiate the resulting MGF to calculate the required moments.
+          <strong>Note:</strong> The PDF has a sign typo in the final algebraic simplification of Part (a). The correct simplified MGF is \(\dfrac{4-3t}{2(2-t)(1-t)}\).
         </div>
       </article>
 
@@ -1514,32 +1527,29 @@
           <p style="margin-bottom: 0;">Find the standard deviation of the revenue the UConn Dairy Bar makes in a week.</p>
         </div>
 
-        <div class="concept-block">
-          <h4>Understanding the Question</h4>
-          <p>We are directly given the MGF and need to calculate the standard deviation. To calculate standard deviation, we first need:</p>
-          <ol style="margin-bottom: 0;">
-            <li>Mean.</li>
-            <li>Second moment.</li>
-            <li>Variance.</li>
-            <li>Standard deviation.</li>
-          </ol>
-        </div>
-
         <div class="solution-steps">
           <h4>Step-by-Step Solution</h4>
 
           <div class="step-item">
-            <div class="step-title">Step 1: Write the given MGF</div>
+            <div class="step-title">Step 1: Write the formulas</div>
+            <p>We need to find Standard Deviation. First, remember:</p>
             <div class="math-block">
               \[
-              M_X(t)=(1-2500t)^{-4}
+              \boxed{SD(X)=\sqrt{\operatorname{Var}(X)}} \qquad \boxed{\operatorname{Var}(X)=E(X^2)-[E(X)]^2}
               \]
             </div>
+            <p>To find these values using MGF:</p>
+            <div class="math-block">
+              \[
+              E(X)=M'_X(0), \qquad E(X^2)=M''_X(0)
+              \]
+            </div>
+            <p>So our plan is: (1) Differentiate once to find the mean, (2) Differentiate twice to find the second moment, (3) Calculate variance, (4) Take the square root to find SD.</p>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 2: Differentiate once</div>
-            <p>Using the power rule and chain rule:</p>
+            <div class="step-title">Step 2: Find the first derivative</div>
+            <p>Rewrite \(M_X(t)=(1-2500t)^{-4}\) and use the chain rule:</p>
             <div class="math-block">
               \[
               M'_X(t)=(-4)(1-2500t)^{-5}(-2500)
@@ -1551,49 +1561,52 @@
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 3: Calculate the mean</div>
-            <p>Substitute \(t=0\):</p>
+            <div class="step-title">Step 3: Find the mean</div>
+            <p>Substitute \(t=0\) into \(E(X)=M'_X(0)\):</p>
             <div class="math-block">
               \[
-              E[X]=M'_X(0)=10000(1)^{-5}
+              E(X)=10000(1-2500(0))^{-5}=10000(1)^{-5}
               \]
               \[
-              \boxed{E[X]=10,000}
+              \boxed{E(X)=10,000}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 4: Differentiate a second time</div>
+            <div class="step-title">Step 4: Find the second derivative</div>
+            <p>Differentiate \(M'_X(t)=10000(1-2500t)^{-5}\) again:</p>
             <div class="math-block">
               \[
               M''_X(t)=10000(-5)(1-2500t)^{-6}(-2500)
               \]
               \[
-              \boxed{M''_X(t)=125,000,000(1-2500t)^{-6}}
+              \boxed{M''_X(t)=125000000(1-2500t)^{-6}}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 5: Calculate the second moment</div>
-            <p>Substitute \(t=0\):</p>
+            <div class="step-title">Step 5: Find the second moment</div>
+            <p>Substitute \(t=0\) into \(E(X^2)=M''_X(0)\):</p>
             <div class="math-block">
               \[
-              E[X^2]=M''_X(0)=125,000,000(1)^{-6}
+              E(X^2)=125000000(1-2500(0))^{-6}=125000000(1)^{-6}
               \]
               \[
-              \boxed{E[X^2]=125,000,000}
+              \boxed{E(X^2)=125,000,000}
               \]
             </div>
           </div>
 
           <div class="step-item">
             <div class="step-title">Step 6: Calculate the variance</div>
-            <p>Apply \(\operatorname{Var}(X)=E[X^2]-(E[X])^2\):</p>
             <div class="math-block">
               \[
-              \operatorname{Var}(X)=125,000,000-(10,000)^2=125,000,000-100,000,000
+              \operatorname{Var}(X)=E(X^2)-[E(X)]^2=125,000,000-(10,000)^2
+              \]
+              \[
+              =125,000,000-100,000,000
               \]
               \[
               \boxed{\operatorname{Var}(X)=25,000,000}
@@ -1602,29 +1615,37 @@
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 7: Calculate standard deviation</div>
+            <div class="step-title">Step 7: Calculate Standard Deviation</div>
             <div class="math-block">
               \[
-              \sigma=\sqrt{\operatorname{Var}(X)}=\sqrt{25,000,000}
+              SD(X)=\sqrt{\operatorname{Var}(X)}=\sqrt{25,000,000}
               \]
               \[
-              \boxed{\sigma=5,000}
+              \boxed{SD(X)=5,000}
               \]
             </div>
           </div>
         </div>
 
         <div class="answer-box">
-          <div class="answer-label">Final Answer</div>
-          <div class="math-block">
-            \[
-            \boxed{\text{Standard Deviation}=5,000}
-            \]
+          <div class="answer-label">Final answers &ndash; Exercise 13.3</div>
+          <div class="table-wrap" style="margin-bottom: 0;">
+            <table class="acad-table">
+              <thead>
+                <tr><th>Calculation</th><th>Answer</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>First moment \(E(X)\)</td><td>\(10,000\)</td></tr>
+                <tr><td>Second moment \(E(X^2)\)</td><td>\(125,000,000\)</td></tr>
+                <tr><td>Variance</td><td>\(25,000,000\)</td></tr>
+                <tr><td>Standard Deviation</td><td>\(5,000\)</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
         <div class="key-idea-box" style="margin-bottom: 0;">
-          <strong>Important exam understanding:</strong> When the question asks for standard deviation using MGF, always calculate the first derivative, second derivative, variance and finally the square root.
+          <strong>Important exam tip:</strong> Whenever a question asks for Standard Deviation using MGF, remember this sequence: \(M'(0) \rightarrow M''(0) \rightarrow \operatorname{Var}(X) \rightarrow SD(X)\).
         </div>
       </article>
 
@@ -1632,7 +1653,7 @@
       <article id="ex-13-4" class="exercise-section">
         <div class="exercise-top">
           <span class="exercise-badge">Exercise 13.4 &bull; PDF Page 128</span>
-          <span class="exercise-ref">Independent Variables</span>
+          <span class="exercise-ref">Independent Sum &amp; Second Moment</span>
         </div>
         <h3 class="exercise-title">MGF of the Sum of Two Independent Random Variables</h3>
 
@@ -1641,45 +1662,50 @@
           <p>Let \(X\) and \(Y\) be two independent random variables with respective moment generating functions:</p>
           <div class="math-block">
             \[
-            M_X(t)=\frac{1}{1-5t}
+            M_X(t)=\frac{1}{1-5t},\quad t\lt\frac15
             \qquad\text{and}\qquad
-            M_Y(t)=\frac{1}{(1-5t)^2}
+            M_Y(t)=\frac{1}{(1-5t)^2},\quad t\lt\frac15
             \]
           </div>
-          <p style="margin-bottom: 0;">where \(t\lt 1/5\). Find \(E[(X+Y)^2]\).</p>
-        </div>
-
-        <div class="concept-block">
-          <h4>Understanding the Question</h4>
-          <p>
-            We are given two independent random variables, \(X\) and \(Y\), and need to calculate the expected square of their sum. Since \(X\) and \(Y\) are independent, we can multiply their MGFs to obtain the MGF of their sum.
-          </p>
-          <p style="margin-bottom: 0;">Let \(W=X+Y\). Therefore, we need to calculate \(E[W^2]\).</p>
+          <p style="margin-bottom: 0;">Find \(\boxed{E(X+Y)^2}\).</p>
         </div>
 
         <div class="solution-steps">
           <h4>Step-by-Step Solution</h4>
 
           <div class="step-item">
-            <div class="step-title">Step 1: Apply the MGF property for independent variables</div>
+            <div class="step-title">Step 1: Understand the question</div>
+            <p>We are given two independent random variables \(X\) and \(Y\), and need \(E(X+Y)^2\). Let's introduce a new variable:</p>
             <div class="math-block">
               \[
-              M_W(t)=M_X(t)M_Y(t)=\frac{1}{1-5t}\times\frac{1}{(1-5t)^2}
+              W=X+Y \implies \text{target: } \boxed{E(W^2)=?}
               \]
             </div>
-            <p>Combine the powers:</p>
+            <p>Since \(E(W^2)=M''_W(0)\), our target is to find the second derivative of \(W\)'s MGF.</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 2: Find the MGF of \(W\)</div>
+            <p>When \(X\) and \(Y\) are independent:</p>
             <div class="math-block">
               \[
-              \boxed{M_W(t)=\frac{1}{(1-5t)^3}}
+              \boxed{M_{X+Y}(t)=M_X(t)\times M_Y(t)}
+              \]
+            </div>
+            <p>Substitute the given MGFs and combine exponents (\(a^m\times a^n=a^{m+n}\)):</p>
+            <div class="math-block">
+              \[
+              M_W(t)=\frac{1}{1-5t}\times\frac{1}{(1-5t)^2}=\boxed{\frac{1}{(1-5t)^3}}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 2: Differentiate once</div>
+            <div class="step-title">Step 3: Find the first derivative</div>
+            <p>Rewrite \(M_W(t)=(1-5t)^{-3}\) and use the chain rule:</p>
             <div class="math-block">
               \[
-              M'_W(t)=-3(1-5t)^{-4}(-5)
+              M'_W(t)=(-3)(1-5t)^{-4}(-5)
               \]
               \[
               \boxed{M'_W(t)=\frac{15}{(1-5t)^4}}
@@ -1688,7 +1714,8 @@
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 3: Differentiate a second time</div>
+            <div class="step-title">Step 4: Find the second derivative</div>
+            <p>Differentiate again:</p>
             <div class="math-block">
               \[
               M''_W(t)=15(-4)(1-5t)^{-5}(-5)
@@ -1700,30 +1727,41 @@
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 4: Calculate the expected square</div>
-            <p>We know \(E[W^2]=M''_W(0)\). Substitute \(t=0\):</p>
+            <div class="step-title">Step 5: Calculate the second moment</div>
+            <p>Substitute \(t=0\) into \(E(W^2)=M''_W(0)\):</p>
             <div class="math-block">
               \[
-              E[W^2]=\frac{300}{(1-0)^5}
-              \]
-              \[
-              \boxed{E[(X+Y)^2]=300}
+              E(W^2)=\frac{300}{(1-5(0))^5}=\frac{300}{(1)^5}
               \]
             </div>
           </div>
         </div>
 
         <div class="answer-box">
-          <div class="answer-label">Final Answer</div>
+          <div class="answer-label">Final answer &ndash; Exercise 13.4</div>
           <div class="math-block">
             \[
-            \boxed{300}
+            \boxed{E(X+Y)^2=300}
             \]
+          </div>
+          <div class="table-wrap" style="margin-bottom: 0;">
+            <table class="acad-table">
+              <thead>
+                <tr><th>Step</th><th>Result</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>1. Assume \(W=X+Y\)</td><td>\(E(W^2)\)</td></tr>
+                <tr><td>2. Find MGF</td><td>\(\dfrac{1}{(1-5t)^3}\)</td></tr>
+                <tr><td>3. First derivative</td><td>\(\dfrac{15}{(1-5t)^4}\)</td></tr>
+                <tr><td>4. Second derivative</td><td>\(\dfrac{300}{(1-5t)^5}\)</td></tr>
+                <tr><td>5. Put \(t=0\)</td><td>\(300\)</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
         <div class="key-idea-box" style="margin-bottom: 0;">
-          <strong>Important exam understanding:</strong> When two independent random variables are added, multiply their MGFs first. Then differentiate twice to find the second moment of their sum.
+          <strong>Important formula to remember:</strong> For two independent random variables, \(\boxed{M_{X+Y}(t)=M_X(t)M_Y(t)}\).
         </div>
       </article>
 
@@ -1740,81 +1778,78 @@
           <p>Suppose \(X\) and \(Y\) are independent Poisson random variables with parameters \(\lambda_X\) and \(\lambda_Y\), respectively. Find the distribution of \(X+Y\).</p>
         </div>
 
-        <div class="concept-block">
-          <h4>Understanding the Question</h4>
-          <p>We are given two independent Poisson random variables and need to identify the distribution followed by their sum. This question tests:</p>
-          <ul style="margin-bottom: 0;">
-            <li>MGF of Poisson distribution.</li>
-            <li>MGF property for independent random variables.</li>
-            <li>Identification of a probability distribution using its MGF.</li>
-          </ul>
-        </div>
-
         <div class="solution-steps">
           <h4>Step-by-Step Solution</h4>
 
           <div class="step-item">
-            <div class="step-title">Step 1: Write the given distributions</div>
+            <div class="step-title">Step 1: Identify the given information</div>
             <div class="math-block">
               \[
-              X\sim\operatorname{Poisson}(\lambda_X),\qquad Y\sim\operatorname{Poisson}(\lambda_Y)
+              X\sim\operatorname{Pois}(\lambda_X), \qquad Y\sim\operatorname{Pois}(\lambda_Y)
+              \]
+            </div>
+            <p>Both \(X\) and \(Y\) follow a Poisson distribution and are independent. We need the distribution of \(X+Y\).</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 2: Write the Poisson MGF formula</div>
+            <div class="math-block">
+              \[
+              \boxed{M_X(t)=e^{\lambda(e^t-1)}}
+              \]
+            </div>
+            <p>Therefore, for \(X\) and \(Y\):</p>
+            <div class="math-block">
+              \[
+              M_X(t)=e^{\lambda_X(e^t-1)}, \qquad M_Y(t)=e^{\lambda_Y(e^t-1)}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 2: Write the MGF of a Poisson distribution</div>
-            <p>The MGF of a Poisson random variable is:</p>
+            <div class="step-title">Step 3: Apply the independence property</div>
+            <p>When two random variables are independent:</p>
             <div class="math-block">
               \[
-              \boxed{M_X(t)=e^{\lambda_X(e^t-1)}},\qquad \boxed{M_Y(t)=e^{\lambda_Y(e^t-1)}}
+              \boxed{M_{X+Y}(t)=M_X(t)\times M_Y(t)}
+              \]
+            </div>
+            <p>Substitute both MGFs:</p>
+            <div class="math-block">
+              \[
+              M_{X+Y}(t)=e^{\lambda_X(e^t-1)}\times e^{\lambda_Y(e^t-1)}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 3: Apply the property of independent random variables</div>
-            <p>Since \(X\) and \(Y\) are independent:</p>
+            <div class="step-title">Step 4: Apply the exponential multiplication rule</div>
+            <p>Remember \(e^a\times e^b=e^{a+b}\):</p>
             <div class="math-block">
               \[
-              M_{X+Y}(t)=M_X(t)M_Y(t)=e^{\lambda_X(e^t-1)}\times e^{\lambda_Y(e^t-1)}
+              M_{X+Y}(t)=e^{\lambda_X(e^t-1)+\lambda_Y(e^t-1)}=e^{(\lambda_X+\lambda_Y)(e^t-1)}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 4: Combine the exponential terms</div>
-            <p>Using \(e^a\times e^b=e^{a+b}\), we get:</p>
-            <div class="math-block">
-              \[
-              M_{X+Y}(t)=e^{\lambda_X(e^t-1)+\lambda_Y(e^t-1)}
-              \]
-            </div>
-            <p>Take the common factor:</p>
-            <div class="math-block">
-              \[
-              M_{X+Y}(t)=e^{(\lambda_X+\lambda_Y)(e^t-1)}
-              \]
-            </div>
-          </div>
-
-          <div class="step-item">
-            <div class="step-title">Step 5: Identify the resulting distribution</div>
-            <p>Compare this result with the MGF of a Poisson distribution \(M(t)=e^{\lambda(e^t-1)}\). Therefore, the sum follows a Poisson distribution with parameter \(\lambda=\lambda_X+\lambda_Y\).</p>
+            <div class="step-title">Step 5: Identify the distribution</div>
+            <p>Compare our result with the standard Poisson MGF \(M(t)=e^{\lambda(e^t-1)}\). Therefore, the new Poisson parameter is \(\lambda=\lambda_X+\lambda_Y\).</p>
           </div>
         </div>
 
         <div class="answer-box">
-          <div class="answer-label">Final Answer</div>
+          <div class="answer-label">Final answer</div>
           <div class="math-block">
             \[
-            \boxed{X+Y\sim\operatorname{Poisson}(\lambda_X+\lambda_Y)}
+            \boxed{X+Y\sim\operatorname{Pois}(\lambda_X+\lambda_Y)}
             \]
           </div>
+          <p style="margin-bottom: 0;"><strong>Final revision (3 steps):</strong> (1) Write the individual MGFs of \(X\) and \(Y\), (2) Multiply them because \(X\) and \(Y\) are independent, (3) Compare the resulting MGF with the standard Poisson MGF.</p>
         </div>
 
         <div class="key-idea-box" style="margin-bottom: 0;">
-          <strong>Important exam understanding:</strong> The sum of two independent Poisson random variables is also Poisson distributed, and the resulting parameter is the sum of the original parameters.
+          <strong>Important exam formula:</strong> If \(X\sim\operatorname{Pois}(\lambda_X)\) and \(Y\sim\operatorname{Pois}(\lambda_Y)\) are independent, then \(\boxed{X+Y\sim\operatorname{Pois}(\lambda_X+\lambda_Y)}\).
         </div>
       </article>
 
@@ -1840,7 +1875,6 @@
               <tr><td>Find second moment</td><td>\(M''_X(0)\)</td></tr>
               <tr><td>Find variance</td><td>\(M''_X(0)-[M'_X(0)]^2\)</td></tr>
               <tr><td>Find standard deviation</td><td>\(\sqrt{\operatorname{Var}(X)}\)</td></tr>
-              <tr><td>Linear transformation</td><td>\(e^{bt}M_X(at)\)</td></tr>
               <tr><td>Sum of independent variables</td><td>\(M_X(t)M_Y(t)\)</td></tr>
               <tr><td>Sum of independent Poisson variables</td><td>\(\operatorname{Poisson}(\lambda_X+\lambda_Y)\)</td></tr>
             </tbody>
@@ -1869,7 +1903,7 @@
               <tr><td>13.1 (a)</td><td>MGF of 4-sided die</td><td>\(\frac{1}{4}(e^t+e^{2t}+e^{3t}+e^{4t})\)</td></tr>
               <tr><td>13.1 (b)</td><td>First moment</td><td>\(5/2\)</td></tr>
               <tr><td>13.1 (b)</td><td>Second moment</td><td>\(15/2\)</td></tr>
-              <tr><td>13.2 (a)</td><td>Continuous MGF</td><td>\(\frac{1}{2-t}+\frac{1}{2(1-t)}\)</td></tr>
+              <tr><td>13.2 (a)</td><td>Continuous MGF</td><td>\(\frac{4-3t}{2(2-t)(1-t)}\)</td></tr>
               <tr><td>13.2 (b)</td><td>First moment</td><td>\(3/4\)</td></tr>
               <tr><td>13.2 (b)</td><td>Second moment</td><td>\(5/4\)</td></tr>
               <tr><td>13.3</td><td>Standard deviation</td><td>\(5,000\)</td></tr>
