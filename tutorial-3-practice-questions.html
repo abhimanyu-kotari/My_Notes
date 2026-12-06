@@ -1485,16 +1485,22 @@
             \[
             P\left(\frac{1}{2} \lt X \lt \frac{3}{2}\right) = \frac{3}{10}\int_{1/2}^{3/2} (3x - x^2)\,dx = \frac{3}{10}\left[\frac{3x^2}{2} - \frac{x^3}{3}\right]_{1/2}^{3/2}
             \]
-            <p>Let \(G(x) = \frac{3x^2}{2} - \frac{x^3}{3}\). Evaluate upper limit \(x = \frac{3}{2}\) minus lower limit \(x = \frac{1}{2}\):</p>
+            <p>Apply <strong>Upper Bound (\(x = \frac{3}{2}\)) &minus; Lower Bound (\(x = \frac{1}{2}\))</strong> directly:</p>
             \[
-            G\!\left(\frac{3}{2}\right) = \frac{3}{2}\left(\frac{9}{4}\right) - \frac{1}{3}\left(\frac{27}{8}\right) = \frac{27}{8} - \frac{9}{8} = \frac{18}{8} = \frac{9}{4}
+            \begin{aligned}
+            &= \frac{3}{10}\left[ \left(\frac{3(3/2)^2}{2} - \frac{(3/2)^3}{3}\right) - \left(\frac{3(1/2)^2}{2} - \frac{(1/2)^3}{3}\right) \right] \\
+            &= \frac{3}{10}\left[ \left(\frac{3}{2}\cdot\frac{9}{4} - \frac{1}{3}\cdot\frac{27}{8}\right) - \left(\frac{3}{2}\cdot\frac{1}{4} - \frac{1}{3}\cdot\frac{1}{8}\right) \right] \\
+            &= \frac{3}{10}\left[ \left(\frac{27}{8} - \frac{9}{8}\right) - \left(\frac{3}{8} - \frac{1}{24}\right) \right]
+            \end{aligned}
             \]
+            <p>Simplify each bound:</p>
+            <ul>
+              <li><strong>Upper Bound (\(x = \frac{3}{2}\)):</strong> \(\frac{27}{8} - \frac{9}{8} = \frac{18}{8} = \frac{9}{4}\)</li>
+              <li><strong>Lower Bound (\(x = \frac{1}{2}\)):</strong> \(\frac{3}{8} - \frac{1}{24} = \frac{9 - 1}{24} = \frac{8}{24} = \frac{1}{3}\)</li>
+            </ul>
+            <p>Now subtract (<strong>Upper Bound &minus; Lower Bound</strong>) using LCM \(12\), then multiply by \(\frac{3}{10}\):</p>
             \[
-            G\!\left(\frac{1}{2}\right) = \frac{3}{2}\left(\frac{1}{4}\right) - \frac{1}{3}\left(\frac{1}{8}\right) = \frac{3}{8} - \frac{1}{24} = \frac{9 - 1}{24} = \frac{8}{24} = \frac{1}{3}
-            \]
-            <p>Subtract using LCM \(12\), then multiply by \(\frac{3}{10}\):</p>
-            \[
-            P\left(\frac{1}{2} \lt X \lt \frac{3}{2}\right) = \frac{3}{10}\left(\frac{9}{4} - \frac{1}{3}\right) = \frac{3}{10}\left(\frac{27 - 4}{12}\right) = \frac{3}{10} \times \frac{23}{12} = \frac{23}{40} = 0.575
+            P\left(\frac{1}{2} \lt X \lt \frac{3}{2}\right) = \frac{3}{10}\left(\frac{9}{4} - \frac{1}{3}\right) = \frac{3}{10}\left(\frac{27 - 4}{12}\right) = \frac{3}{10} \times \frac{23}{12} = \frac{69}{120} = \frac{23}{40} = 0.575
             \]
             <p><strong>Method 2 &mdash; GP Sir's Easy CDF Shortcut \(F_X(3/2) - F_X(1/2)\):</strong></p>
             <p>Inside \((0, 2)\), integrate from \(0\) to \(x\): \(F_X(x) = \frac{3}{10}\int_0^x (3t - t^2)\,dt = \frac{3}{10}\left(\frac{3x^2}{2} - \frac{x^3}{3}\right) = \frac{3}{10}\left(\frac{9x^2 - 2x^3}{6}\right) = \frac{9x^2 - 2x^3}{20}\). <em>(Quick check: \(F_X(0) = 0\), \(F_X(2) = \frac{36 - 16}{20} = 1\)!)</em></p>
