@@ -749,6 +749,92 @@
         font-size: 1.7rem;
       }
     }
+
+    /* Green High-Priority CIE-1 Exam Highlighting */
+    :root {
+      --cie-green: #22C55E;
+      --cie-green-text: #4ADE80;
+      --cie-green-bg: rgba(34, 197, 94, 0.10);
+      --cie-green-bg-soft: rgba(34, 197, 94, 0.06);
+      --cie-green-border: rgba(34, 197, 94, 0.55);
+      --cie-green-glow: 0 0 0 1px rgba(34, 197, 94, 0.25), 0 8px 28px rgba(34, 197, 94, 0.12);
+    }
+    [data-theme="light"] {
+      --cie-green: #16A34A;
+      --cie-green-text: #15803D;
+      --cie-green-bg: rgba(22, 163, 74, 0.10);
+      --cie-green-bg-soft: rgba(22, 163, 74, 0.05);
+      --cie-green-border: rgba(22, 163, 74, 0.55);
+      --cie-green-glow: 0 0 0 1px rgba(22, 163, 74, 0.22), 0 8px 24px rgba(22, 163, 74, 0.10);
+    }
+    .cie-banner {
+      background: linear-gradient(135deg, var(--cie-green-bg) 0%, var(--acad-bg-card) 100%);
+      border: 2px solid var(--cie-green);
+      border-left: 6px solid var(--cie-green);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2rem;
+      box-shadow: var(--cie-green-glow);
+    }
+    .cie-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .cie-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--cie-green-text);
+      background: var(--cie-green-bg);
+      border: 1px solid var(--cie-green-border);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+    .exercise-section.cie-important {
+      background: linear-gradient(180deg, var(--cie-green-bg-soft) 0%, var(--acad-bg-card) 30%);
+      border: 2px solid var(--cie-green) !important;
+      border-left: 6px solid var(--cie-green) !important;
+      box-shadow: var(--cie-green-glow);
+    }
+    .exercise-section.cie-important .exercise-badge {
+      color: var(--cie-green-text);
+      background: var(--cie-green-bg);
+      border-color: var(--cie-green-border);
+    }
+    .jump-pill.cie-important {
+      color: var(--cie-green-text);
+      background: var(--cie-green-bg);
+      border-color: var(--cie-green-border);
+      font-weight: 600;
+    }
+    .jump-pill.cie-important:hover {
+      border-color: var(--cie-green);
+      color: var(--cie-green-text);
+    }
+    .sidebar-link.cie-important {
+      color: var(--cie-green-text) !important;
+      border-left: 2px solid var(--cie-green);
+      padding-left: 0.6rem;
+      font-weight: 600;
+    }
+    .cie-formula-item {
+      background: var(--cie-green-bg-soft);
+      border: 1px solid var(--cie-green-border);
+      border-left: 4px solid var(--cie-green);
+      border-radius: 8px;
+      padding: 0.55rem 0.85rem;
+      margin: 0.45rem 0;
+      list-style-position: inside;
+    }
   </style>
 </head>
 <body>
@@ -798,15 +884,15 @@
         <li><a href="#concept-intro" class="sidebar-link">Concept Introduction</a></li>
 
         <li class="sidebar-group-label">Part A &bull; Binomial</li>
-        <li><a href="#pq-1" class="sidebar-link">PQ 1 (Quiz Questions)</a></li>
-        <li><a href="#pq-2" class="sidebar-link">PQ 2 (Multiple-Choice)</a></li>
+        <li><a href="#pq-1" class="sidebar-link cie-important">&#9733; PQ 1 (CIE-1 Q2/Q7 Match)</a></li>
+        <li><a href="#pq-2" class="sidebar-link cie-important">&#9733; PQ 2 (CIE-1 Q2 MCQ Exact!)</a></li>
 
         <li class="sidebar-group-label">Part B &bull; Poisson</li>
-        <li><a href="#pq-3" class="sidebar-link">PQ 3 (Help Desk 1.5 hr)</a></li>
-        <li><a href="#pq-4" class="sidebar-link">PQ 4 (Help Desk 2 hr)</a></li>
+        <li><a href="#pq-3" class="sidebar-link cie-important">&#9733; PQ 3 (CIE-1 Q3/Q8 Help Desk)</a></li>
+        <li><a href="#pq-4" class="sidebar-link cie-important">&#9733; PQ 4 (CIE-1 Q8 Exact Setup!)</a></li>
 
         <li class="sidebar-group-label">Part C &bull; Continuous PDF</li>
-        <li><a href="#pq-5" class="sidebar-link">PQ 5 (Find Constant &amp; Prob)</a></li>
+        <li><a href="#pq-5" class="sidebar-link cie-important">&#9733; PQ 5 (CIE-1 Q5/Q9/Q10)</a></li>
 
         <li class="sidebar-group-label">Part D &bull; Geometric</li>
         <li><a href="#pq-6" class="sidebar-link">PQ 6 (Signal Detection)</a></li>
@@ -860,11 +946,12 @@
         </div>
         <div class="quick-jump-links">
           <a href="#concept-intro" class="jump-pill">Concept Intro</a>
-          <a href="#pq-1" class="jump-pill">PQ 1 (Binomial)</a>
-          <a href="#pq-2" class="jump-pill">PQ 2 (Binomial)</a>
-          <a href="#pq-3" class="jump-pill">PQ 3 (Poisson)</a>
-          <a href="#pq-4" class="jump-pill">PQ 4 (Poisson)</a>
-          <a href="#pq-5" class="jump-pill">PQ 5 (Continuous)</a>
+          <a href="#cie-1-focus" class="jump-pill cie-important">&#9733; CIE-1 Priority Map</a>
+          <a href="#pq-1" class="jump-pill cie-important">&#9733; PQ 1 (Q2/Q7)</a>
+          <a href="#pq-2" class="jump-pill cie-important">&#9733; PQ 2 (Q2 MCQ)</a>
+          <a href="#pq-3" class="jump-pill cie-important">&#9733; PQ 3 (Q3/Q8)</a>
+          <a href="#pq-4" class="jump-pill cie-important">&#9733; PQ 4 (Q8)</a>
+          <a href="#pq-5" class="jump-pill cie-important">&#9733; PQ 5 (Q5/Q9/Q10)</a>
           <a href="#pq-6" class="jump-pill">PQ 6 (Geometric)</a>
           <a href="#pq-7" class="jump-pill">PQ 7 (Chebyshev)</a>
           <a href="#pq-8" class="jump-pill">PQ 8 (Joint PMF)</a>
@@ -872,6 +959,46 @@
           <a href="#part-h-formulas" class="jump-pill">Formulas &amp; Checklist</a>
         </div>
       </nav>
+
+      <!-- CIE-1 HIGH-PRIORITY GREEN FOCUS GUIDE -->
+      <section id="cie-1-focus" class="cie-banner">
+        <div class="cie-banner-top">
+          <span class="cie-pill">&#9733; CIE-1 Paper Focus &bull; Practice Questions 1&ndash;5 Highlighted in Green</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: var(--cie-green-text);">RV University CS3803</span>
+        </div>
+        <h2 style="margin: 0 0 0.65rem; font-size: 1.25rem; color: var(--acad-text-primary);">Green Cards = Came Directly in Your CIE-1 Paper!</h2>
+        <p style="margin-bottom: 0.85rem; color: var(--acad-text-secondary); font-size: 0.94rem;">
+          In Tutorial 3 (Part 2), <strong>Practice Questions 1 to 5 (highlighted in green)</strong> directly match the Binomial, Service/Help Desk Poisson, and Continuous PDF problems from your CIE-1 Question Paper (<strong>Q2, Q3, Q5, Q7, Q8, Q9, Q10</strong>). Practice Questions 6&ndash;8 belong to Tutorials 4&ndash;6 (after CIE-1).
+        </p>
+        <div class="table-wrap" style="margin-bottom: 0;">
+          <table class="acad-table">
+            <thead>
+              <tr>
+                <th>Practice Qn</th>
+                <th>CIE-1 Paper Match</th>
+                <th>Paper Question &amp; Answer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="#pq-1" style="color: var(--cie-green-text); font-weight: 600;">PQ 1</a> &amp; <a href="#pq-2" style="color: var(--cie-green-text); font-weight: 600;">PQ 2</a></td>
+                <td><strong>Q2</strong> (1M) &amp; <strong>Q7</strong> (3M)</td>
+                <td><strong>Binomial MCQs / Coins:</strong> Q2 (\(n=4, k=2, p=1/2\)) \(\to \mathbf{3/8}\); Q7 (\(n=4, k \ge 3, p=1/2\)) \(\to \mathbf{5/16}\)</td>
+              </tr>
+              <tr>
+                <td><a href="#pq-3" style="color: var(--cie-green-text); font-weight: 600;">PQ 3</a> &amp; <a href="#pq-4" style="color: var(--cie-green-text); font-weight: 600;">PQ 4</a></td>
+                <td><strong>Q3</strong> (1M) &amp; <strong>Q8</strong> (3M)</td>
+                <td><strong>University Help Desk Poisson:</strong> Q3 (\(\lambda=1, k=0\)) \(\to \mathbf{e^{-1}}\); Q8 (\(\lambda=2, k=2\)) \(\to \mathbf{2e^{-2}}\)</td>
+              </tr>
+              <tr>
+                <td><a href="#pq-5" style="color: var(--cie-green-text); font-weight: 600;">PQ 5</a></td>
+                <td><strong>Q5</strong> (1M), <strong>Q9</strong> &amp; <strong>Q10</strong></td>
+                <td><strong>Continuous PDF:</strong> \(\int_{-\infty}^{\infty} f(x)\,dx = 1\) normalization (Q5) &amp; integrating PDFs over bounds (Q9, Q10)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <!-- ================================================================== -->
       <!-- CONCEPT INTRODUCTION -->
@@ -927,10 +1054,13 @@
       <!-- ================================================================== -->
 
       <!-- PRACTICE QUESTION 1 -->
-      <article id="pq-1" class="exercise-section">
+      <article id="pq-1" class="exercise-section cie-important">
         <div class="exercise-top">
           <div>
-            <span class="exercise-badge">Part A &bull; Practice Question 1 &bull; PDF Page 37</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
+              <span class="exercise-badge" style="margin-bottom: 0;">Part A &bull; Practice Question 1 &bull; PDF Page 37</span>
+              <span class="cie-pill">&#9733; CIE-1 VERY IMPORTANT &bull; Q2 &amp; Q7 Binomial Pattern (4 Marks)</span>
+            </div>
             <h2 class="exercise-title">Student Answering Quiz Questions (Binomial)</h2>
           </div>
         </div>
@@ -1011,10 +1141,13 @@
       </article>
 
       <!-- PRACTICE QUESTION 2 -->
-      <article id="pq-2" class="exercise-section">
+      <article id="pq-2" class="exercise-section cie-important">
         <div class="exercise-top">
           <div>
-            <span class="exercise-badge">Part A &bull; Practice Question 2 &bull; PDF Page 38</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
+              <span class="exercise-badge" style="margin-bottom: 0;">Part A &bull; Practice Question 2 &bull; PDF Page 38</span>
+              <span class="cie-pill">&#9733; CIE-1 VERY IMPORTANT &bull; Q2 Exact MCQ Story Match (1 Mark)</span>
+            </div>
             <h2 class="exercise-title">Multiple-Choice Questions (Binomial)</h2>
           </div>
         </div>
@@ -1094,10 +1227,13 @@
       <!-- ================================================================== -->
 
       <!-- PRACTICE QUESTION 3 -->
-      <article id="pq-3" class="exercise-section">
+      <article id="pq-3" class="exercise-section cie-important">
         <div class="exercise-top">
           <div>
-            <span class="exercise-badge">Part B &bull; Practice Question 3 &bull; PDF Page 39</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
+              <span class="exercise-badge" style="margin-bottom: 0;">Part B &bull; Practice Question 3 &bull; PDF Page 39</span>
+              <span class="cie-pill">&#9733; CIE-1 VERY IMPORTANT &bull; Q3 &amp; Q8 Service/Help Desk Match (4 Marks)</span>
+            </div>
             <h2 class="exercise-title">Service Requests at a Help Desk (1.5 Hours)</h2>
           </div>
         </div>
@@ -1170,10 +1306,13 @@
       </article>
 
       <!-- PRACTICE QUESTION 4 -->
-      <article id="pq-4" class="exercise-section">
+      <article id="pq-4" class="exercise-section cie-important">
         <div class="exercise-top">
           <div>
-            <span class="exercise-badge">Part B &bull; Practice Question 4 &bull; PDF Page 40</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
+              <span class="exercise-badge" style="margin-bottom: 0;">Part B &bull; Practice Question 4 &bull; PDF Page 40</span>
+              <span class="cie-pill">&#9733; CIE-1 VERY IMPORTANT &bull; Q8 Exact Help Desk Poisson Match (3 Marks)</span>
+            </div>
             <h2 class="exercise-title">Service Requests Over Two Hours (Poisson)</h2>
           </div>
         </div>
@@ -1252,10 +1391,13 @@
       <!-- ================================================================== -->
 
       <!-- PRACTICE QUESTION 5 -->
-      <article id="pq-5" class="exercise-section">
+      <article id="pq-5" class="exercise-section cie-important">
         <div class="exercise-top">
           <div>
-            <span class="exercise-badge">Part C &bull; Practice Question 5 &bull; PDF Page 41</span>
+            <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-bottom: 0.4rem;">
+              <span class="exercise-badge" style="margin-bottom: 0;">Part C &bull; Practice Question 5 &bull; PDF Page 41</span>
+              <span class="cie-pill">&#9733; CIE-1 VERY IMPORTANT &bull; Q5, Q9 &amp; Q10 Continuous PDF Pattern</span>
+            </div>
             <h2 class="exercise-title">Finding the Constant and Interval Probability (Continuous PDF)</h2>
           </div>
         </div>
@@ -1626,9 +1768,9 @@
         <h2>Which Formulas Should You Revise?</h2>
 
         <ol>
-          <li><strong>Binomial Distribution:</strong> \(P(X = x) = \binom{n}{x} p^x (1 - p)^{n - x}\)</li>
-          <li><strong>Poisson Distribution:</strong> \(P(X = x) = \frac{e^{-\lambda}\lambda^x}{x!}, \quad \lambda = \text{Rate} \times \text{Time}\)</li>
-          <li><strong>Continuous PDF:</strong> \(\int_{-\infty}^{\infty} f(x)\,dx = 1, \quad P(a \lt X \lt b) = \int_a^b f(x)\,dx\)</li>
+          <li class="cie-formula-item"><span class="cie-pill" style="margin-right: 0.4rem;">CIE-1 Q2 &amp; Q7</span> <strong>Binomial Distribution:</strong> \(P(X = x) = \binom{n}{x} p^x (1 - p)^{n - x}\)</li>
+          <li class="cie-formula-item"><span class="cie-pill" style="margin-right: 0.4rem;">CIE-1 Q3 &amp; Q8</span> <strong>Poisson Distribution:</strong> \(P(X = x) = \frac{e^{-\lambda}\lambda^x}{x!}, \quad \lambda = \text{Rate} \times \text{Time}\)</li>
+          <li class="cie-formula-item"><span class="cie-pill" style="margin-right: 0.4rem;">CIE-1 Q5, Q9 &amp; Q10</span> <strong>Continuous PDF:</strong> \(\int_{-\infty}^{\infty} f(x)\,dx = 1, \quad P(a \lt X \lt b) = \int_a^b f(x)\,dx\)</li>
           <li><strong>Geometric Distribution:</strong> \(P(X = x) = (1 - p)^{x - 1}p, \quad E[X] = \frac{1}{p}\)</li>
           <li><strong>Chebyshev's Inequality:</strong> \(P(|X - \mu| \lt k\sigma) \ge 1 - \frac{1}{k^2}\)</li>
           <li><strong>Joint &amp; Conditional PMF:</strong> \(P_X(x) = \sum_y P(X=x, Y=y), \quad P_Y(y) = \sum_x P(X=x, Y=y), \quad P(X=x \mid Y=y) = \frac{P(X=x, Y=y)}{P_Y(y)}\)</li>
