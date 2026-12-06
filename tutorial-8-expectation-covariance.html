@@ -1013,13 +1013,13 @@
               <thead>
                 <tr>
                   <th>\(Y \backslash X\)</th>
-                  <th>0</th>
-                  <th>1</th>
+                  <th>\(X = 0\)</th>
+                  <th>\(X = 1\)</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td><strong>0</strong></td><td>0</td><td>0.3</td></tr>
-                <tr><td><strong>1</strong></td><td>0.5</td><td>0.2</td></tr>
+                <tr><td><strong>\(Y = 0\)</strong></td><td>0</td><td>0.3</td></tr>
+                <tr><td><strong>\(Y = 1\)</strong></td><td>0.5</td><td>0.2</td></tr>
               </tbody>
             </table>
           </div>
@@ -1028,30 +1028,27 @@
           <p style="margin-bottom: 0;">(c) Find \(\rho(X,Y)\).</p>
         </div>
 
-        <div class="concept-block">
-          <h4>Understanding the Question</h4>
-          <p>We are given a joint probability distribution of two discrete random variables \(X\) and \(Y\) and need to calculate:</p>
-          <ol>
-            <li>Covariance between \(X\) and \(Y\).</li>
-            <li>Variance of \(X\) and \(Y\).</li>
-            <li>Correlation coefficient between \(X\) and \(Y\).</li>
-          </ol>
-          <p style="margin-bottom: 0;">
-            <strong>Important:</strong> Before calculating covariance, we need to find the expected values of \(X\), \(Y\) and \(XY\).
-          </p>
-        </div>
-
         <div class="solution-steps">
           <h4>Step-by-Step Solution</h4>
 
-          <p><strong>(a) Find the covariance of \(X\) and \(Y\)</strong></p>
+          <p><strong>Part (a): Find Covariance of \(X\) and \(Y\)</strong></p>
 
           <div class="step-item">
-            <div class="step-title">Step 1: Find the marginal distributions</div>
-            <p>First, calculate the marginal PMF of \(X\) by adding each column's values:</p>
+            <div class="step-title">Step 1: Write the covariance formula</div>
             <div class="math-block">
               \[
-              P_X(0)=0+0.5=0.5,\qquad P_X(1)=0.3+0.2=0.5
+              \boxed{\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)}
+              \]
+            </div>
+            <p>To calculate covariance, we first need three values: (1) \(E(XY)\), (2) \(E(X)\), and (3) \(E(Y)\).</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 2: Find marginal probabilities</div>
+            <p><strong>A. Marginal probability of \(X\):</strong> Add the values in each column.</p>
+            <div class="math-block">
+              \[
+              P(X=0)=0+0.5=0.5, \qquad P(X=1)=0.3+0.2=0.5
               \]
             </div>
             <div class="table-wrap">
@@ -1065,13 +1062,13 @@
                 </tbody>
               </table>
             </div>
-            <p>Now calculate the marginal PMF of \(Y\) by adding each row's values:</p>
+            <p><strong>B. Marginal probability of \(Y\):</strong> Add the values in each row.</p>
             <div class="math-block">
               \[
-              P_Y(0)=0+0.3=0.3,\qquad P_Y(1)=0.5+0.2=0.7
+              P(Y=0)=0+0.3=0.3, \qquad P(Y=1)=0.5+0.2=0.7
               \]
             </div>
-            <div class="table-wrap">
+            <div class="table-wrap" style="margin-bottom: 0;">
               <table class="acad-table">
                 <thead>
                   <tr><th>\(Y\)</th><th>Probability</th></tr>
@@ -1085,114 +1082,248 @@
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 2: Calculate \(E[XY]\)</div>
-            <p>Apply \(E[XY]=\sum_x\sum_y xyP(X=x,Y=y)\) and substitute all four possible combinations:</p>
+            <div class="step-title">Step 3: Calculate \(E(XY)\)</div>
+            <p>Formula:</p>
             <div class="math-block">
               \[
-              E[XY]=(0)(0)(0)+(1)(0)(0.3)+(0)(1)(0.5)+(1)(1)(0.2)
+              E(XY)=\sum_x\sum_y xy\,P(X=x,Y=y)
+              \]
+            </div>
+            <p>For every cell in the given table, multiply \(X\text{ value}\times Y\text{ value}\times \text{Joint probability}\). We have four combinations:</p>
+            <ul style="margin-bottom: 0.75rem;">
+              <li><strong>Combination 1 (\(X = 0,\; Y = 0\)), probability \(= 0\):</strong> \((0\times 0)\times 0 = 0\)</li>
+              <li><strong>Combination 2 (\(X = 0,\; Y = 1\)), probability \(= 0.5\):</strong> \((0\times 1)\times 0.5 = 0\)</li>
+              <li><strong>Combination 3 (\(X = 1,\; Y = 0\)), probability \(= 0.3\):</strong> \((1\times 0)\times 0.3 = 0\)</li>
+              <li><strong>Combination 4 (\(X = 1,\; Y = 1\)), probability \(= 0.2\):</strong> \((1\times 1)\times 0.2 = 0.2\)</li>
+            </ul>
+            <p>Now add all four results:</p>
+            <div class="math-block">
+              \[
+              E(XY)=0+0+0+0.2
               \]
               \[
-              =0+0+0+0.2
-              \]
-              \[
-              \boxed{E[XY]=0.2}
+              \boxed{E(XY)=0.2}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 3: Calculate \(E[X]\)</div>
+            <div class="step-title">Step 4: Calculate \(E(X)\)</div>
+            <p>Formula: \(E(X)=\sum_x x\,P(X=x)\)</p>
             <div class="math-block">
               \[
-              E[X]=\sum_x xP_X(x)=(0)(0.5)+(1)(0.5)=0+0.5
+              E(X)=0(0.5)+1(0.5)=0+0.5
               \]
               \[
-              \boxed{E[X]=0.5}
+              \boxed{E(X)=0.5}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 4: Calculate \(E[Y]\)</div>
+            <div class="step-title">Step 5: Calculate \(E(Y)\)</div>
+            <p>Formula: \(E(Y)=\sum_y y\,P(Y=y)\)</p>
             <div class="math-block">
               \[
-              E[Y]=\sum_y yP_Y(y)=(0)(0.3)+(1)(0.7)=0+0.7
+              E(Y)=0(0.3)+1(0.7)=0+0.7
               \]
               \[
-              \boxed{E[Y]=0.7}
+              \boxed{E(Y)=0.7}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 5: Calculate Covariance</div>
+            <div class="step-title">Step 6: Calculate Covariance</div>
+            <p>Apply \(\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)\) with \(E(XY)=0.2\), \(E(X)=0.5\), \(E(Y)=0.7\):</p>
             <div class="math-block">
               \[
-              \operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y]=0.2-(0.5)(0.7)=0.2-0.35
+              \operatorname{Cov}(X,Y)=0.2-(0.5\times 0.7)=0.2-0.35
               \]
+            </div>
+          </div>
+
+          <div class="answer-box" style="margin-top: 1rem;">
+            <div class="answer-label">Final answer &ndash; Part (a)</div>
+            <div class="math-block">
               \[
               \boxed{\operatorname{Cov}(X,Y)=-0.15}
               \]
             </div>
-            <p>Therefore, the covariance is negative.</p>
+            <p>The negative answer indicates negative covariance.</p>
+            <div class="table-wrap" style="margin-bottom: 0;">
+              <table class="acad-table">
+                <thead>
+                  <tr><th>Calculation</th><th>Answer</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>\(E(XY)\)</td><td>\(0.2\)</td></tr>
+                  <tr><td>\(E(X)\)</td><td>\(0.5\)</td></tr>
+                  <tr><td>\(E(Y)\)</td><td>\(0.7\)</td></tr>
+                  <tr><td>Covariance</td><td>\(-0.15\)</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <p style="margin-top: 1.25rem;"><strong>(b) Find the variance of \(X\) and \(Y\)</strong></p>
+          <p style="margin-top: 1.5rem;"><strong>Part (b): Find \(\operatorname{Var}(X)\) and \(\operatorname{Var}(Y)\)</strong></p>
 
           <div class="step-item">
-            <div class="step-title">Step 1: Calculate the second moments \(E[X^2]\) and \(E[Y^2]\)</div>
+            <div class="step-title">Step 1: Write the variance formulas</div>
             <div class="math-block">
               \[
-              E[X^2]=\sum_x x^2P_X(x)=(0)^2(0.5)+(1)^2(0.5)=0+0.5 \implies \boxed{E[X^2]=0.5}
+              \boxed{\operatorname{Var}(X)=E(X^2)-[E(X)]^2}, \qquad \boxed{\operatorname{Var}(Y)=E(Y^2)-[E(Y)]^2}
+              \]
+            </div>
+            <p>From Part (a), we already calculated \(E(X)=0.5\) and \(E(Y)=0.7\). Now let's find \(E(X^2)\) and \(E(Y^2)\).</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 2: Calculate \(E(X^2)\)</div>
+            <p>Formula: \(E(X^2)=\sum_x x^2 P(X=x)\), using \(P(X=0)=0.5\) and \(P(X=1)=0.5\):</p>
+            <div class="math-block">
+              \[
+              E(X^2)=0^2(0.5)+1^2(0.5)=0+0.5
               \]
               \[
-              E[Y^2]=\sum_y y^2P_Y(y)=(0)^2(0.3)+(1)^2(0.7)=0+0.7 \implies \boxed{E[Y^2]=0.7}
+              \boxed{E(X^2)=0.5}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 2: Calculate \(\operatorname{Var}(X)\) and \(\operatorname{Var}(Y)\)</div>
+            <div class="step-title">Step 3: Calculate \(E(Y^2)\)</div>
+            <p>Formula: \(E(Y^2)=\sum_y y^2 P(Y=y)\), using \(P(Y=0)=0.3\) and \(P(Y=1)=0.7\):</p>
             <div class="math-block">
               \[
-              \operatorname{Var}(X)=E[X^2]-(E[X])^2=0.5-(0.5)^2=0.5-0.25 \implies \boxed{\operatorname{Var}(X)=0.25}
+              E(Y^2)=0^2(0.3)+1^2(0.7)=0+0.7
               \]
               \[
-              \operatorname{Var}(Y)=E[Y^2]-(E[Y])^2=0.7-(0.7)^2=0.7-0.49 \implies \boxed{\operatorname{Var}(Y)=0.21}
+              \boxed{E(Y^2)=0.7}
               \]
             </div>
           </div>
 
-          <p style="margin-top: 1.25rem;"><strong>(c) Find the correlation coefficient</strong></p>
-
           <div class="step-item">
-            <div class="step-title">Apply the correlation formula</div>
+            <div class="step-title">Step 4: Calculate Variance of \(X\)</div>
             <div class="math-block">
               \[
-              \rho(X,Y)=\frac{\operatorname{Cov}(X,Y)}{\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}}
-              =\frac{-0.15}{\sqrt{(0.25)(0.21)}}
-              =\frac{-0.15}{\sqrt{0.0525}}
-              =\frac{-0.15}{0.22913}
+              \operatorname{Var}(X)=E(X^2)-[E(X)]^2=0.5-(0.5)^2
               \]
               \[
-              \boxed{\rho(X,Y)\approx -0.6547}
+              (0.5)^2=0.25 \implies \operatorname{Var}(X)=0.5-0.25
+              \]
+              \[
+              \boxed{\operatorname{Var}(X)=0.25}
               \]
             </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 5: Calculate Variance of \(Y\)</div>
+            <div class="math-block">
+              \[
+              \operatorname{Var}(Y)=E(Y^2)-[E(Y)]^2=0.7-(0.7)^2
+              \]
+              \[
+              (0.7)^2=0.49 \implies \operatorname{Var}(Y)=0.7-0.49
+              \]
+              \[
+              \boxed{\operatorname{Var}(Y)=0.21}
+              \]
+            </div>
+          </div>
+
+          <div class="answer-box" style="margin-top: 1rem;">
+            <div class="answer-label">Final answers &ndash; Part (b)</div>
+            <div class="math-block">
+              \[
+              \boxed{\operatorname{Var}(X)=0.25}, \qquad \boxed{\operatorname{Var}(Y)=0.21}
+              \]
+            </div>
+            <div class="table-wrap" style="margin-bottom: 0;">
+              <table class="acad-table">
+                <thead>
+                  <tr><th>Calculation</th><th>Answer</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>\(E(X)\)</td><td>\(0.5\)</td></tr>
+                  <tr><td>\(E(X^2)\)</td><td>\(0.5\)</td></tr>
+                  <tr><td>\(\operatorname{Var}(X)\)</td><td>\(0.25\)</td></tr>
+                  <tr><td>\(E(Y)\)</td><td>\(0.7\)</td></tr>
+                  <tr><td>\(E(Y^2)\)</td><td>\(0.7\)</td></tr>
+                  <tr><td>\(\operatorname{Var}(Y)\)</td><td>\(0.21\)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <p style="margin-top: 1.5rem;"><strong>Part (c): Find the Correlation Coefficient \(\rho(X,Y)\)</strong></p>
+
+          <div class="step-item">
+            <div class="step-title">Step 1: Write the formula</div>
+            <div class="math-block">
+              \[
+              \boxed{\rho(X,Y)=\frac{\operatorname{Cov}(X,Y)}{\sqrt{\operatorname{Var}(X)\times\operatorname{Var}(Y)}}}
+              \]
+            </div>
+            <p>Numerator = Covariance of \(X\) and \(Y\); Denominator = Square root of \((\operatorname{Var}(X)\times\operatorname{Var}(Y))\).</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 2: Collect answers from previous parts</div>
+            <div class="math-block">
+              \[
+              \operatorname{Cov}(X,Y)=-0.15, \qquad \operatorname{Var}(X)=0.25, \qquad \operatorname{Var}(Y)=0.21
+              \]
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 3: Substitute the values</div>
+            <div class="math-block">
+              \[
+              \rho(X,Y)=\frac{-0.15}{\sqrt{0.25\times 0.21}}
+              \]
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 4: Multiply the denominator</div>
+            <div class="math-block">
+              \[
+              0.25\times 0.21=0.0525 \implies \rho(X,Y)=\frac{-0.15}{\sqrt{0.0525}}
+              \]
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 5: Calculate the square root and divide</div>
+            <div class="math-block">
+              \[
+              \sqrt{0.0525}\approx 0.22913 \implies \rho(X,Y)=\frac{-0.15}{0.22913}\approx -0.6547
+              \]
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 6: Understand the answer</div>
+            <p>Our correlation coefficient is \(\rho(X,Y)\approx -0.6547\). The negative value indicates a negative correlation between \(X\) and \(Y\) &mdash; in other words, they tend to move in opposite directions.</p>
           </div>
         </div>
 
         <div class="answer-box">
-          <div class="answer-label">Final Answers</div>
+          <div class="answer-label">Exercise 12.1 &ndash; Complete Answer Revision</div>
           <div class="table-wrap" style="margin-bottom: 0;">
             <table class="acad-table">
               <thead>
-                <tr><th>Part</th><th>Final answer</th></tr>
+                <tr><th>Part</th><th>Required calculation</th><th>Final answer</th></tr>
               </thead>
               <tbody>
-                <tr><td>(a) Covariance</td><td>\(-0.15\)</td></tr>
-                <tr><td>(b) Variance of \(X\)</td><td>\(0.25\)</td></tr>
-                <tr><td>(b) Variance of \(Y\)</td><td>\(0.21\)</td></tr>
-                <tr><td>(c) Correlation</td><td>\(-0.6547\)</td></tr>
+                <tr><td>(a)</td><td>Covariance</td><td>\(-0.15\)</td></tr>
+                <tr><td>(b)</td><td>Variance of \(X\)</td><td>\(0.25\)</td></tr>
+                <tr><td>(b)</td><td>Variance of \(Y\)</td><td>\(0.21\)</td></tr>
+                <tr><td>(c)</td><td>Correlation coefficient</td><td>\(-0.6547\)</td></tr>
               </tbody>
             </table>
           </div>
@@ -1218,7 +1349,7 @@
             \[
             f(x,y)=
             \begin{cases}
-            x+y, & 0\lt x\lt 1,\ 0\lt y\lt 1\\
+            x+y, & 0\lt x\lt 1,\; 0\lt y\lt 1\\
             0, & \text{otherwise}
             \end{cases}
             \]
@@ -1228,162 +1359,256 @@
           <p style="margin-bottom: 0;">(c) Find \(\rho(X,Y)\).</p>
         </div>
 
-        <div class="concept-block">
-          <h4>Understanding the Question</h4>
-          <p>
-            In Exercise 12.1, we worked with discrete random variables using summation. Here, we are given a continuous joint probability density function, so instead of summation, we use double integration to calculate:
-          </p>
-          <ul style="margin-bottom: 0;">
-            <li>\(E[XY]\), \(E[X]\), and \(E[Y]\).</li>
-            <li>Variance of \(X\) and \(Y\).</li>
-            <li>Covariance and correlation coefficient.</li>
-          </ul>
-        </div>
-
         <div class="solution-steps">
           <h4>Step-by-Step Solution</h4>
 
-          <p><strong>(a) Find the covariance of \(X\) and \(Y\)</strong></p>
+          <p><strong>Part (a): Find Covariance of \(X\) and \(Y\)</strong></p>
 
           <div class="step-item">
-            <div class="step-title">Step 1: Calculate \(E[XY]\)</div>
-            <p>Apply the continuous expectation formula and substitute \(f(x,y)=x+y\):</p>
+            <div class="step-title">Step 1: Write the formula</div>
             <div class="math-block">
               \[
-              E[XY]=\int_0^1\int_0^1 xy(x+y)\,dy\,dx=\int_0^1\int_0^1(x^2y+xy^2)\,dy\,dx
+              \boxed{\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)}
               \]
             </div>
-            <p>First integrate with respect to \(y\), then plug in \(y = 1\) minus \(y = 0\), then integrate with respect to \(x\):</p>
+            <p>We need three values: \(E(XY)\), \(E(X)\), and \(E(Y)\).</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 2: Calculate \(E(XY)\)</div>
+            <p>Since this is a continuous random variable: \(E(XY)=\int_c^d\int_a^b xyf(x,y)\,dx\,dy\) with \(a=0,\; b=1,\; c=0,\; d=1\).</p>
             <div class="math-block">
               \[
               \begin{aligned}
-              E[XY] &= \int_0^1\left[\frac{x^2y^2}{2}+\frac{xy^3}{3}\right]_{y=0}^{y=1} dx \\
-                    &= \int_0^1\left(\frac{x^2}{2}+\frac{x}{3}\right)dx \\
-                    &= \left[\frac{x^3}{6}+\frac{x^2}{6}\right]_{x=0}^{x=1} \\
-                    &= \frac{1}{6}+\frac{1}{6} = \frac{2}{6} = \frac{1}{3}
+              E(XY) &= \int_0^1\int_0^1 xy(x+y)\,dx\,dy = \int_0^1\int_0^1 (x^2y+xy^2)\,dx\,dy \\
+              \text{Integrate w.r.t. } x \text{ (}y \text{ constant):}\quad
+                    &= \int_0^1 \left[\frac{x^3y}{3}+\frac{x^2y^2}{2}\right]_0^1 dy \\
+                    &= \int_0^1 \left(\frac{y}{3}+\frac{y^2}{2}\right) dy \\
+              \text{Integrate w.r.t. } y:\quad
+                    &= \left[\frac{y^2}{6}+\frac{y^3}{6}\right]_0^1 = \frac{1}{6}+\frac{1}{6}-0 = \frac{2}{6}
               \end{aligned}
               \]
               \[
-              \boxed{E[XY]=\frac{1}{3}}
+              \boxed{E(XY)=\frac{1}{3}}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 2: Calculate \(E[X]\)</div>
+            <div class="step-title">Step 3: Calculate \(E(X)\)</div>
             <div class="math-block">
-              \[
-              E[X]=\int_0^1\int_0^1 x(x+y)\,dy\,dx=\int_0^1\int_0^1(x^2+xy)\,dy\,dx
-              \]
               \[
               \begin{aligned}
-              E[X] &= \int_0^1\left[x^2y+\frac{xy^2}{2}\right]_{y=0}^{y=1} dx \\
-                   &= \int_0^1\left(x^2+\frac{x}{2}\right)dx \\
-                   &= \left[\frac{x^3}{3}+\frac{x^2}{4}\right]_{x=0}^{x=1} \\
-                   &= \frac{1}{3}+\frac{1}{4}=\frac{4}{12}+\frac{3}{12} = \frac{7}{12}
+              E(X) &= \int_0^1\int_0^1 x(x+y)\,dx\,dy = \int_0^1\int_0^1 (x^2+xy)\,dx\,dy \\
+                   &= \int_0^1 \left[\frac{x^3}{3}+\frac{x^2y}{2}\right]_0^1 dy \\
+                   &= \int_0^1 \left(\frac{1}{3}+\frac{y}{2}\right) dy \\
+                   &= \left[\frac{y}{3}+\frac{y^2}{4}\right]_0^1 = \frac{1}{3}+\frac{1}{4} = \frac{4+3}{12}
               \end{aligned}
               \]
               \[
-              \boxed{E[X]=\frac{7}{12}}
+              \boxed{E(X)=\frac{7}{12}}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 3: Calculate \(E[Y]\)</div>
-            <p>By symmetry of the joint PDF:</p>
+            <div class="step-title">Step 4: Calculate \(E(Y)\)</div>
             <div class="math-block">
               \[
-              \boxed{E[Y]=\frac{7}{12}}
+              \begin{aligned}
+              E(Y) &= \int_0^1\int_0^1 y(x+y)\,dx\,dy = \int_0^1\int_0^1 (xy+y^2)\,dx\,dy \\
+                   &= \int_0^1 \left[\frac{x^2y}{2}+xy^2\right]_0^1 dy \\
+                   &= \int_0^1 \left(\frac{y}{2}+y^2\right) dy \\
+                   &= \left[\frac{y^2}{4}+\frac{y^3}{3}\right]_0^1 = \frac{1}{4}+\frac{1}{3} = \frac{3+4}{12}
+              \end{aligned}
+              \]
+              \[
+              \boxed{E(Y)=\frac{7}{12}}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 4: Calculate covariance</div>
+            <div class="step-title">Step 5: Calculate Covariance</div>
+            <p>Substitute \(E(XY)=\frac13\), \(E(X)=\frac{7}{12}\), and \(E(Y)=\frac{7}{12}\) into \(\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)\):</p>
             <div class="math-block">
               \[
-              \operatorname{Cov}(X,Y)=E[XY]-E[X]E[Y]=\frac{1}{3}-\left(\frac{7}{12}\right)\left(\frac{7}{12}\right)=\frac{1}{3}-\frac{49}{144}=\frac{48}{144}-\frac{49}{144}
+              \operatorname{Cov}(X,Y)=\frac{1}{3}-\left(\frac{7}{12}\times\frac{7}{12}\right)=\frac{1}{3}-\frac{49}{144}=\frac{48}{144}-\frac{49}{144}
               \]
+            </div>
+          </div>
+
+          <div class="answer-box" style="margin-top: 1rem;">
+            <div class="answer-label">Final answer &ndash; Part (a)</div>
+            <div class="math-block" style="margin-bottom: 0;">
               \[
               \boxed{\operatorname{Cov}(X,Y)=-\frac{1}{144}}
               \]
             </div>
           </div>
 
-          <p style="margin-top: 1.25rem;"><strong>(b) Find the variance of \(X\) and \(Y\)</strong></p>
+          <p style="margin-top: 1.5rem;"><strong>Part (b): Find \(\operatorname{Var}(X)\) and \(\operatorname{Var}(Y)\)</strong></p>
 
           <div class="step-item">
-            <div class="step-title">Step 1: Calculate \(E[X^2]\)</div>
+            <div class="step-title">Step 1: Write the formulas</div>
             <div class="math-block">
               \[
-              E[X^2]=\int_0^1\int_0^1 x^2(x+y)\,dy\,dx=\int_0^1\int_0^1(x^3+x^2y)\,dy\,dx
+              \boxed{\operatorname{Var}(X)=E(X^2)-[E(X)]^2}, \qquad \boxed{\operatorname{Var}(Y)=E(Y^2)-[E(Y)]^2}
               \]
+            </div>
+            <p>From Part (a), we already know \(E(X)=\frac{7}{12}\) and \(E(Y)=\frac{7}{12}\). Now we calculate \(E(X^2)\) and \(E(Y^2)\).</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 2: Calculate \(E(X^2)\)</div>
+            <div class="math-block">
               \[
               \begin{aligned}
-              E[X^2] &= \int_0^1\left[x^3 y + \frac{x^2 y^2}{2}\right]_{y=0}^{y=1} dx \\
-                     &= \int_0^1\left(x^3+\frac{x^2}{2}\right)dx \\
-                     &= \left[\frac{x^4}{4}+\frac{x^3}{6}\right]_{x=0}^{x=1} \\
-                     &= \frac{1}{4}+\frac{1}{6}=\frac{3}{12}+\frac{2}{12} = \frac{5}{12}
+              E(X^2) &= \int_0^1\int_0^1 x^2(x+y)\,dx\,dy = \int_0^1\int_0^1 (x^3+x^2y)\,dx\,dy \\
+                     &= \int_0^1 \left[\frac{x^4}{4}+\frac{x^3y}{3}\right]_0^1 dy \\
+                     &= \int_0^1 \left(\frac{1}{4}+\frac{y}{3}\right) dy \\
+                     &= \left[\frac{y}{4}+\frac{y^2}{6}\right]_0^1 = \frac{1}{4}+\frac{1}{6} = \frac{3+2}{12}
               \end{aligned}
               \]
               \[
-              \boxed{E[X^2]=\frac{5}{12}}
+              \boxed{E(X^2)=\frac{5}{12}}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 2: Calculate \(E[Y^2]\)</div>
-            <p>By symmetry:</p>
+            <div class="step-title">Step 3: Calculate \(E(Y^2)\)</div>
             <div class="math-block">
               \[
-              \boxed{E[Y^2]=\frac{5}{12}}
+              \begin{aligned}
+              E(Y^2) &= \int_0^1\int_0^1 y^2(x+y)\,dx\,dy = \int_0^1\int_0^1 (xy^2+y^3)\,dx\,dy \\
+                     &= \int_0^1 \left[\frac{x^2y^2}{2}+xy^3\right]_0^1 dy \\
+                     &= \int_0^1 \left(\frac{y^2}{2}+y^3\right) dy \\
+                     &= \left[\frac{y^3}{6}+\frac{y^4}{4}\right]_0^1 = \frac{1}{6}+\frac{1}{4} = \frac{2+3}{12}
+              \end{aligned}
+              \]
+              \[
+              \boxed{E(Y^2)=\frac{5}{12}}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 3: Calculate \(\operatorname{Var}(X)\) and \(\operatorname{Var}(Y)\)</div>
+            <div class="step-title">Step 4: Calculate Variance of \(X\)</div>
             <div class="math-block">
               \[
-              \operatorname{Var}(X)=E[X^2]-(E[X])^2=\frac{5}{12}-\left(\frac{7}{12}\right)^2=\frac{60}{144}-\frac{49}{144} \implies \boxed{\operatorname{Var}(X)=\frac{11}{144}}
+              \operatorname{Var}(X)=E(X^2)-[E(X)]^2=\frac{5}{12}-\left(\frac{7}{12}\right)^2=\frac{5}{12}-\frac{49}{144}=\frac{60}{144}-\frac{49}{144}
               \]
               \[
-              \operatorname{Var}(Y)=E[Y^2]-(E[Y])^2=\frac{5}{12}-\left(\frac{7}{12}\right)^2=\frac{60}{144}-\frac{49}{144} \implies \boxed{\operatorname{Var}(Y)=\frac{11}{144}}
+              \boxed{\operatorname{Var}(X)=\frac{11}{144}}
               \]
             </div>
           </div>
 
-          <p style="margin-top: 1.25rem;"><strong>(c) Find the correlation coefficient</strong></p>
-
           <div class="step-item">
-            <div class="step-title">Apply the correlation formula and simplify</div>
+            <div class="step-title">Step 5: Calculate Variance of \(Y\)</div>
             <div class="math-block">
               \[
-              \rho(X,Y)=\frac{\operatorname{Cov}(X,Y)}{\sqrt{\operatorname{Var}(X)\operatorname{Var}(Y)}}
-              =\frac{-1/144}{\sqrt{\left(\frac{11}{144}\right)\left(\frac{11}{144}\right)}}
-              =\frac{-1/144}{11/144}
+              \operatorname{Var}(Y)=E(Y^2)-[E(Y)]^2=\frac{5}{12}-\left(\frac{7}{12}\right)^2=\frac{60}{144}-\frac{49}{144}
               \]
               \[
-              \boxed{\rho(X,Y)=-\frac{1}{11}} \qquad (\text{Decimal: }\boxed{\rho(X,Y)\approx -0.0909})
+              \boxed{\operatorname{Var}(Y)=\frac{11}{144}}
               \]
             </div>
+          </div>
+
+          <div class="answer-box" style="margin-top: 1rem;">
+            <div class="answer-label">Final answers &ndash; Part (b)</div>
+            <div class="math-block" style="margin-bottom: 0;">
+              \[
+              \boxed{\operatorname{Var}(X)=\frac{11}{144}}, \qquad \boxed{\operatorname{Var}(Y)=\frac{11}{144}}
+              \]
+            </div>
+          </div>
+
+          <p style="margin-top: 1.5rem;"><strong>Part (c): Find the Correlation Coefficient \(\rho(X,Y)\)</strong></p>
+
+          <div class="step-item">
+            <div class="step-title">Step 1: Write the formula</div>
+            <div class="math-block">
+              \[
+              \boxed{\rho(X,Y)=\frac{\operatorname{Cov}(X,Y)}{\sqrt{\operatorname{Var}(X)\times\operatorname{Var}(Y)}}}
+              \]
+            </div>
+            <p>We need three values: Covariance of \(X\) and \(Y\), Variance of \(X\), and Variance of \(Y\).</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 2: Collect answers from previous parts</div>
+            <div class="math-block">
+              \[
+              \operatorname{Cov}(X,Y)=-\frac{1}{144}, \qquad \operatorname{Var}(X)=\frac{11}{144}, \qquad \operatorname{Var}(Y)=\frac{11}{144}
+              \]
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 3: Substitute the values</div>
+            <div class="math-block">
+              \[
+              \rho(X,Y)=\frac{-\frac{1}{144}}{\sqrt{\frac{11}{144}\times\frac{11}{144}}}
+              \]
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 4: Multiply the denominator</div>
+            <p>Multiply the fractions inside the square root (\(\frac{a}{b}\times\frac{c}{d}=\frac{ac}{bd}\)):</p>
+            <div class="math-block">
+              \[
+              \rho(X,Y)=\frac{-\frac{1}{144}}{\sqrt{\frac{11\times 11}{144\times 144}}}=\frac{-\frac{1}{144}}{\sqrt{\frac{121}{20736}}}
+              \]
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 5: Apply the square root</div>
+            <p>Since \(\sqrt{121}=11\) and \(\sqrt{20736}=144\):</p>
+            <div class="math-block">
+              \[
+              \sqrt{\frac{121}{20736}}=\frac{\sqrt{121}}{\sqrt{20736}}=\frac{11}{144} \implies \rho(X,Y)=\frac{-\frac{1}{144}}{\frac{11}{144}}
+              \]
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 6: Divide the fractions</div>
+            <p>Keep the first fraction and multiply by the reciprocal of the second, canceling \(144\):</p>
+            <div class="math-block">
+              \[
+              \rho(X,Y)=-\frac{1}{144}\times\frac{144}{11}=-\frac{1}{11}\approx -0.0909
+              \]
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 7: Understand the answer</div>
+            <p>Our correlation coefficient is negative (\(\rho(X,Y)=-0.0909\)), which indicates a very weak negative linear correlation between \(X\) and \(Y\).</p>
           </div>
         </div>
 
         <div class="answer-box">
-          <div class="answer-label">Final Answers</div>
+          <div class="answer-label">Final answer &ndash; Part (c) &amp; Complete Revision</div>
+          <div class="math-block">
+            \[
+            \boxed{\rho(X,Y)=-\frac{1}{11}} \qquad \boxed{\rho(X,Y)\approx -0.0909}
+            \]
+          </div>
           <div class="table-wrap" style="margin-bottom: 0;">
             <table class="acad-table">
               <thead>
-                <tr><th>Part</th><th>Final answer</th></tr>
+                <tr><th>Part</th><th>Calculation</th><th>Final answer</th></tr>
               </thead>
               <tbody>
-                <tr><td>(a) Covariance</td><td>\(-1/144\)</td></tr>
-                <tr><td>(b) Variance of \(X\)</td><td>\(11/144\)</td></tr>
-                <tr><td>(b) Variance of \(Y\)</td><td>\(11/144\)</td></tr>
-                <tr><td>(c) Correlation</td><td>\(-1/11\)</td></tr>
+                <tr><td>(a)</td><td>Covariance</td><td>\(-1/144\)</td></tr>
+                <tr><td>(b)</td><td>Variance of \(X\)</td><td>\(11/144\)</td></tr>
+                <tr><td>(b)</td><td>Variance of \(Y\)</td><td>\(11/144\)</td></tr>
+                <tr><td>(c)</td><td>Correlation coefficient</td><td>\(-1/11\)</td></tr>
               </tbody>
             </table>
           </div>
