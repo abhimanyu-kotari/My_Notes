@@ -1297,10 +1297,6 @@
 
           <div class="step-item">
             <div class="step-title">Step 1: Calculate \(E[XY]\)</div>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formula Used</span>
-              <div>\(\displaystyle \int y^n\,dy = \frac{y^{n+1}}{n+1},\qquad \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int x^2 y\,dy = \frac{x^2 y^2}{2},\quad \int x y^2\,dy = \frac{x y^3}{3}\)</div>
-            </div>
             <p>Apply the continuous expectation formula and substitute \(f(x,y)=x+y\):</p>
             <div class="math-block">
               \[
@@ -1320,10 +1316,6 @@
 
           <div class="step-item">
             <div class="step-title">Step 2: Calculate \(E[X]\)</div>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formula Used</span>
-              <div>\(\displaystyle \int c\,dy = cy\ (\text{so } \int x^2\,dy = x^2 y),\qquad \int y\,dy = \frac{y^2}{2},\qquad \int x^n\,dx = \frac{x^{n+1}}{n+1}\)</div>
-            </div>
             <div class="math-block">
               \[
               E[X]=\int_0^1\int_0^1 x(x+y)\,dy\,dx=\int_0^1\int_0^1(x^2+xy)\,dy\,dx
@@ -1363,10 +1355,6 @@
 
           <div class="step-item">
             <div class="step-title">Step 1: Calculate \(E[X^2]\)</div>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formula Used</span>
-              <div>\(\displaystyle \int x^3\,dy = x^3 y,\qquad \int y\,dy = \frac{y^2}{2},\qquad \int x^3\,dx = \frac{x^4}{4},\qquad \int x^2\,dx = \frac{x^3}{3}\)</div>
-            </div>
             <div class="math-block">
               \[
               E[X^2]=\int_0^1\int_0^1 x^2(x+y)\,dy\,dx=\int_0^1\int_0^1(x^3+x^2y)\,dy\,dx

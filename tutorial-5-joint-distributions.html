@@ -1687,7 +1687,8 @@
             \textbf{2. Power Rule }(n \neq -1):\quad & \int x^n\,dx = \frac{x^{n+1}}{n+1} \qquad\text{(e.g. }\int x\,dx = \frac{x^2}{2},\ \int y^2\,dy = \frac{y^3}{3}\text{)} \\
             \textbf{3. Substitution Rule:}\quad & \int (u)^n\,du = \frac{u^{n+1}}{n+1} \\
             \textbf{4. Exponential Rule:}\quad & \int e^{ax}\,dx = \frac{e^{ax}}{a} \implies \int e^{-x}\,dx = -e^{-x} \\
-            \textbf{5. Shifted Fraction Rule:}\quad & \int \frac{1}{(1+x)^2}\,dx = \int (1+x)^{-2}\,dx = -\frac{1}{1+x}
+            \textbf{5. Shifted Fraction Rule:}\quad & \int \frac{1}{(1+x)^2}\,dx = \int (1+x)^{-2}\,dx = -\frac{1}{1+x} \\
+            \textbf{6. Beta Integral Shortcut:}\quad & \int_0^1 x^a(1-x)^b\,dx = \frac{a!\,b!}{(a+b+1)!}
             \end{aligned}
             \]
           </div>
@@ -1747,10 +1748,6 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 2: Integrate the inner integral with respect to \(x\)</h3>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formulas Used</span>
-              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int x\,dx = \frac{x^2}{2}, \qquad \int c\,dx = cx \implies \int y^2\,dx = xy^2\)</div>
-            </div>
             <p>Treat \(y^2\) as a constant! Recall \(\int x\,dx = \frac{x^2}{2}\) and \(\int y^2\,dx = x y^2\):</p>
             \[
             \int_0^{1/4}(x+y^2)\,dx = \left[\frac{x^2}{2}+xy^2\right]_{x=0}^{x=1/4}
@@ -1767,10 +1764,6 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 3: Integrate with respect to \(y\) and simplify</h3>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formulas Used</span>
-              <div>\(\displaystyle \int c\,dy = cy \implies \int \frac{1}{32}\,dy = \frac{y}{32}, \qquad \int y^n\,dy = \frac{y^{n+1}}{n+1} \implies \int \frac{y^2}{4}\,dy = \frac{y^3}{12}\)</div>
-            </div>
             <p>Recall \(\int \frac{1}{32}\,dy = \frac{y}{32}\) and \(\int \frac{y^2}{4}\,dy = \frac{y^3}{12}\):</p>
             \[
             P = \frac{6}{5}\left[\frac{y}{32}+\frac{y^3}{12}\right]_0^{1/4}
@@ -1837,10 +1830,6 @@
 
           <div class="step-item">
             <h3 class="step-heading">First: Find the normalization constant \(k\)</h3>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formulas Used</span>
-              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1}, \qquad \int_0^1 x^a(1-x)^b\,dx = \frac{a!\,b!}{(a+b+1)!}\quad\text{(Beta shortcut)}\)</div>
-            </div>
             <p>Formula: total probability over all valid \((x_1, x_2, x_3)\) must equal \(1\):</p>
             \[
             \iiint_{\text{valid region}} f(x_1, x_2, x_3)\,dx_2\,dx_3\,dx_1 = 1
@@ -1977,10 +1966,6 @@
 
           <div class="step-item">
             <h3 class="step-heading">(a) Find the constant \(c\)</h3>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formulas Used</span>
-              <div>\(\displaystyle \int y^n\,dy = \frac{y^{n+1}}{n+1},\qquad \int e^{ax}\,dx = \frac{e^{ax}}{a}\implies \int e^{-x}\,dx = -e^{-x},\qquad \int \frac{1}{(1+x)^2}\,dx = -\frac{1}{1+x}\)</div>
-            </div>
             <p>Total volume formula: \(\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} f_{XY}(x,y)\,dy\,dx = 1\).</p>
             <p>First integrate the inner variable \(y\) from \(0\) to \(1\):</p>
             \[

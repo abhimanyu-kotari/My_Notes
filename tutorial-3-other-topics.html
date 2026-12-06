@@ -1204,10 +1204,6 @@
             P(X\gt 20)=\int_{20}^{\infty}f(x)\,dx = \int_{20}^{\infty}\frac{10}{x^2}\,dx
             \]
             <p><strong>Step 2:</strong> Rewrite \(\frac{1}{x^2} = x^{-2}\) and integrate using the Power Rule:</p>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formula Used</span>
-              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int \frac{1}{x^2}\,dx = \int x^{-2}\,dx = \frac{x^{-2+1}}{-2+1} = -\frac{1}{x}\)</div>
-            </div>
             \[
             P(X\gt 20)=10\int_{20}^{\infty}x^{-2}\,dx = 10\left[-\frac1x\right]_{20}^{\infty} = 10\left[\left(-\lim_{x\to\infty}\frac{1}{x}\right) - \left(-\frac{1}{20}\right)\right] = 10\left(0+\frac1{20}\right) = \frac{10}{20}
             \]
@@ -1231,10 +1227,6 @@
             <div class="term-calc-card">
               <div class="term-calc-title">Case 2: When \(x \ge 10\) (Start at \(10\) and integrate up to \(x\))</div>
               <p>Everything before \(10\) is \(0\), so start integrating at \(10\) and stop at \(x\) (using \(\int t^{-2}\,dt = -\frac{1}{t}\)):</p>
-              <div class="integration-rule-box">
-                <span class="integration-rule-label">Integration Formula Used</span>
-                <div>\(\displaystyle \int t^{-2}\,dt = \frac{t^{-2+1}}{-2+1} = -\frac{1}{t}\)</div>
-              </div>
               \[
               F_X(x) = \int_{10}^{x} \frac{10}{t^2}\,dt = 10\int_{10}^{x} t^{-2}\,dt = 10\left[-\frac{1}{t}\right]_{10}^{x} = 10\left(-\frac{1}{x} - \left(-\frac{1}{10}\right)\right) = 10\left(\frac{1}{10} - \frac{1}{x}\right) = \mathbf{1 - \frac{10}{x}}
               \]
@@ -1342,10 +1334,6 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 3: Integrate</h3>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formula Used (Special Case \(n = -1\))</span>
-              <div>\(\displaystyle \int \frac{1}{x}\,dx = \ln|x|\) &nbsp;(Power rule \(\frac{x^{n+1}}{n+1}\) does not apply when \(n = -1\))</div>
-            </div>
             \[
             E[X]=2[\ln x]_2^\infty = 2(\infty-\ln2)
             \]
@@ -1410,10 +1398,6 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 1: Apply the total probability condition</h3>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formulas Used</span>
-              <div>\(\displaystyle \int a\,dx = ax \quad\text{(Constant Rule)}, \qquad \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int x^2\,dx = \frac{x^3}{3},\ \int x\,dx = \frac{x^2}{2},\ \int x^3\,dx = \frac{x^4}{4}\)</div>
-            </div>
             \[
             \int_0^1f(x)\,dx=1 \implies \int_0^1(a+bx^2)\,dx=1
             \]
@@ -1424,6 +1408,7 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 2: Apply the expected value formula</h3>
+            <p>Write the Expected Value formula first: \(\displaystyle E[X] = \int_{-\infty}^{\infty} x f(x)\,dx\):</p>
             \[
             E[X]=\int_0^1xf(x)\,dx = \frac7{10}
             \]
@@ -1611,10 +1596,6 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 2: Find the constant \(k\)</h3>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formula Used</span>
-              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int x\,dx = \frac{x^2}{2}\quad\text{and}\quad \int x^3\,dx = \frac{x^4}{4}\)</div>
-            </div>
             \[
             \int_0^{10}f_X(x)\,dx=1 \implies \int_0^{10}k\frac{x}{5}\,dx = 1 \implies \frac{k}{5}\int_0^{10}x\,dx=1
             \]
@@ -1628,7 +1609,8 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Apply the expected value formula</h3>
+            <h3 class="step-heading">Step 3: Apply the expected value of a function formula</h3>
+            <p>First write the formula \(\displaystyle E[g(X)] = \int_{-\infty}^{\infty} g(x)f_X(x)\,dx\), then apply it for \(Y = g(X) = 3X^2\):</p>
             \[
             E[Y]=E[3X^2]=3E[X^2]=3\int_0^{10}x^2f_X(x)\,dx
             \]

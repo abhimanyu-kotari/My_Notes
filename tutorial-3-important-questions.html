@@ -1289,6 +1289,32 @@
           </div>
         </div>
       </div>
+
+<div class="concept-block cie-important" style="margin-top: 1.35rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.45rem;">
+          <h3 style="margin: 0;">4. Expected Value (Mean)</h3>
+          <span class="cie-pill">&#9733; CIE-1 Q9 Formula</span>
+        </div>
+        <p>Expected value represents the average or mean value of a continuous random variable. Always state the formula first before substituting limits and \(f(x)\):</p>
+        \[
+        E[X]=\int_{-\infty}^{\infty}xf(x)\,dx
+        \]
+      </div>
+
+<div class="concept-block cie-important" style="margin-top: 1.35rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.45rem;">
+          <h3 style="margin: 0;">5. Variance</h3>
+          <span class="cie-pill">&#9733; CIE-1 Q9 Formula</span>
+        </div>
+        <p>Variance measures how much the values of a random variable are spread around its mean. First state the Variance and Second Moment formulas:</p>
+        \[
+        \operatorname{Var}(X)=E[X^2]-(E[X])^2
+        \]
+        <p>Where the Second Moment is:</p>
+        \[
+        E[X^2]=\int_{-\infty}^{\infty}x^2f(x)\,dx
+        \]
+      </div>
       </section>
 
       <section id="important-formulas" class="note-section content-section">
@@ -1428,7 +1454,7 @@
       <section id="part-a-questions" class="note-section content-section" style="padding-bottom: 1.25rem;">
         <span class="part-eyebrow">Section 3 &bull; Green Important Continuous Questions</span>
         <h2>Worked Continuous Distribution Problems (Ex 7.1, 7.4, 7.7, 7.9 &amp; PQ 5)</h2>
-        <p style="margin-bottom: 0;">All 5 green high-priority continuous probability questions from Tutorial 3, complete with step-by-step solutions, integration formula boxes, and GP Sir's 4-step workflow.</p>
+        <p style="margin-bottom: 0;">All 5 green high-priority continuous probability questions from Tutorial 3, using the <a href="#integration-formulas" style="color: var(--cie-green-text); font-weight: 600;">Integration Formulas Toolkit</a> at the top and GP Sir's 4-step workflow.</p>
       </section>
 
 <article id="ex-7-1" class="exercise-section cie-important">
@@ -1481,11 +1507,7 @@
 
           <div class="step-item">
             <h3 class="step-heading">(A) Find the value of \(c\)</h3>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formula Used</span>
-              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int x\,dx = \frac{x^2}{2},\quad \int x^2\,dx = \frac{x^3}{3}\)</div>
-            </div>
-            <p><strong>Step 1:</strong> Set the total integral equal to \(1\), take \(c\) outside, and expand \(x(5 - x) = 5x - x^2\):</p>
+            <p><strong>Step 1:</strong> Apply the total probability rule \(\int_{-\infty}^{\infty} f(x)\,dx = 1\) on \([0, 5]\), take \(c\) outside, and expand \(x(5 - x) = 5x - x^2\):</p>
             \[
             \int_0^5 cx(5-x)\,dx = 1 \implies c\int_0^5 (5x - x^2)\,dx = 1
             \]
@@ -1530,10 +1552,6 @@
               \[
               F_X(x) = \int_{-\infty}^{x} f(t)\,dt = \underbrace{\int_{-\infty}^{0} 0\,dt}_{=\,0} + \int_{0}^{x} \frac{6}{125}t(5 - t)\,dt = \frac{6}{125}\int_{0}^{x}(5t - t^2)\,dt
               \]
-              <div class="integration-rule-box">
-                <span class="integration-rule-label">Integration Formula Used</span>
-                <div>\(\displaystyle \int t^n\,dt = \frac{t^{n+1}}{n+1} \implies \int 5t\,dt = \frac{5t^2}{2},\quad \int t^2\,dt = \frac{t^3}{3}\)</div>
-              </div>
               <p><strong>Tiny Step 2a &mdash; Integrate term by term, then plug in upper limit \(t = x\) minus lower limit \(t = 0\):</strong></p>
               \[
               F_X(x) = \frac{6}{125}\left[\frac{5t^2}{2} - \frac{t^3}{3}\right]_{0}^{x}
@@ -1596,15 +1614,15 @@
 
           <div class="step-item">
             <h3 class="step-heading">(D) Find the expected value \(E[X]\)</h3>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formula Used</span>
-              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int x^2\,dx = \frac{x^3}{3},\quad \int x^3\,dx = \frac{x^4}{4}\)</div>
-            </div>
-            <p><strong>Step 1:</strong> Directly apply \(E[X]=\int_0^5 x f(x)\,dx\) with \(f(x) = \frac{6}{125}x(5-x)\):</p>
+            <p><strong>Step 1: Write the Expected Value formula first:</strong></p>
+            \[
+            E[X] = \int_{-\infty}^{\infty} x\,f(x)\,dx
+            \]
+            <p><strong>Step 2: Apply the formula</strong> on the active interval \([0, 5]\) with \(f(x) = \frac{6}{125}x(5-x)\):</p>
             \[
             E[X]=\int_0^5 x\cdot\frac{6}{125}x(5-x)\,dx = \frac{6}{125}\int_0^5 x^2(5-x)\,dx = \frac{6}{125}\int_0^5 (5x^2-x^3)\,dx
             \]
-            <p><strong>Step 2:</strong> Integrate term by term and substitute limits \(x = 5\) (with \(5^3 = 125\) and \(5^4 = 625\)):</p>
+            <p><strong>Step 3:</strong> Integrate term by term and substitute limits \(x = 5\) (with \(5^3 = 125\) and \(5^4 = 625\)):</p>
             \[
             E[X]=\frac{6}{125}\left[\frac{5x^3}{3}-\frac{x^4}{4}\right]_0^5 = \frac{6}{125}\left[\left(\frac{5(125)}{3}-\frac{625}{4}\right) - 0\right] = \frac{6}{125}\left[\frac{625}{3}-\frac{625}{4}\right]
             \]
@@ -1619,15 +1637,15 @@
 
           <div class="step-item">
             <h3 class="step-heading">(E) Find the variance \(\operatorname{Var}(X)\)</h3>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formula Used</span>
-              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int x^3\,dx = \frac{x^4}{4},\quad \int x^4\,dx = \frac{x^5}{5}\)</div>
-            </div>
-            <p><strong>Step 1:</strong> Calculate \(E[X^2]=\int_0^5 x^2 f(x)\,dx\):</p>
+            <p><strong>Step 1: Write the Variance and Second Moment formulas first:</strong></p>
+            \[
+            \operatorname{Var}(X) = E[X^2] - (E[X])^2, \qquad\text{where } E[X^2] = \int_{-\infty}^{\infty} x^2\,f(x)\,dx
+            \]
+            <p><strong>Step 2: Apply the \(E[X^2]\) formula</strong> on \([0, 5]\) with \(f(x) = \frac{6}{125}x(5-x)\):</p>
             \[
             E[X^2]=\int_0^5 x^2\cdot\frac{6}{125}x(5-x)\,dx = \frac{6}{125}\int_0^5 x^3(5-x)\,dx = \frac{6}{125}\int_0^5 (5x^3-x^4)\,dx
             \]
-            <p><strong>Step 2:</strong> Integrate term by term and substitute \(x = 5\) (with \(5^4 = 625\) and \(5^5 = 3125\)):</p>
+            <p><strong>Step 3:</strong> Integrate term by term and substitute \(x = 5\) (with \(5^4 = 625\) and \(5^5 = 3125\)):</p>
             \[
             E[X^2]=\frac{6}{125}\left[\frac{5x^4}{4}-\frac{x^5}{5}\right]_0^5 = \frac{6}{125}\left(\frac{5(625)}{4}-\frac{3125}{5} - 0\right) = \frac{6}{125}\left(\frac{3125}{4}-625\right)
             \]
@@ -1635,7 +1653,7 @@
             \[
             E[X^2] = \frac{6}{125}\left(\frac{3125 - 2500}{4}\right) = \frac{6}{125}\times\frac{625}{4} = \frac{6 \times 5}{4} = \frac{30}{4} = \frac{15}{2}
             \]
-            <p><strong>Step 3:</strong> Apply \(\operatorname{Var}(X)=E[X^2]-(E[X])^2\) (using LCM \(4\)):</p>
+            <p><strong>Step 4: Apply the Variance formula \(\operatorname{Var}(X)=E[X^2]-(E[X])^2\)</strong> with \(E[X^2] = \frac{15}{2}\) and \(E[X] = \frac{5}{2}\) (using LCM \(4\)):</p>
             \[
             \operatorname{Var}(X)=\frac{15}{2}-\left(\frac52\right)^2 = \frac{15}{2}-\frac{25}{4} = \frac{30 - 25}{4} = \frac{5}{4} = 1.25
             \]
@@ -1723,10 +1741,6 @@
 
           <div class="step-item">
             <h3 class="step-heading">Step 2: Calculate the numerator (using the Power Rule for \(n = -4\))</h3>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formula Used</span>
-              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int \frac{1}{x^4}\,dx = \int x^{-4}\,dx = \frac{x^{-4+1}}{-4+1} = -\frac{1}{3x^3}\) &nbsp;(so \(3\int x^{-4}\,dx = -\frac{1}{x^3}\))</div>
-            </div>
             \[
             P(1.5\leq X\lt 2)=\int_{1.5}^{2}\frac3{x^4}\,dx = 3\int_{1.5}^{2}x^{-4}\,dx = 3\left[-\frac{1}{3x^3}\right]_{1.5}^{2} = \left[-\frac1{x^3}\right]_{1.5}^{2} = -\frac{1}{2^3} - \left(-\frac{1}{(1.5)^3}\right) = \frac1{(1.5)^3}-\frac18
             \]
@@ -1805,10 +1819,6 @@
           <div class="step-item">
             <h3 class="step-heading">(A) Probability of waiting longer than 10 minutes</h3>
             <p><strong>Step 1:</strong> Write the uniform distribution PDF \(f(x) = \frac{1}{30 - 0} = \frac{1}{30}\) for \(0 \lt x \lt 30\).</p>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Shortcut + Integral Connection</span>
-              <div>Integrating a constant PDF \(\int_{10}^{30} \frac{1}{30}\,dx = \frac{30 - 10}{30} = \frac{\text{Favourable interval}}{\text{Total interval}}\)</div>
-            </div>
             \[
             P(X\gt 10)=\frac{\text{Favourable interval}}{\text{Total interval}} = \frac{30 - 10}{30 - 0} = \frac{20}{30} \implies \boxed{P(X\gt 10)=\frac23}
             \]
@@ -1876,10 +1886,6 @@
           <div class="step-item">
             <h3 class="step-heading">(A) Probability of waiting at least 5 minutes</h3>
             <p>Since \(X \sim U(0, 20)\), the PDF is \(f(x) = \frac{1}{20 - 0} = \frac{1}{20}\). You reach the stop at 10:05 (\(t = 5\)), so waiting &ldquo;at least 5 minutes&rdquo; means the bus comes at or after 10:10 (\(X \ge 10\)).</p>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Shortcut + Integral Connection</span>
-              <div>\(\displaystyle P(X \ge 10) = \int_{10}^{20} \frac{1}{20}\,dx = \frac{20 - 10}{20} = \frac{\text{Favourable interval}}{\text{Total interval}}\)</div>
-            </div>
             <p>Total interval: \(20-0=20\text{ minutes}\). Favourable interval (10:10 to 10:20): \(20-10=10\text{ minutes}\).</p>
             \[
             P(X\geq10)=\frac{10}{20} \implies \boxed{P(X\geq10)=\frac12}
@@ -1952,10 +1958,6 @@
 
           <div class="step-item">
             <h3 class="step-heading">(i) Find the value of \(c\)</h3>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formula Used</span>
-              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1} \implies \int 3x\,dx = \frac{3x^2}{2},\quad \int x^2\,dx = \frac{x^3}{3},\quad \int_a^b f(x)\,dx = F(b) - F(a)\)</div>
-            </div>
             <p><strong>Step 1:</strong> Apply the total probability rule \(\int_{-\infty}^{\infty} f(x)\,dx = 1\) on \((0, 2)\) and factor out \(c\):</p>
             \[
             \int_0^2 cx(3 - x)\,dx = 1 \implies c\int_0^2 (3x - x^2)\,dx = 1
@@ -1975,10 +1977,6 @@
 
           <div class="step-item">
             <h3 class="step-heading">(ii) Find \(P(1/2 \lt X \lt 3/2)\) &mdash; Direct Integration AND GP Sir's CDF Method!</h3>
-            <div class="integration-rule-box">
-              <span class="integration-rule-label">Integration Formula Used</span>
-              <div>\(\displaystyle \int x^n\,dx = \frac{x^{n+1}}{n+1}\quad \text{with limits } \int_{1/2}^{3/2} = F\!\left(\frac{3}{2}\right) - F\!\left(\frac{1}{2}\right)\)</div>
-            </div>
             <p><strong>Method 1 &mdash; Direct PDF Integration \(\int_{1/2}^{3/2} f(x)\,dx\):</strong></p>
             <p>Substitute \(c = \frac{3}{10}\) into \(P(a \lt X \lt b) = \int_a^b f(x)\,dx\) (both \(1/2\) and \(3/2\) are inside \((0, 2)\)):</p>
             \[
