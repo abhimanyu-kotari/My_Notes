@@ -845,6 +845,131 @@
       text-decoration: line-through;
     }
 
+    /* Interactive CDF Visualizer Widget */
+    .cdf-widget-card {
+      background: linear-gradient(155deg, var(--cie-green-bg-soft) 0%, var(--acad-bg-elevated) 70%);
+      border: 1.5px solid var(--cie-green);
+      border-left: 5px solid var(--cie-green);
+      border-radius: 12px;
+      padding: 1.25rem 1.4rem;
+      margin-top: 1.15rem;
+    }
+    .cdf-widget-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+    .cdf-mode-group {
+      display: inline-flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .cdf-mode-btn {
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      color: var(--acad-text-secondary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.4rem 0.78rem;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cdf-mode-btn.is-active {
+      background: var(--cie-green-bg);
+      border-color: var(--cie-green);
+      color: var(--cie-green-text);
+    }
+    .cdf-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 9px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1rem;
+    }
+    .cdf-slider-wrap {
+      flex: 1;
+      min-width: 210px;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .cdf-slider-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--cie-green);
+      cursor: pointer;
+    }
+    .cdf-readout-row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .cdf-stat-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      color: var(--acad-text-primary);
+    }
+    .cdf-stat-pill.highlight {
+      background: var(--cie-green-bg);
+      border-color: var(--cie-green-border);
+      color: var(--cie-green-text);
+    }
+    .cdf-svg-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+    .cdf-plot-box {
+      background: var(--acad-bg-inset);
+      border: 1px solid var(--acad-border);
+      border-radius: 9px;
+      padding: 0.65rem 0.85rem 0.45rem;
+    }
+    .cdf-plot-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--acad-text-muted);
+      margin-bottom: 0.25rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .cdf-svg-el {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .cdf-axis-text {
+      fill: var(--acad-text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+    .cdf-grid-line {
+      stroke: var(--acad-border);
+      stroke-width: 1;
+      stroke-dasharray: 3 3;
+    }
+    .cdf-axis-line {
+      stroke: var(--acad-border-hover);
+      stroke-width: 1.5;
+    }
 
   </style>
 </head>
@@ -893,6 +1018,7 @@
         <li class="sidebar-group-label">CIE-1 Green Overview (Tutorial 3)</li>
         <li><a href="#cie-1-focus" class="sidebar-link cie-important">&#9733; CIE-1 Continuous Map (Q4, Q5, Q9, Q10)</a></li>
         <li><a href="#understanding-concepts" class="sidebar-link cie-important">&#9733; PDF Concept &amp; GP Sir Method</a></li>
+        <li><a href="#cdf-step-by-step" class="sidebar-link cie-important">&#9733; What CDF Means + Live Slider</a></li>
         <li><a href="#important-formulas" class="sidebar-link cie-important">&#9733; Essential Continuous Formulas</a></li>
 
         <li class="sidebar-group-label">Green Important Questions (5 Continuous Qs)</li>
@@ -942,6 +1068,7 @@
         <div class="quick-jump-links">
           <a href="#cie-1-focus" class="jump-pill cie-important">&#9733; CIE-1 Continuous Map</a>
           <a href="#understanding-concepts" class="jump-pill cie-important">&#9733; Concepts &amp; GP Sir Method</a>
+          <a href="#cdf-step-by-step" class="jump-pill cie-important">&#9733; CDF Guide + Slider</a>
           <a href="#important-formulas" class="jump-pill cie-important">&#9733; Continuous Formulas</a>
           <a href="#ex-7-1" class="jump-pill cie-important">Ex 7.1 (Q9)</a>
           <a href="#ex-7-4" class="jump-pill cie-important">Ex 7.4 (Q10 Exact)</a>
@@ -1021,6 +1148,147 @@
           <li><strong>Step 4 &mdash; 5-Second Exam Check:</strong> Plug in left edge \(F_X(a) = 0\) and right edge \(F_X(b) = 1\). If differentiating \(F_X(x)\) gives back \(f(x)\), your answer is \(100\%\) right!</li>
         </ol>
       </section>
+
+      <!-- STEP-BY-STEP CDF INTUITION + SIMPLE TRIANGLE EXAMPLE + LIVE VISUAL -->
+      <div id="cdf-step-by-step" class="concept-block cie-important" style="margin-top: 1.35rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.65rem;">
+          <h3 style="margin: 0;">3. Understanding Cumulative Distribution Function (CDF) &mdash; From Scratch</h3>
+          <span class="cie-pill">&#9733; Step-by-Step Foundation + Live Visual</span>
+        </div>
+
+        <div class="term-calc-card">
+          <div class="term-calc-title">Part 1 &mdash; What &ldquo;Cumulative&rdquo; Actually Means (Zero Calculus)</div>
+          <p>Forget PDFs and integrals for 60 seconds. <strong>&ldquo;Cumulative&rdquo; just means &ldquo;running total so far.&rdquo;</strong></p>
+          <p><strong>Think of a cricket scoreboard:</strong></p>
+          <ul>
+            <li><strong>Over 1:</strong> \(6\) runs &rarr; Cumulative runs: \(6\)</li>
+            <li><strong>Over 2:</strong> \(4\) runs &rarr; Cumulative runs: \(6 + 4 = 10\)</li>
+            <li><strong>Over 3:</strong> \(8\) runs &rarr; Cumulative runs: \(10 + 8 = 18\)</li>
+          </ul>
+          <p>You just keep adding everything that happened up to that point. That is literally all &ldquo;cumulative&rdquo; means.</p>
+
+          <p style="margin-top: 0.75rem;"><strong>Simple Example: Cumulative Frequency (10-Student Mini-Quiz scored out of 4)</strong></p>
+          <div class="revision-table-wrap" style="margin: 0.65rem 0 0.85rem;">
+            <table class="revision-table">
+              <thead>
+                <tr>
+                  <th>Quiz Score (\(x\))</th>
+                  <th>Frequency (exact score)</th>
+                  <th>Cumulative Frequency (score \(\le x\))</th>
+                  <th>Cumulative Probability \(F_X(x)\) (divide by 10)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1</strong></td><td>2</td><td>2</td><td>\(\frac{2}{10} = 0.2\) (\(20\%\))</td></tr>
+                <tr><td><strong>2</strong></td><td>3</td><td>\(2 + 3 = 5\)</td><td>\(\frac{5}{10} = 0.5\) (\(50\%\))</td></tr>
+                <tr><td><strong>3</strong></td><td>4</td><td>\(5 + 4 = 9\)</td><td>\(\frac{9}{10} = 0.9\) (\(90\%\))</td></tr>
+                <tr><td><strong>4</strong></td><td>1</td><td>\(9 + 1 = 10\)</td><td>\(\frac{10}{10} = 1.0\) (\(100\%\))</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li>It <strong>always starts at \(0\)</strong> (before the lowest score) and <strong>ends at \(1\)</strong> (\(100\%\) of students counted).</li>
+            <li>If someone asks, <em>&ldquo;What is the chance a student scored \(2\) or less?&rdquo;</em> &mdash; you don&rsquo;t recalculate anything, just read the running total at \(2\): \(\mathbf{F_X(2) = 0.5}\).</li>
+            <li><strong>The Only Difference in Continuous Math (PDF to CDF):</strong> With quiz scores (\(1, 2, 3, 4\)), numbers are separate steps so you add them (\(2 + 3 + 4\)). With a continuous curve \(f(x)\), \(X\) can be any decimal (\(1.2, 1.235, 1.2358\dots\)). You can&rsquo;t add infinitely many decimals one by one, so math uses <strong>integration (\(\int\))</strong> instead of addition. An integral is just a running total for a smooth curve!</li>
+          </ul>
+        </div>
+
+        <div class="term-calc-card">
+          <div class="term-calc-title">Part 2 &mdash; Easiest Possible Continuous Example (Every Step Shown)</div>
+          <p>Before tackling messy polynomials, look at the simplest continuous curve &mdash; a right triangle on \([0, 2]\):</p>
+          \[
+          f(x) =
+          \begin{cases}
+          \dfrac{x}{2}, & 0 \le x \le 2 \\
+          0, & \text{otherwise}
+          \end{cases}
+          \]
+          <p><em>(Quick check: base \(= 2\), height at \(x=2\) is \(2/2 = 1\), so triangle area \(= \frac{1}{2} \times 2 \times 1 = 1\). Valid PDF!)</em></p>
+          <p>Imagine walking left to right along the number line holding an <strong>empty bucket</strong>, collecting area under the curve as you go. Because the curve is only switched ON between \(0\) and \(2\), there are only <strong>3 places</strong> you could be standing:</p>
+
+          <ul style="margin-top: 0.45rem;">
+            <li style="margin-bottom: 0.6rem;">
+              <strong>Case 1 &mdash; Before the curve starts (\(x \lt 0\), e.g. \(x = -3\)):</strong> You haven&rsquo;t reached \(0\) yet, so there is zero curve behind you. Your bucket is empty:
+              \[
+              F_X(x) = \mathbf{0}
+              \]
+            </li>
+            <li style="margin-bottom: 0.6rem;">
+              <strong>Case 2 &mdash; Inside the active zone (\(0 \le x \le 2\)):</strong> Your bucket started filling at \(0\) and collects everything up to your stopping point \(x\):
+              \[
+              F_X(x) = \int_0^x f(t)\,dt = \int_0^x \frac{t}{2}\,dt
+              \]
+              <div style="background: var(--acad-bg-elevated); border: 1px solid var(--acad-border); border-radius: 6px; padding: 0.55rem 0.8rem; margin: 0.45rem 0; font-size: 0.89rem;">
+                <strong>Why did \(x\) suddenly turn into \(t\)?</strong> Purely to avoid confusion. Since \(x\) is already sitting at the top of \(\int_0^{\mathbf{x}}\) as your stopping point, we use \(t\) as a temporary placeholder inside. The moment you plug in limits \(0\) and \(x\), \(t\) vanishes and you get \(x\) back!
+              </div>
+              <ol style="margin: 0.35rem 0 0; padding-left: 1.2rem;">
+                <li>Pull the constant \(\frac{1}{2}\) outside: \(\displaystyle \frac{1}{2}\int_0^x t\,dt\)</li>
+                <li>Apply the Power Rule \(\left(\int t^1\,dt = \frac{t^2}{2}\right)\): \(\displaystyle \frac{1}{2}\left[\frac{t^2}{2}\right]_0^x\)</li>
+                <li>Plug in top limit (\(x\)) minus bottom limit (\(0\)): \(\displaystyle \frac{1}{2}\left(\frac{x^2}{2} - \frac{0^2}{2}\right) = \frac{1}{2}\cdot\frac{x^2}{2} = \mathbf{\frac{x^2}{4}}\)</li>
+              </ol>
+              <p style="margin: 0.45rem 0 0;"><em>Plug in numbers to verify:</em> At \(x = 1\): \(F_X(1) = \frac{1^2}{4} = 0.25\) (\(25\%\) of area lies left of \(1\)). At \(x = 2\): \(F_X(2) = \frac{2^2}{4} = 1\) (\(100\%\) of area is now in the bucket).</p>
+            </li>
+            <li>
+              <strong>Case 3 &mdash; Past the end of the curve (\(x \gt 2\), e.g. \(x = 5\)):</strong> Your bucket is already \(100\%\) full from the \([0, 2]\) stretch, and after \(2\) the curve is \(0\), so nothing else gets added:
+              \[
+              F_X(x) = \mathbf{1}
+              \]
+            </li>
+          </ul>
+
+          <p style="margin-top: 0.65rem;">Put all 3 zones together into the complete piecewise CDF:</p>
+          \[
+          F_X(x) =
+          \begin{cases}
+          0, & x \lt 0 \\
+          \dfrac{x^2}{4}, & 0 \le x \le 2 \\
+          1, & x \gt 2
+          \end{cases}
+          \]
+        </div>
+
+        <div id="cdf-live-widget" class="cdf-widget-card">
+          <div class="cdf-widget-top">
+            <div>
+              <strong style="color: var(--acad-text-primary); font-size: 0.98rem;">Part 3 &mdash; See It Fill Up Live (PDF Area &rarr; CDF Height)</strong>
+              <p style="margin: 0.15rem 0 0; font-size: 0.86rem; color: var(--acad-text-secondary);">Drag the \(x\) slider from left to right. Watch how the green shaded area under the PDF (top) equals the height of the CDF curve (bottom).</p>
+            </div>
+            <div class="cdf-mode-group">
+              <button type="button" class="cdf-mode-btn is-active" data-cdf-mode="triangle">Simple Example: \(x/2\) on \([0, 2]\)</button>
+              <button type="button" class="cdf-mode-btn" data-cdf-mode="ex71">Original Problem (Ex 7.1): \(\frac{6}{125}x(5-x)\) on \([0, 5]\)</button>
+            </div>
+          </div>
+
+          <div class="cdf-controls-row">
+            <div class="cdf-slider-wrap">
+              <label for="cdfXSlider" style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; font-weight: 700; color: var(--acad-text-primary);">\(x =\)</label>
+              <input id="cdfXSlider" type="range" min="-0.8" max="3.0" step="0.05" value="1.0">
+            </div>
+            <div class="cdf-readout-row">
+              <span id="cdfXReadout" class="cdf-stat-pill">x = 1.00</span>
+              <span id="cdfZoneReadout" class="cdf-stat-pill">Case 2: Active Zone</span>
+              <span id="cdfValReadout" class="cdf-stat-pill highlight">F_X(x) = 0.2500 (25.0%)</span>
+            </div>
+          </div>
+
+          <div class="cdf-svg-stack">
+            <div class="cdf-plot-box">
+              <div class="cdf-plot-label">
+                <span>Top: PDF Curve \(f(t)\) &mdash; Green Shaded Area = Bucket Total</span>
+                <span id="cdfPdfFormulaLbl">f(t) = t/2 on [0, 2]</span>
+              </div>
+              <svg id="cdfPdfSvg" class="cdf-svg-el" viewBox="0 0 640 165" role="img" aria-label="PDF shaded area visualizer"></svg>
+            </div>
+            <div class="cdf-plot-box">
+              <div class="cdf-plot-label">
+                <span>Bottom: CDF Curve \(F_X(x)\) &mdash; Running Total So Far (0 to 1)</span>
+                <span id="cdfCdfFormulaLbl">F_X(x) = x^2 / 4 on [0, 2]</span>
+              </div>
+              <svg id="cdfCdfSvg" class="cdf-svg-el" viewBox="0 0 640 165" role="img" aria-label="CDF running total visualizer"></svg>
+            </div>
+          </div>
+        </div>
+      </div>
       </section>
 
       <section id="important-formulas" class="note-section content-section">
@@ -1236,45 +1504,58 @@
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(B) Find the cumulative distribution function \(F_X(x)\) &mdash; GP Sir's Easy 3-Case Method</h3>
-            <p><strong>What is \(F_X(x)\) asking?</strong> Imagine standing at any point \(x\) on the number line and asking: <em>&ldquo;How much total probability lies to my LEFT (from \(-\infty\) up to \(x\))?&rdquo;</em></p>
+            <h3 class="step-heading">(B) Find the cumulative distribution function \(F_X(x)\) &mdash; Step-by-Step Bucket Method</h3>
+            <p><strong>What is \(F_X(x)\) asking?</strong> Imagine walking left to right along the number line holding an empty bucket, collecting area under \(f(t) = \frac{6}{125}t(5-t)\) from \(-\infty\) up to your stopping point \(x\):</p>
             \[
             F_X(x) = P(X \le x) = \int_{-\infty}^{x} f(t)\,dt
             \]
+            <p><em>Where did \(\frac{6}{125}\) come from?</em> In Part (A), the unscaled curve \(x(5-x)\) had total area \(\frac{125}{6} \approx 20.83\), which is too big for probability (total must be \(1\)). Multiplying by \(\frac{6}{125}\) scales the curve so its total area equals \(1\).</p>
 
             <div class="term-calc-card">
-              <div class="term-calc-title">Why 3 Cases? (Look at the Limits \(0\) and \(5\))</div>
-              <p>Because \(f(x) = \frac{6}{125}x(5 - x)\) is ONLY turned on between \(0\) and \(5\) (and is \(0\) everywhere outside \([0, 5]\)), the integral depends on <strong>where \(x\) sits relative to \(0\) and \(5\)</strong>: before \(0\) (Case 1), inside \([0, 5]\) (Case 2), or past \(5\) (Case 3).</p>
+              <div class="term-calc-title">Step 1: Break the number line into 3 cases (around \(0\) and \(5\))</div>
+              <p>Because \(f(x) = \frac{6}{125}x(5 - x)\) is switched ON only for \(0 \le x \le 5\) and \(0\) everywhere else, your stopping point \(x\) must lie in one of 3 zones: before \(0\) (Case 1), inside \([0, 5]\) (Case 2), or past \(5\) (Case 3).</p>
             </div>
 
             <div class="term-calc-card">
               <div class="term-calc-title">Case 1: When \(x \lt 0\) (Before the curve starts &mdash; e.g. \(x = -2\))</div>
-              <p>Since \(f(t) = 0\) for every number smaller than \(0\), zero probability exists to the left of \(x\):</p>
+              <p>Every value to the left of \(x\) sits where \(f(t) = 0\), so your bucket is still completely empty:</p>
               \[
               F_X(x) = \int_{-\infty}^{x} 0\,dt = \mathbf{0}
               \]
             </div>
 
             <div class="term-calc-card">
-              <div class="term-calc-title">Case 2: When \(0 \le x \le 5\) (Inside the active interval &mdash; e.g. \(x = 3\))</div>
-              <p>Everything before \(0\) has height \(0\) (\(\int_{-\infty}^0 0\,dt = 0\)), so <strong>just start integrating at the left edge \(0\) and stop at \(x\)!</strong> (We swap \(x \to t\) inside only because \(x\) is already at the top limit \(\int_0^x\)):</p>
+              <div class="term-calc-title">Case 2: When \(0 \le x \le 5\) (Inside the active zone)</div>
+              <p><strong>Why \(f(t)\) instead of \(f(x)\)?</strong> Because \(x\) is already busy sitting at the top limit \(\int_0^{\mathbf{x}}\) as your stopping value, we temporarily swap \(x \to t\) inside the integrand. Also, everything before \(0\) integrates to \(0\), so only the \([0, x]\) stretch contributes:</p>
+              \[
+              F_X(x) = \int_{-\infty}^{x} f(t)\,dt = \underbrace{\int_{-\infty}^{0} 0\,dt}_{=\,0} + \int_{0}^{x} \frac{6}{125}t(5 - t)\,dt = \frac{6}{125}\int_{0}^{x}(5t - t^2)\,dt
+              \]
               <div class="integration-rule-box">
                 <span class="integration-rule-label">Integration Formula Used</span>
                 <div>\(\displaystyle \int t^n\,dt = \frac{t^{n+1}}{n+1} \implies \int 5t\,dt = \frac{5t^2}{2},\quad \int t^2\,dt = \frac{t^3}{3}\)</div>
               </div>
+              <p><strong>Tiny Step 2a &mdash; Integrate term by term, then plug in upper limit \(t = x\) minus lower limit \(t = 0\):</strong></p>
               \[
-              F_X(x) = \int_{0}^{x} f(t)\,dt = \frac{6}{125}\int_{0}^{x} t(5 - t)\,dt = \frac{6}{125}\int_{0}^{x}(5t - t^2)\,dt
+              F_X(x) = \frac{6}{125}\left[\frac{5t^2}{2} - \frac{t^3}{3}\right]_{0}^{x}
+              = \frac{6}{125}\left[\left(\frac{5x^2}{2} - \frac{x^3}{3}\right) - \left(\frac{5(0)^2}{2} - \frac{(0)^3}{3}\right)\right]
+              = \frac{6}{125}\left(\frac{5x^2}{2} - \frac{x^3}{3}\right)
               \]
+              <p><strong>Tiny Step 2b &mdash; Decoding the fraction jump (how \(\frac{6}{125}\left(\frac{5x^2}{2} - \frac{x^3}{3}\right)\) turns into \(\frac{15x^2 - 2x^3}{125}\)):</strong></p>
+              <ol style="margin: 0.25rem 0 0.5rem; padding-left: 1.25rem;">
+                <li>Give both terms inside brackets the common denominator \(6\): multiply \(\frac{5x^2}{2}\) top &amp; bottom by \(3\) &rarr; \(\frac{15x^2}{6}\), and multiply \(\frac{x^3}{3}\) top &amp; bottom by \(2\) &rarr; \(\frac{2x^3}{6}\).</li>
+                <li>Combine them into one fraction: \(\displaystyle \frac{6}{125}\cdot\frac{15x^2 - 2x^3}{6}\).</li>
+                <li>Cancel the \(6\) on top with the \(6\) on the bottom!</li>
+              </ol>
               \[
-              = \frac{6}{125}\left[\frac{5t^2}{2} - \frac{t^3}{3}\right]_{0}^{x} = \frac{6}{125}\left[\left(\frac{5x^2}{2} - \frac{x^3}{3}\right) - 0\right] = \frac{6}{125}\left(\frac{15x^2 - 2x^3}{6}\right) = \mathbf{\frac{15x^2 - 2x^3}{125}}
+              F_X(x) = \frac{\cancel{6}}{125}\left(\frac{15x^2 - 2x^3}{\cancel{6}}\right) = \mathbf{\frac{15x^2 - 2x^3}{125}} = \frac{x^2(15 - 2x)}{125}
               \]
             </div>
 
             <div class="term-calc-card">
               <div class="term-calc-title">Case 3: When \(x \gt 5\) (Past the end of the curve &mdash; e.g. \(x = 8\))</div>
-              <p>You already passed the whole active curve \([0, 5]\) (total area \(= 1\)), and after \(5\) the curve is \(0\) again, so:</p>
+              <p>By \(x = 5\), your bucket has already collected \(100\%\) of the area (\(= 1\)), and past \(5\) the height is \(0\), so it stays full:</p>
               \[
-              F_X(x) = \int_{0}^{5} f(t)\,dt + \int_{5}^{x} 0\,dt = 1 + 0 = \mathbf{1}
+              F_X(x) = \int_{-\infty}^{0} 0\,dt + \int_{0}^{5} f(t)\,dt + \int_{5}^{x} 0\,dt = 0 + 1 + 0 = \mathbf{1}
               \]
             </div>
 
@@ -1290,15 +1571,19 @@
               \end{cases}
               }
               \]
-              <p><strong>Sanity Check:</strong> Plug in \(x = 0 \implies \frac{0}{125} = 0\). Plug in \(x = 5 \implies \frac{15(25) - 2(125)}{125} = \frac{375 - 250}{125} = 1\). Differentiating \(\frac{15x^2 - 2x^3}{125}\) gives \(\frac{30x - 6x^2}{125} = \frac{6}{125}x(5-x) = f(x)\). Matches \(100\%\)!</p>
+              <p><strong>Sanity Check:</strong> Plug in left edge \(x = 0 \implies \frac{15(0)^2 - 2(0)^3}{125} = 0\). Plug in right edge \(x = 5 \implies \frac{15(25) - 2(125)}{125} = \frac{375 - 250}{125} = 1\). Differentiating \(\frac{15x^2 - 2x^3}{125}\) gives \(\frac{30x - 6x^2}{125} = \frac{6}{125}x(5-x) = f(x)\). Matches \(100\%\)!</p>
             </div>
           </div>
 
           <div class="step-item">
             <h3 class="step-heading">(C) Find \(P(2\leq X\leq3)\) using part (B) &amp; Verify via PDF</h3>
-            <p><strong>Method 1 &mdash; Using CDF \(F_X(3) - F_X(2)\) (Fastest! Both \(2\) and \(3\) lie inside Case 2):</strong></p>
+            <p><strong>Why is \(P(2 \le X \le 3) = F_X(3) - F_X(2)\)? (Measuring-Tape Analogy):</strong> \(F_X(3)\) is the running total collected from \(0\) all the way to \(3\). \(F_X(2)\) is the running total from \(0\) to \(2\). Subtracting them chops off the \(0\)-to-\(2\) piece, leaving only the slice between \(2\) and \(3\)!</p>
+            <p><strong>Method 1 &mdash; Using CDF \(F_X(3) - F_X(2)\) (Fastest! Both \(2\) and \(3\) sit in Case 2):</strong></p>
             \[
-            F_X(3)=\frac{15(3^2)-2(3^3)}{125} = \frac{135-54}{125} = \frac{81}{125}, \qquad F_X(2)=\frac{15(2^2)-2(2^3)}{125} = \frac{60-16}{125} = \frac{44}{125}
+            F_X(3)=\frac{15(3^2)-2(3^3)}{125} = \frac{15(9)-2(27)}{125} = \frac{135-54}{125} = \frac{81}{125}
+            \]
+            \[
+            F_X(2)=\frac{15(2^2)-2(2^3)}{125} = \frac{15(4)-2(8)}{125} = \frac{60-16}{125} = \frac{44}{125}
             \]
             \[
             P(2\leq X\leq3) = F_X(3) - F_X(2) = \frac{81}{125}-\frac{44}{125} = \boxed{\frac{37}{125}=0.296}
@@ -1710,8 +1995,17 @@
             \[
             P\left(\frac{1}{2} \lt X \lt \frac{3}{2}\right) = \frac{3}{10}\left(\frac{9}{4} - \frac{1}{3}\right) = \frac{3}{10}\left(\frac{27 - 4}{12}\right) = \frac{3}{10} \times \frac{23}{12} = \frac{23}{40} = 0.575
             \]
-            <p><strong>Method 2 &mdash; GP Sir's Easy CDF Shortcut \(F_X(3/2) - F_X(1/2)\):</strong></p>
-            <p>Inside \((0, 2)\), integrate from \(0\) to \(x\): \(F_X(x) = \frac{3}{10}\int_0^x (3t - t^2)\,dt = \frac{3}{10}\left(\frac{3x^2}{2} - \frac{x^3}{3}\right) = \frac{3}{10}\left(\frac{9x^2 - 2x^3}{6}\right) = \frac{9x^2 - 2x^3}{20}\). <em>(Quick check: \(F_X(0) = 0\), \(F_X(2) = \frac{36 - 16}{20} = 1\)!)</em></p>
+            <p><strong>Method 2 &mdash; Step-by-Step Bucket CDF Shortcut \(F_X(3/2) - F_X(1/2)\):</strong></p>
+            <div class="term-calc-card">
+              <div class="term-calc-title">Step-by-Step CDF Inside Active Interval \(0 \lt x \lt 2\)</div>
+              <ol style="margin: 0.25rem 0 0; padding-left: 1.25rem;">
+                <li><strong>Swap \(x \to t\) and integrate from \(0\) to \(x\):</strong> \(F_X(x) = \frac{3}{10}\int_0^x (3t - t^2)\,dt = \frac{3}{10}\left[\frac{3t^2}{2} - \frac{t^3}{3}\right]_0^x\)</li>
+                <li><strong>Plug in top limit \(x\) minus bottom limit \(0\):</strong> \(\frac{3}{10}\left(\frac{3x^2}{2} - \frac{x^3}{3}\right)\)</li>
+                <li><strong>Common denominator \(6\):</strong> Turn \(\frac{3x^2}{2}\) into \(\frac{9x^2}{6}\) and \(\frac{x^3}{3}\) into \(\frac{2x^3}{6}\): \(\frac{3}{10}\left(\frac{9x^2 - 2x^3}{6}\right)\)</li>
+                <li><strong>Simplify \(\frac{3}{10 \times 6} = \frac{3}{60} = \frac{1}{20}\):</strong> \(\displaystyle F_X(x) = \mathbf{\frac{9x^2 - 2x^3}{20}}\) <em>(Sanity check: \(F_X(0)=0\), \(F_X(2) = \frac{36-16}{20} = 1\)!)</em></li>
+              </ol>
+            </div>
+            <p style="margin-top: 0.6rem;">Now subtract the \(0\)-to-\(\frac{1}{2}\) piece from the \(0\)-to-\(\frac{3}{2}\) piece:</p>
             \[
             F_X\!\left(\frac{3}{2}\right) = \frac{9(9/4) - 2(27/8)}{20} = \frac{81/4 - 27/4}{20} = \frac{54/4}{20} = \frac{27}{40}, \qquad
             F_X\!\left(\frac{1}{2}\right) = \frac{9(1/4) - 2(1/8)}{20} = \frac{9/4 - 1/4}{20} = \frac{2}{20} = \frac{4}{40}
@@ -1849,6 +2143,146 @@
         } catch (e) {}
         sync();
         boxes.forEach(function(cb) { cb.addEventListener('change', sync); });
+      }
+
+      // Live Interactive PDF -> CDF Visualizer
+      var slider = document.getElementById('cdfXSlider');
+      var pdfSvg = document.getElementById('cdfPdfSvg');
+      var cdfSvg = document.getElementById('cdfCdfSvg');
+      var xReadout = document.getElementById('cdfXReadout');
+      var zoneReadout = document.getElementById('cdfZoneReadout');
+      var valReadout = document.getElementById('cdfValReadout');
+      var pdfLbl = document.getElementById('cdfPdfFormulaLbl');
+      var cdfLbl = document.getElementById('cdfCdfFormulaLbl');
+      var modeBtns = document.querySelectorAll('[data-cdf-mode]');
+
+      if (slider && pdfSvg && cdfSvg) {
+        var configs = {
+          triangle: {
+            xMin: -0.8, xMax: 3.0, a: 0, b: 2, defaultX: 1.0, yMaxPdf: 1.15,
+            ticks: [0, 1, 2],
+            pdfFormula: 'f(t) = t/2 on [0, 2]',
+            cdfFormula: 'F_X(x) = x\u00B2 / 4 on [0, 2]',
+            pdf: function(t) { return (t >= 0 && t <= 2) ? t / 2 : 0; },
+            cdf: function(x) { return x < 0 ? 0 : (x > 2 ? 1 : (x * x) / 4); }
+          },
+          ex71: {
+            xMin: -1.0, xMax: 6.2, a: 0, b: 5, defaultX: 2.5, yMaxPdf: 0.36,
+            ticks: [0, 1, 2, 3, 4, 5],
+            pdfFormula: 'f(t) = (6/125)t(5\u2212t) on [0, 5]',
+            cdfFormula: 'F_X(x) = (15x\u00B2 \u2212 2x\u00B3) / 125 on [0, 5]',
+            pdf: function(t) { return (t >= 0 && t <= 5) ? (6 / 125) * t * (5 - t) : 0; },
+            cdf: function(x) { return x < 0 ? 0 : (x > 5 ? 1 : (15 * x * x - 2 * x * x * x) / 125); }
+          }
+        };
+        var mode = 'triangle';
+
+        function drawCharts() {
+          var cfg = configs[mode];
+          var x = parseFloat(slider.value);
+          var fx = cfg.cdf(x);
+          var zone = x < cfg.a ? 'Case 1: x < ' + cfg.a + ' (Empty)'
+                   : (x > cfg.b ? 'Case 3: x > ' + cfg.b + ' (Full!)'
+                   : 'Case 2: Active [' + cfg.a + ', ' + cfg.b + ']');
+
+          xReadout.textContent = 'x = ' + x.toFixed(2);
+          zoneReadout.textContent = zone;
+          valReadout.textContent = 'F_X(x) = ' + fx.toFixed(4) + ' (' + (fx * 100).toFixed(1) + '%)';
+
+          var W = 640, H = 165, padL = 46, padR = 20, padT = 14, padB = 26;
+          var plotW = W - padL - padR, plotH = H - padT - padB;
+          function sx(v) { return padL + ((v - cfg.xMin) / (cfg.xMax - cfg.xMin)) * plotW; }
+          function syPdf(y) { return padT + plotH - (y / cfg.yMaxPdf) * plotH; }
+          function syCdf(y) { return padT + plotH - y * plotH; }
+
+          var N = 160;
+          var pdfCurvePts = [];
+          var shadePts = [];
+          var xZeroPdf = syPdf(0);
+          var shadeStart = Math.max(cfg.xMin, cfg.a);
+          var shadeEnd = Math.min(x, cfg.b);
+
+          for (var i = 0; i <= N; i++) {
+            var tv = cfg.xMin + (i / N) * (cfg.xMax - cfg.xMin);
+            pdfCurvePts.push(sx(tv).toFixed(1) + ',' + syPdf(cfg.pdf(tv)).toFixed(1));
+          }
+          if (x > cfg.a) {
+            shadePts.push(sx(cfg.a).toFixed(1) + ',' + xZeroPdf.toFixed(1));
+            for (var j = 0; j <= 100; j++) {
+              var st = cfg.a + (j / 100) * (shadeEnd - cfg.a);
+              shadePts.push(sx(st).toFixed(1) + ',' + syPdf(cfg.pdf(st)).toFixed(1));
+            }
+            shadePts.push(sx(shadeEnd).toFixed(1) + ',' + xZeroPdf.toFixed(1));
+          }
+
+          var pdfTicks = cfg.ticks.map(function(tk) {
+            var tx = sx(tk).toFixed(1);
+            return '<line class="cdf-grid-line" x1="' + tx + '" y1="' + padT + '" x2="' + tx + '" y2="' + xZeroPdf + '"></line>'
+                 + '<text class="cdf-axis-text" x="' + tx + '" y="' + (H - 8) + '" text-anchor="middle">' + tk + '</text>';
+          }).join('');
+
+          pdfSvg.innerHTML =
+            pdfTicks
+            + '<line class="cdf-axis-line" x1="' + padL + '" y1="' + xZeroPdf + '" x2="' + (W - padR) + '" y2="' + xZeroPdf + '"></line>'
+            + '<line class="cdf-axis-line" x1="' + sx(0).toFixed(1) + '" y1="' + padT + '" x2="' + sx(0).toFixed(1) + '" y2="' + xZeroPdf + '"></line>'
+            + (shadePts.length ? '<polygon points="' + shadePts.join(' ') + '" fill="rgba(34, 197, 94, 0.32)"></polygon>' : '')
+            + '<polyline fill="none" stroke="#38BDF8" stroke-width="2.5" points="' + pdfCurvePts.join(' ') + '"></polyline>'
+            + '<line x1="' + sx(x).toFixed(1) + '" y1="' + padT + '" x2="' + sx(x).toFixed(1) + '" y2="' + xZeroPdf + '" stroke="#4ADE80" stroke-width="2" stroke-dasharray="4 3"></line>'
+            + '<circle cx="' + sx(x).toFixed(1) + '" cy="' + syPdf(cfg.pdf(x)).toFixed(1) + '" r="4.5" fill="#4ADE80"></circle>';
+
+          var cdfCurvePts = [];
+          var activeCdfPts = [];
+          var xZeroCdf = syCdf(0);
+          for (var k = 0; k <= N; k++) {
+            var xv = cfg.xMin + (k / N) * (cfg.xMax - cfg.xMin);
+            var px = sx(xv).toFixed(1) + ',' + syCdf(cfg.cdf(xv)).toFixed(1);
+            cdfCurvePts.push(px);
+            if (xv <= x) activeCdfPts.push(px);
+          }
+          activeCdfPts.push(sx(x).toFixed(1) + ',' + syCdf(fx).toFixed(1));
+
+          var cdfYTicks = [0, 0.5, 1].map(function(yv) {
+            var py = syCdf(yv).toFixed(1);
+            return '<line class="cdf-grid-line" x1="' + padL + '" y1="' + py + '" x2="' + (W - padR) + '" y2="' + py + '"></line>'
+                 + '<text class="cdf-axis-text" x="' + (padL - 8) + '" y="' + (parseFloat(py) + 4) + '" text-anchor="end">' + yv.toFixed(1) + '</text>';
+          }).join('');
+          var cdfXTicks = cfg.ticks.map(function(tk) {
+            var tx = sx(tk).toFixed(1);
+            return '<line class="cdf-grid-line" x1="' + tx + '" y1="' + padT + '" x2="' + tx + '" y2="' + xZeroCdf + '"></line>'
+                 + '<text class="cdf-axis-text" x="' + tx + '" y="' + (H - 8) + '" text-anchor="middle">' + tk + '</text>';
+          }).join('');
+
+          cdfSvg.innerHTML =
+            cdfYTicks + cdfXTicks
+            + '<line class="cdf-axis-line" x1="' + padL + '" y1="' + xZeroCdf + '" x2="' + (W - padR) + '" y2="' + xZeroCdf + '"></line>'
+            + '<line class="cdf-axis-line" x1="' + sx(0).toFixed(1) + '" y1="' + padT + '" x2="' + sx(0).toFixed(1) + '" y2="' + xZeroCdf + '"></line>'
+            + '<polyline fill="none" stroke="rgba(161, 161, 170, 0.45)" stroke-width="2" stroke-dasharray="4 4" points="' + cdfCurvePts.join(' ') + '"></polyline>'
+            + '<polyline fill="none" stroke="#22C55E" stroke-width="3" points="' + activeCdfPts.join(' ') + '"></polyline>'
+            + '<line x1="' + sx(x).toFixed(1) + '" y1="' + syCdf(fx).toFixed(1) + '" x2="' + sx(x).toFixed(1) + '" y2="' + xZeroCdf + '" stroke="#4ADE80" stroke-width="1.5" stroke-dasharray="3 3"></line>'
+            + '<circle cx="' + sx(x).toFixed(1) + '" cy="' + syCdf(fx).toFixed(1) + '" r="5" fill="#4ADE80" stroke="#0A0A0A" stroke-width="1.5"></circle>';
+        }
+
+        function setMode(nextMode) {
+          mode = nextMode;
+          var cfg = configs[mode];
+          slider.min = cfg.xMin;
+          slider.max = cfg.xMax;
+          slider.value = cfg.defaultX;
+          pdfLbl.textContent = cfg.pdfFormula;
+          cdfLbl.textContent = cfg.cdfFormula;
+          modeBtns.forEach(function(b) {
+            b.classList.toggle('is-active', b.getAttribute('data-cdf-mode') === mode);
+          });
+          drawCharts();
+        }
+
+        modeBtns.forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            setMode(btn.getAttribute('data-cdf-mode'));
+          });
+        });
+        slider.addEventListener('input', drawCharts);
+        setMode('triangle');
       }
     })();
   </script>
