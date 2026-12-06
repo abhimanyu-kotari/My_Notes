@@ -1203,12 +1203,15 @@
             \[
             P(X\gt 20)=\int_{20}^{\infty}f(x)\,dx = \int_{20}^{\infty}\frac{10}{x^2}\,dx
             \]
-            <p><strong>Step 2:</strong> Rewrite \(\frac{1}{x^2} = x^{-2}\) and integrate using the Power Rule:</p>
+            <p><strong>Step 2:</strong> Rewrite \(\frac{1}{x^2} = x^{-2}\), integrate \(\left(\int x^{-2}\,dx = \frac{x^{-2+1}}{-2+1} = -\frac{1}{x}\right)\), then evaluate upper limit (\(\infty\)) minus lower limit (\(20\)):</p>
             \[
-            P(X\gt 20)=10\int_{20}^{\infty}x^{-2}\,dx = 10\left[-\frac1x\right]_{20}^{\infty} = 10\left[\left(-\lim_{x\to\infty}\frac{1}{x}\right) - \left(-\frac{1}{20}\right)\right] = 10\left(0+\frac1{20}\right) = \frac{10}{20}
-            \]
-            \[
-            \boxed{P(X\gt 20)=\frac12=0.5}
+            \begin{aligned}
+            P(X\gt 20) &= 10\int_{20}^{\infty} x^{-2}\,dx \\
+                       &= 10\left[-\frac{1}{x}\right]_{20}^{\infty} \\
+                       &= 10\left[\left(-\lim_{x\to\infty}\frac{1}{x}\right) - \left(-\frac{1}{20}\right)\right] \\
+                       &= 10\left(0 + \frac{1}{20}\right) \quad\text{(since } -\left(-\tfrac{1}{20}\right) = +\tfrac{1}{20}\text{)} \\
+                       &= \frac{10}{20} = \boxed{\frac{1}{2} = 0.5}
+            \end{aligned}
             \]
           </div>
 
@@ -1226,9 +1229,15 @@
 
             <div class="term-calc-card">
               <div class="term-calc-title">Case 2: When \(x \ge 10\) (Start at \(10\) and integrate up to \(x\))</div>
-              <p>Everything before \(10\) is \(0\), so start integrating at \(10\) and stop at \(x\) (using \(\int t^{-2}\,dt = -\frac{1}{t}\)):</p>
+              <p>Everything before \(10\) is \(0\), so start integrating at \(10\) and stop at \(x\) (swap \(x \to t\), use \(\int t^{-2}\,dt = -\frac{1}{t}\)):</p>
               \[
-              F_X(x) = \int_{10}^{x} \frac{10}{t^2}\,dt = 10\int_{10}^{x} t^{-2}\,dt = 10\left[-\frac{1}{t}\right]_{10}^{x} = 10\left(-\frac{1}{x} - \left(-\frac{1}{10}\right)\right) = 10\left(\frac{1}{10} - \frac{1}{x}\right) = \mathbf{1 - \frac{10}{x}}
+              \begin{aligned}
+              F_X(x) &= \int_{10}^{x} \frac{10}{t^2}\,dt = 10\int_{10}^{x} t^{-2}\,dt \\
+                     &= 10\left[-\frac{1}{t}\right]_{10}^{x} \\
+                     &= 10\left[\left(-\frac{1}{x}\right) - \left(-\frac{1}{10}\right)\right] \quad\text{(plug in } t = x \text{ minus } t = 10\text{)} \\
+                     &= 10\left(-\frac{1}{x} + \frac{1}{10}\right) = 10\left(\frac{1}{10} - \frac{1}{x}\right) \\
+                     &= 10\cdot\frac{1}{10} - 10\cdot\frac{1}{x} = \mathbf{1 - \frac{10}{x}}
+              \end{aligned}
               \]
             </div>
 
@@ -1252,11 +1261,19 @@
             <p><strong>Anti-Confusion Rule:</strong> For any continuous RV, the probability of hitting one exact point is \(0\) (\(P(X = 35) = 0\)), so \(P(X \ge 35)\) and \(P(X \gt 35)\) are <strong>identical</strong>!</p>
             <p><strong>Method 1 &mdash; GP Sir's CDF Shortcut \(1 - F_X(35)\):</strong></p>
             \[
-            P(X\geq 35)=1-F_X(35) = 1-\left(1-\frac{10}{35}\right) = \frac{10}{35} = \boxed{\frac{2}{7}\approx 0.2857}
+            \begin{aligned}
+            P(X \ge 35) &= 1 - F_X(35) \\
+                        &= 1 - \left(1 - \frac{10}{35}\right) = 1 - 1 + \frac{10}{35} \\
+                        &= \frac{10}{35} = \boxed{\frac{2}{7} \approx 0.2857}
+            \end{aligned}
             \]
             <p><strong>Method 2 &mdash; Verification by Direct PDF Integration \(\int_{35}^\infty f(x)\,dx\):</strong></p>
             \[
-            \int_{35}^{\infty}\frac{10}{x^2}\,dx = 10\left[-\frac{1}{x}\right]_{35}^{\infty} = 10\left(0 - \left(-\frac{1}{35}\right)\right) = \frac{10}{35} = \frac{2}{7}
+            \begin{aligned}
+            \int_{35}^{\infty}\frac{10}{x^2}\,dx &= 10\left[-\frac{1}{x}\right]_{35}^{\infty} \\
+                                                &= 10\left(0 - \left(-\frac{1}{35}\right)\right) \\
+                                                &= 10 \times \frac{1}{35} = \frac{10}{35} = \frac{2}{7}
+            \end{aligned}
             \]
           </div>
         </div>
@@ -1597,10 +1614,21 @@
           <div class="step-item">
             <h3 class="step-heading">Step 2: Find the constant \(k\)</h3>
             \[
-            \int_0^{10}f_X(x)\,dx=1 \implies \int_0^{10}k\frac{x}{5}\,dx = 1 \implies \frac{k}{5}\int_0^{10}x\,dx=1
+            \begin{aligned}
+            \int_0^{10} f_X(x)\,dx &= 1 \\
+            \int_0^{10} k\frac{x}{5}\,dx &= 1 \\
+            \frac{k}{5}\int_0^{10} x\,dx &= 1 \\
+            \frac{k}{5}\left[\frac{x^2}{2}\right]_0^{10} &= 1
+            \end{aligned}
             \]
+            <p>Plug in \(x = 10\) minus \(x = 0\) and solve for \(k\):</p>
             \[
-            \frac{k}{5}\left[\frac{x^2}{2}\right]_0^{10}=1 \implies \frac{k}{5}\left(\frac{10^2}{2} - 0\right) = 1 \implies \frac{k}{5}\times\frac{100}{2}=1 \implies \frac{k}{5}\times 50 = 1 \implies 10k=1 \implies \boxed{k=\frac1{10}}
+            \begin{aligned}
+            \frac{k}{5}\left(\frac{10^2}{2} - 0\right) &= 1 \\
+            \frac{k}{5} \times \frac{100}{2} &= 1 \\
+            \frac{k}{5} \times 50 &= 1 \\
+            10k &= 1 \implies \boxed{k = \frac{1}{10}}
+            \end{aligned}
             \]
             <p>Substitute \(k = \frac{1}{10}\) back into \(f_X(x) = k\frac{x}{5}\):</p>
             \[
@@ -1621,12 +1649,13 @@
             \[
             E[Y]=3\int_0^{10}x^2\left(\frac{x}{50}\right)\,dx = \frac3{50}\int_0^{10}x^3\,dx
             \]
-            <p>Integrate \(x^3\) to \(\frac{x^4}{4}\), evaluate at \(x = 10\) (\(10^4 = 10,000\)), and simplify:</p>
+            <p>Integrate \(x^3\) to \(\frac{x^4}{4}\), evaluate at \(x = 10\) (\(10^4 = 10,000\)), and simplify step by step:</p>
             \[
-            E[Y]=\frac3{50}\left[\frac{x^4}{4}\right]_0^{10} = \frac3{50}\left(\frac{10,000}{4} - 0\right) = \frac3{50}\times2500 = 3 \times \frac{2500}{50} = 3 \times 50
-            \]
-            \[
-            \boxed{E[Y]=150}
+            \begin{aligned}
+            E[Y] &= \frac{3}{50}\left[\frac{x^4}{4}\right]_0^{10} \\
+                 &= \frac{3}{50}\left(\frac{10^4}{4} - 0\right) = \frac{3}{50}\times\frac{10,000}{4} \\
+                 &= \frac{3}{50} \times 2500 = 3 \times \frac{2500}{50} = 3 \times 50 = \mathbf{150}
+            \end{aligned}
             \]
           </div>
         </div>

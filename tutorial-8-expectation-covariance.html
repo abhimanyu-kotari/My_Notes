@@ -1303,10 +1303,15 @@
               E[XY]=\int_0^1\int_0^1 xy(x+y)\,dy\,dx=\int_0^1\int_0^1(x^2y+xy^2)\,dy\,dx
               \]
             </div>
-            <p>Integrate with respect to \(y\), then with respect to \(x\):</p>
+            <p>First integrate with respect to \(y\), then plug in \(y = 1\) minus \(y = 0\), then integrate with respect to \(x\):</p>
             <div class="math-block">
               \[
-              E[XY]=\int_0^1\left[\frac{x^2y^2}{2}+\frac{xy^3}{3}\right]_0^1 dx=\int_0^1\left(\frac{x^2}{2}+\frac{x}{3}\right)dx=\left[\frac{x^3}{6}+\frac{x^2}{6}\right]_0^1=\frac{1}{6}+\frac{1}{6}
+              \begin{aligned}
+              E[XY] &= \int_0^1\left[\frac{x^2y^2}{2}+\frac{xy^3}{3}\right]_{y=0}^{y=1} dx \\
+                    &= \int_0^1\left(\frac{x^2}{2}+\frac{x}{3}\right)dx \\
+                    &= \left[\frac{x^3}{6}+\frac{x^2}{6}\right]_{x=0}^{x=1} \\
+                    &= \frac{1}{6}+\frac{1}{6} = \frac{2}{6} = \frac{1}{3}
+              \end{aligned}
               \]
               \[
               \boxed{E[XY]=\frac{1}{3}}
@@ -1321,7 +1326,12 @@
               E[X]=\int_0^1\int_0^1 x(x+y)\,dy\,dx=\int_0^1\int_0^1(x^2+xy)\,dy\,dx
               \]
               \[
-              =\int_0^1\left[x^2y+\frac{xy^2}{2}\right]_0^1 dx=\int_0^1\left(x^2+\frac{x}{2}\right)dx=\left[\frac{x^3}{3}+\frac{x^2}{4}\right]_0^1=\frac{1}{3}+\frac{1}{4}=\frac{4}{12}+\frac{3}{12}
+              \begin{aligned}
+              E[X] &= \int_0^1\left[x^2y+\frac{xy^2}{2}\right]_{y=0}^{y=1} dx \\
+                   &= \int_0^1\left(x^2+\frac{x}{2}\right)dx \\
+                   &= \left[\frac{x^3}{3}+\frac{x^2}{4}\right]_{x=0}^{x=1} \\
+                   &= \frac{1}{3}+\frac{1}{4}=\frac{4}{12}+\frac{3}{12} = \frac{7}{12}
+              \end{aligned}
               \]
               \[
               \boxed{E[X]=\frac{7}{12}}
@@ -1360,7 +1370,12 @@
               E[X^2]=\int_0^1\int_0^1 x^2(x+y)\,dy\,dx=\int_0^1\int_0^1(x^3+x^2y)\,dy\,dx
               \]
               \[
-              =\int_0^1\left(x^3+\frac{x^2}{2}\right)dx=\left[\frac{x^4}{4}+\frac{x^3}{6}\right]_0^1=\frac{1}{4}+\frac{1}{6}=\frac{3}{12}+\frac{2}{12}
+              \begin{aligned}
+              E[X^2] &= \int_0^1\left[x^3 y + \frac{x^2 y^2}{2}\right]_{y=0}^{y=1} dx \\
+                     &= \int_0^1\left(x^3+\frac{x^2}{2}\right)dx \\
+                     &= \left[\frac{x^4}{4}+\frac{x^3}{6}\right]_{x=0}^{x=1} \\
+                     &= \frac{1}{4}+\frac{1}{6}=\frac{3}{12}+\frac{2}{12} = \frac{5}{12}
+              \end{aligned}
               \]
               \[
               \boxed{E[X^2]=\frac{5}{12}}
