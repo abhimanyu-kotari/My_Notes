@@ -1202,42 +1202,82 @@
         <div class="solution-steps">
           <h4>Step-by-Step Solution</h4>
 
-          <p><strong>(a) Find the MGF</strong></p>
+          <p><strong>We'll solve (a) first.</strong></p>
 
           <div class="step-item">
-            <div class="step-title">Step 1: Write the discrete MGF formula</div>
+            <div class="step-title">Step 1: Understand the question</div>
+            <p>We have a fair 4-sided die. What are the possible values?</p>
             <div class="math-block">
               \[
-              M_X(t)=E[e^{tX}]
+              X = 1, 2, 3, 4
+              \]
+            </div>
+            <p>Because the die is fair, every number has an equal probability:</p>
+            <div class="math-block">
+              \[
+              P(X=x)=\frac{1}{4}
+              \]
+            </div>
+            <p>So our probability distribution is:</p>
+            <div class="revision-table-wrap" style="margin-bottom: 0;">
+              <table class="revision-table">
+                <thead>
+                  <tr><th>\(X\)</th><th>Probability \(P(X=x)\)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>\(1\)</td><td>\(1/4\)</td></tr>
+                  <tr><td>\(2\)</td><td>\(1/4\)</td></tr>
+                  <tr><td>\(3\)</td><td>\(1/4\)</td></tr>
+                  <tr><td>\(4\)</td><td>\(1/4\)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 2: Identify the formula</div>
+            <p>Since this is a discrete random variable, we use:</p>
+            <div class="math-block">
+              \[
+              \boxed{M_X(t)=\sum_x e^{tx}P(X=x)}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 2: Expand using all possible outcomes</div>
+            <div class="step-title">Step 3: Substitute the values</div>
+            <p>We have four possible values: \(1\), \(2\), \(3\), and \(4\). Therefore:</p>
             <div class="math-block">
               \[
-              M_X(t)=\sum_x e^{tx}P(X=x)
+              M_X(t)=e^{t(1)}\frac{1}{4}+e^{t(2)}\frac{1}{4}+e^{t(3)}\frac{1}{4}+e^{t(4)}\frac{1}{4}
               \]
             </div>
-            <p>Substitute the four outcomes:</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 4: Simplify</div>
+            <p>Taking \(\frac{1}{4}\) common:</p>
             <div class="math-block">
               \[
-              M_X(t)=e^t\left(\frac{1}{4}\right)+e^{2t}\left(\frac{1}{4}\right)+e^{3t}\left(\frac{1}{4}\right)+e^{4t}\left(\frac{1}{4}\right)
+              M_X(t)=\frac{1}{4}(e^t+e^{2t}+e^{3t}+e^{4t})
               \]
             </div>
-            <p>Take the common factor:</p>
-            <div class="math-block">
+          </div>
+
+          <div class="answer-box" style="margin-top: 1rem;">
+            <div class="answer-label">Final answer &ndash; Part (a)</div>
+            <div class="math-block" style="margin-bottom: 0;">
               \[
               \boxed{M_X(t)=\frac{1}{4}(e^t+e^{2t}+e^{3t}+e^{4t})}
               \]
             </div>
           </div>
 
-          <p style="margin-top: 1.25rem;"><strong>(b) Find the first and second moments</strong></p>
+          <p style="margin-top: 1.5rem;"><strong>Now we'll solve (b): Find the first and second moments</strong></p>
 
           <div class="step-item">
             <div class="step-title">Step 1: Differentiate the MGF once</div>
+            <p>Using \(\frac{d}{dt}(e^{at}) = a e^{at}\) on each term:</p>
             <div class="math-block">
               \[
               M'_X(t)=\frac{1}{4}(e^t+2e^{2t}+3e^{3t}+4e^{4t})
@@ -1246,11 +1286,11 @@
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 2: Substitute \(t=0\)</div>
-            <p>Remember: \(E[X]=M'_X(0)\). Therefore:</p>
+            <div class="step-title">Step 2: Substitute \(t=0\) to find \(E[X]\)</div>
+            <p>Remember: \(E[X]=M'_X(0)\), and \(e^0 = 1\):</p>
             <div class="math-block">
               \[
-              E[X]=\frac{1}{4}(1+2+3+4)=\frac{10}{4}
+              E[X]=\frac{1}{4}(e^0+2e^0+3e^0+4e^0)=\frac{1}{4}(1+2+3+4)=\frac{10}{4}
               \]
               \[
               \boxed{E[X]=\frac{5}{2}=2.5}
@@ -1268,10 +1308,10 @@
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 4: Substitute \(t=0\)</div>
+            <div class="step-title">Step 4: Substitute \(t=0\) to find \(E[X^2]\)</div>
             <div class="math-block">
               \[
-              E[X^2]=M''_X(0)=\frac{1}{4}(1+4+9+16)=\frac{30}{4}
+              E[X^2]=M''_X(0)=\frac{1}{4}(e^0+4e^0+9e^0+16e^0)=\frac{1}{4}(1+4+9+16)=\frac{30}{4}
               \]
               \[
               \boxed{E[X^2]=\frac{15}{2}=7.5}
@@ -1331,25 +1371,38 @@
         <div class="solution-steps">
           <h4>Step-by-Step Solution</h4>
 
-          <p><strong>(a) Find the MGF</strong></p>
+          <p><strong>We'll solve (a) first.</strong></p>
 
           <div class="step-item">
-            <div class="step-title">Step 1: Write the continuous MGF formula</div>
+            <div class="step-title">Step 1: Understand the question</div>
+            <p>We have a continuous random variable \(X\) with PDF:</p>
             <div class="math-block">
               \[
-              M_X(t)=\int_{-\infty}^{\infty}e^{tx}f_X(x)\,dx
+              f_X(x)=e^{-2x}+\frac{1}{2}e^{-x} \quad \text{for } x \gt 0 \quad (\text{and } 0 \text{ otherwise})
               \]
             </div>
-            <p>Since the PDF is non-zero only when \(x\) is greater than \(0\):</p>
+            <p>So the integral only runs over the active region \(x \in (0, \infty)\).</p>
+          </div>
+
+          <div class="step-item">
+            <div class="step-title">Step 2: Identify the formula</div>
+            <p>Since this is a continuous random variable, we use:</p>
             <div class="math-block">
               \[
-              M_X(t)=\int_0^\infty e^{tx}\left(e^{-2x}+\frac{1}{2}e^{-x}\right)dx
+              \boxed{M_X(t)=\int_{-\infty}^{\infty}e^{tx}f_X(x)\,dx}
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 2: Expand the expression</div>
+            <div class="step-title">Step 3: Substitute the values</div>
+            <p>Substitute \(f_X(x)=e^{-2x}+\frac{1}{2}e^{-x}\) and limits \(0\) to \(\infty\):</p>
+            <div class="math-block">
+              \[
+              M_X(t)=\int_0^\infty e^{tx}\left(e^{-2x}+\frac{1}{2}e^{-x}\right)dx
+              \]
+            </div>
+            <p>Multiply \(e^{tx}\) into both terms and split into two integrals:</p>
             <div class="math-block">
               \[
               M_X(t)=\int_0^\infty e^{(t-2)x}\,dx+\frac{1}{2}\int_0^\infty e^{(t-1)x}\,dx
@@ -1358,28 +1411,32 @@
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 3: Integrate both terms</div>
-            <p>Using \(\int e^{ax}\,dx=\frac{e^{ax}}{a}\), we get:</p>
+            <div class="step-title">Step 4: Simplify (integrate and evaluate limits)</div>
+            <p>Using \(\int e^{ax}\,dx=\frac{e^{ax}}{a}\) (requiring \(t-2 \lt 0\) and \(t-1 \lt 0\), i.e. \(t \lt 1\), so the upper limit \(\infty\) goes to \(0\)):</p>
             <div class="math-block">
               \[
               M_X(t)=\left[\frac{e^{(t-2)x}}{t-2}\right]_0^\infty+\frac{1}{2}\left[\frac{e^{(t-1)x}}{t-1}\right]_0^\infty
               \]
-            </div>
-            <p>For the MGF to converge, \(t\lt 1\). Substituting the limits:</p>
-            <div class="math-block">
               \[
-              M_X(t)=\frac{1}{2-t}+\frac{1}{2(1-t)}
+              =\left(0-\frac{1}{t-2}\right)+\frac{1}{2}\left(0-\frac{1}{t-1}\right)=\frac{1}{2-t}+\frac{1}{2(1-t)}
               \]
+            </div>
+          </div>
+
+          <div class="answer-box" style="margin-top: 1rem;">
+            <div class="answer-label">Final answer &ndash; Part (a)</div>
+            <div class="math-block" style="margin-bottom: 0;">
               \[
               \boxed{M_X(t)=\frac{1}{2-t}+\frac{1}{2(1-t)},\quad t\lt 1}
               \]
             </div>
           </div>
 
-          <p style="margin-top: 1.25rem;"><strong>(b) Find the first and second moments</strong></p>
+          <p style="margin-top: 1.5rem;"><strong>Now we'll solve (b): Find the first and second moments</strong></p>
 
           <div class="step-item">
             <div class="step-title">Step 1: Differentiate once</div>
+            <p>Rewrite \(M_X(t)=(2-t)^{-1}+\frac{1}{2}(1-t)^{-1}\) and differentiate:</p>
             <div class="math-block">
               \[
               M'_X(t)=\frac{1}{(2-t)^2}+\frac{1}{2(1-t)^2}
@@ -1388,10 +1445,10 @@
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 2: Substitute \(t=0\)</div>
+            <div class="step-title">Step 2: Substitute \(t=0\) to find \(E[X]\)</div>
             <div class="math-block">
               \[
-              E[X]=M'_X(0)=\frac{1}{2^2}+\frac{1}{2(1)^2}=\frac{1}{4}+\frac{1}{2}
+              E[X]=M'_X(0)=\frac{1}{2^2}+\frac{1}{2(1)^2}=\frac{1}{4}+\frac{1}{2}=\frac{1}{4}+\frac{2}{4}
               \]
               \[
               \boxed{E[X]=\frac{3}{4}}
@@ -1409,10 +1466,10 @@
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 4: Substitute \(t=0\)</div>
+            <div class="step-title">Step 4: Substitute \(t=0\) to find \(E[X^2]\)</div>
             <div class="math-block">
               \[
-              E[X^2]=M''_X(0)=\frac{2}{2^3}+\frac{1}{1^3}=\frac{2}{8}+1=\frac{1}{4}+1
+              E[X^2]=M''_X(0)=\frac{2}{2^3}+\frac{1}{1^3}=\frac{2}{8}+1=\frac{1}{4}+\frac{4}{4}
               \]
               \[
               \boxed{E[X^2]=\frac{5}{4}}
