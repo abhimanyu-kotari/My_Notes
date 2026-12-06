@@ -1028,12 +1028,6 @@
           </div>
         </div>
 
-        <div class="exercise-subblock">
-          <span class="subblock-label">Understanding the Question</span>
-          <div class="understanding-box">
-            <p>We are given a joint probability table containing the possible combinations of \(X\) and \(Y\). We need to calculate joint probability, marginal probabilities of \(X\) and \(Y\), conditional probability, and check independence.</p>
-          </div>
-        </div>
 
         <div class="solution-steps">
           <span class="subblock-label">Step-by-Step Solution</span>
@@ -1148,12 +1142,6 @@
           </div>
         </div>
 
-        <div class="exercise-subblock">
-          <span class="subblock-label">Understanding the Question</span>
-          <div class="understanding-box">
-            <p>We are given another joint probability table testing probability over a given region, marginal distributions, conditional probability, and independence.</p>
-          </div>
-        </div>
 
         <div class="solution-steps">
           <span class="subblock-label">Step-by-Step Solution</span>
@@ -1286,18 +1274,6 @@
           </div>
         </div>
 
-        <div class="exercise-subblock">
-          <span class="subblock-label">Understanding the Question</span>
-          <div class="understanding-box">
-            <p>We are watching one traffic signal cycle where \(X\) is the number of cars (\(0\) to \(5\)) and \(Y\) is the number of buses (\(0\) to \(2\)). Every cell in the table tells us the joint probability \(p(x, y) = P(X=x, Y=y)\).</p>
-            <p><strong>Breaking Down What Each Part Wants:</strong></p>
-            <ul style="margin-bottom: 0;">
-              <li><strong>(a) \(P(X = Y)\):</strong> Find the chance that the number of cars equals the number of buses. Look along the diagonal where \(x = y\): \((0,0), (1,1), (2,2)\) (since \(Y\) only goes up to \(2\), \((3,3)\) and above don't exist).</li>
-              <li><strong>(b) Marginal distributions &amp; averages:</strong> To study \(X\) alone (ignoring buses), add across each <strong>row</strong>. To study \(Y\) alone (ignoring cars), add down each <strong>column</strong>. Then use the expectation formula \(\sum x P_X(x)\) to find the average number of cars and buses.</li>
-              <li><strong>(c) Expected vehicle spaces \(E(X + 3Y)\):</strong> Each car takes \(1\) space and each bus takes \(3\) spaces, so total spaces occupied = \(X + 3Y\). Use linearity of expectation to combine the averages from Part (b).</li>
-            </ul>
-          </div>
-        </div>
 
         <div class="solution-steps">
           <span class="subblock-label">Step-by-Step Solution</span>
@@ -1443,19 +1419,6 @@
           </div>
         </div>
 
-        <div class="exercise-subblock">
-          <span class="subblock-label">Understanding the Question</span>
-          <div class="understanding-box">
-            <p>We are given a joint probability table where \(X \in \{1, 2, 4\}\) (note: there is no \(X = 3\)!) and \(Y \in \{1, 2\}\). Even though this is marked <em>Solve Yourself</em> in the PDF, the rules are identical to Examples 1 and 2.</p>
-            <p><strong>Breaking Down Each Part:</strong></p>
-            <ul style="margin-bottom: 0;">
-              <li><strong>(a) \(P(X \le 2,\ Y \gt 1)\):</strong> Notice the strict inequality \(Y \gt 1\). Since \(Y\) can only be \(1\) or \(2\), \(Y \gt 1\) forces \(Y = 2\). Meanwhile \(X \le 2\) allows \(X = 1\) or \(2\). So only cells \((1, 2)\) and \((2, 2)\) qualify.</li>
-              <li><strong>(b) Marginal PMFs:</strong> Add across each row for \(P_X(x)\) and down each column for \(P_Y(y)\) (do not skip the \(0\) cell in row \(X = 2\)!).</li>
-              <li><strong>(c) \(P(Y = 2 \mid X = 1)\):</strong> Restrict to the row \(X = 1\), then divide the cell \((1, 2)\) by the row total \(P_X(1)\).</li>
-              <li><strong>(d) Independence:</strong> Check if \(P(X=x, Y=y) = P_X(x)P_Y(y)\). If even one cell fails, \(X\) and \(Y\) are dependent.</li>
-            </ul>
-          </div>
-        </div>
 
         <div class="solution-steps">
           <span class="subblock-label">Step-by-Step Solution</span>
@@ -1574,18 +1537,6 @@
           </div>
         </div>
 
-        <div class="exercise-subblock">
-          <span class="subblock-label">Understanding the Question</span>
-          <div class="understanding-box">
-            <p>Each cell inside the table gives the probability that \(X\) and \(Y\) happen <strong>together</strong> (for instance, \(P(X = 2, Y = 2) = 3/10\)).</p>
-            <p><strong>Three-Step Strategy:</strong></p>
-            <ol style="margin-bottom: 0;">
-              <li><strong>Marginal PMF of \(X\):</strong> Add across each <em>row</em>.</li>
-              <li><strong>Marginal PMF of \(Y\):</strong> Add down each <em>column</em>.</li>
-              <li><strong>Conditional \(P(X = 2 \mid Y = 2)\):</strong> Divide the intersection entry \((2, 2)\) by the column total \(P_Y(2)\).</li>
-            </ol>
-          </div>
-        </div>
 
         <div class="solution-steps">
           <span class="subblock-label">Step-by-Step Solution</span>
@@ -1719,17 +1670,6 @@
           </div>
         </div>
 
-        <div class="exercise-subblock">
-          <span class="subblock-label">Understanding the Question</span>
-          <div class="understanding-box">
-            <p>The joint PDF \(f(x,y) = \frac{6}{5}(x+y^2)\) is active on the unit square \(0 \le x \le 1,\ 0 \le y \le 1\). We want the probability that \((X, Y)\) lands inside a smaller corner square: \(0 \le X \le \frac{1}{4}\) and \(0 \le Y \le \frac{1}{4}\).</p>
-            <p><strong>Breaking Down the Steps:</strong></p>
-            <ul style="margin-bottom: 0;">
-              <li>Because the limits for \(x\) (\([0, 1/4]\)) and \(y\) (\([0, 1/4]\)) are independent constants inside \([0, 1] \times [0, 1]\), our integration limits are simply \(0\) to \(1/4\) on both integrals.</li>
-              <li>First integrate the inner variable \(x\) while treating \(y\) as a fixed number, then integrate the leftover expression in \(y\) from \(0\) to \(1/4\).</li>
-            </ul>
-          </div>
-        </div>
 
         <div class="solution-steps">
           <span class="subblock-label">Step-by-Step Answer</span>
@@ -1822,20 +1762,6 @@
           </div>
         </div>
 
-        <div class="exercise-subblock">
-          <span class="subblock-label">Understanding the Question</span>
-          <div class="understanding-box">
-            <p>Here we have <strong>three</strong> continuous variables \(X_1, X_2, X_3\) that are all \(\ge 0\) and together satisfy the triangle-like constraint \(x_1 + x_2 + x_3 \le 1\).</p>
-            <p><strong>Why the Integration Limits Look Tricky (The Budget Rule):</strong></p>
-            <ul>
-              <li>Think of \(1\) as your total budget shared by \(x_1 + x_2 + x_3 \le 1\):</li>
-              <li><strong>First, find \(k\):</strong> Before answering (a)&ndash;(c), we must find the missing constant \(k\) using the rule that total probability (triple integral over the whole region) equals \(1\).</li>
-              <li><strong>(a) Joint marginal of \(X_1\) and \(X_3\):</strong> We want to <em>eliminate \(X_2\)</em>. Once \(x_1\) and \(x_3\) are picked, \(x_2\) can only go from \(0\) up to the remaining budget \(1 - x_1 - x_3\). So integrate \(dx_2\) from \(0\) to \(1 - x_1 - x_3\).</li>
-              <li><strong>(b) \(P(X_1 + X_3 \le 0.5)\):</strong> Now use our 2-variable PDF \(f_{X_1, X_3}\). Here the new budget is \(0.5\), so \(0 \le x_1 \le 0.5\) and \(0 \le x_3 \le 0.5 - x_1\).</li>
-              <li><strong>(c) Marginal PDF of \(X_1\) alone:</strong> Eliminate \(X_3\) from \(f_{X_1, X_3}\) by integrating \(x_3\) from \(0\) up to \(1 - x_1\).</li>
-            </ul>
-          </div>
-        </div>
 
         <div class="solution-steps">
           <span class="subblock-label">Step-by-Step Answer</span>
@@ -2016,18 +1942,6 @@
           </div>
         </div>
 
-        <div class="exercise-subblock">
-          <span class="subblock-label">Understanding the Question</span>
-          <div class="understanding-box">
-            <p>Here \(X\) can be any number \(\ge 0\) (all the way to \(\infty\)) while \(Y\) stays strictly between \(0\) and \(1\). The joint PDF has an unknown constant \(c\).</p>
-            <p><strong>Breaking Down Each Part:</strong></p>
-            <ul style="margin-bottom: 0;">
-              <li><strong>(a) Find \(c\):</strong> Set the double integral over the <em>entire</em> active strip (\(0 \le x \lt \infty,\ 0 \le y \le 1\)) equal to \(1\) and solve for \(c\).</li>
-              <li><strong>(b) \(P(0 \le X \le 1,\ 0 \le Y \le \frac{1}{2})\):</strong> Plug \(c = 1\) into the PDF and integrate over the smaller rectangle \(x \in [0, 1]\) and \(y \in [0, 1/2]\).</li>
-              <li><strong>(c) \(P(0 \le X \le 1)\):</strong> Notice that \(Y\) is <em>not</em> restricted here! That means \(Y\) is allowed to take its <strong>full range</strong> \([0, 1]\), while \(X\) is restricted to \([0, 1]\).</li>
-            </ul>
-          </div>
-        </div>
 
         <div class="solution-steps">
           <span class="subblock-label">Step-by-Step Answer</span>
