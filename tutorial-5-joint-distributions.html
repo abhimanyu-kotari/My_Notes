@@ -1732,48 +1732,60 @@
         </div>
 
         <div class="solution-steps">
-          <span class="subblock-label">Step-by-Step Solution</span>
+          <span class="subblock-label">Step-by-Step Answer</span>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 1: Write the general double integral formula</h3>
-            <p>For a rectangular region \(a \le X \le b,\ c \le Y \le d\):</p>
+            <h3 class="step-heading">1. Definition</h3>
+            <ul>
+              <li>\(f(x, y) = \dfrac{6}{5}(x + y^2)\) is a <strong>joint PDF</strong> &mdash; a density function for two continuous random variables (\(X\) and \(Y\)) together.</li>
+              <li>\(0 \le x \le 1,\; 0 \le y \le 1\) is its <strong>active region (domain)</strong>. Outside this square, \(f(x, y) = 0\).</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">2. Formula</h3>
+            <p>To find \(P\!\left(0 \le X \le \dfrac{1}{4},\; 0 \le Y \le \dfrac{1}{4}\right)\), integrate \(f(x, y)\) over both ranges:</p>
             \[
-            P(a \le X \le b,\ c \le Y \le d) = \int_c^d \int_a^b f(x,y)\,dx\,dy
-            \]
-            <p>Substitute \(a=0,\ b=\frac{1}{4},\ c=0,\ d=\frac{1}{4}\) and \(f(x,y) = \frac{6}{5}(x+y^2)\) (pull the constant \(\frac{6}{5}\) outside):</p>
-            \[
-            P = \int_0^{1/4}\int_0^{1/4}\frac{6}{5}(x+y^2)\,dx\,dy = \frac{6}{5}\int_0^{1/4}\int_0^{1/4}(x+y^2)\,dx\,dy
+            P(a \le X \le b,\; c \le Y \le d) = \int_c^d \int_a^b f(x, y)\,dx\,dy
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Integrate the inner integral with respect to \(x\)</h3>
-            <p>Treat \(y^2\) as a constant! Recall \(\int x\,dx = \frac{x^2}{2}\) and \(\int y^2\,dx = x y^2\):</p>
+            <h3 class="step-heading">3. Step-by-Step Calculation</h3>
+            <p><strong>Step 1: Set up the integral</strong> (pull the constant \(\frac{6}{5}\) outside):</p>
             \[
-            \int_0^{1/4}(x+y^2)\,dx = \left[\frac{x^2}{2}+xy^2\right]_{x=0}^{x=1/4}
+            P = \frac{6}{5} \int_0^{1/4} \int_0^{1/4} (x + y^2)\,dx\,dy
             \]
-            <p>Plug in \(x = \frac{1}{4}\) minus \(x = 0\):</p>
+
+            <p><strong>Step 2: Integrate the inner part with respect to \(x\)</strong> (treat \(y^2\) as a constant):</p>
+            \[
+            \int_0^{1/4} (x + y^2)\,dx = \left[\frac{x^2}{2} + xy^2\right]_{x=0}^{x=1/4}
+            \]
+            <p>Plug in upper limit \(x = \frac{1}{4}\) minus lower limit \(x = 0\):</p>
             \[
             = \left(\frac{(1/4)^2}{2} + \frac{1}{4}y^2\right) - 0 = \frac{1/16}{2} + \frac{y^2}{4} = \frac{1}{32} + \frac{y^2}{4}
             \]
-            <p>So our outer integral becomes:</p>
-            \[
-            P = \frac{6}{5}\int_0^{1/4}\left(\frac{1}{32}+\frac{y^2}{4}\right)dy
-            \]
-          </div>
 
-          <div class="step-item">
-            <h3 class="step-heading">Step 3: Integrate with respect to \(y\) and simplify</h3>
-            <p>Recall \(\int \frac{1}{32}\,dy = \frac{y}{32}\) and \(\int \frac{y^2}{4}\,dy = \frac{y^3}{12}\):</p>
+            <p><strong>Step 3: Integrate the result with respect to \(y\):</strong></p>
             \[
-            P = \frac{6}{5}\left[\frac{y}{32}+\frac{y^3}{12}\right]_0^{1/4}
-            = \frac{6}{5}\left(\frac{1/4}{32}+\frac{(1/4)^3}{12}\right)
-            = \frac{6}{5}\left(\frac{1}{128}+\frac{1}{64 \times 12}\right)
-            = \frac{6}{5}\left(\frac{1}{128}+\frac{1}{768}\right)
+            \int_0^{1/4} \left(\frac{1}{32} + \frac{y^2}{4}\right)dy = \left[\frac{y}{32} + \frac{y^3}{12}\right]_{y=0}^{y=1/4}
             \]
-            <p>Use common denominator \(768 = 128 \times 6\):</p>
+            <p>Plug in upper limit \(y = \frac{1}{4}\) minus lower limit \(y = 0\):</p>
             \[
-            P = \frac{6}{5}\left(\frac{6}{768}+\frac{1}{768}\right) = \frac{6}{5}\times\frac{7}{768} = \frac{42}{3840} = \boxed{\frac{7}{640}\approx 0.0109}
+            = \left(\frac{1/4}{32} + \frac{(1/4)^3}{12}\right) - 0 = \frac{1}{128} + \frac{1}{64 \times 12} = \frac{1}{128} + \frac{1}{768}
+            \]
+            <p>Combine with common denominator \(768\) (\(128 \times 6 = 768\)):</p>
+            \[
+            = \frac{6}{768} + \frac{1}{768} = \frac{7}{768}
+            \]
+
+            <p><strong>Step 4: Multiply by \(\dfrac{6}{5}\) and convert to decimal at the end:</strong></p>
+            \[
+            P = \frac{6}{5} \times \frac{7}{768} = \frac{42}{3840} = \frac{7}{640}
+            \]
+            <p>Now divide on the calculator:</p>
+            \[
+            7 \div 640 = \mathbf{0.0109375 \approx 0.0109}
             \]
           </div>
         </div>
@@ -1826,84 +1838,140 @@
         </div>
 
         <div class="solution-steps">
-          <span class="subblock-label">Step-by-Step Solution</span>
+          <span class="subblock-label">Step-by-Step Answer</span>
 
           <div class="step-item">
-            <h3 class="step-heading">First: Find the normalization constant \(k\)</h3>
-            <p>Formula: total probability over all valid \((x_1, x_2, x_3)\) must equal \(1\):</p>
+            <h3 class="step-heading">1. Definition</h3>
+            <ul>
+              <li>\(f(x_1, x_2, x_3) = k x_1 x_2 (1 - x_3)\) is a <strong>3-variable joint PDF</strong> describing three continuous random variables together.</li>
+              <li>Its <strong>active region (domain)</strong> is \(0 \le x_1 \le 1,\; 0 \le x_2 \le 1,\; 0 \le x_3 \le 1\) with the budget rule \(x_1 + x_2 + x_3 \le 1\). Outside this region, \(f(x_1, x_2, x_3) = 0\).</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">2. Formulas</h3>
+            <ul>
+              <li><strong>Total Probability (to find \(k\)):</strong> \(\displaystyle \iiint_{\text{active region}} f(x_1, x_2, x_3)\,dx_2\,dx_3\,dx_1 = 1\)</li>
+              <li><strong>Joint Marginal PDF of \((X_1, X_3)\):</strong> \(\displaystyle f_{X_1, X_3}(x_1, x_3) = \int_0^{1 - x_1 - x_3} f(x_1, x_2, x_3)\,dx_2\)</li>
+              <li><strong>Region Probability \(P(X_1 + X_3 \le 0.5)\):</strong> \(\displaystyle \int_0^{0.5}\int_0^{0.5 - x_1} f_{X_1, X_3}(x_1, x_3)\,dx_3\,dx_1\)</li>
+              <li><strong>Marginal PDF of \(X_1\) alone:</strong> \(\displaystyle f_{X_1}(x_1) = \int_0^{1 - x_1} f_{X_1, X_3}(x_1, x_3)\,dx_3\)</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">3. Step-by-Step Calculation &mdash; First Find Constant \(k\)</h3>
+            <p><strong>Step 1: Set up the triple integral</strong> using the limits from \(x_1 + x_2 + x_3 \le 1\): \(0 \le x_2 \le 1 - x_1 - x_3\), then \(0 \le x_3 \le 1 - x_1\), then \(0 \le x_1 \le 1\):</p>
             \[
-            \iiint_{\text{valid region}} f(x_1, x_2, x_3)\,dx_2\,dx_3\,dx_1 = 1
+            k \int_0^1 \int_0^{1-x_1} \int_0^{1-x_1-x_3} x_1 x_2 (1-x_3)\,dx_2\,dx_3\,dx_1 = 1
             \]
-            <p>Limits from \(x_1 + x_2 + x_3 \le 1\): \(0 \le x_2 \le 1 - x_1 - x_3\), then \(0 \le x_3 \le 1 - x_1\), then \(0 \le x_1 \le 1\).</p>
-            <p><strong>1. Integrate inner \(x_2\)</strong> (treating \(x_1, x_3\) as constants):</p>
+
+            <p><strong>Step 2: Integrate the inner part with respect to \(x_2\)</strong> (treat \(x_1\) and \(x_3\) as constants):</p>
             \[
-            \int_0^{1-x_1-x_3} x_1 x_2 (1-x_3)\,dx_2 = x_1(1-x_3)\left[\frac{x_2^2}{2}\right]_0^{1-x_1-x_3} = \frac{x_1}{2}(1-x_3)(1-x_1-x_3)^2
+            \begin{aligned}
+            \int_0^{1-x_1-x_3} x_1 x_2 (1-x_3)\,dx_2 &= x_1(1-x_3)\left[\frac{x_2^2}{2}\right]_{x_2=0}^{x_2=1-x_1-x_3} \\
+                                                      &= \frac{x_1}{2}(1-x_3)(1-x_1-x_3)^2
+            \end{aligned}
             \]
-            <p><strong>2. Integrate middle \(x_3\) from \(0\) to \(u = 1 - x_1\):</strong> Let \(v = (1 - x_1) - x_3\), so \(dx_3 = -dv\) and \(1 - x_3 = x_1 + v\). As \(x_3\) goes from \(0 \to u\), \(v\) goes from \(u \to 0\):</p>
+
+            <p><strong>Step 3: Integrate the middle part with respect to \(x_3\)</strong> from \(0\) to \(u = 1 - x_1\) (treat \(x_1\) as a constant):</p>
+            <p>Substitute \(v = u - x_3 = (1 - x_1) - x_3\), so \(dx_3 = -dv\), \(1 - x_3 = x_1 + v\), and limits flip \(v: u \to 0\):</p>
             \[
-            \int_0^{u} (1-x_3)(u-x_3)^2\,dx_3 = \int_0^u (x_1 + v)v^2\,dv = \left[\frac{x_1 v^3}{3} + \frac{v^4}{4}\right]_0^u = \frac{x_1(1-x_1)^3}{3} + \frac{(1-x_1)^4}{4}
+            \begin{aligned}
+            \int_0^{u} (1-x_3)(u-x_3)^2\,dx_3 &= \int_0^u (x_1 + v)v^2\,dv \\
+                                              &= \int_0^u (x_1 v^2 + v^3)\,dv \\
+                                              &= \left[\frac{x_1 v^3}{3} + \frac{v^4}{4}\right]_0^u \\
+                                              &= \frac{x_1(1-x_1)^3}{3} + \frac{(1-x_1)^4}{4}
+            \end{aligned}
             \]
-            <p>Multiply by \(\frac{x_1}{2}\) from step 1:</p>
+            <p>Multiply by \(\frac{x_1}{2}\) from Step 2:</p>
             \[
-            \frac{x_1^2(1-x_1)^3}{6} + \frac{x_1(1-x_1)^4}{8}
+            = \frac{x_1^2(1-x_1)^3}{6} + \frac{x_1(1-x_1)^4}{8}
             \]
-            <p><strong>3. Integrate outer \(x_1\) from \(0\) to \(1\):</strong> Using \(\int_0^1 x^2(1-x)^3\,dx = \frac{1}{60}\) and \(\int_0^1 x(1-x)^4\,dx = \frac{1}{30}\):</p>
+
+            <p><strong>Step 4: Integrate with respect to \(x_1\) from \(0\) to \(1\), then solve for \(k\):</strong></p>
+            <p>Using \(\int_0^1 x^a(1-x)^b\,dx = \frac{a!\,b!}{(a+b+1)!}\): \(\int_0^1 x^2(1-x)^3\,dx = \frac{2!\,3!}{6!} = \frac{12}{720} = \frac{1}{60}\) and \(\int_0^1 x(1-x)^4\,dx = \frac{1!\,4!}{6!} = \frac{24}{720} = \frac{1}{30}\).</p>
             \[
-            k\left(\frac{1}{6}\cdot\frac{1}{60} + \frac{1}{8}\cdot\frac{1}{30}\right) = k\left(\frac{1}{360} + \frac{1}{240}\right) = k\left(\frac{2+3}{720}\right) = \frac{5k}{720} = \frac{k}{144} = 1 \implies \boxed{k=144}
+            \begin{aligned}
+            k\left(\frac{1}{6}\cdot\frac{1}{60} + \frac{1}{8}\cdot\frac{1}{30}\right) &= 1 \\
+            k\left(\frac{1}{360} + \frac{1}{240}\right) &= 1 \\
+            k\left(\frac{2 + 3}{720}\right) &= 1 \\
+            \frac{5k}{720} = \frac{k}{144} &= 1 \implies \boxed{k = 144}
+            \end{aligned}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(a) Find the joint marginal density of \(X_1\) and \(X_3\)</h3>
-            <p>Formula: to remove \(X_2\), integrate \(f(x_1, x_2, x_3)\) over all valid \(x_2 \in [0, 1 - x_1 - x_3]\):</p>
+            <h3 class="step-heading">3(a). Step-by-Step Calculation &mdash; Joint Marginal Density \(f_{X_1, X_3}(x_1, x_3)\)</h3>
+            <p><strong>Step 1: Set up the integral</strong> by substituting \(k = 144\) and integrating out \(x_2\) over \([0, 1 - x_1 - x_3]\):</p>
             \[
-            f_{X_1,X_3}(x_1,x_3)=\int_0^{1-x_1-x_3}144x_1x_2(1-x_3)\,dx_2 = 144x_1(1-x_3)\left[\frac{x_2^2}{2}\right]_0^{1-x_1-x_3}
+            f_{X_1,X_3}(x_1,x_3) = \int_0^{1-x_1-x_3} 144 x_1 x_2 (1-x_3)\,dx_2
             \]
+            <p><strong>Step 2: Integrate with respect to \(x_2\)</strong> (treat \(x_1\) and \(x_3\) as constants):</p>
             \[
-            = \frac{144}{2}x_1(1-x_3)(1-x_1-x_3)^2 \implies \boxed{f_{X_1,X_3}(x_1,x_3)=72x_1(1-x_3)(1-x_1-x_3)^2}
+            \begin{aligned}
+            f_{X_1,X_3}(x_1,x_3) &= 144 x_1 (1-x_3) \left[\frac{x_2^2}{2}\right]_{x_2=0}^{x_2=1-x_1-x_3} \\
+                                 &= \frac{144}{2} x_1 (1-x_3)(1-x_1-x_3)^2 \\
+                                 &= \boxed{72 x_1 (1-x_3)(1-x_1-x_3)^2}
+            \end{aligned}
             \]
-            <p>Valid for \(x_1\geq0,\; x_3\geq0,\; x_1+x_3\leq1\) (otherwise \(0\)).</p>
+            <p>Valid for \(x_1 \ge 0,\; x_3 \ge 0,\; x_1 + x_3 \le 1\) (otherwise \(0\)).</p>
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(b) Find \(P(X_1+X_3\leq0.5)\)</h3>
-            <p>Formula: integrate \(f_{X_1, X_3}\) over the triangle \(x_1 \ge 0,\ x_3 \ge 0,\ x_1 + x_3 \le 0.5\). This gives limits \(0\leq x_1\leq 0.5\) and \(0\leq x_3\leq 0.5-x_1\):</p>
+            <h3 class="step-heading">3(b). Step-by-Step Calculation &mdash; \(P(X_1 + X_3 \le 0.5)\)</h3>
+            <p><strong>Step 1: Set up the double integral</strong> using limits \(0 \le x_1 \le 0.5\) and \(0 \le x_3 \le 0.5 - x_1\):</p>
             \[
-            P(X_1+X_3\leq0.5)=\int_0^{0.5}\int_0^{0.5-x_1}72x_1(1-x_3)(1-x_1-x_3)^2\,dx_3\,dx_1
+            P(X_1+X_3\leq0.5) = 72 \int_0^{0.5} x_1 \left[\int_0^{0.5-x_1}(1-x_3)(1-x_1-x_3)^2\,dx_3\right] dx_1
             \]
-            <p>Let \(t = 1 - x_1 - x_3\) in the inner integral (\(x_3 = 0 \implies t = 1 - x_1\); \(x_3 = 0.5 - x_1 \implies t = 0.5\); and \(1 - x_3 = x_1 + t\)):</p>
+            <p><strong>Step 2: Integrate the inner integral with respect to \(x_3\)</strong> using \(t = 1 - x_1 - x_3\) (\(x_3 = 0 \implies t = 1 - x_1\), \(x_3 = 0.5 - x_1 \implies t = 0.5\)):</p>
             \[
-            \int_{0.5}^{1-x_1}(x_1+t)t^2\,dt = \left[\frac{x_1 t^3}{3} + \frac{t^4}{4}\right]_{0.5}^{1-x_1} = \left(\frac{x_1(1-x_1)^3}{3}+\frac{(1-x_1)^4}{4}\right) - \left(\frac{x_1}{24} + \frac{1}{64}\right)
+            \begin{aligned}
+            \int_{0.5}^{1-x_1} (x_1+t)t^2\,dt &= \left[\frac{x_1 t^3}{3} + \frac{t^4}{4}\right]_{0.5}^{1-x_1} \\
+                                                &= \left(\frac{x_1(1-x_1)^3}{3}+\frac{(1-x_1)^4}{4}\right) - \left(\frac{x_1(1/8)}{3} + \frac{1/16}{4}\right) \\
+                                                &= \left(\frac{x_1(1-x_1)^3}{3}+\frac{(1-x_1)^4}{4}\right) - \left(\frac{x_1}{24} + \frac{1}{64}\right)
+            \end{aligned}
             \]
-            <p>Multiply by \(72x_1\) and integrate \(x_1\) from \(0\) to \(0.5\):</p>
+            <p><strong>Step 3: Multiply by \(72x_1\) and combine powers of \(x_1\):</strong></p>
             \[
-            P = \int_0^{0.5}\left(18x_1-48x_1^2+36x_1^3-6x_1^5 - 3x_1^2 - \frac{9}{8}x_1\right)dx_1
+            \begin{aligned}
+            \text{First part: } 72x_1\left(\frac{x_1(1-x_1)^3}{3}+\frac{(1-x_1)^4}{4}\right) &= 18x_1 - 48x_1^2 + 36x_1^3 - 6x_1^5 \\
+            \text{Second part: } -72x_1\left(\frac{x_1}{24} + \frac{1}{64}\right) &= -3x_1^2 - \frac{9}{8}x_1
+            \end{aligned}
             \]
+            <p>Combine like terms inside the integral: \(\left(18 - \frac{9}{8}\right)x_1 = \frac{135}{8}x_1\) and \((-48 - 3)x_1^2 = -51x_1^2\):</p>
             \[
-            = \left[\frac{135}{16}x_1^2 - 17x_1^3 + 9x_1^4 - x_1^6\right]_0^{1/2} = \frac{135}{64} - \frac{17}{8} + \frac{9}{16} - \frac{1}{64} = \frac{135 - 136 + 36 - 1}{64} = \frac{34}{64} = \frac{17}{32}
+            P = \int_0^{1/2}\left(\frac{135}{8}x_1 - 51x_1^2 + 36x_1^3 - 6x_1^5\right)dx_1
             \]
+            <p><strong>Step 4: Integrate with respect to \(x_1\) and plug in \(x_1 = \frac{1}{2}\) minus \(0\):</strong></p>
             \[
-            \implies \boxed{P(X_1+X_3\leq0.5)=\frac{17}{32} = 0.53125}
+            \begin{aligned}
+            P &= \left[\frac{135}{16}x_1^2 - 17x_1^3 + 9x_1^4 - x_1^6\right]_0^{1/2} \\
+              &= \frac{135}{16}\left(\frac{1}{4}\right) - 17\left(\frac{1}{8}\right) + 9\left(\frac{1}{16}\right) - \frac{1}{64} \\
+              &= \frac{135}{64} - \frac{136}{64} + \frac{36}{64} - \frac{1}{64} = \frac{34}{64} = \frac{17}{32}
+            \end{aligned}
+            \]
+            <p>Convert to decimal on the calculator:</p>
+            \[
+            17 \div 32 = \mathbf{0.53125}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(c) Find the marginal PDF of \(X_1\)</h3>
-            <p>Formula: remove \(X_3\) by integrating \(f_{X_1,X_3}(x_1, x_3)\) over \(0 \le x_3 \le 1 - x_1\):</p>
+            <h3 class="step-heading">3(c). Step-by-Step Calculation &mdash; Marginal PDF \(f_{X_1}(x_1)\)</h3>
+            <p><strong>Step 1: Set up the integral</strong> over \(0 \le x_3 \le 1 - x_1\):</p>
             \[
             f_{X_1}(x_1)=\int_0^{1-x_1}72x_1(1-x_3)(1-x_1-x_3)^2\,dx_3
             \]
-            <p>Using the exact same inner result we already found in Step 2 of finding \(k\) (multiplied by \(72x_1\)):</p>
+            <p><strong>Step 2: Reuse the inner integral from finding \(k\)</strong> and multiply by \(72x_1\):</p>
             \[
             f_{X_1}(x_1) = 72x_1\left(\frac{x_1(1-x_1)^3}{3} + \frac{(1-x_1)^4}{4}\right) = 24x_1^2(1-x_1)^3 + 18x_1(1-x_1)^4
             \]
-            <p>Expand \((1-x_1)^3 = 1 - 3x_1 + 3x_1^2 - x_1^3\) and \((1-x_1)^4 = 1 - 4x_1 + 6x_1^2 - 4x_1^3 + x_1^4\):</p>
+            <p><strong>Step 3: Expand and combine like powers</strong> (\((1-x_1)^3 = 1 - 3x_1 + 3x_1^2 - x_1^3\) and \((1-x_1)^4 = 1 - 4x_1 + 6x_1^2 - 4x_1^3 + x_1^4\)):</p>
             \[
-            f_{X_1}(x_1) = (24x_1^2 - 72x_1^3 + 72x_1^4 - 24x_1^5) + (18x_1 - 72x_1^2 + 108x_1^3 - 72x_1^4 + 18x_1^5)
-            \]
-            <p>Combine like powers (notice \(x_1^4\) cancels out completely!):</p>
-            \[
-            \boxed{f_{X_1}(x_1)=18x_1-48x_1^2+36x_1^3-6x_1^5}, \quad 0\leq x_1\leq1 \text{ (otherwise } 0\text{)}
+            \begin{aligned}
+            f_{X_1}(x_1) &= (24x_1^2 - 72x_1^3 + 72x_1^4 - 24x_1^5) + (18x_1 - 72x_1^2 + 108x_1^3 - 72x_1^4 + 18x_1^5) \\
+                         &= \boxed{18x_1 - 48x_1^2 + 36x_1^3 - 6x_1^5}, \quad 0\leq x_1\leq 1 \text{ (otherwise } 0\text{)}
+            \end{aligned}
             \]
           </div>
         </div>
@@ -1962,57 +2030,110 @@
         </div>
 
         <div class="solution-steps">
-          <span class="subblock-label">Step-by-Step Solution</span>
+          <span class="subblock-label">Step-by-Step Answer</span>
 
           <div class="step-item">
-            <h3 class="step-heading">(a) Find the constant \(c\)</h3>
-            <p>Total volume formula: \(\int_{-\infty}^{\infty}\int_{-\infty}^{\infty} f_{XY}(x,y)\,dy\,dx = 1\).</p>
-            <p>First integrate the inner variable \(y\) from \(0\) to \(1\):</p>
+            <h3 class="step-heading">1. Definition</h3>
+            <ul>
+              <li>\(f_{XY}(x,y) = \dfrac{1}{2}e^{-x} + \dfrac{cy}{(1+x)^2}\) is a <strong>joint PDF</strong> for two continuous random variables (\(X\) and \(Y\)) together.</li>
+              <li>\(x \ge 0\) (i.e. \(0 \le x \lt \infty\)) and \(0 \le y \le 1\) is its <strong>active region (domain)</strong>. Outside this strip, \(f_{XY}(x, y) = 0\).</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">2. Formulas</h3>
+            <ul>
+              <li><strong>Total Probability Condition (for \(c\)):</strong> \(\displaystyle \int_{-\infty}^{\infty} \int_{-\infty}^{\infty} f_{XY}(x, y)\,dy\,dx = 1\)</li>
+              <li><strong>Rectangular Probability:</strong> \(\displaystyle P(a \le X \le b,\; c \le Y \le d) = \int_a^b \int_c^d f_{XY}(x, y)\,dy\,dx\)</li>
+              <li><strong>Single-Variable Interval (Y unrestricted):</strong> Integrate \(y\) over its <strong>full range</strong> \([0, 1]\), and \(x\) over \([0, 1]\).</li>
+            </ul>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">3(a). Step-by-Step Calculation &mdash; Find Constant \(c\)</h3>
+            <p><strong>Step 1: Set up the integral</strong> over the entire active strip (\(0 \le x \lt \infty,\; 0 \le y \le 1\)):</p>
             \[
-            \int_0^\infty\int_0^1\left(\frac{1}{2}e^{-x}+\frac{cy}{(1+x)^2}\right)dy\,dx=1
-            \implies \int_0^\infty\left[\frac{1}{2}e^{-x}y+\frac{cy^2}{2(1+x)^2}\right]_{y=0}^{y=1}dx=1
+            \int_0^\infty \int_0^1 \left(\frac{1}{2}e^{-x} + \frac{cy}{(1+x)^2}\right) dy\,dx = 1
             \]
+
+            <p><strong>Step 2: Integrate the inner part with respect to \(y\)</strong> (treat \(x\) as a constant):</p>
             \[
-            \int_0^\infty\left(\frac{1}{2}e^{-x} + \frac{c}{2(1+x)^2}\right)dx = 1
+            \begin{aligned}
+            \int_0^1 \left(\frac{1}{2}e^{-x} + \frac{cy}{(1+x)^2}\right) dy &= \left[\frac{1}{2}e^{-x}y + \frac{cy^2}{2(1+x)^2}\right]_{y=0}^{y=1} \\
+                                                                              &= \left(\frac{1}{2}e^{-x}(1) + \frac{c(1)^2}{2(1+x)^2}\right) - 0 \\
+                                                                              &= \frac{1}{2}e^{-x} + \frac{c}{2(1+x)^2}
+            \end{aligned}
             \]
-            <p>Now split into two separate \(x\)-integrals and evaluate from \(0\) to \(\infty\) (remember \(\int_0^\infty e^{-x}\,dx = [-e^{-x}]_0^\infty = 0 - (-1) = 1\) and \(\int_0^\infty (1+x)^{-2}\,dx = \left[-\frac{1}{1+x}\right]_0^\infty = 0 - (-1) = 1\)):</p>
+
+            <p><strong>Step 3: Integrate with respect to \(x\) from \(0\) to \(\infty\):</strong></p>
             \[
-            \frac{1}{2}\underbrace{\int_0^\infty e^{-x}\,dx}_{1} + \frac{c}{2}\underbrace{\int_0^\infty\frac{1}{(1+x)^2}\,dx}_{1}=1
-            \implies \frac{1}{2}+\frac{c}{2}=1 \implies \frac{c}{2} = \frac{1}{2} \implies \boxed{c=1}
+            \frac{1}{2}\int_0^\infty e^{-x}\,dx + \frac{c}{2}\int_0^\infty \frac{1}{(1+x)^2}\,dx = 1
+            \]
+            <p>Evaluate each \(x\)-integral separately:</p>
+            \[
+            \begin{aligned}
+            \int_0^\infty e^{-x}\,dx &= \left[-e^{-x}\right]_0^\infty = 0 - (-e^0) = 0 - (-1) = 1 \\
+            \int_0^\infty (1+x)^{-2}\,dx &= \left[-\frac{1}{1+x}\right]_0^\infty = 0 - \left(-\frac{1}{1+0}\right) = 0 - (-1) = 1
+            \end{aligned}
+            \]
+
+            <p><strong>Step 4: Solve for \(c\):</strong></p>
+            \[
+            \frac{1}{2}(1) + \frac{c}{2}(1) = 1 \implies \frac{1}{2} + \frac{c}{2} = 1 \implies \frac{c}{2} = \frac{1}{2} \implies \boxed{c = 1}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(b) Find \(P(0\leq X\leq1,\ 0\leq Y\leq1/2)\)</h3>
-            <p>Use \(P(a \le X \le b,\ c \le Y \le d) = \int_a^b \int_c^d f_{XY}(x,y)\,dy\,dx\) with \(c = 1\):</p>
+            <h3 class="step-heading">3(b). Step-by-Step Calculation &mdash; \(P(0 \le X \le 1,\; 0 \le Y \le 1/2)\)</h3>
+            <p><strong>Step 1: Set up the integral</strong> with \(c = 1\), \(0 \le x \le 1\), and \(0 \le y \le \frac{1}{2}\):</p>
             \[
-            P=\int_0^1\int_0^{1/2}\left(\frac{1}{2}e^{-x}+\frac{y}{(1+x)^2}\right)dy\,dx
-            = \int_0^1\left[\frac{1}{2}e^{-x}y + \frac{y^2}{2(1+x)^2}\right]_{y=0}^{y=1/2}dx
+            P = \int_0^1 \int_0^{1/2} \left(\frac{1}{2}e^{-x} + \frac{y}{(1+x)^2}\right) dy\,dx
             \]
-            <p>Evaluate at \(y = \frac{1}{2}\) (since \(\frac{(1/2)^2}{2} = \frac{1}{8}\)):</p>
+
+            <p><strong>Step 2: Integrate the inner part with respect to \(y\)</strong> (plug in \(y = \frac{1}{2}\) minus \(0\), using \(\frac{(1/2)^2}{2} = \frac{1}{8}\)):</p>
             \[
-            = \int_0^1\left(\frac{1}{4}e^{-x}+\frac{1}{8(1+x)^2}\right)dx
-            = \frac{1}{4}\left[-e^{-x}\right]_0^1 + \frac{1}{8}\left[-\frac{1}{1+x}\right]_0^1
+            \begin{aligned}
+            \int_0^{1/2} \left(\frac{1}{2}e^{-x} + \frac{y}{(1+x)^2}\right) dy &= \left[\frac{1}{2}e^{-x}y + \frac{y^2}{2(1+x)^2}\right]_{y=0}^{y=1/2} \\
+                                                                                  &= \frac{1}{4}e^{-x} + \frac{1}{8(1+x)^2}
+            \end{aligned}
             \]
-            <p>Compute both bracket values: \(\left[-e^{-x}\right]_0^1 = -e^{-1} - (-1) = 1 - e^{-1}\), and \(\left[-\frac{1}{1+x}\right]_0^1 = -\frac{1}{2} - (-1) = \frac{1}{2}\):</p>
+
+            <p><strong>Step 3: Integrate with respect to \(x\) from \(0\) to \(1\):</strong></p>
             \[
-            = \frac{1}{4}(1-e^{-1})+\frac{1}{8}\left(\frac{1}{2}\right) = \frac{1}{4}(1-e^{-1})+\frac{1}{16}
-            \approx 0.25(0.63212) + 0.0625 = \boxed{0.22053}
+            \begin{aligned}
+            P &= \int_0^1 \left(\frac{1}{4}e^{-x} + \frac{1}{8(1+x)^2}\right) dx \\
+              &= \frac{1}{4}\left[-e^{-x}\right]_0^1 + \frac{1}{8}\left[-\frac{1}{1+x}\right]_0^1 \\
+              &= \frac{1}{4}\left(-e^{-1} - (-1)\right) + \frac{1}{8}\left(-\frac{1}{2} - (-1)\right) \\
+              &= \frac{1}{4}(1 - e^{-1}) + \frac{1}{8}\left(\frac{1}{2}\right) = \frac{1}{4}(1 - e^{-1}) + \frac{1}{16}
+            \end{aligned}
+            \]
+
+            <p><strong>Step 4: Compute on the calculator</strong> (using \(e^{-1} \approx 0.36788\), so \(1 - e^{-1} \approx 0.63212\)):</p>
+            \[
+            P \approx 0.25(0.63212) + 0.0625 = 0.15803 + 0.0625 = \mathbf{0.22053}
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">(c) Find \(P(0\leq X\leq1)\)</h3>
-            <p>Because \(Y\) is unrestricted, integrate over the full range \(0 \le y \le 1\):</p>
+            <h3 class="step-heading">3(c). Step-by-Step Calculation &mdash; \(P(0 \le X \le 1)\)</h3>
+            <p><strong>Step 1: Set up the integral</strong> over \(0 \le x \le 1\) and the full range \(0 \le y \le 1\):</p>
             \[
-            P=\int_0^1\int_0^1\left(\frac{1}{2}e^{-x}+\frac{y}{(1+x)^2}\right)dy\,dx
-            = \int_0^1\left[\frac{1}{2}e^{-x}y+\frac{y^2}{2(1+x)^2}\right]_0^1 dx
-            = \int_0^1\left(\frac{1}{2}e^{-x}+\frac{1}{2(1+x)^2}\right)dx
+            P = \int_0^1 \int_0^1 \left(\frac{1}{2}e^{-x} + \frac{y}{(1+x)^2}\right) dy\,dx
             \]
-            <p>Integrate with respect to \(x\) from \(0\) to \(1\):</p>
+
+            <p><strong>Step 2: Integrate the inner part with respect to \(y\)</strong> (from \(0\) to \(1\)):</p>
             \[
-            = \frac{1}{2}(1-e^{-1})+\frac{1}{2}\left(\frac{1}{2}\right) = \frac{1}{2}(1-e^{-1})+\frac{1}{4}
-            \approx 0.5(0.63212) + 0.25 = \boxed{0.56606}
+            \left[\frac{1}{2}e^{-x}y + \frac{y^2}{2(1+x)^2}\right]_{y=0}^{y=1} = \frac{1}{2}e^{-x} + \frac{1}{2(1+x)^2}
+            \]
+
+            <p><strong>Step 3: Integrate with respect to \(x\) from \(0\) to \(1\):</strong></p>
+            \[
+            P = \frac{1}{2}(1 - e^{-1}) + \frac{1}{2}\left(\frac{1}{2}\right) = \frac{1}{2}(1 - e^{-1}) + \frac{1}{4}
+            \]
+
+            <p><strong>Step 4: Compute on the calculator:</strong></p>
+            \[
+            P \approx 0.5(0.63212) + 0.25 = 0.31606 + 0.25 = \mathbf{0.56606}
             \]
           </div>
         </div>
