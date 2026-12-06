@@ -1767,86 +1767,77 @@
           <span class="subblock-label">Step-by-Step Solution</span>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 1: Write the conditional probability formula</h3>
+            <h3 class="step-heading">Step 1: Write the Formula</h3>
+            <p>Because the question says <strong>&ldquo;Given that&rdquo;</strong>, use the conditional probability formula:</p>
             \[
-            P(A\mid B)=\frac{P(A\cap B)}{P(B)}
+            P(A \mid B) = \frac{P(A \cap B)}{P(B)}
             \]
-            <p>Here \(A\) = insured value is less than 2, and \(B\) = insured value is at least 1.5. Therefore:</p>
+            <p>Applying this with \(A = (X \lt 2)\) and \(B = (X \ge 1.5)\):</p>
             \[
-            P(X\lt 2\mid X\geq1.5)=\frac{P(1.5\leq X\lt 2)}{P(X\geq1.5)}
+            P(X \lt 2 \mid X \ge 1.5) = \frac{P(1.5 \le X \lt 2)}{P(X \ge 1.5)}
             \]
+            <ul>
+              <li><strong>Top:</strong> Both conditions together (at least \(1.5\) AND less than \(2\), so from \(1.5\) to \(2\)).</li>
+              <li><strong>Bottom:</strong> Only the &ldquo;given&rdquo; condition (at least \(1.5\), so from \(1.5\) to \(\infty\)).</li>
+            </ul>
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 2: Calculate the numerator \(P(1.5 \le X \lt 2)\) &mdash; Every Tiny Step Shown</h3>
-            <p><strong>2a. Pull the constant \(3\) outside and rewrite \(\frac{1}{x^4}\) as \(x^{-4}\):</strong></p>
+            <h3 class="step-heading">Step 2: Integrate \(f(x)\) Once</h3>
+            <p>Write the PDF probability integral formula \(P(a \le X \le b) = \int_a^b f(x)\,dx\) and Power Rule \(\int x^n\,dx = \frac{x^{n+1}}{n+1}\). Rewrite \(\dfrac{3}{x^4}\) as \(3x^{-4}\) and integrate (add \(1\) to the power, divide by the new power):</p>
             \[
-            P(1.5\leq X\lt 2) = \int_{1.5}^{2}\frac{3}{x^4}\,dx = 3\int_{1.5}^{2}x^{-4}\,dx
+            \int \frac{3}{x^4}\,dx = 3 \int x^{-4}\,dx = 3 \cdot \frac{x^{-3}}{-3} = -\frac{1}{x^3}
             \]
-            <p><strong>2b. Integrate \(x^{-4}\) using Power Rule \(\left(\int x^{-4}\,dx = \frac{x^{-4+1}}{-4+1} = \frac{x^{-3}}{-3} = -\frac{1}{3x^3}\right)\), then cancel the \(3\):</strong></p>
+            <p style="margin-bottom: 0;">We will plug our limits into \(\left[-\dfrac{1}{x^3}\right]\) for both the top and bottom.</p>
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Find the Top &mdash; \(P(1.5 \le X \lt 2)\)</h3>
+            <p>Plug in upper limit (\(2\)) minus lower limit (\(1.5\)):</p>
             \[
-            = 3\left[-\frac{1}{3x^3}\right]_{1.5}^{2} = \left[-\frac{1}{x^3}\right]_{1.5}^{2}
+            P(1.5 \le X \lt 2) = \left[-\frac{1}{x^3}\right]_{1.5}^{2} = \left(-\frac{1}{2^3}\right) - \left(-\frac{1}{1.5^3}\right)
             \]
-            <p style="font-size: 0.9rem; color: var(--acad-text-secondary);"><em>(Notice how the \(3\) in front cancels with the \(3\) in the denominator of \(-\frac{1}{3x^3}\), leaving just \(-\frac{1}{x^3}\)!)</em></p>
-            <p><strong>2c. Plug in the upper limit (\(x = 2\)) minus the lower limit (\(x = 1.5\)):</strong></p>
+            <p>The two minuses become a plus:</p>
             \[
-            = \left(-\frac{1}{2^3}\right) - \left(-\frac{1}{(1.5)^3}\right)
+            = -\frac{1}{2^3} + \frac{1}{1.5^3}
             \]
-            <p><strong>2d. Compute \(2^3 = 8\) and simplify the double negative \(-\left(-\dots\right) = +\):</strong></p>
+            <p>Now type directly into your calculator:</p>
             <ul>
-              <li>First term: \(2^3 = 2 \times 2 \times 2 = 8\), so \(\mathbf{-\dfrac{1}{2^3} = -\dfrac{1}{8}}\). <em>(That is where \(-\frac{1}{8}\) comes from!)</em></li>
-              <li>Second term: minus times minus becomes plus, so \(-\left(-\dfrac{1}{(1.5)^3}\right) = \mathbf{+\dfrac{1}{(1.5)^3}}\).</li>
+              <li>\(2^3 = 8 \implies -\dfrac{1}{8} = -0.125\)</li>
+              <li>\(1.5^3 = 3.375 \implies \dfrac{1}{3.375} \approx 0.2963\)</li>
             </ul>
             \[
-            = -\frac{1}{8} + \frac{1}{(1.5)^3} = \frac{1}{(1.5)^3} - \frac{1}{8}
-            \]
-            <p style="font-size: 0.9rem; color: var(--acad-text-secondary);"><em>(Putting the positive term first turns \(-\frac{1}{8} + \frac{1}{(1.5)^3}\) into \(\frac{1}{(1.5)^3} - \frac{1}{8}\) so subtraction is clean.)</em></p>
-            <p><strong>2e. Convert \(1.5 = \frac{3}{2}\) and evaluate \(\frac{1}{(1.5)^3}\):</strong></p>
-            \[
-            1.5 = \frac{3}{2} \implies (1.5)^3 = \left(\frac{3}{2}\right)^3 = \frac{27}{8} \implies \frac{1}{(1.5)^3} = \frac{1}{27/8} = \frac{8}{27}
-            \]
-            <p><strong>2f. Subtract using common denominator \(27 \times 8 = 216\):</strong></p>
-            \[
-            P(1.5\leq X\lt 2) = \frac{8}{27} - \frac{1}{8} = \frac{8 \times 8}{27 \times 8} - \frac{1 \times 27}{8 \times 27} = \frac{64 - 27}{216} = \mathbf{\frac{37}{216}}
+            P(1.5 \le X \lt 2) = -0.125 + 0.2963 = \mathbf{0.1713} \quad\left(\text{exact fraction: }\frac{37}{216}\right)
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 3: Calculate the denominator \(P(X \ge 1.5)\) &mdash; Step by Step</h3>
-            <p>Integrate \(\frac{3}{x^4}\) from \(1.5\) to \(\infty\) (the antiderivative is the same \(-\frac{1}{x^3}\)):</p>
+            <h3 class="step-heading">Step 4: Find the Bottom &mdash; \(P(X \ge 1.5)\)</h3>
+            <p>Plug in upper limit (\(\infty\)) minus lower limit (\(1.5\)):</p>
             \[
-            P(X \ge 1.5) = \int_{1.5}^{\infty} \frac{3}{x^4}\,dx = \left[-\frac{1}{x^3}\right]_{1.5}^{\infty}
+            P(X \ge 1.5) = \left[-\frac{1}{x^3}\right]_{1.5}^{\infty} = \left(-\frac{1}{\infty^3}\right) - \left(-\frac{1}{1.5^3}\right)
             \]
-            <p>Plug in upper limit (\(x \to \infty\), where \(\frac{1}{\infty^3} = 0\)) minus lower limit (\(x = 1.5\)):</p>
+            <p>Since \(\dfrac{1}{\infty^3} = 0\) and the two minuses become a plus:</p>
             \[
-            \begin{aligned}
-            P(X \ge 1.5) &= \left(-\lim_{x \to \infty} \frac{1}{x^3}\right) - \left(-\frac{1}{(1.5)^3}\right) \\
-                         &= 0 + \frac{1}{(1.5)^3} \\
-                         &= \frac{8}{27}
-            \end{aligned}
+            P(X \ge 1.5) = 0 + \frac{1}{3.375} = \mathbf{0.2963} \quad\left(\text{exact fraction: }\frac{8}{27}\right)
             \]
           </div>
 
           <div class="step-item">
-            <h3 class="step-heading">Step 4: Divide numerator by denominator (note \(216 \div 27 = 8\))</h3>
+            <h3 class="step-heading">Step 5: Divide Top by Bottom</h3>
             \[
-            \begin{aligned}
-            P(X\lt 2\mid X\geq1.5) &= \frac{37/216}{8/27} \\
-                                   &= \frac{37}{216}\times\frac{27}{8} \\
-                                   &= \frac{37}{8 \times 8} = \frac{37}{64} = 0.578125
-            \end{aligned}
+            P(X \lt 2 \mid X \ge 1.5) = \frac{0.1713}{0.2963} = \mathbf{0.5781} \quad (\text{or } \mathbf{57.81\%})
             \]
-            \[
-            \boxed{P(X\lt 2\mid X\geq1.5)=\frac{37}{64}=0.578125}
-            \]
+            <p style="font-size: 0.92rem; color: var(--acad-text-secondary); margin-bottom: 0;"><em>(If you don&rsquo;t round early on your calculator, it comes out to \(\dfrac{37}{64} = 0.578125\), or \(57.8125\%\).)</em></p>
           </div>
         </div>
 
         <div class="final-answer-box">
           <div class="final-answer-title">Final Answer</div>
           \[
-          \boxed{\frac{37}{64}=57.8125\%}
+          \boxed{P(X \lt 2 \mid X \ge 1.5) \approx \mathbf{0.5781} \text{ (or } \mathbf{57.81\%}\text{)}}
           \]
+          <p style="margin-top: 0.45rem; font-size: 0.9rem;">Exact unrounded value: \(\dfrac{37}{64} = 0.578125 = 57.8125\%\)</p>
         </div>
 
         <div class="exam-tip-box">
@@ -2125,7 +2116,7 @@
             </thead>
             <tbody>
               <tr><td><strong>Ex 7.1 (A&ndash;E)</strong></td><td>Q9 Pattern (PDF, CDF, Mean, Var)</td><td>\(c = \frac{6}{125},\; F_X(x)=\frac{15x^2-2x^3}{125},\; P=\frac{37}{125},\; E[X]=\frac{5}{2},\; \operatorname{Var}(X)=\frac{5}{4}\)</td></tr>
-              <tr><td><strong>Ex 7.4</strong></td><td>Q10 Exact Copy (\(3/x^4\))</td><td>\(\frac{37}{64} = 0.578125\)</td></tr>
+              <tr><td><strong>Ex 7.4</strong></td><td>Q10 Exact Copy (\(3/x^4\))</td><td>\(0.5781\) (\(57.81\%\)) &nbsp; / &nbsp; exact \(\frac{37}{64} = 0.578125\)</td></tr>
               <tr><td><strong>Ex 7.7 (A, B)</strong></td><td>Q4 Uniform Wait Pattern</td><td>(A) \(\frac{2}{3}\), &nbsp; (B) \(\frac{1}{3}\)</td></tr>
               <tr><td><strong>Ex 7.9 (A, B)</strong></td><td>Q4 Bus Wait Exact Setup</td><td>(A) \(\frac{1}{2}\), &nbsp; (B) \(\frac{2}{3}\)</td></tr>
               <tr><td><strong>PQ 5 (i, ii)</strong></td><td>Q5 Normalization &amp; PDF Interval</td><td>(i) \(c = \frac{3}{10}\), &nbsp; (ii) \(\frac{23}{40} = 0.575\)</td></tr>
