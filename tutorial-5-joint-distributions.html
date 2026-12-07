@@ -1081,12 +1081,20 @@
 
           <div class="step-item">
             <h3 class="step-heading">(d) Are \(X\) and \(Y\) independent?</h3>
-            <p>Check whether \(P(Y=1\mid X=0)=P(Y=1)\):</p>
+            <p>Use the independence formula: \(X\) and \(Y\) are independent if \(P_{XY}(x,y) = P_X(x) \times P_Y(y)\) for <strong>every</strong> pair \((x,y)\).</p>
+            <p>Test the pair \(X = 0,\; Y = 1\):</p>
             \[
-            P(Y=1\mid X=0)=\frac6{13}, \qquad P(Y=1)=\frac5{12}
+            P_{XY}(0,1) = \frac{1}{4} = \frac{72}{288}
             \]
             \[
-            \frac6{13}\neq\frac5{12} \implies \boxed{X\text{ and }Y\text{ are not independent.}}
+            P_X(0) \times P_Y(1) = \frac{13}{24} \times \frac{5}{12} = \frac{65}{288}
+            \]
+            <p>Compare both values:</p>
+            \[
+            P_{XY}(0,1) = \frac{72}{288} \neq \frac{65}{288} = P_X(0) \times P_Y(1)
+            \]
+            \[
+            \implies \boxed{X\text{ and }Y\text{ are not independent.}}
             \]
           </div>
         </div>
@@ -1210,9 +1218,9 @@
 
           <div class="step-item">
             <h3 class="step-heading">(d) Are \(X\) and \(Y\) independent?</h3>
-            <p>Check \(X=2,\; Y=2\):</p>
+            <p>Use the independence formula \(P_{XY}(x,y) = P_X(x) \times P_Y(y)\). Test \(X=2,\; Y=2\):</p>
             \[
-            P(X=2,Y=2)=\frac16, \qquad P_X(2)P_Y(2)=\frac38\times\frac12=\frac3{16}
+            P_{XY}(2,2)=\frac16=\frac{8}{48}, \qquad P_X(2)\times P_Y(2)=\frac38\times\frac12=\frac3{16}=\frac{9}{48}
             \]
             \[
             \frac16\neq\frac3{16} \implies \boxed{X\text{ and }Y\text{ are not independent.}}
