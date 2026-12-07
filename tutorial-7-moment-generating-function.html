@@ -1428,38 +1428,58 @@
 
           <div class="step-item">
             <div class="step-title">1. First Moment: \(E(X) = M'_X(0)\)</div>
-            <p>First, find the first derivative, \(M'_X(t)\) (rewrite using \(\frac{1}{u}=u^{-1}\) as \(-(t-2)^{-1} - \frac{1}{2}(t-1)^{-1}\) and apply the Power Rule \(\frac{d}{dt}(u^{-1})=-1\cdot u^{-2}\), so \((-)\times(-)=(+)\)):</p>
+            <p><strong>Step 1 &mdash; Rewrite the fractions using negative exponents</strong> (\(\frac{1}{u}=u^{-1}\)):</p>
             <div class="math-block">
               \[
-              M'_X(t)=\frac{1}{(t-2)^2}+\frac{1}{2(t-1)^2}
+              M_X(t)=-(t-2)^{-1}-\frac{1}{2}(t-1)^{-1}
               \]
             </div>
-            <p>Now, plug in \(t = 0\):</p>
+            <p><strong>Step 2 &mdash; Apply the Power Rule</strong> \(\frac{d}{dt}(u^{-1})=-1\cdot u^{-2}\) (bringing \(-1\) down multiplies with the minus sign already in front, so \((-)\times(-)=(+)\)):</p>
+            <ul>
+              <li>First term: \(\displaystyle \frac{d}{dt}\Big[-(t-2)^{-1}\Big]=\mathbf{-}1\cdot(\mathbf{-}1)(t-2)^{-2}=\mathbf{+}1(t-2)^{-2}=\frac{1}{(t-2)^2}\)</li>
+              <li>Second term: \(\displaystyle \frac{d}{dt}\Big[-\frac{1}{2}(t-1)^{-1}\Big]=\mathbf{-}\frac{1}{2}\cdot(\mathbf{-}1)(t-1)^{-2}=\mathbf{+}\frac{1}{2}(t-1)^{-2}=\frac{1}{2(t-1)^2}\)</li>
+            </ul>
             <div class="math-block">
               \[
-              E(X)=M'_X(0)=\frac{1}{(0-2)^2}+\frac{1}{2(0-1)^2}
+              M'_X(t)=(t-2)^{-2}+\frac{1}{2}(t-1)^{-2}=\frac{1}{(t-2)^2}+\frac{1}{2(t-1)^2}
+              \]
+            </div>
+            <p><strong>Step 3 &mdash; Plug in \(t = 0\):</strong></p>
+            <div class="math-block">
+              \[
+              E(X)=M'_X(0)=\frac{1}{(0-2)^2}+\frac{1}{2(0-1)^2}=\frac{1}{(-2)^2}+\frac{1}{2(-1)^2}
               \]
               \[
-              E(X)=\frac{1}{4}+\frac{1}{2}=\boxed{\frac{3}{4}}
+              E(X)=\frac{1}{4}+\frac{1}{2}=\frac{1}{4}+\frac{2}{4}=\boxed{\frac{3}{4}}
               \]
             </div>
           </div>
 
           <div class="step-item">
             <div class="step-title">2. Second Moment: \(E(X^2) = M''_X(0)\)</div>
-            <p>First, find the second derivative, \(M''_X(t)\) (differentiate \((t-2)^{-2} + \frac{1}{2}(t-1)^{-2}\) using \(\frac{d}{dt}(u^{-2})=-2\cdot u^{-3}\)):</p>
+            <p><strong>Step 1 &mdash; Start from \(M'_X(t)\) using negative exponents:</strong></p>
+            <div class="math-block">
+              \[
+              M'_X(t)=(t-2)^{-2}+\frac{1}{2}(t-1)^{-2}
+              \]
+            </div>
+            <p><strong>Step 2 &mdash; Apply the Power Rule</strong> \(\frac{d}{dt}(u^{-2})=-2\cdot u^{-3}\):</p>
+            <ul>
+              <li>First term: \(\displaystyle \frac{d}{dt}\Big[(t-2)^{-2}\Big]=(-2)(t-2)^{-3}=-\frac{2}{(t-2)^3}\)</li>
+              <li>Second term: \(\displaystyle \frac{d}{dt}\Big[\frac{1}{2}(t-1)^{-2}\Big]=\frac{1}{2}(-2)(t-1)^{-3}=-(t-1)^{-3}=-\frac{1}{(t-1)^3}\)</li>
+            </ul>
             <div class="math-block">
               \[
               M''_X(t)=-\frac{2}{(t-2)^3}-\frac{1}{(t-1)^3}
               \]
             </div>
-            <p>Now, plug in \(t = 0\):</p>
+            <p><strong>Step 3 &mdash; Plug in \(t = 0\)</strong> (since \((-2)^3=-8\) and \((-1)^3=-1\), minus divided by minus becomes plus):</p>
             <div class="math-block">
               \[
-              E(X^2)=M''_X(0)=-\frac{2}{(0-2)^3}-\frac{1}{(0-1)^3}
+              E(X^2)=M''_X(0)=-\frac{2}{(0-2)^3}-\frac{1}{(0-1)^3}=-\frac{2}{(-2)^3}-\frac{1}{(-1)^3}
               \]
               \[
-              E(X^2)=-\frac{2}{-8}-\frac{1}{-1}=\frac{1}{4}+1=\boxed{\frac{5}{4}}
+              E(X^2)=-\frac{2}{-8}-\frac{1}{-1}=\frac{1}{4}+1=\frac{1}{4}+\frac{4}{4}=\boxed{\frac{5}{4}}
               \]
             </div>
           </div>
