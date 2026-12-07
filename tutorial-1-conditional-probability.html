@@ -1100,7 +1100,10 @@
             <p>\(S = \{(i,j) : i, j \in \{1, 2, 3, 4, 5, 6\}\}\), so \(n(S) = 36\).</p>
             <p>\(A = \{(1,2), (2,1)\} \implies P(A) = \frac{2}{36} = \frac{1}{18}\).</p>
             <p>\(B = \{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\} \implies P(B) = \frac{6}{36} = \frac{1}{6}\).</p>
-            <p>\(C = \{(1,1), (1,2), (1,3), (1,4), (1,5), (1,6), (2,1), (3,1), (4,1), (5,1), (6,1)\} \implies P(C) = \frac{11}{36}\).</p>
+            <p>\(C\) (at least one die shows \(1\)) gives \(P(C) = \frac{11}{36}\):</p>
+            \[
+            C = \{(1,1), (1,2), (1,3), (1,4), (1,5), (1,6), (2,1), (3,1), (4,1), (5,1), (6,1)\} \implies P(C) = \frac{11}{36}
+            \]
           </div>
 
           <div class="step-item">
@@ -1174,7 +1177,7 @@
             <p><strong>Breaking Down the Story:</strong></p>
             <ul>
               <li><strong>The Clue:</strong> Because we already know at least one die shows a \(6\), we ignore all pairs that don't have a \(6\). That shrinks the sample space from \(36\) outcomes down to \(11\) outcomes: \((6,1)\dots(6,6)\) and \((1,6)\dots(5,6)\).</li>
-              <li><strong>The Target (&ldquo;Sum at least 9&rdquo;):</strong> Out of those \(11\) outcomes, we count only the pairs whose sum is \(9, 10, 11,\) or \(12\) (for example, \((6,3), (3,6), (6,4), (4,6), (6,5), (5,6), (6,6)\)).</li>
+              <li><strong>The Target (&ldquo;Sum at least 9&rdquo;):</strong> Out of those \(11\) outcomes, we count only the pairs whose sum is \(9, 10, 11,\) or \(12\) (for example, \((6,3)\), \((3,6)\), \((6,4)\), \((4,6)\), \((6,5)\), \((5,6)\), \((6,6)\)).</li>
             </ul>
             <p style="margin-bottom: 0;"><strong>What the Question Wants You to Do:</strong> Restrict the sample space to pairs containing a \(6\), count how many of those pairs sum to \(\ge 9\), and divide.</p>
           </div>

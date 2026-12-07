@@ -3271,3 +3271,224 @@ footer {
     font-size: 1.75rem;
   }
 }
+
+/* ========================================================================== */
+/* Mobile-Friendly Reading & Layout Polish for Notes / Tutorials              */
+/* ========================================================================== */
+html,
+body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.table-wrap,
+.revision-table-wrap {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+[data-page="notes"] .main-content,
+[data-page="notes"] .docs-content,
+[data-page="notes"] .note-section,
+[data-page="notes"] .exercise-section,
+[data-page="notes"] .concept-block,
+[data-page="notes"] .formula-card,
+[data-page="notes"] .question-box,
+[data-page="notes"] .original-question-box,
+[data-page="notes"] .understanding-box,
+[data-page="notes"] .answer-box,
+[data-page="notes"] .final-answer-box,
+[data-page="notes"] .exam-tip-box,
+[data-page="notes"] .key-idea-box,
+[data-page="notes"] .step-item,
+[data-page="notes"] .term-calc-card,
+[data-page="notes"] .quick-jump-card,
+[data-page="notes"] .tutorial-hero {
+  min-width: 0;
+  max-width: 100%;
+}
+
+[data-page="notes"] .katex-display {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.35rem 0.1rem;
+}
+
+[data-page="notes"] .katex-display > .katex {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  /* Allow long inline math (sets, descriptions) to wrap cleanly on phones */
+  [data-page="notes"] .katex:not(.katex-display > .katex) {
+    white-space: normal !important;
+    max-width: 100%;
+  }
+
+  [data-page="notes"] .katex:not(.katex-display > .katex) .katex-html {
+    white-space: normal !important;
+  }
+
+  [data-page="notes"] .katex:not(.katex-display > .katex) .mtext {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  [data-page="notes"] .katex-display > .katex {
+    font-size: 0.92em;
+  }
+}
+
+@media (max-width: 640px) {
+  [data-page="notes"] .nav-container {
+    padding: 0.55rem 0.75rem !important;
+    gap: 0.4rem !important;
+    flex-wrap: nowrap !important;
+  }
+
+  [data-page="notes"] .nav-brand {
+    gap: 0.45rem !important;
+    font-size: 0.92rem !important;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  [data-page="notes"] .nav-brand-logo {
+    width: 28px !important;
+    height: 28px !important;
+  }
+
+  [data-page="notes"] .nav-actions {
+    gap: 0.35rem !important;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  [data-page="notes"] .nav-actions .nav-link {
+    font-size: 0.76rem !important;
+    margin-right: 0 !important;
+    white-space: nowrap;
+    padding: 0.32rem 0.4rem;
+  }
+
+  [data-page="notes"] .btn-toggle-sidebar {
+    padding: 0.36rem 0.55rem !important;
+    font-size: 0.76rem !important;
+    white-space: nowrap;
+  }
+
+  [data-page="notes"] #themeToggleBtn {
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    flex-shrink: 0;
+  }
+
+  [data-page="notes"] .docs-layout {
+    padding: 0.9rem 0.65rem 3.5rem !important;
+  }
+
+  [data-page="notes"] .tutorial-hero,
+  [data-page="notes"] .note-section.content-section,
+  [data-page="notes"] .exercise-section {
+    padding: 1.1rem 0.85rem !important;
+    margin-bottom: 1rem !important;
+    border-radius: 10px !important;
+  }
+
+  [data-page="notes"] .concept-block,
+  [data-page="notes"] .formula-card,
+  [data-page="notes"] .original-question-box,
+  [data-page="notes"] .question-box,
+  [data-page="notes"] .understanding-box,
+  [data-page="notes"] .final-answer-box,
+  [data-page="notes"] .answer-box,
+  [data-page="notes"] .exam-tip-box,
+  [data-page="notes"] .key-idea-box,
+  [data-page="notes"] .term-calc-card,
+  [data-page="notes"] .quick-jump-card {
+    padding: 0.85rem 0.85rem !important;
+  }
+
+  [data-page="notes"] .math-block {
+    padding: 0.65rem 0.6rem !important;
+  }
+
+  [data-page="notes"] .tutorial-main-title,
+  [data-page="notes"] .tutorial-hero h1 {
+    font-size: 1.42rem !important;
+    line-height: 1.25 !important;
+  }
+
+  [data-page="notes"] .exercise-title,
+  [data-page="notes"] .note-section h2 {
+    font-size: 1.15rem !important;
+    line-height: 1.3 !important;
+  }
+
+  [data-page="notes"] .note-section p,
+  [data-page="notes"] .note-section li,
+  [data-page="notes"] .exercise-section p,
+  [data-page="notes"] .exercise-section li {
+    font-size: 0.94rem !important;
+    line-height: 1.65 !important;
+  }
+
+  [data-page="notes"] .quick-jump-links {
+    gap: 0.38rem !important;
+  }
+
+  [data-page="notes"] .jump-pill {
+    padding: 0.34rem 0.6rem !important;
+    font-size: 0.78rem !important;
+  }
+
+  [data-page="notes"] .acad-table th,
+  [data-page="notes"] .acad-table td,
+  [data-page="notes"] .revision-table th,
+  [data-page="notes"] .revision-table td {
+    padding: 0.5rem 0.6rem !important;
+    font-size: 0.84rem !important;
+  }
+
+  [data-page="notes"] .dual-table-grid,
+  [data-page="notes"] .checklist-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  [data-page="notes"] .tutorial-bottom-nav {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.65rem !important;
+  }
+
+  [data-page="notes"] .tutorial-bottom-nav a {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  [data-page="notes"] .sidebar .sidebar-link {
+    padding: 0.58rem 0.75rem !important;
+    font-size: 0.9rem !important;
+  }
+
+  [data-page="notes"] .btn-close-sidebar {
+    width: 36px;
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 440px) {
+  [data-page="notes"] .nav-brand span {
+    display: none;
+  }
+}
