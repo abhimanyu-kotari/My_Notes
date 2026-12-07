@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tutorial 4 — Geometric Distribution | BSc 5th Sem Notes</title>
-  <meta name="description" content="Master the Geometric Probability Distribution (PDF pages 61–71 & Practice p. 42) through 5 core formulas, 5 worked problems, and a complete exam revision sheet.">
+  <meta name="description" content="Master the Geometric Probability Distribution (PDF pages 61–71 & Practice p. 42) through 5 core formulas, 6 worked problems (including a Geometric CDF example), and a complete exam revision sheet.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -708,12 +708,13 @@
         <li><a href="#concept-intro" class="sidebar-link">1. Concept Introduction</a></li>
         <li><a href="#important-formulas" class="sidebar-link">2. Important Formulas</a></li>
 
-        <li class="sidebar-group-label">Worked Problems (5)</li>
+        <li class="sidebar-group-label">Worked Problems (6)</li>
         <li><a href="#prob-1" class="sidebar-link">Problem 1 (Blood Donors)</a></li>
         <li><a href="#prob-2" class="sidebar-link">Problem 2 (Darts Bullseye)</a></li>
         <li><a href="#prob-3" class="sidebar-link">Problem 3 (Defective Bulb)</a></li>
         <li><a href="#prob-4" class="sidebar-link">Problem 4 (Var &amp; Std Dev)</a></li>
         <li><a href="#prob-5" class="sidebar-link">Problem 5 (Signal Sensor)</a></li>
+        <li><a href="#prob-6" class="sidebar-link">Problem 6 (CDF Within 5 Trials)</a></li>
 
         <li class="sidebar-group-label">Exam Review</li>
         <li><a href="#quick-revision" class="sidebar-link">Quick Revision</a></li>
@@ -736,15 +737,15 @@
 
         <div class="tutorial-meta-row">
           <span class="meta-pill accent">Tutorial 4</span>
-          <span class="meta-pill">Estimated Reading Time: ~20 min</span>
-          <span class="meta-pill">5 Worked Problems</span>
+          <span class="meta-pill">Estimated Reading Time: ~22 min</span>
+          <span class="meta-pill">6 Worked Problems</span>
           <span class="meta-pill">5 Core Formulas</span>
           <span class="meta-pill">RV University &bull; PDF pp. 61&ndash;71 &amp; p. 42</span>
         </div>
 
         <h1 class="tutorial-main-title">Tutorial 4 &mdash; Geometric Distribution</h1>
         <p class="tutorial-lead">
-          Master the Geometric Probability Distribution through 5 core formulas, 5 worked problems (PDF pages 61&ndash;71 plus PDF Practice p. 42), and a complete exam revision summary.
+          Master the Geometric Probability Distribution through 5 core formulas, 6 worked problems (PDF pages 61&ndash;71, Practice p. 42, plus a CDF worked example), and a complete exam revision summary.
         </p>
       </header>
 
@@ -762,6 +763,7 @@
           <a href="#prob-3" class="jump-pill">Problem 3</a>
           <a href="#prob-4" class="jump-pill">Problem 4</a>
           <a href="#prob-5" class="jump-pill">Problem 5 (p. 42)</a>
+          <a href="#prob-6" class="jump-pill">Problem 6 (CDF)</a>
           <a href="#quick-revision" class="jump-pill">Quick Revision</a>
           <a href="#answer-sheet" class="jump-pill">Answer Sheet</a>
         </div>
@@ -1268,6 +1270,75 @@
         </div>
       </article>
 
+      <!-- PROBLEM 6 (CDF EXAMPLE) -->
+      <article id="prob-6" class="exercise-section">
+        <div class="exercise-top">
+          <div>
+            <span class="exercise-badge">Problem 6 &bull; CDF Practice Example</span>
+            <h2 class="exercise-title">First Success Within the First 5 Trials</h2>
+          </div>
+          <span class="exercise-ref">Formula 2: Geometric CDF</span>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Original Question</span>
+          <div class="original-question-box">
+            <p>A basketball player makes each free throw independently with probability \(0.2\). What is the probability that the player makes their first successful free throw within the first \(5\) attempts?</p>
+          </div>
+        </div>
+
+        <div class="exercise-subblock">
+          <span class="subblock-label">Understanding the Question</span>
+          <div class="understanding-box">
+            <p>Each free throw is an independent trial with constant success probability \(p = 0.2\).</p>
+            <p>Notice the wording &ldquo;<strong>within the first 5 attempts</strong>&rdquo;: the first success can happen on attempt \(1, 2, 3, 4,\) or \(5\) (\(X \le 5\)), rather than only on the 5th attempt (\(X = 5\)). Therefore, we use Formula 2: the Geometric Cumulative Distribution Function (CDF).</p>
+          </div>
+        </div>
+
+        <div class="solution-steps">
+          <span class="subblock-label">Step-by-Step Solution</span>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 1: Identify the given values</h3>
+            \[
+            p=0.2, \qquad q=1-p=1-0.2=0.8, \qquad x=5
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 2: Apply the geometric CDF formula</h3>
+            \[
+            P(X \le x) = 1 - (1 - p)^x \qquad \text{or} \qquad P(X \le x) = 1 - q^x
+            \]
+          </div>
+
+          <div class="step-item">
+            <h3 class="step-heading">Step 3: Substitute the values</h3>
+            \[
+            P(X \le 5) = 1 - (0.8)^5
+            \]
+            <p>Calculate \((0.8)^5 = 0.8 \times 0.8 \times 0.8 \times 0.8 \times 0.8 = 0.32768\), then subtract from \(1\):</p>
+            \[
+            P(X \le 5) = 1 - 0.32768
+            \]
+            \[
+            \boxed{P(X \le 5) = 0.67232}
+            \]
+          </div>
+        </div>
+
+        <div class="final-answer-box">
+          <div class="final-answer-title">Final Answer</div>
+          \[
+          \boxed{P(X \le 5) = 0.67232 \approx 67.23\%}
+          \]
+        </div>
+
+        <div class="exam-tip-box">
+          <strong>Important exam understanding:</strong> Compare the wording carefully: &ldquo;first success <em>on</em> the 5th try&rdquo; uses the PMF \(P(X=5)=q^4p\), whereas &ldquo;first success <em>within</em> the first 5 tries&rdquo; uses the CDF \(P(X \le 5) = 1 - q^5\).
+        </div>
+      </article>
+
       <!-- ================================================================== -->
       <!-- PART D — QUICK REVISION -->
       <!-- ================================================================== -->
@@ -1300,7 +1371,7 @@
       <!-- ================================================================== -->
       <section id="answer-sheet" class="note-section content-section">
         <span class="part-eyebrow">Part E</span>
-        <h2>All Five Problems &mdash; Final Answer Sheet</h2>
+        <h2>All Six Problems &mdash; Final Answer Sheet</h2>
 
         <div class="revision-table-wrap">
           <table class="revision-table">
@@ -1320,6 +1391,7 @@
               <tr><td>4</td><td>Standard deviation</td><td>\(1.94\)</td></tr>
               <tr><td>5 (p. 42)</td><td>Signal detection \(P(X=4)\)</td><td>\(0.10546875\)</td></tr>
               <tr><td>5 (p. 42)</td><td>Expected attempts \(E(X)\)</td><td>\(4\)</td></tr>
+              <tr><td>6 (CDF)</td><td>First success within 5 attempts</td><td>\(0.67232\)</td></tr>
             </tbody>
           </table>
         </div>
@@ -1335,7 +1407,7 @@
         </ol>
 
         <div class="key-idea-box" style="margin-bottom: 0;">
-          <strong>Revision recommendation:</strong> Tutorial 4 has only one main distribution, so concentrate on understanding how the same formula is applied to different scenarios. Make sure you practise all four problems, especially <strong>Problems 3 and 4</strong>.
+          <strong>Revision recommendation:</strong> Tutorial 4 has only one main distribution, so concentrate on understanding how the same formula is applied to different scenarios. Make sure you practise all six problems, especially <strong>Problems 3, 4, and 6 (CDF)</strong>.
         </div>
 
         <div class="tutorial-bottom-nav">
