@@ -1378,32 +1378,34 @@
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 2: Separate the integration</div>
+            <div class="step-title">Step 2: Multiply inside a single integral</div>
+            <p>Keep everything under one integral sign using \(e^a \times e^b = e^{a+b}\):</p>
             <div class="math-block">
               \[
-              =\int_0^{\infty}e^{(t-2)x}\,dx+\frac12\int_0^{\infty}e^{(t-1)x}\,dx
+              M_X(t)=\int_0^{\infty}\left(e^{(t-2)x}+\frac12 e^{(t-1)x}\right)dx
               \]
             </div>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 3: Integrate</div>
+            <div class="step-title">Step 3: Integrate inside a single bracket</div>
+            <p>Integrate both terms together using \(\int e^{ax}\,dx = \frac{e^{ax}}{a}\) (requiring \(t \lt 1\) for convergence):</p>
             <div class="math-block">
               \[
-              =\left[\frac{e^{(t-2)x}}{t-2}\right]_0^{\infty}+\frac12\left[\frac{e^{(t-1)x}}{t-1}\right]_0^{\infty}
+              M_X(t)=\left[\frac{e^{(t-2)x}}{t-2}+\frac{e^{(t-1)x}}{2(t-1)}\right]_0^{\infty}
               \]
             </div>
-            <p>For convergence, \(t\lt 1\).</p>
           </div>
 
           <div class="step-item">
-            <div class="step-title">Step 4: Apply the limits</div>
+            <div class="step-title">Step 4: Apply Upper Bound (\(\infty\)) &minus; Lower Bound (\(0\))</div>
+            <p>At \(x = \infty\), both exponentials vanish to \(0\) (since \(t \lt 1\)); at \(x = 0\), \(e^0 = 1\):</p>
             <div class="math-block">
               \[
-              =\left(0-\frac{1}{t-2}\right)+\frac12\left(0-\frac{1}{t-1}\right)
+              M_X(t)=0-\left(\frac{1}{t-2}+\frac{1}{2(t-1)}\right)
               \]
               \[
-              =\frac{1}{2-t}+\frac{1}{2(1-t)}
+              =-\frac{1}{t-2}-\frac{1}{2(t-1)}=\frac{1}{2-t}+\frac{1}{2(1-t)}
               \]
             </div>
           </div>
