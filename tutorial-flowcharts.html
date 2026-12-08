@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tutorials 1–8 Flowcharts — Formula Roadmaps | BSc 5th Sem Notes</title>
+  <meta name="description" content="Visual Question-to-Formula flowcharts for every Probability tutorial (Tutorials 1 to 8), including both Discrete and Continuous step-by-step formula flows.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <!-- KaTeX for crisp mathematical equations -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+  <style>
+    :root {
+      --acad-bg-main: #0A0A0A;
+      --acad-bg-card: #141414;
+      --acad-bg-elevated: #1A1A1A;
+      --acad-bg-inset: #101214;
+      --acad-border: #27272A;
+      --acad-border-hover: #3F3F46;
+      --acad-text-primary: #FAFAFA;
+      --acad-text-secondary: #A1A1AA;
+      --acad-text-muted: #71717A;
+      --acad-accent: #38BDF8;
+      --acad-accent-hover: #7DD3FC;
+      --acad-accent-subtle: rgba(56, 189, 248, 0.08);
+      --acad-accent-border: rgba(56, 189, 248, 0.28);
+      --fc-green: #4ADE80;
+      --fc-green-bg: rgba(34, 197, 94, 0.09);
+      --fc-green-border: rgba(34, 197, 94, 0.42);
+      --fc-amber: #FBBF24;
+      --fc-amber-bg: rgba(245, 158, 11, 0.09);
+      --fc-amber-border: rgba(245, 158, 11, 0.38);
+    }
+
+    [data-theme="light"] {
+      --acad-bg-main: #FAFAFA;
+      --acad-bg-card: #FFFFFF;
+      --acad-bg-elevated: #F4F4F5;
+      --acad-bg-inset: #F8FAFC;
+      --acad-border: #E4E4E7;
+      --acad-border-hover: #D4D4D8;
+      --acad-text-primary: #18181B;
+      --acad-text-secondary: #52525B;
+      --acad-text-muted: #71717A;
+      --acad-accent: #0284C7;
+      --acad-accent-hover: #0369A1;
+      --acad-accent-subtle: rgba(2, 132, 199, 0.08);
+      --acad-accent-border: rgba(2, 132, 199, 0.28);
+      --fc-green: #15803D;
+      --fc-green-bg: rgba(22, 163, 74, 0.08);
+      --fc-green-border: rgba(22, 163, 74, 0.42);
+      --fc-amber: #B45309;
+      --fc-amber-bg: rgba(217, 119, 6, 0.08);
+      --fc-amber-border: rgba(217, 119, 6, 0.38);
+    }
+
+    body {
+      background-color: var(--acad-bg-main) !important;
+      color: var(--acad-text-primary) !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.65;
+    }
+
+    .navbar {
+      background: rgba(10, 10, 10, 0.9) !important;
+      border-bottom: 1px solid var(--acad-border) !important;
+      backdrop-filter: blur(12px);
+    }
+    [data-theme="light"] .navbar {
+      background: rgba(255, 255, 255, 0.92) !important;
+    }
+
+    .docs-layout {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 5rem;
+      display: flex;
+      gap: 2.5rem;
+      align-items: flex-start;
+      width: 100%;
+    }
+    .sidebar {
+      background: var(--acad-bg-main) !important;
+      border-right: 1px solid var(--acad-border) !important;
+      width: 274px;
+      min-width: 274px;
+      position: sticky;
+      top: 4.75rem;
+      max-height: calc(100vh - 5.75rem);
+      overflow-y: auto;
+      padding: 0 1.25rem 1.5rem 0 !important;
+    }
+    .sidebar-header {
+      border-bottom: 1px solid var(--acad-border);
+      padding-bottom: 0.75rem;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .sidebar-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--acad-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .sidebar-nav {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar-nav li {
+      margin-bottom: 0.18rem;
+    }
+    .sidebar-link {
+      display: block;
+      padding: 0.44rem 0.7rem;
+      color: var(--acad-text-secondary);
+      text-decoration: none;
+      font-size: 0.84rem;
+      border-radius: 6px;
+      transition: background 0.15s ease, color 0.15s ease;
+      border-left: 2px solid transparent;
+    }
+    .sidebar-link:hover {
+      color: var(--acad-text-primary);
+      background: var(--acad-bg-elevated);
+      text-decoration: none;
+    }
+    .sidebar-link.active {
+      color: var(--acad-text-primary);
+      background: var(--acad-bg-elevated);
+      border-left-color: var(--acad-accent);
+      font-weight: 600;
+    }
+    .sidebar-group-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acad-text-muted);
+      padding: 0.75rem 0.7rem 0.25rem;
+    }
+
+    .docs-content {
+      flex: 1;
+      min-width: 0;
+      max-width: 960px;
+    }
+
+    .tutorial-hero {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2.25rem 2.25rem 2rem;
+      margin-bottom: 1.75rem;
+    }
+    .acad-breadcrumb {
+      font-size: 0.84rem;
+      color: var(--acad-text-muted);
+      margin-bottom: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .acad-breadcrumb a {
+      color: var(--acad-text-secondary);
+      text-decoration: none;
+    }
+    .acad-breadcrumb a:hover {
+      color: var(--acad-text-primary);
+    }
+    .acad-breadcrumb .current {
+      color: var(--acad-accent);
+      font-weight: 500;
+    }
+    .tutorial-meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .meta-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 5px;
+      border: 1px solid var(--acad-border);
+      background: var(--acad-bg-elevated);
+      color: var(--acad-text-secondary);
+    }
+    .meta-pill.accent {
+      background: var(--acad-accent-subtle);
+      border-color: var(--acad-accent-border);
+      color: var(--acad-accent);
+    }
+    .tutorial-main-title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--acad-text-primary);
+      line-height: 1.2;
+      margin: 0 0 0.8rem;
+    }
+    .tutorial-lead {
+      font-size: 1.02rem;
+      color: var(--acad-text-secondary);
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    .quick-jump-card {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.1rem 1.35rem;
+      margin-bottom: 1.75rem;
+    }
+    .quick-jump-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acad-text-muted);
+      margin-bottom: 0.7rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .quick-jump-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .jump-pill {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--acad-text-secondary);
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      padding: 0.36rem 0.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .jump-pill:hover {
+      color: var(--acad-text-primary);
+      border-color: var(--acad-accent);
+      background: var(--acad-accent-subtle);
+      text-decoration: none;
+    }
+
+    .note-section.content-section {
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      scroll-margin-top: 5.25rem;
+    }
+    .chapter-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      margin-bottom: 1.35rem;
+      border-bottom: 1px solid var(--acad-border);
+    }
+    .part-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--acad-accent);
+      display: block;
+      margin-bottom: 0.3rem;
+    }
+    .chapter-head h2 {
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: var(--acad-text-primary);
+      margin: 0;
+      border: none;
+      padding: 0;
+      letter-spacing: -0.015em;
+    }
+    .open-tut-link {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--acad-accent);
+      background: var(--acad-accent-subtle);
+      border: 1px solid var(--acad-accent-border);
+      padding: 0.38rem 0.75rem;
+      border-radius: 6px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease;
+    }
+    .open-tut-link:hover {
+      background: var(--acad-accent);
+      color: #09090B;
+      text-decoration: none;
+    }
+
+    /* Visual Flowchart Components */
+    .fc-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+    @media (max-width: 780px) {
+      .fc-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .fc-panel {
+      background: var(--acad-bg-elevated);
+      border: 1px solid var(--acad-border);
+      border-radius: 10px;
+      padding: 1.15rem;
+      min-width: 0;
+    }
+    .fc-panel-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-accent);
+      margin: 0 0 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .fc-tag {
+      font-size: 0.68rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      border: 1px solid var(--acad-border);
+      background: var(--acad-bg-card);
+      color: var(--acad-text-muted);
+    }
+
+    .fc-flow {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    .fc-box {
+      background: var(--acad-bg-card);
+      border: 1.5px solid var(--acad-border-hover);
+      border-radius: 8px;
+      padding: 0.75rem 0.9rem;
+      text-align: center;
+      min-width: 0;
+    }
+    .fc-box.q-box {
+      background: var(--fc-amber-bg);
+      border-color: var(--fc-amber-border);
+    }
+    .fc-box.main-box {
+      background: var(--acad-accent-subtle);
+      border-color: var(--acad-accent-border);
+    }
+    .fc-box.final-box {
+      background: var(--fc-green-bg);
+      border-color: var(--fc-green-border);
+    }
+    .fc-box-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--acad-text-muted);
+      margin-bottom: 0.3rem;
+      display: block;
+    }
+    .fc-box.q-box .fc-box-label { color: var(--fc-amber); }
+    .fc-box.main-box .fc-box-label { color: var(--acad-accent); }
+    .fc-box.final-box .fc-box-label { color: var(--fc-green); }
+
+    .fc-box-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--acad-text-primary);
+      margin-bottom: 0.25rem;
+    }
+    .fc-box-math {
+      overflow-x: auto;
+      overflow-y: hidden;
+      font-size: 0.94rem;
+      color: var(--acad-text-primary);
+    }
+    .fc-box-note {
+      font-size: 0.8rem;
+      color: var(--acad-text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .fc-arrow {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--acad-accent);
+      padding: 0.28rem 0;
+      line-height: 1.2;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .fc-arrow span {
+      display: inline-block;
+      background: var(--acad-bg-card);
+      border: 1px solid var(--acad-border);
+      border-radius: 999px;
+      padding: 0.1rem 0.55rem;
+      font-size: 0.7rem;
+      color: var(--acad-text-secondary);
+      margin-left: 0.3rem;
+      vertical-align: middle;
+    }
+
+    .fc-split-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    .fc-split-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.65rem;
+    }
+    @media (max-width: 640px) {
+      .fc-split-2,
+      .fc-split-3 {
+        grid-template-columns: 1fr;
+      }
+      .note-section.content-section {
+        padding: 1.1rem 0.85rem;
+      }
+      .fc-panel {
+        padding: 0.9rem 0.75rem;
+      }
+    }
+
+    .acad-footer {
+      border-top: 1px solid var(--acad-border);
+      margin-top: 3rem;
+      padding: 2rem 1.5rem;
+      color: var(--acad-text-muted);
+      font-size: 0.88rem;
+    }
+    .acad-footer-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    @media (max-width: 992px) {
+      .docs-layout {
+        display: block;
+        padding: 1.25rem 1rem 4rem;
+      }
+      .docs-content {
+        max-width: 100%;
+      }
+      .tutorial-main-title {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+        </div>
+        <span>Tech Notes</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="probability-bsc-5th-sem.html" class="nav-link" style="font-size: 0.88rem; margin-right: 0.25rem;">&larr; Probability Hub</a>
+        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Chapter Flowcharts Navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+          <span class="sidebar-btn-text">Contents</span>
+        </button>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="docs-layout">
+    <!-- Sticky Sidebar Navigation -->
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Flowcharts Index</div>
+        <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-group-label">Tutorials 1&ndash;4</li>
+        <li><a href="#tut-1" class="sidebar-link active">Tutorial 1 &bull; Conditional Prob</a></li>
+        <li><a href="#tut-2" class="sidebar-link">Tutorial 2 &bull; Binomial &amp; Poisson</a></li>
+        <li><a href="#tut-3" class="sidebar-link">Tutorial 3 &bull; Continuous RVs</a></li>
+        <li><a href="#tut-4" class="sidebar-link">Tutorial 4 &bull; Geometric</a></li>
+
+        <li class="sidebar-group-label">Tutorials 5&ndash;8</li>
+        <li><a href="#tut-5" class="sidebar-link">Tutorial 5 &bull; Joint Distributions</a></li>
+        <li><a href="#tut-6" class="sidebar-link">Tutorial 6 &bull; Chebyshev</a></li>
+        <li><a href="#tut-7" class="sidebar-link">Tutorial 7(a) &bull; MGF</a></li>
+        <li><a href="#tut-8" class="sidebar-link">Tutorial 8 &bull; Covariance &amp; Corr</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="docs-content">
+      <header class="tutorial-hero">
+        <nav class="acad-breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <a href="probability-bsc-5th-sem.html">Probability BSc 5th Sem</a>
+          <span>/</span>
+          <span class="current">All Tutorials Flowcharts</span>
+        </nav>
+
+        <div class="tutorial-meta-row">
+          <span class="meta-pill accent">Master Exam Map</span>
+          <span class="meta-pill">All 8 Tutorials</span>
+          <span class="meta-pill">Discrete &amp; Continuous</span>
+          <span class="meta-pill">Question &rarr; Formula Flow</span>
+        </div>
+
+        <h1 class="tutorial-main-title">Tutorials 1&ndash;8 &mdash; Question-to-Formula Flowcharts</h1>
+        <p class="tutorial-lead">
+          Every tutorial's visual roadmap in one place: start from what the exam question asks, follow the exact chain of sub-formulas step by step (for both <strong>Discrete</strong> and <strong>Continuous</strong> cases), and reach the final answer cleanly.
+        </p>
+      </header>
+
+      <nav class="quick-jump-card" aria-label="Tutorial Flowchart Jump Links">
+        <div class="quick-jump-label">
+          <span>Jump to Tutorial Flowchart</span>
+          <a href="probability-bsc-5th-sem.html" style="color: var(--acad-accent); text-decoration: none; text-transform: none; letter-spacing: 0;">&larr; Back to Hub</a>
+        </div>
+        <div class="quick-jump-links">
+          <a href="#tut-1" class="jump-pill">1. Conditional Prob</a>
+          <a href="#tut-2" class="jump-pill">2. Binomial &amp; Poisson</a>
+          <a href="#tut-3" class="jump-pill">3. Continuous RVs</a>
+          <a href="#tut-4" class="jump-pill">4. Geometric</a>
+          <a href="#tut-5" class="jump-pill">5. Joint Distributions</a>
+          <a href="#tut-6" class="jump-pill">6. Chebyshev</a>
+          <a href="#tut-7" class="jump-pill">7(a). MGF</a>
+          <a href="#tut-8" class="jump-pill">8. Covariance &amp; Correlation</a>
+        </div>
+      </nav>
+
+      <!-- ================================================================== -->
+      <!-- TUTORIAL 1 — CONDITIONAL PROBABILITY -->
+      <!-- ================================================================== -->
+      <section id="tut-1" class="note-section content-section">
+        <div class="chapter-head">
+          <div>
+            <span class="part-eyebrow">Tutorial 1</span>
+            <h2>Conditional Probability &amp; Bayes' Theorem</h2>
+          </div>
+          <a href="tutorial-1-conditional-probability.html" class="open-tut-link">Open Tutorial 1 &rarr;</a>
+        </div>
+
+        <div class="fc-grid-2">
+          <div class="fc-panel">
+            <div class="fc-panel-title">Path A: Conditional, Intersection &amp; Independence</div>
+            <div class="fc-flow">
+              <div class="fc-box q-box">
+                <span class="fc-box-label">Question Type 1</span>
+                <div class="fc-box-title">Find \(P(A \mid B)\), \(P(A \cap B)\), or Independence</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Step 1</span></div>
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Conditional Probability</span>
+                <div class="fc-box-math">\[P(A \mid B) = \frac{P(A \cap B)}{P(B)}\]</div>
+                <div class="fc-box-note">For sequential draws without replacement: \(P(A \cap B) = P(A)\cdot P(B \mid A)\)</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Complement / Check</span></div>
+              <div class="fc-split-2">
+                <div class="fc-box">
+                  <span class="fc-box-label">Complement</span>
+                  <div class="fc-box-math">\[P(A^c \mid B) = 1 - P(A \mid B)\]</div>
+                </div>
+                <div class="fc-box final-box">
+                  <span class="fc-box-label">Independence Check</span>
+                  <div class="fc-box-math">\[P(A \cap B) = P(A)P(B)\]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-panel">
+            <div class="fc-panel-title">Path B: Multi-Source &amp; Reverse Probability (Bayes)</div>
+            <div class="fc-flow">
+              <div class="fc-box q-box">
+                <span class="fc-box-label">Question Type 2</span>
+                <div class="fc-box-title">Multiple factories/boxes \(B_1, B_2, \dots\) or medical tests</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>First find overall \(P(A)\)</span></div>
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Law of Total Probability</span>
+                <div class="fc-box-math">\[P(A) = \sum_i P(B_i) P(A \mid B_i)\]</div>
+                <div class="fc-box-note">2-event case: \(P(A) = P(B)P(A \mid B) + P(B^c)P(A \mid B^c)\)</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Reverse: Given \(A\), find source \(B_k\)</span></div>
+              <div class="fc-box final-box">
+                <span class="fc-box-label">Bayes' Theorem</span>
+                <div class="fc-box-math">\[P(B_k \mid A) = \frac{P(B_k) P(A \mid B_k)}{P(A)}\]</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- TUTORIAL 2 — BINOMIAL & POISSON DISTRIBUTIONS -->
+      <!-- ================================================================== -->
+      <section id="tut-2" class="note-section content-section">
+        <div class="chapter-head">
+          <div>
+            <span class="part-eyebrow">Tutorial 2</span>
+            <h2>Binomial &amp; Poisson Distributions</h2>
+          </div>
+          <a href="tutorial-2-binomial-poisson.html" class="open-tut-link">Open Tutorial 2 &rarr;</a>
+        </div>
+
+        <div class="fc-grid-2">
+          <div class="fc-panel">
+            <div class="fc-panel-title">Binomial Flowchart <span class="fc-tag">Fixed \(n\), Constant \(p\)</span></div>
+            <div class="fc-flow">
+              <div class="fc-box q-box">
+                <span class="fc-box-label">Question</span>
+                <div class="fc-box-title">Find probability of \(x\) successes in \(n\) trials</div>
+                <div class="fc-box-note">Write: \(n\), \(p\), and \(q = 1 - p\)</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Choose Event Type</span></div>
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Binomial PMF Formula</span>
+                <div class="fc-box-math">\[P(X = x) = \binom{n}{x} p^x (1 - p)^{n - x}\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Range or At Least?</span></div>
+              <div class="fc-split-2">
+                <div class="fc-box">
+                  <span class="fc-box-label">Range \(a \le X \le b\)</span>
+                  <div class="fc-box-math">\[\sum_{k=a}^{b} P(X = k)\]</div>
+                </div>
+                <div class="fc-box final-box">
+                  <span class="fc-box-label">&ldquo;At Least \(k\)&rdquo;</span>
+                  <div class="fc-box-math">\[P(X \ge k) = 1 - P(X \le k - 1)\]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-panel">
+            <div class="fc-panel-title">Poisson Flowchart <span class="fc-tag">Average Rate \(\lambda\)</span></div>
+            <div class="fc-flow">
+              <div class="fc-box q-box">
+                <span class="fc-box-label">Question</span>
+                <div class="fc-box-title">Events occurring at average rate \(\lambda\) per interval</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Interval Changed?</span></div>
+              <div class="fc-box">
+                <span class="fc-box-label">Scaling Property</span>
+                <div class="fc-box-math">\[\lambda_{\text{new}} = (\text{base rate}) \times (\text{new interval})\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Compute Probability</span></div>
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Poisson PMF Formula</span>
+                <div class="fc-box-math">\[P(X = x) = \frac{e^{-\lambda}\lambda^x}{x!}\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>If &ldquo;At Least / More Than&rdquo;</span></div>
+              <div class="fc-box final-box">
+                <span class="fc-box-label">Complement</span>
+                <div class="fc-box-math">\[P(X \ge 1) = 1 - P(X = 0)\]</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- TUTORIAL 3 — CONTINUOUS PROBABILITY DISTRIBUTIONS -->
+      <!-- ================================================================== -->
+      <section id="tut-3" class="note-section content-section">
+        <div class="chapter-head">
+          <div>
+            <span class="part-eyebrow">Tutorial 3</span>
+            <h2>Continuous Probability Distributions (PDF, CDF, Uniform)</h2>
+          </div>
+          <a href="tutorial-3-important-questions.html" class="open-tut-link">Open Tutorial 3 &rarr;</a>
+        </div>
+
+        <div class="fc-grid-2">
+          <div class="fc-panel">
+            <div class="fc-panel-title">General Continuous PDF \(f(x)\)</div>
+            <div class="fc-flow">
+              <div class="fc-box q-box">
+                <span class="fc-box-label">Question</span>
+                <div class="fc-box-title">Given continuous PDF \(f(x)\) on \((a, b)\)</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>If constant \(c\) is unknown</span></div>
+              <div class="fc-box">
+                <span class="fc-box-label">Step 1: Total Probability = 1</span>
+                <div class="fc-box-math">\[\int_{-\infty}^{\infty} f(x)\,dx = 1 \implies \text{find } c\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Find Probability / CDF</span></div>
+              <div class="fc-split-2">
+                <div class="fc-box main-box">
+                  <span class="fc-box-label">Interval Prob</span>
+                  <div class="fc-box-math">\[P(a \lt X \lt b) = \int_a^b f(x)\,dx\]</div>
+                </div>
+                <div class="fc-box main-box">
+                  <span class="fc-box-label">CDF \(F_X(x)\)</span>
+                  <div class="fc-box-math">\[F_X(x) = \int_{-\infty}^x f(t)\,dt\]</div>
+                </div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Conditional Prob \(P(X \lt b \mid X \ge a)\)</span></div>
+              <div class="fc-box final-box">
+                <span class="fc-box-label">Conditional Density</span>
+                <div class="fc-box-math">\[P(X \lt b \mid X \ge a) = \frac{\int_a^b f(x)\,dx}{\int_a^{\infty} f(x)\,dx}\]</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-panel">
+            <div class="fc-panel-title">Mean, Variance &amp; Uniform Distribution</div>
+            <div class="fc-flow">
+              <div class="fc-box q-box">
+                <span class="fc-box-label">Question</span>
+                <div class="fc-box-title">Find \(E[X]\) and \(\operatorname{Var}(X)\)</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Step 1: First Moment</span></div>
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Expected Value (Mean)</span>
+                <div class="fc-box-math">\[E[X] = \int_{-\infty}^{\infty} x f(x)\,dx\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Step 2: Second Moment</span></div>
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Second Moment</span>
+                <div class="fc-box-math">\[E[X^2] = \int_{-\infty}^{\infty} x^2 f(x)\,dx\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Step 3: Variance</span></div>
+              <div class="fc-box final-box">
+                <span class="fc-box-label">Variance</span>
+                <div class="fc-box-math">\[\operatorname{Var}(X) = E[X^2] - (E[X])^2\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Shortcut if Uniform \(U(a, b)\)</span></div>
+              <div class="fc-box">
+                <span class="fc-box-label">Uniform Distribution \(X \sim U(a,b)\)</span>
+                <div class="fc-box-math">\[f(x)=\frac{1}{b-a}, \quad P(c \lt X \lt d)=\frac{d-c}{b-a}\]</div>
+                <div class="fc-box-note">\(E[X] = \frac{a+b}{2}, \quad \operatorname{Var}(X) = \frac{(b-a)^2}{12}\)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- TUTORIAL 4 — GEOMETRIC DISTRIBUTION -->
+      <!-- ================================================================== -->
+      <section id="tut-4" class="note-section content-section">
+        <div class="chapter-head">
+          <div>
+            <span class="part-eyebrow">Tutorial 4</span>
+            <h2>Geometric Distribution (First Success)</h2>
+          </div>
+          <a href="tutorial-4-geometric-distribution.html" class="open-tut-link">Open Tutorial 4 &rarr;</a>
+        </div>
+
+        <div class="fc-panel">
+          <div class="fc-panel-title">Question &rarr; Formula Decision Flow</div>
+          <div class="fc-flow">
+            <div class="fc-box q-box">
+              <span class="fc-box-label">Question</span>
+              <div class="fc-box-title">Repeat independent trials until the <em>first success</em></div>
+              <div class="fc-box-note">First write: \(p = \text{prob of success}\), \(q = 1 - p = \text{prob of failure}\)</div>
+            </div>
+            <div class="fc-arrow">&darr; <span>Pick what the question asks</span></div>
+            <div class="fc-split-3">
+              <div class="fc-box main-box">
+                <span class="fc-box-label">On the \(x\)-th Trial</span>
+                <div class="fc-box-math">\[P(X = x) = q^{x-1}p\]</div>
+                <div class="fc-box-note">(\(x-1\) failures, then 1 success)</div>
+              </div>
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Within First \(x\) Trials</span>
+                <div class="fc-box-math">\[P(X \le x) = 1 - q^x\]</div>
+                <div class="fc-box-note">(CDF: at most \(x\) attempts)</div>
+              </div>
+              <div class="fc-box final-box">
+                <span class="fc-box-label">Mean, Var &amp; SD</span>
+                <div class="fc-box-math">\[E[X] = \frac{1}{p}, \quad \operatorname{Var}(X) = \frac{q}{p^2}\]</div>
+                <div class="fc-box-note">\(\sigma = \sqrt{\operatorname{Var}(X)}\)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- TUTORIAL 5 — JOINT PROBABILITY DISTRIBUTIONS -->
+      <!-- ================================================================== -->
+      <section id="tut-5" class="note-section content-section">
+        <div class="chapter-head">
+          <div>
+            <span class="part-eyebrow">Tutorial 5</span>
+            <h2>Joint Probability Distributions (Discrete &amp; Continuous)</h2>
+          </div>
+          <a href="tutorial-5-joint-distributions.html" class="open-tut-link">Open Tutorial 5 &rarr;</a>
+        </div>
+
+        <div class="fc-grid-2">
+          <div class="fc-panel">
+            <div class="fc-panel-title">Discrete Joint PMF Flowchart <span class="fc-tag">Table \(P_{XY}(x, y)\)</span></div>
+            <div class="fc-flow">
+              <div class="fc-box q-box">
+                <span class="fc-box-label">Given</span>
+                <div class="fc-box-title">Joint PMF table \(P_{XY}(x, y)\) (check \(\sum\sum P_{XY}=1\))</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Step 1: Find Marginal PMFs</span></div>
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Marginals (Row &amp; Column Sums)</span>
+                <div class="fc-box-math">\[P_X(x) = \sum_y P_{XY}(x, y), \qquad P_Y(y) = \sum_x P_{XY}(x, y)\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Step 2: Conditional / Independence</span></div>
+              <div class="fc-split-2">
+                <div class="fc-box">
+                  <span class="fc-box-label">Conditional Prob</span>
+                  <div class="fc-box-math">\[P(Y=y \mid X=x) = \frac{P_{XY}(x, y)}{P_X(x)}\]</div>
+                </div>
+                <div class="fc-box">
+                  <span class="fc-box-label">Independence Check</span>
+                  <div class="fc-box-math">\[P_{XY}(x, y) = P_X(x)\times P_Y(y)\]</div>
+                </div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Step 3: Expected Value / Linear Combination</span></div>
+              <div class="fc-box final-box">
+                <span class="fc-box-label">Expectations</span>
+                <div class="fc-box-math">\[E[X] = \sum x P_X(x), \quad E[Y] = \sum y P_Y(y)\]</div>
+                <div class="fc-box-note">\(E[aX + bY + c] = aE[X] + bE[Y] + c\)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-panel">
+            <div class="fc-panel-title">Continuous Joint PDF Flowchart <span class="fc-tag">Function \(f(x, y)\)</span></div>
+            <div class="fc-flow">
+              <div class="fc-box q-box">
+                <span class="fc-box-label">Given</span>
+                <div class="fc-box-title">Joint PDF \(f(x, y)\) on active region</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>To find Marginal Density \(f_X(x)\)</span></div>
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Integrate Out \(y\)</span>
+                <div class="fc-box-math">\[f_X(x) = \int_{-\infty}^{\infty} f(x, y)\,dy\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>To find Region Probability</span></div>
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Double Integral Formula</span>
+                <div class="fc-box-math">\[P(a \le X \le b,\; c \le Y \le d) = \int_c^d \int_a^b f(x, y)\,dx\,dy\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Step-by-step</span></div>
+              <div class="fc-box final-box">
+                <span class="fc-box-label">Inner First, Then Outer</span>
+                <div class="fc-box-note">1. Integrate inner w.r.t. \(x\) (treat \(y\) as constant) &rarr; 2. Integrate w.r.t. \(y\) &rarr; 3. Multiply constant</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- TUTORIAL 6 — CHEBYSHEV'S INEQUALITY -->
+      <!-- ================================================================== -->
+      <section id="tut-6" class="note-section content-section">
+        <div class="chapter-head">
+          <div>
+            <span class="part-eyebrow">Tutorial 6</span>
+            <h2>Chebyshev's Inequality (Distance-\(k\) Method)</h2>
+          </div>
+          <a href="tutorial-6-chebyshevs-inequality.html" class="open-tut-link">Open Tutorial 6 &rarr;</a>
+        </div>
+
+        <div class="fc-panel">
+          <div class="fc-panel-title">Given \(\mu\) and \(\sigma\) (or \(\sigma^2\)) &mdash; No PDF Given</div>
+          <div class="fc-flow">
+            <div class="fc-box q-box">
+              <span class="fc-box-label">Step 1: Write Given Values</span>
+              <div class="fc-box-title">Identify mean \(\mu\) and \(\sigma\) (or variance \(\sigma^2\))</div>
+            </div>
+            <div class="fc-arrow">&darr; <span>Step 2: Calculate \(k\)</span></div>
+            <div class="fc-box">
+              <span class="fc-box-label">Distance \(k\) from Mean \(\mu\) to Cutoff</span>
+              <div class="fc-box-math">\[k = \mu - \text{lower cutoff} = \text{upper cutoff} - \mu\]</div>
+            </div>
+            <div class="fc-arrow">&darr; <span>Step 3: Choose Bound Formula &amp; Plug in \(\sigma^2, k^2\)</span></div>
+            <div class="fc-split-2">
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Outside Range (Upper Bound)</span>
+                <div class="fc-box-math">\[P(|X - \mu| \ge k) \le \frac{\sigma^2}{k^2}\]</div>
+                <div class="fc-box-note">Use when &ldquo;less than lower or greater than upper&rdquo;</div>
+              </div>
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Inside Range (Lower Bound)</span>
+                <div class="fc-box-math">\[P(|X - \mu| \lt k) \ge 1 - \frac{\sigma^2}{k^2}\]</div>
+                <div class="fc-box-note">Use when &ldquo;between two limits / at least&rdquo;</div>
+              </div>
+            </div>
+            <div class="fc-arrow">&darr; <span>Step 4 &amp; 5: Simplify Fraction &amp; Divide</span></div>
+            <div class="fc-box final-box">
+              <span class="fc-box-label">Final Answer</span>
+              <div class="fc-box-note">Square \(\sigma\) (if \(\sigma\) given) and \(k\), simplify fraction, then divide to decimal &amp; \(\%\)</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- TUTORIAL 7(a) — MOMENT GENERATING FUNCTION (MGF) -->
+      <!-- ================================================================== -->
+      <section id="tut-7" class="note-section content-section">
+        <div class="chapter-head">
+          <div>
+            <span class="part-eyebrow">Tutorial 7(a)</span>
+            <h2>Moment Generating Function (MGF)</h2>
+          </div>
+          <a href="tutorial-7-moment-generating-function.html" class="open-tut-link">Open Tutorial 7(a) &rarr;</a>
+        </div>
+
+        <div class="fc-grid-2">
+          <div class="fc-panel">
+            <div class="fc-panel-title">Path A: Find MGF, Moments, Variance &amp; SD</div>
+            <div class="fc-flow">
+              <div class="fc-split-2">
+                <div class="fc-box main-box">
+                  <span class="fc-box-label">Discrete MGF</span>
+                  <div class="fc-box-math">\[M_X(t) = \sum_x e^{tx} P(X=x)\]</div>
+                </div>
+                <div class="fc-box main-box">
+                  <span class="fc-box-label">Continuous MGF</span>
+                  <div class="fc-box-math">\[M_X(t) = \int_{-\infty}^{\infty} e^{tx} f_X(x)\,dx\]</div>
+                </div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Differentiate once &amp; put \(t=0\)</span></div>
+              <div class="fc-box">
+                <span class="fc-box-label">First Moment (Mean)</span>
+                <div class="fc-box-math">\[E(X) = M'_X(0)\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Differentiate twice &amp; put \(t=0\)</span></div>
+              <div class="fc-box">
+                <span class="fc-box-label">Second Moment</span>
+                <div class="fc-box-math">\[E(X^2) = M''_X(0)\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>If SD(X) requested</span></div>
+              <div class="fc-box final-box">
+                <span class="fc-box-label">Variance &amp; Standard Deviation</span>
+                <div class="fc-box-math">\[\operatorname{Var}(X) = E(X^2) - [E(X)]^2 \implies SD(X) = \sqrt{\operatorname{Var}(X)}\]</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fc-panel">
+            <div class="fc-panel-title">Path B: Sum of Independent Random Variables</div>
+            <div class="fc-flow">
+              <div class="fc-box q-box">
+                <span class="fc-box-label">Question</span>
+                <div class="fc-box-title">Find \(E[(X+Y)^2]\) or distribution of \(X+Y\) (independent)</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Multiply MGFs</span></div>
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Independence MGF Property</span>
+                <div class="fc-box-math">\[M_{X+Y}(t) = M_X(t) \times M_Y(t)\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Branch by Question Type</span></div>
+              <div class="fc-split-2">
+                <div class="fc-box final-box">
+                  <span class="fc-box-label">Find \(E[(X+Y)^2]\)</span>
+                  <div class="fc-box-math">\[E(W^2) = M''_W(0)\]</div>
+                </div>
+                <div class="fc-box final-box">
+                  <span class="fc-box-label">Poisson Sum</span>
+                  <div class="fc-box-math">\[M_X(t)=e^{\lambda(e^t-1)} \implies \operatorname{Pois}(\lambda_X+\lambda_Y)\]</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================== -->
+      <!-- TUTORIAL 8 — EXPECTATION, COVARIANCE & CORRELATION -->
+      <!-- ================================================================== -->
+      <section id="tut-8" class="note-section content-section">
+        <div class="chapter-head">
+          <div>
+            <span class="part-eyebrow">Tutorial 8</span>
+            <h2>Expectation, Variance, Covariance &amp; Correlation (Discrete &amp; Continuous)</h2>
+          </div>
+          <a href="tutorial-8-expectation-covariance.html" class="open-tut-link">Open Tutorial 8 &rarr;</a>
+        </div>
+
+        <div class="fc-grid-2">
+          <!-- DISCRETE FLOWCHART -->
+          <div class="fc-panel">
+            <div class="fc-panel-title">1. Discrete Random Variables <span class="fc-tag">Ex 12.1</span></div>
+            <div class="fc-flow">
+              <div class="fc-box q-box">
+                <span class="fc-box-label">Question Asked</span>
+                <div class="fc-box-title">Find \(\operatorname{Cov}(X,Y)\), \(\operatorname{Var}(X)\), \(\operatorname{Var}(Y)\), and \(\rho(X,Y)\)</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Target Covariance Formula</span></div>
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Covariance Formula</span>
+                <div class="fc-box-math">\[\operatorname{Cov}(X,Y) = E(XY) - E(X)E(Y)\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>1st: Find \(E(XY)\)</span></div>
+              <div class="fc-box">
+                <span class="fc-box-label">Expected Product</span>
+                <div class="fc-box-math">\[E(XY) = \sum_x \sum_y x \cdot y \cdot P(X=x, Y=y)\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>2nd: Marginals &rarr; \(E(X)\) and \(E(Y)\)</span></div>
+              <div class="fc-box">
+                <span class="fc-box-label">Means from Marginals \(P_X(x),\; P_Y(y)\)</span>
+                <div class="fc-box-math">\[E(X) = \sum_x x P_X(x), \qquad E(Y) = \sum_y y P_Y(y)\]</div>
+                <div class="fc-box-note">Plug \(E(XY)\), \(E(X)\), \(E(Y)\) back into \(\operatorname{Cov}(X,Y)\)</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Next: Find Variances</span></div>
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Second Moments &amp; Variances</span>
+                <div class="fc-box-math">\[E(X^2) = \sum_x x^2 P_X(x) \implies \operatorname{Var}(X) = E(X^2) - [E(X)]^2\]</div>
+                <div class="fc-box-math">\[E(Y^2) = \sum_y y^2 P_Y(y) \implies \operatorname{Var}(Y) = E(Y^2) - [E(Y)]^2\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>At Last: Correlation Coefficient</span></div>
+              <div class="fc-box final-box">
+                <span class="fc-box-label">Correlation Formula</span>
+                <div class="fc-box-math">\[\rho(X,Y) = \frac{\operatorname{Cov}(X,Y)}{\sqrt{\operatorname{Var}(X)\times \operatorname{Var}(Y)}}\]</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CONTINUOUS FLOWCHART -->
+          <div class="fc-panel">
+            <div class="fc-panel-title">2. Continuous Random Variables <span class="fc-tag">Ex 12.2</span></div>
+            <div class="fc-flow">
+              <div class="fc-box q-box">
+                <span class="fc-box-label">Question Asked</span>
+                <div class="fc-box-title">Given joint PDF \(f(x,y)\): Find \(\operatorname{Cov}(X,Y)\), \(\operatorname{Var}(X, Y)\), \(\rho(X,Y)\)</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Target Covariance Formula</span></div>
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Covariance Formula</span>
+                <div class="fc-box-math">\[\operatorname{Cov}(X,Y) = E(XY) - E(X)E(Y)\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>1st: Find \(E(XY)\)</span></div>
+              <div class="fc-box">
+                <span class="fc-box-label">Expected Product (Double Integral)</span>
+                <div class="fc-box-math">\[E(XY) = \int_c^d \int_a^b x \cdot y \cdot f(x,y)\,dx\,dy\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>2nd: Find \(E(X)\) and \(E(Y)\)</span></div>
+              <div class="fc-box">
+                <span class="fc-box-label">Means via Double Integration</span>
+                <div class="fc-box-math">\[E(X) = \int_c^d \int_a^b x f(x,y)\,dx\,dy\]</div>
+                <div class="fc-box-math">\[E(Y) = \int_c^d \int_a^b y f(x,y)\,dx\,dy\]</div>
+                <div class="fc-box-note">Plug \(E(XY)\), \(E(X)\), \(E(Y)\) back into \(\operatorname{Cov}(X,Y)\)</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>Next: Find Variances</span></div>
+              <div class="fc-box main-box">
+                <span class="fc-box-label">Second Moments &amp; Variances</span>
+                <div class="fc-box-math">\[E(X^2) = \int_c^d\int_a^b x^2 f(x,y)\,dx\,dy \implies \operatorname{Var}(X) = E(X^2) - [E(X)]^2\]</div>
+                <div class="fc-box-math">\[E(Y^2) = \int_c^d\int_a^b y^2 f(x,y)\,dx\,dy \implies \operatorname{Var}(Y) = E(Y^2) - [E(Y)]^2\]</div>
+              </div>
+              <div class="fc-arrow">&darr; <span>At Last: Correlation Coefficient</span></div>
+              <div class="fc-box final-box">
+                <span class="fc-box-label">Correlation Formula</span>
+                <div class="fc-box-math">\[\rho(X,Y) = \frac{\operatorname{Cov}(X,Y)}{\sqrt{\operatorname{Var}(X)\times \operatorname{Var}(Y)}}\]</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="acad-footer">
+    <div class="acad-footer-inner">
+      <span><strong style="color: var(--acad-text-primary);">Tech Notes</strong> &mdash; Probability Tutorials 1&ndash;8 Flowcharts</span>
+      <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+        <a href="index.html" style="color: var(--acad-text-secondary); text-decoration: none;">Home</a>
+        <a href="probability-bsc-5th-sem.html" style="color: var(--acad-text-secondary); text-decoration: none;">Probability Hub</a>
+        <a href="#tut-1" style="color: var(--acad-accent); text-decoration: none;">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    (function() {
+      var katexOptions = {
+        delimiters: [
+          {left: '$$', right: '$$', display: true},
+          {left: '\\(', right: '\\)', display: false},
+          {left: '\\[', right: '\\]', display: true}
+        ],
+        throwOnError: false,
+        errorColor: '#cc0000',
+        strict: false
+      };
+
+      function renderTutorialMath() {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(document.body, katexOptions);
+        } else {
+          setTimeout(renderTutorialMath, 60);
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', renderTutorialMath);
+      window.addEventListener('load', renderTutorialMath);
+    })();
+  </script>
+</body>
+</html>
