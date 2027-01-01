@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Classification: KNN, Decision Trees &amp; Naive Bayes | Month 5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
+      <div class="nav-actions">
+        <a href="month-5.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 5</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 2 • Classifiers</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#video-map" class="sidebar-link">1. CampusX Videos</a></li>
+        <li><a href="#knn" class="sidebar-link">2. K-Nearest Neighbors</a></li>
+        <li><a href="#decision-trees" class="sidebar-link">3. Decision Trees</a></li>
+        <li><a href="#naive-bayes" class="sidebar-link">4. Naive Bayes</a></li>
+        <li><a href="#compare" class="sidebar-link">5. Compare &amp; Code</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 2 • Classifiers</span>
+          <a href="https://www.youtube.com/watch?v=abnL_GUGub4" target="_blank" rel="noopener" class="ts-link">&#9654; CampusX Days 87–97</a>
+        </div>
+        <h1 class="lecture-main-title">Classification: KNN, Decision Trees &amp; Naive Bayes</h1>
+        <p class="lecture-lead"><strong>What is Week 2 about?</strong> Three classic, completely different ways machines classify data: <em>distance</em> (KNN), <em>if-else rules</em> (Decision Trees), and <em>probability</em> (Naive Bayes).<br><strong>Month 5 Scope:</strong> Core foundations only. SVM, Random Forests, Boosting &amp; XGBoost wait for Month 6!</p>
+      </div>
+
+
+      <section id="video-map" class="note-section content-section">
+        <h2><span class="section-number">01.</span> Exact CampusX Videos to Watch (Week 2 Subset)</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Day #</th><th>Topic</th><th>Link</th></tr></thead>
+            <tbody>
+              <tr><td><strong>#91</strong></td><td>K-Nearest Neighbors (KNN Complete Overview)</td><td><a href="https://www.youtube.com/watch?v=abnL_GUGub4" target="_blank" rel="noopener" class="ts-link">&#9654; Day 91 (52m)</a></td></tr>
+              <tr><td><strong>#97</strong></td><td>Decision Trees (Entropy, Gini Impurity, Info Gain)</td><td><a href="https://www.youtube.com/watch?v=IZnno-dKgVQ" target="_blank" rel="noopener" class="ts-link">&#9654; Day 97 (58m)</a></td></tr>
+              <tr><td><strong>#87&ndash;90</strong></td><td>Naive Bayes (Intuition, Math, Code &amp; Numerical Data)</td><td><a href="https://www.youtube.com/watch?v=ZR1_QtLk_4U" target="_blank" rel="noopener" class="ts-link">&#9654; Day 87</a> <a href="https://www.youtube.com/watch?v=2PVRG45eVrY" target="_blank" rel="noopener" class="ts-link">&#9654; Day 88</a> <a href="https://www.youtube.com/watch?v=DeeWsqoY4Eo" target="_blank" rel="noopener" class="ts-link">&#9654; Day 89</a> <a href="https://www.youtube.com/watch?v=TCgK2nBJx9o" target="_blank" rel="noopener" class="ts-link">&#9654; Day 90</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-secondary);"><strong>Skip for Month 6:</strong> SVM (#92&ndash;96), Decision Tree Pruning/Hyperparameters (#98&ndash;100), Random Forests / Bagging / Boosting / XGBoost / Stacking (#101&ndash;127).</p>
+      </section>
+
+      <section id="knn" class="note-section content-section">
+        <h2><span class="section-number">02.</span> K-Nearest Neighbors (KNN)</h2>
+        <div class="concept-box">
+          <div class="concept-title">&ldquo;You Are the Average of Your K Closest Friends&rdquo;</div>
+          <p><strong>No training phase!</strong> KNN simply memorizes the training data (lazy / instance-based learning). When a new point arrives, it measures <strong>Euclidean distance</strong> to every point, grabs the <strong>K closest neighbors</strong>, and takes a majority vote.<br>
+          <strong>#1 Beginner Trap:</strong> If <code>Salary</code> is <code>50,000&ndash;100,000</code> and <code>Age</code> is <code>20&ndash;60</code>, Salary completely dominates the distance! Always run <code>StandardScaler</code> before KNN!</p>
+        </div>
+        <figure class="video-shot-card"><img src="assets/month5/ml-05-knn.jpg" alt="CampusX KNN scaling intuition whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Why scaling features onto the same scale is mandatory for distance-based KNN</span><a href="https://www.youtube.com/watch?v=abnL_GUGub4&amp;t=900s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:15:00</a></figcaption></figure>
+        <p><strong>Choosing K:</strong> Too small (<code>K=1</code>) &rarr; memorizes noise (<strong>overfitting</strong>). Too huge &rarr; ignores local pattern (<strong>underfitting</strong>). Always pick an <strong>odd K</strong> (e.g., 3, 5, 7) for binary classification to avoid ties!</p>
+      </section>
+
+      <section id="decision-trees" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Decision Trees (Entropy, Gini &amp; Information Gain)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Playing &ldquo;20 Questions&rdquo; With Your Data</div>
+          <p>A Decision Tree splits data using the best YES/NO questions (e.g., <code>Tenure &lt; 6 months?</code>) until each leaf node is as <strong>pure</strong> (mostly 1 class) as possible.<br>
+          &bull; <strong>Gini Impurity</strong> (<code>sklearn</code> default, faster): <code>1 &minus; &Sigma; p<sub>i</sub>&sup2;</code> &mdash; <code>0</code> = pure, <code>0.5</code> = 50/50 mess.<br>
+          &bull; <strong>Entropy:</strong> <code>&minus;&Sigma; p<sub>i</sub> log<sub>2</sub>(p<sub>i</sub>)</code> &mdash; measures disorder.<br>
+          &bull; <strong>Information Gain:</strong> <code>Parent Impurity &minus; Weighted Child Impurity</code> (tree picks the split with highest gain!).<br>
+          <em>Bonus:</em> Trees <strong>do NOT need feature scaling</strong>, and they easily overfit unless you cap <code>max_depth</code>!</p>
+        </div>
+        <figure class="video-shot-card"><img src="assets/month5/ml-06-dt.jpg" alt="CampusX Decision Tree explanation" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Decision Tree splitting intuition from CampusX Day 97</span><a href="https://www.youtube.com/watch?v=IZnno-dKgVQ&amp;t=2280s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:38:00</a></figcaption></figure>
+      </section>
+
+      <section id="naive-bayes" class="note-section content-section">
+        <h2><span class="section-number">04.</span> Naive Bayes Classifier</h2>
+        <div class="concept-box">
+          <div class="concept-title">Bayes&rsquo; Theorem + One &ldquo;Naive&rdquo; Assumption</div>
+          <p><code>P(Class | Features) &prop; P(Class) &times; &Pi; P(feature<sub>i</sub> | Class)</code><br>
+          Why &ldquo;Naive&rdquo;? It pretends all features are <strong>independent</strong> (e.g., words &ldquo;free&rdquo; and &ldquo;money&rdquo; appear independently in spam). Even though that&rsquo;s slightly untrue, it is <strong>blazing fast</strong> and crushes text/spam classification!</p>
+        </div>
+        <figure class="video-shot-card"><img src="assets/month5/ml-07-nb.jpg" alt="CampusX Naive Bayes cricket example whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Applying Bayes' theorem step-by-step on a play/no-play table</span><a href="https://www.youtube.com/watch?v=ZR1_QtLk_4U&amp;t=420s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:07:00</a></figcaption></figure>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Variant</th><th>Data Type</th><th>Classic Use Case</th></tr></thead>
+            <tbody>
+              <tr><td><strong>GaussianNB</strong></td><td>Continuous numbers (assumes bell curve)</td><td>Iris flowers, medical measurements</td></tr>
+              <tr><td><strong>MultinomialNB</strong></td><td>Word counts / frequencies</td><td>Spam detection, news topic classification</td></tr>
+              <tr><td><strong>BernoulliNB</strong></td><td>Binary 0/1 features</td><td>Keyword present/absent sentiment filter</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="compare" class="note-section content-section">
+        <h2><span class="section-number">05.</span> Compare All 3 + Run Them Together in <code>sklearn</code></h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Algorithm</th><th>Needs Scaling?</th><th>Speed</th><th>Watch Out For</th></tr></thead>
+            <tbody>
+              <tr><td><strong>KNN</strong></td><td><strong>YES (mandatory!)</strong></td><td>Slow at prediction</td><td>High dimensions &amp; unscaled columns</td></tr>
+              <tr><td><strong>Decision Tree</strong></td><td>No</td><td>Fast</td><td>Overfits deep trees (always limit <code>max_depth</code>!)</td></tr>
+              <tr><td><strong>Naive Bayes</strong></td><td>No</td><td>Ultra-fast</td><td>Correlated features hurt probabilities</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python (compare 3 classifiers)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> sklearn.datasets <span class="kw">import</span> load_breast_cancer
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> make_pipeline
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+<span class="kw">from</span> sklearn.neighbors <span class="kw">import</span> KNeighborsClassifier
+<span class="kw">from</span> sklearn.tree <span class="kw">import</span> DecisionTreeClassifier
+<span class="kw">from</span> sklearn.naive_bayes <span class="kw">import</span> GaussianNB
+
+X, y = <span class="func">load_breast_cancer</span>(return_X_y=<span class="bool">True</span>)
+X_train, X_test, y_train, y_test = <span class="func">train_test_split</span>(X, y, test_size=<span class="num">0.2</span>, random_state=<span class="num">42</span>)
+
+models = {
+    <span class="str">&quot;KNN (scaled)&quot;</span>:  <span class="func">make_pipeline</span>(<span class="func">StandardScaler</span>(), <span class="func">KNeighborsClassifier</span>(n_neighbors=<span class="num">5</span>)),
+    <span class="str">&quot;Decision Tree&quot;</span>: <span class="func">DecisionTreeClassifier</span>(max_depth=<span class="num">4</span>, random_state=<span class="num">42</span>),
+    <span class="str">&quot;Naive Bayes&quot;</span>:   <span class="func">GaussianNB</span>(),
+}
+
+<span class="kw">for</span> name, m <span class="kw">in</span> models.<span class="func">items</span>():
+    m.<span class="func">fit</span>(X_train, y_train)
+    <span class="func">print</span>(<span class="str">f&quot;{name:15s} -&gt; Test Accuracy: {m.score(X_test, y_test):.3f}&quot;</span>)</code></pre></div>
+        <div class="output-box"><div class="output-label">Expected Output</div><pre><code>KNN (scaled)    -&gt; Test Accuracy: 0.947
+Decision Tree   -&gt; Test Accuracy: 0.947
+Naive Bayes     -&gt; Test Accuracy: 0.974</code></pre></div>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-5-linear-logistic.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 1: Linear &amp; Logistic</a>
+        <a href="month-5-unsupervised-metrics.html" class="btn-primary" style="text-decoration:none !important;">Week 3: Unsupervised &amp; Metrics &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 5: Week 2 • Classification Algorithms</span><a href="month-5.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 5</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

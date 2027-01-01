@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>K-Means, PCA &amp; Core Evaluation Metrics | Month 5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
+      <div class="nav-actions">
+        <a href="month-5.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 5</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 3 • Unsupervised</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#video-map" class="sidebar-link">1. CampusX Videos</a></li>
+        <li><a href="#kmeans" class="sidebar-link">2. K-Means Clustering</a></li>
+        <li><a href="#pca" class="sidebar-link">3. PCA Reduction</a></li>
+        <li><a href="#metrics" class="sidebar-link">4. Core Metrics</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 3 • Unsupervised &amp; Metrics</span>
+          <a href="https://www.youtube.com/watch?v=5shTLzwAdEc" target="_blank" rel="noopener" class="ts-link">&#9654; CampusX Days 47, 52, 76, 128</a>
+        </div>
+        <h1 class="lecture-main-title">K-Means, PCA &amp; Core Evaluation Metrics</h1>
+        <p class="lecture-lead"><strong>What is Week 3 about?</strong> Learning from <em>unlabeled</em> data (K-Means clustering &amp; PCA compression) plus honestly measuring whether your Regression or Classification model is actually good.<br><strong>Month 5 Scope:</strong> Core metrics only &mdash; ROC-AUC, SMOTE, hierarchical/DBSCAN &amp; Optuna wait for Month 6!</p>
+      </div>
+
+
+      <section id="video-map" class="note-section content-section">
+        <h2><span class="section-number">01.</span> Exact CampusX Videos to Watch (Week 3 Subset)</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Day #</th><th>Topic</th><th>Link</th></tr></thead>
+            <tbody>
+              <tr><td><strong>#128 / #129</strong></td><td>K-Means Clustering (Intuition + Python/sklearn)</td><td><a href="https://www.youtube.com/watch?v=5shTLzwAdEc" target="_blank" rel="noopener" class="ts-link">&#9654; Day 128 (23m)</a> <a href="https://www.youtube.com/watch?v=UPvv9SprgVo" target="_blank" rel="noopener" class="ts-link">&#9654; Day 129 (10m)</a></td></tr>
+              <tr><td><strong>#47 / #49</strong></td><td>PCA (Geometric Intuition + Code &amp; Visualization)</td><td><a href="https://www.youtube.com/watch?v=iRbsBi5W0-c" target="_blank" rel="noopener" class="ts-link">&#9654; Day 47 (33m)</a> <a href="https://www.youtube.com/watch?v=tofVCUDrg4M" target="_blank" rel="noopener" class="ts-link">&#9654; Day 49 (43m)</a></td></tr>
+              <tr><td><strong>#52</strong></td><td>Regression Metrics (MAE, MSE, RMSE, R&sup2;)</td><td><a href="https://www.youtube.com/watch?v=Ti7c-Hz7GSM" target="_blank" rel="noopener" class="ts-link">&#9654; Day 52 (43m)</a></td></tr>
+              <tr><td><strong>#76 / #77</strong></td><td>Classification Metrics (Confusion Matrix, Precision, Recall, F1)</td><td><a href="https://www.youtube.com/watch?v=c09drtuCS3c" target="_blank" rel="noopener" class="ts-link">&#9654; Day 76 (34m)</a> <a href="https://www.youtube.com/watch?v=iK-kdhJ-7yI" target="_blank" rel="noopener" class="ts-link">&#9654; Day 77 (42m)</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-secondary);"><strong>Skip for Month 6:</strong> ROC-AUC deep dive (#78), Hierarchical &amp; DBSCAN (#131&ndash;132), SMOTE (#133), Optuna (#134).</p>
+      </section>
+
+      <section id="kmeans" class="note-section content-section">
+        <h2><span class="section-number">02.</span> K-Means Clustering (Unsupervised!)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Finding Groups When There Are NO Labels</div>
+          <p>Unlike classification, you have no target column <code>y</code>! You give K-Means <strong>K</strong> (number of clusters), and it repeats 3 simple steps until centroids stop moving:<br>
+          1. Pick <code>K</code> random center points (<strong>centroids</strong>).<br>
+          2. Assign every data point to its nearest centroid.<br>
+          3. Move each centroid to the average of its assigned points.<br>
+          <strong>How to pick K?</strong> Plot <strong>Inertia (WCSS)</strong> for K = 1..10 and pick the <strong>Elbow</strong> where dropping slows sharply! <em>Always scale features first!</em></p>
+        </div>
+        <figure class="video-shot-card"><img src="assets/month5/ml-08-kmeans.jpg" alt="CampusX K-Means clustering whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Step-by-step K-Means clustering with K=3 centroids</span><a href="https://www.youtube.com/watch?v=5shTLzwAdEc&amp;t=720s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:12:00</a></figcaption></figure>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python (kmeans + elbow)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> sklearn.cluster <span class="kw">import</span> KMeans
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+X = np.<span class="func">array</span>([[<span class="num">25</span>, <span class="num">40</span>], [<span class="num">27</span>, <span class="num">42</span>], [<span class="num">24</span>, <span class="num">38</span>], [<span class="num">60</span>, <span class="num">80</span>], [<span class="num">62</span>, <span class="num">85</span>], [<span class="num">58</span>, <span class="num">78</span>]])
+X_scaled = <span class="func">StandardScaler</span>().<span class="func">fit_transform</span>(X)
+
+<span class="com"># Elbow Method: check WCSS (inertia_) for K = 1..4</span>
+inertias = [<span class="func">KMeans</span>(n_clusters=k, n_init=<span class="str">&quot;auto&quot;</span>, random_state=<span class="num">42</span>).<span class="func">fit</span>(X_scaled).inertia_ <span class="kw">for</span> k <span class="kw">in</span> <span class="func">range</span>(<span class="num">1</span>, <span class="num">5</span>)]
+<span class="func">print</span>(<span class="str">&quot;Inertia by K=1..4:&quot;</span>, [<span class="func">round</span>(v, <span class="num">2</span>) <span class="kw">for</span> v <span class="kw">in</span> inertias])
+
+km = <span class="func">KMeans</span>(n_clusters=<span class="num">2</span>, n_init=<span class="str">&quot;auto&quot;</span>, random_state=<span class="num">42</span>)
+labels = km.<span class="func">fit_predict</span>(X_scaled)
+<span class="func">print</span>(<span class="str">&quot;Cluster labels:&quot;</span>, labels)</code></pre></div>
+        <div class="output-box"><div class="output-label">Expected Output</div><pre><code>Inertia by K=1..4: [12.0, 0.28, 0.14, 0.06]   &lt;-- Sharp elbow at K=2!
+Cluster labels: [0 0 0 1 1 1]</code></pre></div>
+      </section>
+
+      <section id="pca" class="note-section content-section">
+        <h2><span class="section-number">03.</span> PCA &mdash; Principal Component Analysis</h2>
+        <div class="concept-box">
+          <div class="concept-title">Squishing 30 Columns Down to 2D Without Losing the Story</div>
+          <p>PCA finds brand-new perpendicular axes (<strong>Principal Components</strong>) pointing in the directions of <strong>maximum variance (spread)</strong>. Keeping the top 2&ndash;3 components lets you visualize high-dimensional data or speed up ML models. <strong>Mandatory:</strong> run <code>StandardScaler</code> before PCA so big-unit columns don&rsquo;t dominate!</p>
+        </div>
+        <figure class="video-shot-card"><img src="assets/month5/ml-09-pca.jpg" alt="CampusX PCA geometric intuition" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Why reducing dimensions (d -> d') preserves the main data variance</span><a href="https://www.youtube.com/watch?v=iRbsBi5W0-c&amp;t=900s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:15:00</a></figcaption></figure>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python (pca)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> sklearn.decomposition <span class="kw">import</span> PCA
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+<span class="kw">from</span> sklearn.datasets <span class="kw">import</span> load_iris
+
+X, _ = <span class="func">load_iris</span>(return_X_y=<span class="bool">True</span>)          <span class="com"># Shape: (150, 4)</span>
+X_scaled = <span class="func">StandardScaler</span>().<span class="func">fit_transform</span>(X)
+
+pca = <span class="func">PCA</span>(n_components=<span class="num">2</span>)
+X_2d = pca.<span class="func">fit_transform</span>(X_scaled)         <span class="com"># Shape: (150, 2)</span>
+<span class="func">print</span>(<span class="str">&quot;Variance kept:&quot;</span>, pca.explained_variance_ratio_.<span class="func">round</span>(<span class="num">3</span>),
+      <span class="str">&quot;| Total:&quot;</span>, <span class="func">round</span>(pca.explained_variance_ratio_.<span class="func">sum</span>(), <span class="num">3</span>))</code></pre></div>
+        <div class="output-box"><div class="output-label">Expected Output</div><pre><code>Variance kept: [0.73  0.229] | Total: 0.958   (95.8% info kept in just 2 cols!)</code></pre></div>
+      </section>
+
+      <section id="metrics" class="note-section content-section">
+        <h2><span class="section-number">04.</span> Evaluation Metrics (Never Trust Only Accuracy!)</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Type</th><th>Metric</th><th>Plain-English Meaning</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Regression</strong></td><td><strong>MAE</strong></td><td>Average absolute error (same units as target, outlier-safe)</td></tr>
+              <tr><td><strong>Regression</strong></td><td><strong>RMSE</strong></td><td><code>&radic;MSE</code> &mdash; punishes <em>big</em> mistakes harder (same units as target)</td></tr>
+              <tr><td><strong>Regression</strong></td><td><strong>R&sup2; Score</strong></td><td><code>1 &minus; SS<sub>res</sub>/SS<sub>tot</sub></code> &mdash; how much variance your model explains (1.0 = perfect)</td></tr>
+              <tr><td><strong>Classification</strong></td><td><strong>Accuracy</strong></td><td><code>(TP+TN)/Total</code> &mdash; <strong>LIES on imbalanced data!</strong> (99% non-fraud &rarr; dumb &ldquo;never fraud&rdquo; gets 99%!)</td></tr>
+              <tr><td><strong>Classification</strong></td><td><strong>Precision</strong></td><td><code>TP / (TP + FP)</code> &mdash; when I predict &ldquo;YES&rdquo;, how often am I right? (spam filter!)</td></tr>
+              <tr><td><strong>Classification</strong></td><td><strong>Recall</strong></td><td><code>TP / (TP + FN)</code> &mdash; of all REAL &ldquo;YES&rdquo; cases, how many did I catch? (cancer / fraud!)</td></tr>
+              <tr><td><strong>Classification</strong></td><td><strong>F1 Score</strong></td><td>Harmonic mean of Precision &amp; Recall &mdash; best single metric for imbalanced classes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card"><img src="assets/month5/ml-10-regmetrics.jpg" alt="CampusX R2 Score formula whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> R2 = 1 - SSR/SSM: comparing your regression line against just guessing the mean</span><a href="https://www.youtube.com/watch?v=Ti7c-Hz7GSM&amp;t=1200s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:20:00</a></figcaption></figure>
+          <figure class="video-shot-card"><img src="assets/month5/ml-11-confmat.jpg" alt="CampusX why accuracy lies whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Why 90% accuracy fails on 90/10 imbalanced classes -> use Confusion Matrix!</span><a href="https://www.youtube.com/watch?v=c09drtuCS3c&amp;t=900s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:15:00</a></figcaption></figure>
+        </div>
+        <figure class="video-shot-card"><img src="assets/month5/ml-12-precrec.jpg" alt="CampusX sklearn confusion matrix precision recall f1" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Computing confusion_matrix, precision_score, recall_score & f1_score in Python</span><a href="https://www.youtube.com/watch?v=iK-kdhJ-7yI&amp;t=1200s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:20:00</a></figcaption></figure>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-5-classifiers.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 2: Classifiers</a>
+        <a href="month-5-project.html" class="btn-primary" style="text-decoration:none !important;">Week 4: Portfolio Project #3 &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 5: Week 3 • Unsupervised Learning &amp; Metrics</span><a href="month-5.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 5</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

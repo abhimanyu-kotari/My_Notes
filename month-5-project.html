@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>End-to-End ML Project (Portfolio Piece #3) | Month 5</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
+      <div class="nav-actions">
+        <a href="month-5.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 5</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 4 • Project Guide</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#steps" class="sidebar-link">1. 8-Step Flowchart</a></li>
+        <li><a href="#starter-code" class="sidebar-link">2. Starter train.py</a></li>
+        <li><a href="#readme" class="sidebar-link">3. README.md Template</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 4 • Portfolio #3</span>
+          <span class="prio-badge prio-must">Step-by-Step Guide</span>
+        </div>
+        <h1 class="lecture-main-title">End-to-End ML Project (Portfolio Piece #3)</h1>
+        <p class="lecture-lead"><strong>What is this milestone?</strong> Your third GitHub portfolio piece &mdash; a clean, zero-leakage end-to-end ML pipeline predicting <strong>Customer Churn</strong> or <strong>House Prices</strong>, ready to upgrade with XGBoost (Month 6) and deploy with FastAPI (Month 8)!</p>
+      </div>
+
+
+      <section id="steps" class="note-section content-section">
+        <h2><span class="section-number">01.</span> End-to-End ML Project Flowchart (Portfolio Piece #3)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Month 5 Milestone Requirement</div>
+          <p>Build <strong>Customer Churn Prediction</strong> (classification) OR <strong>House Price Prediction</strong> (regression) end-to-end &mdash; from raw CSV to evaluated, saved model &mdash; and push to GitHub as <strong>Portfolio Piece #3</strong>. Keep it clean using <strong>only Month 5 algorithms</strong> first; in Month 6 you&rsquo;ll upgrade it with XGBoost, tuning &amp; FastAPI!</p>
+        </div>
+        <div class="lab-flowchart">
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 1</span><h3 class="flow-step-title">Pick 1 Dataset &amp; Define Your Metric FIRST</h3></div><ul class="flow-step-actions"><li><strong>Option A (Classification):</strong> Telco Customer Churn &rarr; optimize <strong>Recall &amp; F1</strong> (catching leavers matters more than accuracy!).</li><li><strong>Option B (Regression):</strong> House Prices / California Housing &rarr; optimize <strong>RMSE &amp; R&sup2;</strong>.</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 2</span><h3 class="flow-step-title">Quick Audit &amp; EDA (Reuse Month 3 Skills!)</h3></div><ul class="flow-step-actions"><li>Check <code>shape</code>, missing values, target balance (<code>value_counts(normalize=True)</code>), and drop ID columns (e.g., <code>customerID</code>).</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 3</span><h3 class="flow-step-title">Split Train / Test FIRST (Zero Data Leakage!)</h3></div><ul class="flow-step-actions"><li>Always run <code>train_test_split(..., stratify=y)</code> <strong>before</strong> scaling, imputing, or encoding!</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 4</span><h3 class="flow-step-title">Build a Clean <code>ColumnTransformer</code> + <code>Pipeline</code></h3></div><ul class="flow-step-actions"><li>Numeric: <code>SimpleImputer(median)</code> + <code>StandardScaler()</code>. Categorical: <code>SimpleImputer(most_frequent)</code> + <code>OneHotEncoder(handle_unknown="ignore")</code>.</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 5</span><h3 class="flow-step-title">Train &amp; Compare 3 Month-5 Models</h3></div><ul class="flow-step-actions"><li>Classification: <code>LogisticRegression</code> (baseline) vs <code>KNeighborsClassifier</code> vs <code>DecisionTreeClassifier(max_depth=5)</code> vs <code>GaussianNB</code>.</li><li>Regression: <code>LinearRegression</code> baseline vs <code>DecisionTreeRegressor(max_depth=5)</code>.</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 6</span><h3 class="flow-step-title">Evaluate Honestly (Not Just Accuracy!)</h3></div><ul class="flow-step-actions"><li>Print <code>classification_report</code> + plot a Confusion Matrix heatmap (or actual-vs-predicted scatter + residual plot for regression).</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 7</span><h3 class="flow-step-title">Save the Best Pipeline with <code>joblib</code></h3></div><ul class="flow-step-actions"><li>Save the <strong>entire pipeline</strong> (preprocessor + model together!) as <code>model.joblib</code> &mdash; this plugs directly into FastAPI later in Month 8!</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 8</span><h3 class="flow-step-title">Push to GitHub with Clean <code>README.md</code></h3></div><ul class="flow-step-actions"><li>Structure: <code>data/</code>, <code>notebooks/</code>, <code>src/train.py</code>, <code>models/model.joblib</code>, <code>images/</code>, <code>README.md</code>.</li></ul></div>
+        </div>
+      </section>
+
+      <section id="starter-code" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Complete Runnable Starter Script (<code>train.py</code>)</h2>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python (train.py)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> joblib
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.compose <span class="kw">import</span> ColumnTransformer
+<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> Pipeline
+<span class="kw">from</span> sklearn.impute <span class="kw">import</span> SimpleImputer
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler, OneHotEncoder
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
+<span class="kw">from</span> sklearn.neighbors <span class="kw">import</span> KNeighborsClassifier
+<span class="kw">from</span> sklearn.tree <span class="kw">import</span> DecisionTreeClassifier
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> classification_report, f1_score
+
+<span class="com"># 1. Load your Telco Churn CSV (swap path to your Kaggle dataset)</span>
+df = pd.<span class="func">read_csv</span>(<span class="str">&quot;data/telco_churn.csv&quot;</span>)
+df = df.<span class="func">drop</span>(columns=[<span class="str">&quot;customerID&quot;</span>], errors=<span class="str">&quot;ignore&quot;</span>)
+df[<span class="str">&quot;TotalCharges&quot;</span>] = pd.<span class="func">to_numeric</span>(df[<span class="str">&quot;TotalCharges&quot;</span>], errors=<span class="str">&quot;coerce&quot;</span>)
+
+X = df.<span class="func">drop</span>(columns=[<span class="str">&quot;Churn&quot;</span>])
+y = (df[<span class="str">&quot;Churn&quot;</span>] == <span class="str">&quot;Yes&quot;</span>).<span class="func">astype</span>(<span class="func">int</span>)
+
+<span class="com"># 2. Split FIRST to prevent data leakage</span>
+X_train, X_test, y_train, y_test = <span class="func">train_test_split</span>(
+    X, y, test_size=<span class="num">0.2</span>, stratify=y, random_state=<span class="num">42</span>
+)
+
+<span class="com"># 3. Auto-detect numeric &amp; categorical columns</span>
+num_cols = X_train.<span class="func">select_dtypes</span>(include=<span class="str">&quot;number&quot;</span>).columns.<span class="func">tolist</span>()
+cat_cols = X_train.<span class="func">select_dtypes</span>(exclude=<span class="str">&quot;number&quot;</span>).columns.<span class="func">tolist</span>()
+
+preprocessor = <span class="func">ColumnTransformer</span>([
+    (<span class="str">&quot;num&quot;</span>, <span class="func">Pipeline</span>([
+        (<span class="str">&quot;imp&quot;</span>, <span class="func">SimpleImputer</span>(strategy=<span class="str">&quot;median&quot;</span>)),
+        (<span class="str">&quot;sc&quot;</span>, <span class="func">StandardScaler</span>())
+    ]), num_cols),
+    (<span class="str">&quot;cat&quot;</span>, <span class="func">Pipeline</span>([
+        (<span class="str">&quot;imp&quot;</span>, <span class="func">SimpleImputer</span>(strategy=<span class="str">&quot;most_frequent&quot;</span>)),
+        (<span class="str">&quot;ohe&quot;</span>, <span class="func">OneHotEncoder</span>(handle_unknown=<span class="str">&quot;ignore&quot;</span>))
+    ]), cat_cols),
+])
+
+<span class="com"># 4. Compare Month-5 Foundation models</span>
+candidates = {
+    <span class="str">&quot;LogisticRegression&quot;</span>: <span class="func">LogisticRegression</span>(max_iter=<span class="num">1000</span>),
+    <span class="str">&quot;KNN_k7&quot;</span>:             <span class="func">KNeighborsClassifier</span>(n_neighbors=<span class="num">7</span>),
+    <span class="str">&quot;DecisionTree_d5&quot;</span>:    <span class="func">DecisionTreeClassifier</span>(max_depth=<span class="num">5</span>, random_state=<span class="num">42</span>),
+}
+
+best_name, best_f1, best_pipe = <span class="bool">None</span>, -<span class="num">1.0</span>, <span class="bool">None</span>
+<span class="kw">for</span> name, clf <span class="kw">in</span> candidates.<span class="func">items</span>():
+    pipe = <span class="func">Pipeline</span>([(<span class="str">&quot;prep&quot;</span>, preprocessor), (<span class="str">&quot;model&quot;</span>, clf)])
+    pipe.<span class="func">fit</span>(X_train, y_train)
+    preds = pipe.<span class="func">predict</span>(X_test)
+    f1 = <span class="func">f1_score</span>(y_test, preds)
+    <span class="func">print</span>(<span class="str">f&quot;{name:20s} -&gt; Test F1: {f1:.3f}&quot;</span>)
+    <span class="kw">if</span> f1 &gt; best_f1:
+        best_name, best_f1, best_pipe = name, f1, pipe
+
+<span class="func">print</span>(<span class="str">f&quot;\nBest model: {best_name} (F1={best_f1:.3f})&quot;</span>)
+<span class="func">print</span>(<span class="func">classification_report</span>(y_test, best_pipe.<span class="func">predict</span>(X_test)))
+
+<span class="com"># 5. Save full pipeline (preprocessing + model) for Month 8 FastAPI!</span>
+joblib.<span class="func">dump</span>(best_pipe, <span class="str">&quot;models/churn_pipeline.joblib&quot;</span>)</code></pre></div>
+      </section>
+
+      <section id="readme" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Recruiter-Ready <code>README.md</code> Template</h2>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">markdown (README.md)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code># Customer Churn Prediction (End-to-End ML)
+
+End-to-end supervised ML pipeline built with **scikit-learn Pipelines**, comparing
+Logistic Regression, KNN, and Decision Trees from raw CSV to saved `.joblib` artifact.
+
+## Problem &amp; Primary Metric
+- **Goal:** Predict which customers are likely to cancel so retention teams can act early.
+- **Primary Metric:** **F1 Score &amp; Recall** (missing a real churner costs far more than an extra call).
+
+## Model Comparison Results
+| Model | Precision | Recall | F1 Score |
+|-------|-----------|--------|----------|
+| Logistic Regression | 0.65 | 0.56 | 0.60 |
+| KNN (k=7) | 0.58 | 0.52 | 0.55 |
+| Decision Tree (depth=5) | 0.61 | 0.54 | 0.57 |
+
+## Run Locally
+```bash
+pip install pandas scikit-learn joblib
+python src/train.py
+```
+
+## Next Upgrade (Month 6)
+- Compare Random Forest, XGBoost &amp; tuned hyperparameters (`GridSearchCV` + `ROC-AUC`).
+- Serve `models/churn_pipeline.joblib` via **FastAPI + Docker** in Month 8.</code></pre></div>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-5-unsupervised-metrics.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 3: Unsupervised &amp; Metrics</a>
+        <a href="month-5.html" class="btn-primary" style="text-decoration:none !important;">Back to Month 5 &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 5: Week 4 • Portfolio Project #3</span><a href="month-5.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 5</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
