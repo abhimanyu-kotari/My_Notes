@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feature Engineering (23-Video CampusX Guide) | Month 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
+        <span>Tech Notes</span>
+      </a>
+      <div class="nav-actions">
+        <a href="month-3.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 3</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 3 • Feature Eng Contents</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#roadmap" class="sidebar-link">1. 23-Video FE Roadmap</a></li>
+        <li><a href="#pipeline-code" class="sidebar-link">2. sklearn Pipeline Code</a></li>
+        <li><a href="#iqr" class="sidebar-link">3. IQR Outlier Capping</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 3 • Feature Eng</span>
+          <a href="https://youtube.com/playlist?list=PLKnIA16_RmvYXWH_E6PuVLLHHTWXwwDN7" target="_blank" rel="noopener" class="ts-link">&#9654; Full FE Playlist (23 Videos) &#8599;</a>
+        </div>
+        <h1 class="lecture-main-title">Feature Engineering (23-Video CampusX Guide)</h1>
+        <p class="lecture-lead"><strong>What is Feature Engineering?</strong> Transforming raw columns into clean, properly scaled, encoded, outlier-safe features so ML algorithms learn effectively.<br><strong>Why use Pipelines?</strong> Wrapping transforms inside <code>ColumnTransformer</code> + <code>Pipeline</code> eliminates data leakage and makes deployment easy!</p>
+      </div>
+
+
+      <section id="roadmap" class="note-section content-section">
+        <h2><span class="section-number">01.</span> Complete 23-Video Feature Engineering Roadmap</h2>
+        <div class="concept-box">
+          <div class="concept-title">What Is Feature Engineering?</div>
+          <p><strong>&ldquo;Garbage in, garbage out.&rdquo;</strong> Feature Engineering transforms raw, messy columns into clean, meaningful numeric signals (scaling, encoding, imputing, handling outliers, creating better features) so Machine Learning models learn faster and score higher!</p>
+        </div>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Group</th><th>Techniques Covered</th><th>Playlist Videos (Direct Links)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>1. Scaling</strong></td><td>Standardization (Z-score), MinMax, RobustScaler (outliers!)</td><td><a href="https://www.youtube.com/watch?v=1Yw9sC0PNwY&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; Std Scaling</a> <a href="https://www.youtube.com/watch?v=eBrGyuA2MIg&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; MinMax/Robust</a></td></tr>
+              <tr><td><strong>2. Encoding</strong></td><td>Ordinal, Label, One-Hot Encoding (nominal categories)</td><td><a href="https://www.youtube.com/watch?v=w2GglmYHfmM&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; Ordinal/Label</a> <a href="https://www.youtube.com/watch?v=U5oCv3JKWKA&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; One-Hot</a></td></tr>
+              <tr><td><strong>3. Pipelines</strong></td><td><code>ColumnTransformer</code> + <code>Pipeline</code> (prevents data leakage!)</td><td><a href="https://www.youtube.com/watch?v=5TVj6iEBR4I&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; ColumnTransformer</a> <a href="https://www.youtube.com/watch?v=xOccYkgRV4Q&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; Pipelines A-Z</a></td></tr>
+              <tr><td><strong>4. Transforms</strong></td><td>Log, Reciprocal, Sqrt, Box-Cox, Yeo-Johnson, Binning</td><td><a href="https://www.youtube.com/watch?v=cTjj3LE8E90&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; Log/Sqrt</a> <a href="https://www.youtube.com/watch?v=lV_Z4HbNAx0&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; Box-Cox/Y-J</a> <a href="https://www.youtube.com/watch?v=kKWsJGKcMvo&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; Binning</a></td></tr>
+              <tr><td><strong>5. Missing Data</strong></td><td>CCA, SimpleImputer, Missing Indicator, KNN &amp; MICE</td><td><a href="https://www.youtube.com/watch?v=mCL2xLBDw8M&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; SimpleImputer</a> <a href="https://www.youtube.com/watch?v=-fK-xEev2I8&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; KNN Imputer</a> <a href="https://www.youtube.com/watch?v=a38ehxv3kyk&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; MICE</a></td></tr>
+              <tr><td><strong>6. Outliers &amp; New Features</strong></td><td>Z-score, IQR capping, Winsorization, Splitting/Construction</td><td><a href="https://www.youtube.com/watch?v=OnPE-Z8jtqM&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; Z-score</a> <a href="https://www.youtube.com/watch?v=Ccv1-W5ilak&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; IQR</a> <a href="https://www.youtube.com/watch?v=ma-h30PoFms&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; Construction</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card"><img src="assets/month3/fe_02_pipe.jpg" alt="Jupyter notebook showing manual transforms without pipeline" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Why manual pickle files break &mdash; motivating sklearn Pipelines!</span><a href="https://www.youtube.com/watch?v=xOccYkgRV4Q&amp;t=1080s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:18:00</a></figcaption></figure>
+          <figure class="video-shot-card"><img src="assets/month3/fe_03_iqr.jpg" alt="Day 43 IQR outlier detection Jupyter notebook" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Day 43: IQR outlier detection using describe() &amp; boxplot</span><a href="https://www.youtube.com/watch?v=Ccv1-W5ilak&amp;t=450s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:07:30</a></figcaption></figure>
+        </div>
+      </section>
+
+      <section id="pipeline-code" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Production-Ready <code>sklearn</code> Preprocessing Pipeline</h2>
+        <div class="concept-box">
+          <div class="concept-title">Rule #1: Always Fit on <code>X_train</code> Only!</div>
+          <p>Never compute mean/median/scaler on the full dataset before <code>train_test_split()</code> &mdash; that causes <strong>Data Leakage</strong>. Wrapping everything inside <code>ColumnTransformer</code> + <code>Pipeline</code> prevents leakage automatically and plugs straight into FastAPI in Month 8!</p>
+        </div>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.compose <span class="kw">import</span> ColumnTransformer
+<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> Pipeline
+<span class="kw">from</span> sklearn.impute <span class="kw">import</span> SimpleImputer
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler, OneHotEncoder
+
+num_cols = [<span class="str">&quot;age&quot;</span>, <span class="str">&quot;fare&quot;</span>]
+cat_cols = [<span class="str">&quot;sex&quot;</span>, <span class="str">&quot;embarked&quot;</span>]
+
+<span class="com"># 1. Numeric pipeline: fill NaNs with median -&gt; scale</span>
+num_pipe = <span class="func">Pipeline</span>([
+    (<span class="str">&quot;imputer&quot;</span>, <span class="func">SimpleImputer</span>(strategy=<span class="str">&quot;median&quot;</span>)),
+    (<span class="str">&quot;scaler&quot;</span>, <span class="func">StandardScaler</span>()),
+])
+
+<span class="com"># 2. Categorical pipeline: fill NaNs with mode -&gt; One-Hot Encode</span>
+cat_pipe = <span class="func">Pipeline</span>([
+    (<span class="str">&quot;imputer&quot;</span>, <span class="func">SimpleImputer</span>(strategy=<span class="str">&quot;most_frequent&quot;</span>)),
+    (<span class="str">&quot;encoder&quot;</span>, <span class="func">OneHotEncoder</span>(handle_unknown=<span class="str">&quot;ignore&quot;</span>, drop=<span class="str">&quot;first&quot;</span>)),
+])
+
+<span class="com"># 3. Combine cleanly with ColumnTransformer</span>
+preprocessor = <span class="func">ColumnTransformer</span>([
+    (<span class="str">&quot;num&quot;</span>, num_pipe, num_cols),
+    (<span class="str">&quot;cat&quot;</span>, cat_pipe, cat_cols),
+])
+
+<span class="com"># 4. Fit ONLY on train, transform test!</span>
+<span class="com"># X_train_clean = preprocessor.fit_transform(X_train)</span>
+<span class="com"># X_test_clean  = preprocessor.transform(X_test)</span></code></pre></div>
+      </section>
+
+      <section id="iqr" class="note-section content-section">
+        <h2><span class="section-number">03.</span> IQR Outlier Detection &amp; Capping (10 Lines)</h2>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="kw">def</span> <span class="func">cap_outliers_iqr</span>(series):
+    q1 = series.<span class="func">quantile</span>(<span class="num">0.25</span>)
+    q3 = series.<span class="func">quantile</span>(<span class="num">0.75</span>)
+    iqr = q3 - q1
+    lower = q1 - <span class="num">1.5</span> * iqr
+    upper = q3 + <span class="num">1.5</span> * iqr
+    <span class="kw">return</span> np.<span class="func">clip</span>(series, lower, upper)  <span class="com"># Winsorize / cap instead of deleting!</span>
+
+<span class="com"># df[&quot;fare_capped&quot;] = cap_outliers_iqr(df[&quot;fare&quot;])</span></code></pre></div>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-3-eda.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 2: EDA Process</a>
+        <a href="month-3-project.html" class="btn-primary" style="text-decoration:none !important;">Week 4: Portfolio Project #1 &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 3: Week 3 • Feature Eng</span><a href="month-3.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 3</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

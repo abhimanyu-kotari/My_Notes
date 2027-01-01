@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Matplotlib & Seaborn (All Core Plots & Styling) | Month 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
+        <span>Tech Notes</span>
+      </a>
+      <div class="nav-actions">
+        <a href="month-3.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 3</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 1 • Visualization Contents</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#plot-picker" class="sidebar-link">1. Chart Picker Cheat Sheet</a></li>
+        <li><a href="#matplotlib" class="sidebar-link">2. Matplotlib (Session 23)</a></li>
+        <li><a href="#seaborn-1" class="sidebar-link">3. Seaborn Part 1 (S25)</a></li>
+        <li><a href="#seaborn-2" class="sidebar-link">4. Seaborn Part 2 (S26)</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 1 • Visualization</span>
+          <a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=386s" target="_blank" rel="noopener" class="ts-link">&#9654; Matplotlib S23</a> <a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=369s" target="_blank" rel="noopener" class="ts-link">&#9654; Seaborn S25</a> <a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=277s" target="_blank" rel="noopener" class="ts-link">&#9654; Seaborn S26</a>
+        </div>
+        <h1 class="lecture-main-title">Matplotlib & Seaborn (All Core Plots & Styling)</h1>
+        <p class="lecture-lead"><strong>What is this topic?</strong> Turning tables of numbers into clear charts using <strong>Matplotlib</strong> (full control) and <strong>Seaborn</strong> (1-line statistical plots).<br><strong>Why do we use it?</strong> Our eyes spot trends, clusters, skew, and outliers in 2 seconds on a chart that take 20 minutes to find in raw rows.</p>
+      </div>
+
+
+      <section id="plot-picker" class="note-section content-section">
+        <h2><span class="section-number">01.</span> Chart Picker Cheat Sheet (Which Plot Should I Use?)</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Goal / Data Type</th><th>Best Chart</th><th>Function</th><th>Timestamp</th></tr></thead>
+            <tbody>
+              <tr><td>Trend over time (Num &times; Time)</td><td><strong>Line Plot</strong></td><td><code>plt.plot()</code> / <code>sns.lineplot()</code></td><td><a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=878s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:14:38</a></td></tr>
+              <tr><td>Relationship (Num &times; Num)</td><td><strong>Scatter Plot</strong></td><td><code>plt.scatter()</code> / <code>sns.scatterplot()</code></td><td><a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=2720s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:45:20</a></td></tr>
+              <tr><td>Compare categories (Cat &times; Num)</td><td><strong>Bar / Count Plot</strong></td><td><code>plt.bar()</code> / <code>sns.barplot()</code></td><td><a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=3825s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:03:45</a></td></tr>
+              <tr><td>Distribution of 1 number</td><td><strong>Histogram / KDE</strong></td><td><code>sns.histplot(kde=True)</code></td><td><a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=3591s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:59:51</a></td></tr>
+              <tr><td>Outliers &amp; spread per group</td><td><strong>Box / Violin Plot</strong></td><td><code>sns.boxplot()</code> / <code>sns.violinplot()</code></td><td><a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=982s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:16:22</a></td></tr>
+              <tr><td>All numeric pairs at once</td><td><strong>Pairplot / Heatmap</strong></td><td><code>sns.pairplot()</code> / <code>sns.heatmap()</code></td><td><a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=4311s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:11:51</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="matplotlib" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Matplotlib Fundamentals (Session 23)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Matplotlib vs. Seaborn</div>
+          <p><strong>Matplotlib</strong> is Python&rsquo;s low-level engine &mdash; total control over colors, markers, titles, limits, legends, and subplots. <strong>Seaborn</strong> is built <em>on top of Matplotlib</em> so you can create statistical, prettier charts in 1 line directly from a Pandas DataFrame!</p>
+        </div>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+years = [<span class="num">2020</span>, <span class="num">2021</span>, <span class="num">2022</span>, <span class="num">2023</span>, <span class="num">2024</span>]
+rev_a = [<span class="num">120</span>, <span class="num">180</span>, <span class="num">240</span>, <span class="num">310</span>, <span class="num">420</span>]
+rev_b = [<span class="num">100</span>, <span class="num">150</span>, <span class="num">260</span>, <span class="num">290</span>, <span class="num">380</span>]
+
+<span class="com"># Styling, labels, legend, grid &amp; subplots</span>
+fig, axes = plt.<span class="func">subplots</span>(<span class="num">1</span>, <span class="num">2</span>, figsize=(<span class="num">11</span>, <span class="num">4</span>))
+
+axes[<span class="num">0</span>].<span class="func">plot</span>(years, rev_a, color=<span class="str">&quot;#2563eb&quot;</span>, linewidth=<span class="num">2.5</span>, marker=<span class="str">&quot;o&quot;</span>, label=<span class="str">&quot;Product A&quot;</span>)
+axes[<span class="num">0</span>].<span class="func">plot</span>(years, rev_b, color=<span class="str">&quot;#10b981&quot;</span>, linestyle=<span class="str">&quot;--&quot;</span>, marker=<span class="str">&quot;s&quot;</span>, label=<span class="str">&quot;Product B&quot;</span>)
+axes[<span class="num">0</span>].<span class="func">set_title</span>(<span class="str">&quot;Revenue Trend&quot;</span>)
+axes[<span class="num">0</span>].<span class="func">set_xlabel</span>(<span class="str">&quot;Year&quot;</span>)
+axes[<span class="num">0</span>].<span class="func">set_ylabel</span>(<span class="str">&quot;Revenue ($K)&quot;</span>)
+axes[<span class="num">0</span>].<span class="func">legend</span>(loc=<span class="str">&quot;upper left&quot;</span>)
+axes[<span class="num">0</span>].<span class="func">grid</span>(<span class="bool">True</span>, alpha=<span class="num">0.3</span>)
+
+axes[<span class="num">1</span>].<span class="func">bar</span>([<span class="str">&quot;Tech&quot;</span>, <span class="str">&quot;Sales&quot;</span>, <span class="str">&quot;HR&quot;</span>], [<span class="num">420</span>, <span class="num">290</span>, <span class="num">140</span>], color=[<span class="str">&quot;#2563eb&quot;</span>, <span class="str">&quot;#f59e0b&quot;</span>, <span class="str">&quot;#64748b&quot;</span>])
+axes[<span class="num">1</span>].<span class="func">set_title</span>(<span class="str">&quot;Revenue by Team&quot;</span>)
+
+plt.<span class="func">tight_layout</span>()
+plt.<span class="func">show</span>()</code></pre></div>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card"><img src="assets/month3/mpl_01_line.jpg" alt="Matplotlib multi-line styled chart" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Styled multi-line plot with labels &amp; colors</span><a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=1740s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:29:00</a></figcaption></figure>
+          <figure class="video-shot-card"><img src="assets/month3/mpl_02_scatter.jpg" alt="Matplotlib scatter plot demo" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Scatter plot comparing two numeric features</span><a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=3330s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:55:30</a></figcaption></figure>
+        </div>
+        <figure class="video-shot-card"><img src="assets/month3/mpl_03_bar.jpg" alt="Matplotlib bar chart demo" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Categorical bar chart in Colab</span><a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=4080s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:08:00</a></figcaption></figure>
+      </section>
+
+      <section id="seaborn-1" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Seaborn Part 1: Axis-Level vs Figure-Level (Session 25)</h2>
+        <div class="concept-box">
+          <div class="concept-title">The Key Seaborn Rule</div>
+          <p>&bull; <strong>Axis-level</strong> (<code>scatterplot</code>, <code>histplot</code>, <code>boxplot</code>): returns an Axes object, great inside <code>plt.subplots()</code>.<br>&bull; <strong>Figure-level</strong> (<code>relplot</code>, <code>displot</code>, <code>catplot</code>): creates its own figure &mdash; lets you split charts side-by-side effortlessly with <strong><code>col="sex"</code></strong> or <strong><code>row="smoker"</code></strong> (Faceting)!</p>
+        </div>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> seaborn <span class="kw">as</span> sns
+tips = sns.<span class="func">load_dataset</span>(<span class="str">&quot;tips&quot;</span>)
+
+<span class="com"># Multi-dimensional scatter: x, y + color (hue) + size + style + faceting!</span>
+sns.<span class="func">relplot</span>(
+    data=tips,
+    x=<span class="str">&quot;total_bill&quot;</span>, y=<span class="str">&quot;tip&quot;</span>,
+    hue=<span class="str">&quot;smoker&quot;</span>, style=<span class="str">&quot;time&quot;</span>, size=<span class="str">&quot;size&quot;</span>,
+    col=<span class="str">&quot;sex&quot;</span>, kind=<span class="str">&quot;scatter&quot;</span>
+)
+plt.<span class="func">show</span>()</code></pre></div>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card"><img src="assets/month3/sns_01_map.jpg" alt="Seaborn main plot classification map" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Seaborn classification: Relational, Distribution, Categorical, Multiplots</span><a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=870s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:14:30</a></figcaption></figure>
+          <figure class="video-shot-card"><img src="assets/month3/sns_02_rel.jpg" alt="Seaborn scatterplot hue style demo" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Adding hue &amp; style dimensions in scatterplot</span><a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=1920s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:32:00</a></figcaption></figure>
+        </div>
+        <figure class="video-shot-card"><img src="assets/month3/sns_03_facet.jpg" alt="Seaborn facet plot split by column" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Faceting with col= splits charts automatically by category</span><a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=2910s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:48:30</a></figcaption></figure>
+      </section>
+
+      <section id="seaborn-2" class="note-section content-section">
+        <h2><span class="section-number">04.</span> Seaborn Part 2: Box, Violin, Regression &amp; Correlation (Session 26)</h2>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Boxplot (spots outliers using IQR fences!) &amp; Violinplot (Box + KDE shape!)</span>
+fig, ax = plt.<span class="func">subplots</span>(<span class="num">1</span>, <span class="num">2</span>, figsize=(<span class="num">11</span>, <span class="num">4</span>))
+sns.<span class="func">boxplot</span>(data=tips, x=<span class="str">&quot;day&quot;</span>, y=<span class="str">&quot;total_bill&quot;</span>, ax=ax[<span class="num">0</span>])
+sns.<span class="func">violinplot</span>(data=tips, x=<span class="str">&quot;day&quot;</span>, y=<span class="str">&quot;total_bill&quot;</span>, hue=<span class="str">&quot;sex&quot;</span>, split=<span class="bool">True</span>, ax=ax[<span class="num">1</span>])
+plt.<span class="func">tight_layout</span>()
+plt.<span class="func">show</span>()
+
+<span class="com"># Correlation Heatmap (numeric columns only!)</span>
+corr = tips.<span class="func">select_dtypes</span>(<span class="str">&quot;number&quot;</span>).<span class="func">corr</span>()
+sns.<span class="func">heatmap</span>(corr, annot=<span class="bool">True</span>, cmap=<span class="str">&quot;coolwarm&quot;</span>, fmt=<span class="str">&quot;.2f&quot;</span>)
+plt.<span class="func">show</span>()</code></pre></div>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card"><img src="assets/month3/sns_04_box.jpg" alt="Boxplot IQR and outliers diagram" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Boxplot &mdash; IQR, median &amp; outlier whiskers</span><a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=1140s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:19:00</a></figcaption></figure>
+          <figure class="video-shot-card"><img src="assets/month3/sns_05_violin.jpg" alt="Seaborn violinplot demo" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Violinplot = Boxplot + KDE distribution shape</span><a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=1470s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:24:30</a></figcaption></figure>
+        </div>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-3.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Month 3 Hub</a>
+        <a href="month-3-eda.html" class="btn-primary" style="text-decoration:none !important;">Week 2: EDA Process &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 3: Week 1 • Visualization</span><a href="month-3.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 3</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

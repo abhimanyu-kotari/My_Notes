@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Do the Project (GitHub Portfolio Piece #1) | Month 3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
+        <span>Tech Notes</span>
+      </a>
+      <div class="nav-actions">
+        <a href="month-3.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 3</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 4 • Portfolio #1 Contents</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#steps" class="sidebar-link">1. 8-Step Project Flowchart</a></li>
+        <li><a href="#starter" class="sidebar-link">2. Starter EDA + Charts Code</a></li>
+        <li><a href="#readme" class="sidebar-link">3. README.md Template</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 4 • Portfolio #1</span>
+          <span class="prio-badge prio-must">Step-by-Step Guide</span>
+        </div>
+        <h1 class="lecture-main-title">How to Do the Project (GitHub Portfolio Piece #1)</h1>
+        <p class="lecture-lead"><strong>What is this milestone?</strong> Your first recruiter-ready GitHub portfolio project: pick a Kaggle dataset, run the full 8-step EDA + Feature Engineering process, embed charts, write 5 real insights, and publish with a clean <code>README.md</code>.</p>
+      </div>
+
+
+      <section id="steps" class="note-section content-section">
+        <h2><span class="section-number">01.</span> How to Build Your GitHub Portfolio Piece #1 (8-Step Flowchart)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Month 3 Milestone Project</div>
+          <p>Pick one real <strong>Kaggle dataset</strong> (House Prices, HR Attrition, Titanic, or Telco Churn) and publish a <strong>full EDA + Feature Engineering Report</strong> on GitHub with clean visuals and written insights. This is the #1 project recruiters actually open!</p>
+        </div>
+        <div class="lab-flowchart">
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 1</span><h3 class="flow-step-title">Pick 1 Kaggle Dataset &amp; Create GitHub Repo</h3></div><ul class="flow-step-actions"><li>Good starter datasets: <strong>IBM HR Attrition</strong>, <strong>House Prices</strong>, or <strong>Telco Customer Churn</strong>.</li><li>Create folder: <code>data/</code>, <code>notebooks/</code>, <code>images/</code>, <code>README.md</code>, <code>.gitignore</code>.</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 2</span><h3 class="flow-step-title">Ask 5 Clear Business Questions First</h3></div><ul class="flow-step-actions"><li>Example (HR): <em>Which department has highest attrition? Does overtime double quitting? What salary bracket loses staff fastest?</em></li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 3</span><h3 class="flow-step-title">Data Audit (Shape, Types, Missing, Duplicates)</h3></div><ul class="flow-step-actions"><li>Run <code>shape</code>, <code>info()</code>, <code>describe()</code>, <code>isna().sum()</code>, <code>duplicated().sum()</code>, and write findings in Markdown.</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 4</span><h3 class="flow-step-title">Univariate EDA (Plot Every Important Column)</h3></div><ul class="flow-step-actions"><li>Numeric: <code>histplot(kde=True)</code> + <code>boxplot()</code> + <code>skew()</code>. Categorical: <code>countplot()</code> + %.</li><li>Write 2&ndash;3 bullet takeaways right below each chart!</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 5</span><h3 class="flow-step-title">Bivariate &amp; Multivariate EDA</h3></div><ul class="flow-step-actions"><li>Compare features vs target using <code>crosstab</code>, <code>violinplot</code>, <code>heatmap</code>, and <code>pairplot</code>.</li><li>Save your <strong>top 4&ndash;5 charts</strong> into <code>images/</code> (<code>plt.savefig("images/...", dpi=150)</code>) to embed in your README!</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 6</span><h3 class="flow-step-title">Feature Engineering &amp; Cleaning Pipeline</h3></div><ul class="flow-step-actions"><li>Impute missing values, cap IQR outliers, log-transform skewed cols, create 2&ndash;3 domain features (e.g., <code>family_size</code>), wrap in <code>ColumnTransformer</code>.</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 7</span><h3 class="flow-step-title">Write Top 5 Data-Driven Recommendations</h3></div><ul class="flow-step-actions"><li>Every insight must include a <strong>real number</strong> (e.g., <em>&ldquo;Overtime employees churned at 30.5% vs 10.4% &mdash; 3&times; higher!&rdquo;</em>).</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 8</span><h3 class="flow-step-title">Polish Notebook, Write <code>README.md</code> &amp; Push via Branch/PR</h3></div><ul class="flow-step-actions"><li>Restart &amp; Run All cells cleanly (so outputs &amp; charts render on GitHub!), commit with Conventional Commits, open a PR &amp; merge!</li></ul></div>
+        </div>
+      </section>
+
+      <section id="starter" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Starter EDA + Save-Charts Template</h2>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">eda_portfolio_starter.py</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> os
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> seaborn <span class="kw">as</span> sns
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+os.<span class="func">makedirs</span>(<span class="str">&quot;images&quot;</span>, exist_ok=<span class="bool">True</span>)
+sns.<span class="func">set_theme</span>(style=<span class="str">&quot;whitegrid&quot;</span>)
+
+df = sns.<span class="func">load_dataset</span>(<span class="str">&quot;titanic&quot;</span>)  <span class="com"># Swap with pd.read_csv(&quot;data/your_kaggle.csv&quot;)</span>
+
+<span class="com"># 1. Quick Audit</span>
+<span class="func">print</span>(<span class="str">&quot;Shape:&quot;</span>, df.shape)
+<span class="func">print</span>(<span class="str">&quot;Duplicates:&quot;</span>, df.<span class="func">duplicated</span>().<span class="func">sum</span>())
+<span class="func">print</span>(<span class="str">&quot;Missing &gt; 0:\n&quot;</span>, df.<span class="func">isna</span>().<span class="func">sum</span>()[df.<span class="func">isna</span>().<span class="func">sum</span>() &gt; <span class="num">0</span>])
+
+<span class="com"># 2. Save a polished chart for README.md</span>
+fig, ax = plt.<span class="func">subplots</span>(figsize=(<span class="num">7</span>, <span class="num">4</span>))
+sns.<span class="func">barplot</span>(data=df, x=<span class="str">&quot;pclass&quot;</span>, y=<span class="str">&quot;survived&quot;</span>, hue=<span class="str">&quot;sex&quot;</span>, ax=ax)
+ax.<span class="func">set_title</span>(<span class="str">&quot;Survival Rate by Passenger Class &amp; Sex&quot;</span>)
+ax.<span class="func">set_ylabel</span>(<span class="str">&quot;Survival Rate&quot;</span>)
+plt.<span class="func">tight_layout</span>()
+plt.<span class="func">savefig</span>(<span class="str">&quot;images/survival_by_class_sex.png&quot;</span>, dpi=<span class="num">150</span>)
+plt.<span class="func">show</span>()
+
+<span class="com"># 3. Domain Feature Engineering</span>
+df[<span class="str">&quot;family_size&quot;</span>] = df[<span class="str">&quot;sibsp&quot;</span>] + df[<span class="str">&quot;parch&quot;</span>] + <span class="num">1</span>
+df[<span class="str">&quot;is_alone&quot;</span>] = np.<span class="func">where</span>(df[<span class="str">&quot;family_size&quot;</span>] == <span class="num">1</span>, <span class="num">1</span>, <span class="num">0</span>)
+df[<span class="str">&quot;fare_log&quot;</span>] = np.<span class="func">log1p</span>(df[<span class="str">&quot;fare&quot;</span>])
+<span class="func">print</span>(<span class="str">&quot;\nSurvival rate (is_alone):\n&quot;</span>, df.<span class="func">groupby</span>(<span class="str">&quot;is_alone&quot;</span>)[<span class="str">&quot;survived&quot;</span>].<span class="func">mean</span>().<span class="func">round</span>(<span class="num">3</span>))</code></pre></div>
+      </section>
+
+      <section id="readme" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Portfolio <code>README.md</code> Template</h2>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">README.md</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Exploratory Data Analysis &amp; Feature Engineering — &lt;Dataset Name&gt;</span>
+
+<span class="com">## Project Summary</span>
+Full EDA report investigating &lt;problem statement&gt; with clean visuals, outlier analysis, and a leakage-free sklearn preprocessing pipeline.
+
+<span class="com">## Key Visuals</span>
+![Survival Rate by Class and Sex](images/survival_by_class_sex.png)
+
+<span class="com">## Top 5 Insights</span>
+1. **Insight 1:** &lt;metric + comparison&gt;
+2. **Insight 2:** &lt;outlier / skew finding&gt;
+3. **Insight 3:** &lt;strongest correlated feature&gt;
+4. **Insight 4:** &lt;missing-value pattern&gt;
+5. **Insight 5:** &lt;actionable recommendation&gt;
+
+<span class="com">## Tech Stack</span>
+Python | NumPy | Pandas | Matplotlib | Seaborn | Scikit-Learn</code></pre></div>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-3-feature-engineering.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 3: Feature Eng</a>
+        <a href="month-3.html" class="btn-primary" style="text-decoration:none !important;">Back to Month 3 Hub &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 3: Week 4 • Portfolio #1</span><a href="month-3.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 3</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
