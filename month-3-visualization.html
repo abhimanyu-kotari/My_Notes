@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Matplotlib & Seaborn (All Core Plots & Styling) | Month 3</title>
+  <title>Matplotlib &amp; Seaborn Complete Guide (Theory + All Plot Families) | Month 3 | Month 3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,17 +12,10 @@
 <body>
   <nav class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="nav-brand">
-        <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
-        <span>Tech Notes</span>
-      </a>
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
       <div class="nav-actions">
         <a href="month-3.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 3</a>
-        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
-          <span class="theme-toggle-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          </span>
-        </button>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
       </div>
     </div>
   </nav>
@@ -30,112 +23,250 @@
   <div class="docs-layout">
     <aside class="sidebar" id="sidebarNav">
       <div class="sidebar-header">
-        <div class="sidebar-title">Week 1 • Visualization Contents</div>
+        <div class="sidebar-title">Week 1 • Visualization</div>
       </div>
       <ul class="sidebar-nav">
-        <li><a href="#plot-picker" class="sidebar-link">1. Chart Picker Cheat Sheet</a></li>
-        <li><a href="#matplotlib" class="sidebar-link">2. Matplotlib (Session 23)</a></li>
-        <li><a href="#seaborn-1" class="sidebar-link">3. Seaborn Part 1 (S25)</a></li>
-        <li><a href="#seaborn-2" class="sidebar-link">4. Seaborn Part 2 (S26)</a></li>
+        <li><a href="#data-types" class="sidebar-link">1. Data Types &amp; Chart Picker</a></li>
+        <li><a href="#matplotlib" class="sidebar-link">2. Matplotlib (S23 Complete)</a></li>
+        <li><a href="#sns-arch" class="sidebar-link">3. Axis vs Figure-Level</a></li>
+        <li><a href="#sns-part1" class="sidebar-link">4. Seaborn Pt 1 (S25)</a></li>
+        <li><a href="#sns-part2" class="sidebar-link">5. Seaborn Pt 2 (S26)</a></li>
       </ul>
     </aside>
 
     <main class="docs-content">
       <div class="lecture-header">
         <div class="lecture-badge-row">
-          <span class="card-badge badge-active">Week 1 • Visualization</span>
+          <span class="card-badge badge-active">Week 1 • Visualization (Complete)</span>
           <a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=386s" target="_blank" rel="noopener" class="ts-link">&#9654; Matplotlib S23</a> <a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=369s" target="_blank" rel="noopener" class="ts-link">&#9654; Seaborn S25</a> <a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=277s" target="_blank" rel="noopener" class="ts-link">&#9654; Seaborn S26</a>
         </div>
-        <h1 class="lecture-main-title">Matplotlib & Seaborn (All Core Plots & Styling)</h1>
-        <p class="lecture-lead"><strong>What is this topic?</strong> Turning tables of numbers into clear charts using <strong>Matplotlib</strong> (full control) and <strong>Seaborn</strong> (1-line statistical plots).<br><strong>Why do we use it?</strong> Our eyes spot trends, clusters, skew, and outliers in 2 seconds on a chart that take 20 minutes to find in raw rows.</p>
+        <h1 class="lecture-main-title">Matplotlib &amp; Seaborn Complete Guide (Theory + Every Plot)</h1>
+        <p class="lecture-lead">Full plain-English theory covering <strong>every plot family &amp; confusing parameter</strong> across all 3 CampusX sessions (106 chapters!): Matplotlib basics, <code>plot vs scatter</code>, <code>savefig</code> order, <strong>Seaborn Axis-level vs Figure-level</strong>, <code>hue/size/style/col</code>, <strong>KDE intuition</strong>, <strong>Boxplot anatomy vs Violinplot</strong>, <code>barplot</code> mean/CI trap, residuals, <code>FacetGrid</code>, <code>pairplot</code> &amp; <code>jointplot</code>!</p>
       </div>
 
       <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month3/mpl_01_line.jpg" alt="Matplotlib multi-line styled chart" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Styled multi-line plot with labels &amp; colors</span><a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=1740s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:29:00</a></figcaption></figure>
 
 
-      <section id="plot-picker" class="note-section content-section">
-        <h2><span class="section-number">01.</span> Chart Picker Cheat Sheet (Which Plot Should I Use?)</h2>
+      <section id="data-types" class="note-section content-section">
+        <h2><span class="section-number">01.</span> First Principles: Types of Data &amp; Chart Picker</h2>
+        <div class="concept-box">
+          <div class="concept-title">Always Ask Two Questions Before Picking Any Chart</div>
+          <p><strong>1. How many columns am I plotting?</strong><br>
+             &bull; <strong>Univariate (1 column):</strong> Understand one feature&rsquo;s distribution (e.g., Histogram, KDE, Boxplot, Countplot).<br>
+             &bull; <strong>Bivariate (2 columns):</strong> Check relationship between two features (e.g., Scatter, Line, Bar, Box vs Category, Heatmap).<br>
+             &bull; <strong>Multivariate (3+ columns):</strong> Encode extra columns using color (<code>hue</code>), bubble size (<code>size</code>), marker shape (<code>style</code>), or split panels (<code>col/row</code>)!</p>
+          <p style="margin:0.4rem 0 0;"><strong>2. What types are those columns?</strong><br>
+             &bull; <strong>Numerical:</strong> Measurable numbers (<code>age</code>, <code>salary</code>, <code>tip</code>).<br>
+             &bull; <strong>Categorical:</strong> Groups / labels (<code>sex</code>, <code>city</code>, <code>day</code>, <code>survived</code>).</p>
+        </div>
         <div class="table-scroll-wrap">
           <table class="video-map-table">
-            <thead><tr><th>Goal / Data Type</th><th>Best Chart</th><th>Function</th><th>Timestamp</th></tr></thead>
+            <thead><tr><th>Data Combination</th><th>Best Chart</th><th>Matplotlib / Seaborn</th></tr></thead>
             <tbody>
-              <tr><td>Trend over time (Num &times; Time)</td><td><strong>Line Plot</strong></td><td><code>plt.plot()</code> / <code>sns.lineplot()</code></td><td><a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=878s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:14:38</a></td></tr>
-              <tr><td>Relationship (Num &times; Num)</td><td><strong>Scatter Plot</strong></td><td><code>plt.scatter()</code> / <code>sns.scatterplot()</code></td><td><a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=2720s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:45:20</a></td></tr>
-              <tr><td>Compare categories (Cat &times; Num)</td><td><strong>Bar / Count Plot</strong></td><td><code>plt.bar()</code> / <code>sns.barplot()</code></td><td><a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=3825s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:03:45</a></td></tr>
-              <tr><td>Distribution of 1 number</td><td><strong>Histogram / KDE</strong></td><td><code>sns.histplot(kde=True)</code></td><td><a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=3591s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:59:51</a></td></tr>
-              <tr><td>Outliers &amp; spread per group</td><td><strong>Box / Violin Plot</strong></td><td><code>sns.boxplot()</code> / <code>sns.violinplot()</code></td><td><a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=982s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:16:22</a></td></tr>
-              <tr><td>All numeric pairs at once</td><td><strong>Pairplot / Heatmap</strong></td><td><code>sns.pairplot()</code> / <code>sns.heatmap()</code></td><td><a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=4311s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:11:51</a></td></tr>
+              <tr><td><strong>1 Numerical</strong></td><td>Histogram / KDE / Boxplot</td><td><code>plt.hist</code> / <code>sns.histplot(kde=True)</code> / <code>sns.boxplot</code></td></tr>
+              <tr><td><strong>1 Categorical</strong></td><td>Count / Bar / Pie (&le;5 slices)</td><td><code>sns.countplot</code> / <code>plt.pie</code></td></tr>
+              <tr><td><strong>Num &times; Time</strong></td><td>Line Plot</td><td><code>plt.plot</code> / <code>sns.lineplot</code></td></tr>
+              <tr><td><strong>Num &times; Num</strong></td><td>Scatter / Regression / Joint</td><td><code>plt.scatter</code> / <code>sns.scatterplot</code> / <code>sns.regplot</code></td></tr>
+              <tr><td><strong>Cat &times; Num</strong></td><td>Bar / Box / Violin / Strip / Swarm</td><td><code>sns.barplot</code> / <code>sns.boxplot</code> / <code>sns.violinplot</code></td></tr>
+              <tr><td><strong>Cat &times; Cat</strong></td><td>Stacked Bar / Heatmap of crosstab</td><td><code>pd.crosstab</code> + <code>sns.heatmap(annot=True)</code></td></tr>
+              <tr><td><strong>All Num Pairs</strong></td><td>Pairplot / Correlation Heatmap</td><td><code>sns.pairplot</code> / <code>sns.heatmap(df.corr())</code></td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section id="matplotlib" class="note-section content-section">
-        <h2><span class="section-number">02.</span> Matplotlib Fundamentals (Session 23)</h2>
+        <h2><span class="section-number">02.</span> Matplotlib Complete Guide (Session 23 &mdash; All Core Plots)</h2>
         <div class="concept-box">
-          <div class="concept-title">Matplotlib vs. Seaborn</div>
-          <p><strong>Matplotlib</strong> is Python&rsquo;s low-level engine &mdash; total control over colors, markers, titles, limits, legends, and subplots. <strong>Seaborn</strong> is built <em>on top of Matplotlib</em> so you can create statistical, prettier charts in 1 line directly from a Pandas DataFrame!</p>
+          <div class="concept-title">What Is Matplotlib &amp; How Does It Differ From Seaborn?</div>
+          <p><strong>Matplotlib</strong> is Python&rsquo;s low-level drawing canvas &mdash; you control every single pixel (line style, hex color, ticks, limits, legends, grid, subplots). <strong>Seaborn</strong> sits <em>on top of Matplotlib</em> and automates statistical math (averages, 95% confidence bands, KDE curves, multi-panel grids) directly from Pandas DataFrames in 1 line.</p>
         </div>
-        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">2A &mdash; 2D Line Plot, Styling, Labels, Legend, Limits &amp; Grid</h3> <a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=878s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:14:38</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>What is it?</strong> Connects <code>(x, y)</code> points in order &mdash; ideal for trends over time (years, months, epochs). Always label axes and title! Use <code>xlim/ylim</code> to zoom in on noisy ranges or cut out extreme outliers visually. <code>legend(loc='best')</code> auto-picks the emptiest corner.</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
 <span class="kw">import</span> numpy <span class="kw">as</span> np
 
 years = [<span class="num">2020</span>, <span class="num">2021</span>, <span class="num">2022</span>, <span class="num">2023</span>, <span class="num">2024</span>]
 rev_a = [<span class="num">120</span>, <span class="num">180</span>, <span class="num">240</span>, <span class="num">310</span>, <span class="num">420</span>]
 rev_b = [<span class="num">100</span>, <span class="num">150</span>, <span class="num">260</span>, <span class="num">290</span>, <span class="num">380</span>]
 
-<span class="com"># Styling, labels, legend, grid &amp; subplots</span>
-fig, axes = plt.<span class="func">subplots</span>(<span class="num">1</span>, <span class="num">2</span>, figsize=(<span class="num">11</span>, <span class="num">4</span>))
+plt.<span class="func">plot</span>(years, rev_a, color=<span class="str">&quot;#2563eb&quot;</span>, linewidth=<span class="num">2.5</span>, linestyle=<span class="str">&quot;-&quot;</span>, marker=<span class="str">&quot;o&quot;</span>, markersize=<span class="num">7</span>, label=<span class="str">&quot;Product A&quot;</span>)
+plt.<span class="func">plot</span>(years, rev_b, color=<span class="str">&quot;#10b981&quot;</span>, linewidth=<span class="num">2.0</span>, linestyle=<span class="str">&quot;--&quot;</span>, marker=<span class="str">&quot;s&quot;</span>, label=<span class="str">&quot;Product B&quot;</span>)
+plt.<span class="func">title</span>(<span class="str">&quot;Yearly Revenue Comparison&quot;</span>)
+plt.<span class="func">xlabel</span>(<span class="str">&quot;Year&quot;</span>)
+plt.<span class="func">ylabel</span>(<span class="str">&quot;Revenue ($K)&quot;</span>)
+plt.<span class="func">ylim</span>(<span class="num">80</span>, <span class="num">460</span>)
+plt.<span class="func">legend</span>(loc=<span class="str">&quot;upper left&quot;</span>)
+plt.<span class="func">grid</span>(<span class="bool">True</span>, alpha=<span class="num">0.3</span>)
+plt.<span class="func">show</span>()</code></pre></div></div>
 
-axes[<span class="num">0</span>].<span class="func">plot</span>(years, rev_a, color=<span class="str">&quot;#2563eb&quot;</span>, linewidth=<span class="num">2.5</span>, marker=<span class="str">&quot;o&quot;</span>, label=<span class="str">&quot;Product A&quot;</span>)
-axes[<span class="num">0</span>].<span class="func">plot</span>(years, rev_b, color=<span class="str">&quot;#10b981&quot;</span>, linestyle=<span class="str">&quot;--&quot;</span>, marker=<span class="str">&quot;s&quot;</span>, label=<span class="str">&quot;Product B&quot;</span>)
-axes[<span class="num">0</span>].<span class="func">set_title</span>(<span class="str">&quot;Revenue Trend&quot;</span>)
-axes[<span class="num">0</span>].<span class="func">set_xlabel</span>(<span class="str">&quot;Year&quot;</span>)
-axes[<span class="num">0</span>].<span class="func">set_ylabel</span>(<span class="str">&quot;Revenue ($K)&quot;</span>)
-axes[<span class="num">0</span>].<span class="func">legend</span>(loc=<span class="str">&quot;upper left&quot;</span>)
-axes[<span class="num">0</span>].<span class="func">grid</span>(<span class="bool">True</span>, alpha=<span class="num">0.3</span>)
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">2B &mdash; Scatter Plot &amp; Confusing Trap: <code>plt.plot()</code> vs <code>plt.scatter()</code></h3> <a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=3611s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:00:11</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>What is a Scatter Plot?</strong> Plots raw <code>(x, y)</code> dots without connecting lines &mdash; reveals correlation (positive/negative/none), clusters, and outliers!<br><strong>Confusing Difference:</strong> You <em>can</em> draw dots with <code>plt.plot(x, y, 'o')</code>, and it is actually <strong>faster on huge datasets (100k+ points)</strong> because every dot shares one identical style! Use <strong><code>plt.scatter()</code></strong> when you need <strong>different colors (<code>c=</code>) or sizes (<code>s=</code>) per dot</strong> (bubble charts!).</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>x = np.<span class="func">array</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>])
+y = np.<span class="func">array</span>([<span class="num">2</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">4</span>, <span class="num">8</span>])
+sizes = [<span class="num">40</span>, <span class="num">80</span>, <span class="num">200</span>, <span class="num">120</span>, <span class="num">300</span>]
+colors = [<span class="num">10</span>, <span class="num">25</span>, <span class="num">60</span>, <span class="num">45</span>, <span class="num">90</span>]
 
-axes[<span class="num">1</span>].<span class="func">bar</span>([<span class="str">&quot;Tech&quot;</span>, <span class="str">&quot;Sales&quot;</span>, <span class="str">&quot;HR&quot;</span>], [<span class="num">420</span>, <span class="num">290</span>, <span class="num">140</span>], color=[<span class="str">&quot;#2563eb&quot;</span>, <span class="str">&quot;#f59e0b&quot;</span>, <span class="str">&quot;#64748b&quot;</span>])
-axes[<span class="num">1</span>].<span class="func">set_title</span>(<span class="str">&quot;Revenue by Team&quot;</span>)
+plt.<span class="func">scatter</span>(x, y, s=sizes, c=colors, cmap=<span class="str">&quot;viridis&quot;</span>, alpha=<span class="num">0.85</span>, edgecolors=<span class="str">&quot;black&quot;</span>)
+plt.<span class="func">colorbar</span>(label=<span class="str">&quot;Score Intensity&quot;</span>)
+plt.<span class="func">title</span>(<span class="str">&quot;Bubble Scatter Plot&quot;</span>)
+plt.<span class="func">show</span>()</code></pre></div></div>
 
-plt.<span class="func">tight_layout</span>()
-plt.<span class="func">show</span>()</code></pre></div>
-        
-      </section>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">2C &mdash; Bar Charts: Simple, Horizontal, Grouped &amp; Stacked</h3> <a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=4140s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:09:00</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>When to use each:</strong><br>&bull; <strong><code>plt.bar()</code> (vertical):</strong> Compare a few short category names.<br>&bull; <strong><code>plt.barh()</code> (horizontal):</strong> Best when category labels are long (no sideways tilting!).<br>&bull; <strong>Grouped (multiple) bars:</strong> Offset bar positions manually (<code>x - w/2</code>, <code>x + w/2</code>), then fix labels with <code>plt.xticks(x, names, rotation=20)</code>!<br>&bull; <strong>Stacked bar:</strong> Stack Series B on top of A using <code>bottom=rev_a</code> to show part-to-whole totals.</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>teams = [<span class="str">&quot;Data Science&quot;</span>, <span class="str">&quot;Sales&quot;</span>, <span class="str">&quot;HR&quot;</span>]
+x = np.<span class="func">arange</span>(<span class="func">len</span>(teams))
+w = <span class="num">0.35</span>
 
-      <section id="seaborn-1" class="note-section content-section">
-        <h2><span class="section-number">03.</span> Seaborn Part 1: Axis-Level vs Figure-Level (Session 25)</h2>
-        <div class="concept-box">
-          <div class="concept-title">The Key Seaborn Rule</div>
-          <p>&bull; <strong>Axis-level</strong> (<code>scatterplot</code>, <code>histplot</code>, <code>boxplot</code>): returns an Axes object, great inside <code>plt.subplots()</code>.<br>&bull; <strong>Figure-level</strong> (<code>relplot</code>, <code>displot</code>, <code>catplot</code>): creates its own figure &mdash; lets you split charts side-by-side effortlessly with <strong><code>col="sex"</code></strong> or <strong><code>row="smoker"</code></strong> (Faceting)!</p>
-        </div>
-        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> seaborn <span class="kw">as</span> sns
-tips = sns.<span class="func">load_dataset</span>(<span class="str">&quot;tips&quot;</span>)
-
-<span class="com"># Multi-dimensional scatter: x, y + color (hue) + size + style + faceting!</span>
-sns.<span class="func">relplot</span>(
-    data=tips,
-    x=<span class="str">&quot;total_bill&quot;</span>, y=<span class="str">&quot;tip&quot;</span>,
-    hue=<span class="str">&quot;smoker&quot;</span>, style=<span class="str">&quot;time&quot;</span>, size=<span class="str">&quot;size&quot;</span>,
-    col=<span class="str">&quot;sex&quot;</span>, kind=<span class="str">&quot;scatter&quot;</span>
-)
-plt.<span class="func">show</span>()</code></pre></div>
-        
-      </section>
-
-      <section id="seaborn-2" class="note-section content-section">
-        <h2><span class="section-number">04.</span> Seaborn Part 2: Box, Violin, Regression &amp; Correlation (Session 26)</h2>
-        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Boxplot (spots outliers using IQR fences!) &amp; Violinplot (Box + KDE shape!)</span>
-fig, ax = plt.<span class="func">subplots</span>(<span class="num">1</span>, <span class="num">2</span>, figsize=(<span class="num">11</span>, <span class="num">4</span>))
-sns.<span class="func">boxplot</span>(data=tips, x=<span class="str">&quot;day&quot;</span>, y=<span class="str">&quot;total_bill&quot;</span>, ax=ax[<span class="num">0</span>])
-sns.<span class="func">violinplot</span>(data=tips, x=<span class="str">&quot;day&quot;</span>, y=<span class="str">&quot;total_bill&quot;</span>, hue=<span class="str">&quot;sex&quot;</span>, split=<span class="bool">True</span>, ax=ax[<span class="num">1</span>])
-plt.<span class="func">tight_layout</span>()
+<span class="com"># Grouped side-by-side bars</span>
+plt.<span class="func">bar</span>(x - w/<span class="num">2</span>, [<span class="num">40</span>, <span class="num">28</span>, <span class="num">15</span>], width=w, label=<span class="str">&quot;2023&quot;</span>)
+plt.<span class="func">bar</span>(x + w/<span class="num">2</span>, [<span class="num">55</span>, <span class="num">34</span>, <span class="num">18</span>], width=w, label=<span class="str">&quot;2024&quot;</span>)
+plt.<span class="func">xticks</span>(x, teams, rotation=<span class="num">15</span>)   <span class="com"># Fix overlapping labels!</span>
+plt.<span class="func">legend</span>()
 plt.<span class="func">show</span>()
 
-<span class="com"># Correlation Heatmap (numeric columns only!)</span>
-corr = tips.<span class="func">select_dtypes</span>(<span class="str">&quot;number&quot;</span>).<span class="func">corr</span>()
-sns.<span class="func">heatmap</span>(corr, annot=<span class="bool">True</span>, cmap=<span class="str">&quot;coolwarm&quot;</span>, fmt=<span class="str">&quot;.2f&quot;</span>)
-plt.<span class="func">show</span>()</code></pre></div>
+<span class="com"># Stacked bar (2024 sitting on top of 2023)</span>
+plt.<span class="func">bar</span>(teams, [<span class="num">40</span>, <span class="num">28</span>, <span class="num">15</span>], label=<span class="str">&quot;2023&quot;</span>)
+plt.<span class="func">bar</span>(teams, [<span class="num">55</span>, <span class="num">34</span>, <span class="num">18</span>], bottom=[<span class="num">40</span>, <span class="num">28</span>, <span class="num">15</span>], label=<span class="str">&quot;2024&quot;</span>)
+plt.<span class="func">legend</span>()
+plt.<span class="func">show</span>()</code></pre></div></div>
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">2D &mdash; Histogram &amp; Why <code>log=True</code> Matters</h3> <a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=5705s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:35:05</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>What is a Histogram?</strong> Cuts a continuous numerical column into intervals (<strong>bins</strong>) and draws how many rows fall inside each bin. It shows <strong>shape, center, spread, skewness, and gaps</strong>.<br><strong>Why Log Scale?</strong> If 500 rows are between 0&ndash;50 and 1 extreme value is 5000, normal bars crush the small buckets into invisible slivers. Adding <code>log=True</code> compresses huge counts so you can read small buckets clearly!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>ages = [<span class="num">18</span>, <span class="num">22</span>, <span class="num">22</span>, <span class="num">25</span>, <span class="num">29</span>, <span class="num">30</span>, <span class="num">31</span>, <span class="num">35</span>, <span class="num">42</span>, <span class="num">48</span>, <span class="num">60</span>]
+plt.<span class="func">hist</span>(ages, bins=[<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>, <span class="num">50</span>, <span class="num">60</span>, <span class="num">70</span>], color=<span class="str">&quot;#3b82f6&quot;</span>, edgecolor=<span class="str">&quot;white&quot;</span>)
+plt.<span class="func">title</span>(<span class="str">&quot;Age Distribution&quot;</span>)
+plt.<span class="func">xlabel</span>(<span class="str">&quot;Age Bucket&quot;</span>)
+plt.<span class="func">ylabel</span>(<span class="str">&quot;Frequency&quot;</span>)
+plt.<span class="func">show</span>()
+
+<span class="com"># For wildly skewed data: plt.hist(data, bins=30, log=True)</span></code></pre></div></div>
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">2E &mdash; Pie Chart, Styles &amp; Saving High-Res Charts (Order Trap!)</h3> <a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=7097s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:58:17</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>Pie chart tip:</strong> Only use pie charts when you have <strong>&le;5 categories</strong> that sum to 100%; for more slices, humans compare bar lengths way more accurately than angles!<br><strong>#1 Saving Trap:</strong> ALWAYS call <code>plt.savefig()</code> <strong>BEFORE</strong> <code>plt.show()</code>! Calling <code>show()</code> clears the figure buffer, so calling <code>savefig()</code> afterwards saves a blank white image!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>plt.style.<span class="func">use</span>(<span class="str">&quot;ggplot&quot;</span>)   <span class="com"># Check options with: plt.style.available</span>
+plt.<span class="func">pie</span>([<span class="num">45</span>, <span class="num">30</span>, <span class="num">25</span>], labels=[<span class="str">&quot;Python&quot;</span>, <span class="str">&quot;SQL&quot;</span>, <span class="str">&quot;Power BI&quot;</span>],
+        autopct=<span class="str">&quot;%1.1f%%&quot;</span>, explode=[<span class="num">0.08</span>, <span class="num">0</span>, <span class="num">0</span>], shadow=<span class="bool">True</span>)
+plt.<span class="func">title</span>(<span class="str">&quot;Skill Time Split&quot;</span>)
+plt.<span class="func">savefig</span>(<span class="str">&quot;skill_split.png&quot;</span>, dpi=<span class="num">150</span>, bbox_inches=<span class="str">&quot;tight&quot;</span>)  <span class="com"># BEFORE show()!</span>
+plt.<span class="func">show</span>()</code></pre></div></div>
       </section>
+
+      <section id="sns-arch" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Seaborn Big Picture: Axis-Level vs. Figure-Level (MOST CONFUSING!)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Why Beginners Get Stuck With Seaborn (Read This Twice!)</div>
+          <p>Seaborn organizes almost every chart into <strong>TWO versions</strong>:</p>
+          <ul style="margin:0.3rem 0 0; padding-left:1.25rem;">
+            <li><strong>Axis-Level Function</strong> (e.g., <code>scatterplot</code>, <code>histplot</code>, <code>boxplot</code>, <code>regplot</code>): Draws inside <em>one single Matplotlib Axes</em>. You can place it inside <code>fig, ax = plt.subplots(1, 2)</code> using <code>ax=ax[0]</code>, and resize it with <code>plt.figure(figsize=(10, 5))</code>.</li>
+            <li><strong>Figure-Level Function</strong> (e.g., <code>relplot</code>, <code>displot</code>, <code>catplot</code>, <code>lmplot</code>): Owns the <em>entire figure</em> (built on <code>FacetGrid</code>!). You switch chart types using <strong><code>kind="..."</code></strong>, and split data into side-by-side panels effortlessly using <strong><code>col="sex"</code></strong> or <strong><code>row="smoker"</code></strong>!</li>
+          </ul>
+          <p style="margin:0.5rem 0 0;"><strong>#1 Figure-Level Trap:</strong> <code>plt.figure(figsize=(10, 5))</code> does <strong>NOT</strong> resize <code>relplot</code>/<code>displot</code>/<code>catplot</code>! Resize figure-level plots using <strong><code>height=5, aspect=1.4</code></strong> (width = <code>height &times; aspect</code>)!</p>
+        </div>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Plot Family</th><th>Figure-Level (supports <code>col/row</code>)</th><th>Axis-Level (supports <code>ax=</code>)</th><th>Video</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Relational</strong> (Num &times; Num / Time)</td><td><code>relplot(kind="scatter"|"line")</code></td><td><code>scatterplot</code>, <code>lineplot</code></td><td><a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=814s" target="_blank" rel="noopener" class="ts-link">&#9654; S25 00:13:34</a></td></tr>
+              <tr><td><strong>Distribution</strong> (Spread &amp; shape)</td><td><code>displot(kind="hist"|"kde"|"ecdf")</code></td><td><code>histplot</code>, <code>kdeplot</code>, <code>rugplot</code></td><td><a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=859s" target="_blank" rel="noopener" class="ts-link">&#9654; S25 00:14:19</a></td></tr>
+              <tr><td><strong>Categorical</strong> (Cat &times; Num / Count)</td><td><code>catplot(kind="strip"|"swarm"|"box"|"violin"|"bar"|"count"|"point")</code></td><td><code>stripplot</code>, <code>swarmplot</code>, <code>boxplot</code>, <code>violinplot</code>, <code>barplot</code>, <code>countplot</code>, <code>pointplot</code></td><td><a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=913s" target="_blank" rel="noopener" class="ts-link">&#9654; S25 00:15:13</a></td></tr>
+              <tr><td><strong>Matrix</strong> (2D grid / correlation)</td><td><code>clustermap</code></td><td><code>heatmap</code></td><td><a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=5173s" target="_blank" rel="noopener" class="ts-link">&#9654; S25 01:26:13</a></td></tr>
+              <tr><td><strong>Regression</strong> (Best-fit line)</td><td><code>lmplot</code></td><td><code>regplot</code>, <code>residplot</code></td><td><a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=2794s" target="_blank" rel="noopener" class="ts-link">&#9654; S26 00:46:34</a></td></tr>
+              <tr><td><strong>Multiplots / Grids</strong></td><td><code>pairplot</code>, <code>jointplot</code>, <code>FacetGrid</code>, <code>PairGrid</code>, <code>JointGrid</code></td><td>&mdash;</td><td><a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=3662s" target="_blank" rel="noopener" class="ts-link">&#9654; S26 01:01:02</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="sns-part1" class="note-section content-section">
+        <h2><span class="section-number">04.</span> Seaborn Part 1: Relational, Distribution &amp; Matrix Plots (S25)</h2>
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">4A &mdash; Relational Plots &amp; Semantic Parameters: <code>hue</code>, <code>size</code>, <code>style</code>, <code>col</code>, <code>row</code></h3> <a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=1815s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:30:15</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>How to pack 5 columns into ONE clear scatter chart without writing loops:</strong><br>&bull; <strong><code>x</code>, <code>y</code>:</strong> Two numerical columns.<br>&bull; <strong><code>hue='smoker'</code>:</strong> Colors each dot by category (or gradient if numerical!).<br>&bull; <strong><code>style='time'</code>:</strong> Changes marker shape (circle vs X) or line dash.<br>&bull; <strong><code>size='size'</code>:</strong> Scales bubble size by a number.<br>&bull; <strong><code>col='sex'</code> / <code>col_wrap=2</code>:</strong> Creates separate side-by-side panels (<strong>Faceting</strong>) &mdash; wraps to next row after <code>col_wrap</code> panels!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> seaborn <span class="kw">as</span> sns
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+tips = sns.<span class="func">load_dataset</span>(<span class="str">&quot;tips&quot;</span>)
+
+<span class="com"># Figure-level scatter with 5 dimensions encoded at once!</span>
+sns.<span class="func">relplot</span>(
+    data=tips, x=<span class="str">&quot;total_bill&quot;</span>, y=<span class="str">&quot;tip&quot;</span>,
+    hue=<span class="str">&quot;smoker&quot;</span>, style=<span class="str">&quot;time&quot;</span>, size=<span class="str">&quot;size&quot;</span>,
+    col=<span class="str">&quot;day&quot;</span>, col_wrap=<span class="num">2</span>, kind=<span class="str">&quot;scatter&quot;</span>,
+    height=<span class="num">3.5</span>, aspect=<span class="num">1.2</span>
+)
+plt.<span class="func">show</span>()</code></pre></div></div>
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">4B &mdash; <code>lineplot()</code> &amp; Why There&rsquo;s a Shaded Band Around the Line!</h3> <a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=2064s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:34:24</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>Confusing Visual Explained:</strong> In Matplotlib, plotting duplicate <code>x</code> values draws messy vertical zigzags. In Seaborn, <code>sns.lineplot()</code> automatically calculates the <strong>MEAN of <code>y</code></strong> at each <code>x</code>, and draws a translucent shaded ribbon showing the <strong>95% confidence interval</strong> (uncertainty around that mean)! Pass <code>errorbar=None</code> to hide the ribbon if you want a clean plain line.</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>gap = sns.<span class="func">load_dataset</span>(<span class="str">&quot;fmri&quot;</span>)
+sns.<span class="func">lineplot</span>(data=gap, x=<span class="str">&quot;timepoint&quot;</span>, y=<span class="str">&quot;signal&quot;</span>, hue=<span class="str">&quot;event&quot;</span>, style=<span class="str">&quot;region&quot;</span>)
+plt.<span class="func">title</span>(<span class="str">&quot;Average Signal With 95% Confidence Band&quot;</span>)
+plt.<span class="func">show</span>()</code></pre></div></div>
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">4C &mdash; Distribution Plots: Histogram, <code>element</code> &amp; KDE Explained Simply!</h3> <a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=4311s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:11:51</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>What is a KDE Plot (Kernel Density Estimation)?</strong><br>A histogram jumps sharply between bars depending on how wide your bins are. <strong>KDE</strong> places a tiny smooth bell curve on top of every single data point and adds them all up &mdash; giving a <strong>smooth continuous probability density curve</strong> (total area under curve = 1)!<br>&bull; <strong><code>element='step'</code> or <code>'poly'</code>:</strong> Draws overlapping histograms for multiple groups (<code>hue=</code>) as clean outlines instead of muddy stacked bars!<br>&bull; <strong>Histogram on categorical column:</strong> Works like a frequency count bar chart!<br>&bull; <strong>Bivariate Hist / KDE:</strong> Pass <em>both</em> <code>x</code> and <code>y</code> &mdash; Seaborn turns it into a 2D density grid (hist) or topographic contour rings (KDE) showing where points pile up!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># 1. Univariate Histogram + smooth KDE curve together</span>
+sns.<span class="func">histplot</span>(data=tips, x=<span class="str">&quot;total_bill&quot;</span>, bins=<span class="num">20</span>, kde=<span class="bool">True</span>, hue=<span class="str">&quot;sex&quot;</span>, element=<span class="str">&quot;step&quot;</span>)
+plt.<span class="func">show</span>()
+
+<span class="com"># 2. Pure KDE curve (great for comparing distributions across groups!)</span>
+sns.<span class="func">kdeplot</span>(data=tips, x=<span class="str">&quot;total_bill&quot;</span>, hue=<span class="str">&quot;time&quot;</span>, fill=<span class="bool">True</span>, alpha=<span class="num">0.4</span>)
+plt.<span class="func">show</span>()
+
+<span class="com"># 3. Bivariate KDE (contour rings showing dense regions of x &amp; y)</span>
+sns.<span class="func">kdeplot</span>(data=tips, x=<span class="str">&quot;total_bill&quot;</span>, y=<span class="str">&quot;tip&quot;</span>, fill=<span class="bool">True</span>, cmap=<span class="str">&quot;mako&quot;</span>)
+plt.<span class="func">show</span>()</code></pre></div></div>
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">4D &mdash; Matrix Plots: <code>heatmap()</code> vs. <code>clustermap()</code></h3> <a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=5173s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:26:13</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>What is a Heatmap?</strong> Colors every cell of a <strong>2D matrix</strong> (numbers inside rows &times; columns) so high/low values jump out instantly. Typical inputs: <code>df.corr()</code> (correlations between numeric columns) or a <code>pd.pivot_table()</code>!<br><strong>What is a Clustermap?</strong> A heatmap that automatically <strong>reorders rows &amp; columns using hierarchical clustering dendrograms</strong> so similar patterns sit next to each other!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># 1. Correlation Heatmap (select numeric columns first!)</span>
+corr = tips.<span class="func">select_dtypes</span>(<span class="str">&quot;number&quot;</span>).<span class="func">corr</span>()
+sns.<span class="func">heatmap</span>(corr, annot=<span class="bool">True</span>, fmt=<span class="str">&quot;.2f&quot;</span>, cmap=<span class="str">&quot;coolwarm&quot;</span>, linewidths=<span class="num">0.5</span>, vmin=-<span class="num">1</span>, vmax=<span class="num">1</span>)
+plt.<span class="func">title</span>(<span class="str">&quot;Feature Correlation Matrix&quot;</span>)
+plt.<span class="func">show</span>()
+
+<span class="com"># 2. Clustermap (auto-groups similar months &amp; years!)</span>
+flights = sns.<span class="func">load_dataset</span>(<span class="str">&quot;flights&quot;</span>).<span class="func">pivot</span>(index=<span class="str">&quot;month&quot;</span>, columns=<span class="str">&quot;year&quot;</span>, values=<span class="str">&quot;passengers&quot;</span>)
+sns.<span class="func">clustermap</span>(flights, cmap=<span class="str">&quot;viridis&quot;</span>, annot=<span class="bool">False</span>)
+plt.<span class="func">show</span>()</code></pre></div></div>
+      </section>
+
+      <section id="sns-part2" class="note-section content-section">
+        <h2><span class="section-number">05.</span> Seaborn Part 2: Categorical, Regression &amp; Multiplots (S26)</h2>
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">5A &mdash; Categorical Scatter Plots: <code>stripplot()</code> vs. <code>swarmplot()</code></h3> <a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=401s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:06:41</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">Shows <strong>every single row</strong> inside each category (unlike bar charts which hide the raw data!):<br>&bull; <strong><code>stripplot</code>:</strong> Plots dots stacked in a column with slight random sideways shake (<code>jitter=True</code>). Fast on big data, though dots can still overlap.<br>&bull; <strong><code>swarmplot</code>:</strong> Carefully nudges every dot sideways so <strong>ZERO dots overlap</strong> (you literally see the distribution shape!). Avoid on &gt;2,000 rows &mdash; too slow.</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>sns.<span class="func">catplot</span>(data=tips, x=<span class="str">&quot;day&quot;</span>, y=<span class="str">&quot;total_bill&quot;</span>, hue=<span class="str">&quot;sex&quot;</span>, kind=<span class="str">&quot;strip&quot;</span>, jitter=<span class="bool">True</span>)
+plt.<span class="func">show</span>()
+
+sns.<span class="func">swarmplot</span>(data=tips, x=<span class="str">&quot;day&quot;</span>, y=<span class="str">&quot;total_bill&quot;</span>, hue=<span class="str">&quot;sex&quot;</span>, dodge=<span class="bool">True</span>, size=<span class="num">3.5</span>)
+plt.<span class="func">show</span>()</code></pre></div></div>
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">5B &mdash; Categorical Distribution: <code>boxplot()</code> Anatomy vs. <code>violinplot()</code></h3> <a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=982s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:16:22</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>Exact Boxplot Anatomy (Always Asked in Interviews!):</strong><br>&bull; Box bottom = <strong>Q1</strong> (25th percentile) &bull; Line inside = <strong>Median / Q2</strong> (50th) &bull; Box top = <strong>Q3</strong> (75th).<br>&bull; Box height = <strong>IQR = Q3 &minus; Q1</strong> (middle 50% of data).<br>&bull; Whiskers extend up to <strong>1.5 &times; IQR</strong> beyond Q1/Q3; <strong>dots outside whiskers = Outliers!</strong><br><strong>Why add Violinplot?</strong> A boxplot hides <strong>bimodal (two-hump)</strong> shapes! A <strong>violinplot</strong> wraps a mirrored KDE curve around the mini boxplot &mdash; and <code>split=True</code> compares 2 groups side-by-side in one violin!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>fig, axes = plt.<span class="func">subplots</span>(<span class="num">1</span>, <span class="num">2</span>, figsize=(<span class="num">11</span>, <span class="num">4</span>))
+sns.<span class="func">boxplot</span>(data=tips, x=<span class="str">&quot;day&quot;</span>, y=<span class="str">&quot;total_bill&quot;</span>, hue=<span class="str">&quot;sex&quot;</span>, ax=axes[<span class="num">0</span>])
+axes[<span class="num">0</span>].<span class="func">set_title</span>(<span class="str">&quot;Boxplot (Quartiles &amp; Outliers)&quot;</span>)
+sns.<span class="func">violinplot</span>(data=tips, x=<span class="str">&quot;day&quot;</span>, y=<span class="str">&quot;total_bill&quot;</span>, hue=<span class="str">&quot;sex&quot;</span>, split=<span class="bool">True</span>, ax=axes[<span class="num">1</span>])
+axes[<span class="num">1</span>].<span class="func">set_title</span>(<span class="str">&quot;Violinplot (Box + KDE Shape)&quot;</span>)
+plt.<span class="func">tight_layout</span>()
+plt.<span class="func">show</span>()</code></pre></div></div>
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">5C &mdash; Categorical Estimates: <code>barplot()</code>, <code>pointplot()</code> &amp; <code>countplot()</code></h3> <a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=1649s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:27:29</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>Huge Confusing Difference:</strong><br>&bull; <strong><code>barplot(x, y)</code>:</strong> Bar height is the <strong>MEAN (average)</strong> of <code>y</code> &mdash; NOT a sum or count! The black line on top is the <strong>95% confidence interval (error bar)</strong>. Change math with <code>estimator=np.median</code>, hide bar line with <code>errorbar=None</code>.<br>&bull; <strong><code>countplot(x)</code>:</strong> Takes <strong>only ONE axis</strong> (<code>x</code> or <code>y</code>) and counts how many rows belong to each category!<br>&bull; <strong><code>pointplot(x, y)</code>:</strong> Plots the same means as dots connected by lines &mdash; way cleaner than bars when comparing slopes across <code>hue</code> groups!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>fig, axes = plt.<span class="func">subplots</span>(<span class="num">1</span>, <span class="num">3</span>, figsize=(<span class="num">13</span>, <span class="num">3.8</span>))
+sns.<span class="func">barplot</span>(data=tips, x=<span class="str">&quot;day&quot;</span>, y=<span class="str">&quot;total_bill&quot;</span>, estimator=np.mean, ax=axes[<span class="num">0</span>])
+axes[<span class="num">0</span>].<span class="func">set_title</span>(<span class="str">&quot;barplot (Mean + 95% CI)&quot;</span>)
+sns.<span class="func">countplot</span>(data=tips, x=<span class="str">&quot;day&quot;</span>, hue=<span class="str">&quot;sex&quot;</span>, ax=axes[<span class="num">1</span>])
+axes[<span class="num">1</span>].<span class="func">set_title</span>(<span class="str">&quot;countplot (Row Counts)&quot;</span>)
+sns.<span class="func">pointplot</span>(data=tips, x=<span class="str">&quot;day&quot;</span>, y=<span class="str">&quot;total_bill&quot;</span>, hue=<span class="str">&quot;sex&quot;</span>, ax=axes[<span class="num">2</span>])
+axes[<span class="num">2</span>].<span class="func">set_title</span>(<span class="str">&quot;pointplot (Compare Trends)&quot;</span>)
+plt.<span class="func">tight_layout</span>()
+plt.<span class="func">show</span>()</code></pre></div></div>
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">5D &mdash; Regression Plots: <code>regplot()</code>, <code>lmplot()</code> &amp; <code>residplot()</code></h3> <a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=2794s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:46:34</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">&bull; <strong><code>regplot</code> (axis-level) &amp; <code>lmplot</code> (figure-level):</strong> Scatter + straight best-fit regression line + 95% CI ribbon. Use <code>lmplot</code> when you want separate lines per <code>hue</code> or <code>col</code>!<br>&bull; <strong><code>residplot</code> (Residual Plot &mdash; ML Diagnostic!):</strong> Plots prediction errors (<code>y &minus; y&#770;</code>) against <code>x</code>. <strong>Random cloud scattered evenly around 0 = linear model fits great!</strong> A U-curve pattern = your data is non-linear (try polynomial/tree models!).</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Compare regression slope for smokers vs non-smokers</span>
+sns.<span class="func">lmplot</span>(data=tips, x=<span class="str">&quot;total_bill&quot;</span>, y=<span class="str">&quot;tip&quot;</span>, hue=<span class="str">&quot;smoker&quot;</span>, height=<span class="num">4</span>, aspect=<span class="num">1.2</span>)
+plt.<span class="func">show</span>()
+
+<span class="com"># Diagnostic: check if linear relationship assumptions hold</span>
+sns.<span class="func">residplot</span>(data=tips, x=<span class="str">&quot;total_bill&quot;</span>, y=<span class="str">&quot;tip&quot;</span>, color=<span class="str">&quot;#ef4444&quot;</span>)
+plt.<span class="func">title</span>(<span class="str">&quot;Residual Plot (Look for random scatter around 0)&quot;</span>)
+plt.<span class="func">show</span>()</code></pre></div></div>
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">5E &mdash; Multiplots &amp; Grids: <code>FacetGrid</code>, <code>pairplot</code>/<code>PairGrid</code> &amp; <code>jointplot</code>/<code>JointGrid</code></h3> <a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=4311s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:11:51</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>These look scary until you see how simple they are:</strong><br>&bull; <strong><code>FacetGrid</code>:</strong> Creates an empty grid of subplots split by category (<code>col=</code>, <code>row=</code>), then <code>g.map(...)</code> fills every panel with ANY plot function you pass!<br>&bull; <strong><code>pairplot(df, hue='species')</code>:</strong> Automatically plots <strong>every numerical column against every other numerical column</strong> (scatter off-diagonal, histogram/KDE on diagonal) &mdash; #1 fastest multivariate EDA command in Python! Use <code>PairGrid</code> when you want custom chart types in upper vs lower triangles.<br>&bull; <strong><code>jointplot(x, y, kind='reg'|'hex'|'kde')</code>:</strong> One bivariate center chart + univariate distributions along the top and right margins! Use <code>JointGrid</code> for full custom control.</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>iris = sns.<span class="func">load_dataset</span>(<span class="str">&quot;iris&quot;</span>)
+
+<span class="com"># 1. Pairplot: see ALL feature relationships &amp; class separation in 1 line!</span>
+sns.<span class="func">pairplot</span>(iris, hue=<span class="str">&quot;species&quot;</span>, diag_kind=<span class="str">&quot;kde&quot;</span>)
+plt.<span class="func">show</span>()
+
+<span class="com"># 2. Jointplot: scatter + regression line + side histograms</span>
+sns.<span class="func">jointplot</span>(data=tips, x=<span class="str">&quot;total_bill&quot;</span>, y=<span class="str">&quot;tip&quot;</span>, kind=<span class="str">&quot;reg&quot;</span>, height=<span class="num">5</span>)
+plt.<span class="func">show</span>()
+
+<span class="com"># 3. FacetGrid: custom map across categories</span>
+g = sns.<span class="func">FacetGrid</span>(tips, col=<span class="str">&quot;time&quot;</span>, row=<span class="str">&quot;smoker&quot;</span>)
+g.<span class="func">map</span>(sns.histplot, <span class="str">&quot;total_bill&quot;</span>, bins=<span class="num">12</span>)
+plt.<span class="func">show</span>()</code></pre></div></div>
+      </section>
+
 
       <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
         <a href="month-3.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Month 3 Hub</a>
@@ -144,7 +275,7 @@ plt.<span class="func">show</span>()</code></pre></div>
     </main>
   </div>
 
-  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 3: Week 1 • Visualization</span><a href="month-3.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 3</a></div></footer>
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 3: Week 1 • Matplotlib &amp; Seaborn (Complete)</span><a href="month-3.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 3</a></div></footer>
   <script src="script.js"></script>
 </body>
 </html>

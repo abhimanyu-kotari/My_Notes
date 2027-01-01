@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Exploratory Data Analysis (EDA Process) | Month 3</title>
+  <title>Exploratory Data Analysis Complete Guide (Session 29) | Month 3 | Month 3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,17 +12,10 @@
 <body>
   <nav class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="nav-brand">
-        <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
-        <span>Tech Notes</span>
-      </a>
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
       <div class="nav-actions">
         <a href="month-3.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 3</a>
-        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
-          <span class="theme-toggle-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          </span>
-        </button>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
       </div>
     </div>
   </nav>
@@ -33,85 +26,138 @@
         <div class="sidebar-title">Week 2 • EDA Contents</div>
       </div>
       <ul class="sidebar-nav">
-        <li><a href="#eda-steps" class="sidebar-link">1. 5-Step EDA Framework</a></li>
-        <li><a href="#univariate" class="sidebar-link">2. Univariate Analysis</a></li>
-        <li><a href="#bivariate" class="sidebar-link">3. Bivariate & Multivariate</a></li>
+        <li><a href="#eda-steps" class="sidebar-link">1. 5-Step EDA &amp; Column Types</a></li>
+        <li><a href="#eda-univariate" class="sidebar-link">2. Univariate Checklist</a></li>
+        <li><a href="#eda-bivariate" class="sidebar-link">3. Bivariate &amp; Feature Eng</a></li>
       </ul>
     </aside>
 
     <main class="docs-content">
       <div class="lecture-header">
         <div class="lecture-badge-row">
-          <span class="card-badge badge-active">Week 2 • EDA</span>
+          <span class="card-badge badge-active">Week 2 • EDA (Complete)</span>
           <a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=1390s" target="_blank" rel="noopener" class="ts-link">&#9654; CampusX Session 29 (2h 30m)</a>
         </div>
-        <h1 class="lecture-main-title">Exploratory Data Analysis (EDA Process)</h1>
-        <p class="lecture-lead"><strong>What is EDA?</strong> A detective investigation of your dataset <em>before</em> training any ML model: checking types, missing values, distributions, outliers, and relationships.<br><strong>Why do we use it?</strong> Most bad ML models fail because beginners skipped EDA!</p>
+        <h1 class="lecture-main-title">Exploratory Data Analysis Complete Guide (Session 29)</h1>
+        <p class="lecture-lead"><strong>What is EDA?</strong> Systematic detective work on your dataset <em>before</em> training any model &mdash; classifying column types, auditing distributions &amp; skew, spotting outliers/missingness, testing relationships with the target, and engineering cleaner features!</p>
       </div>
 
       <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month3/eda_01_steps.jpg" alt="CampusX EDA process whiteboard notes" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Data Analysis Process: Ask &rarr; Wrangle &rarr; EDA &rarr; Conclude</span><a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=1440s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:24:00</a></figcaption></figure>
 
 
       <section id="eda-steps" class="note-section content-section">
-        <h2><span class="section-number">01.</span> The 5-Step EDA Process (Session 29 &mdash; Titanic Walkthrough)</h2>
+        <h2><span class="section-number">01.</span> The 5-Step EDA Framework (CampusX Session 29)</h2>
         <div class="workflow-strip">
           <span class="wf-step">1. Label Column Types</span><span class="wf-arrow">&rarr;</span>
-          <span class="wf-step">2. Univariate Analysis</span><span class="wf-arrow">&rarr;</span>
-          <span class="wf-step">3. Bivariate &amp; Multivariate</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step">2. Univariate (1 Col)</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step">3. Bivariate (2 Cols)</span><span class="wf-arrow">&rarr;</span>
           <span class="wf-step">4. Feature Engineering</span><span class="wf-arrow">&rarr;</span>
-          <span class="wf-step">5. Repeat &amp; Write Insights</span>
+          <span class="wf-step">5. Iterate &amp; Conclude</span>
+        </div>
+        <div class="concept-box">
+          <div class="concept-title">Step 1 Theory: Label Every Column Type First!</div>
+          <p>Before plotting anything, categorize every single column in your notebook into one of 3 buckets:<br>
+             &bull; <strong>Numerical:</strong> <code>age</code>, <code>fare</code>, <code>sibsp</code>, <code>parch</code><br>
+             &bull; <strong>Categorical:</strong> <code>survived</code>, <code>pclass</code>, <code>sex</code>, <code>embarked</code><br>
+             &bull; <strong>Mixed (text + numbers — goldmine for Feature Engineering!):</strong> <code>ticket</code> (prefix + number), <code>cabin</code> (deck letter <code>C</code> + room <code>85</code>), <code>name</code> (title like <code>Mr.</code> / <code>Mrs.</code> / <code>Master.</code>)!</p>
         </div>
         <div class="table-scroll-wrap">
           <table class="video-map-table">
-            <thead><tr><th>Step</th><th>What You Check</th><th>Timestamp</th></tr></thead>
+            <thead><tr><th>Session 29 Step</th><th>What You Actually Do</th><th>Timestamp</th></tr></thead>
             <tbody>
-              <tr><td><strong>Column Types</strong></td><td>Numerical vs Categorical vs Mixed (text+num like <code>Ticket</code>/<code>Cabin</code>)</td><td><a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=1220s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:20:20</a></td></tr>
-              <tr><td><strong>Univariate (Num)</strong></td><td><code>describe()</code>, hist/KDE, <code>skew()</code>, boxplot outliers, <code>isna()</code></td><td><a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=1960s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:32:40</a></td></tr>
-              <tr><td><strong>Univariate (Cat)</strong></td><td><code>value_counts()</code>, bar/count plot, percentage pie, missing %</td><td><a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=3408s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:56:48</a></td></tr>
-              <tr><td><strong>Bivariate</strong></td><td><code>pd.crosstab(normalize="index")</code>, grouped mean/boxplot, scatter</td><td><a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=4355s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:12:35</a></td></tr>
-              <tr><td><strong>Feature Engineering</strong></td><td>Extract <code>family_size</code>, <code>title</code>, <code>deck</code>, per-person <code>fare</code></td><td><a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=5800s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:36:40</a></td></tr>
+              <tr><td><strong>Column Types</strong></td><td>Classify Numerical vs Categorical vs Mixed</td><td><a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=1220s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:20:20</a></td></tr>
+              <tr><td><strong>Univariate (Numerical)</strong></td><td>Descriptive stats, hist/KDE, skewness, boxplot outliers, missing %</td><td><a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=1960s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:32:40</a></td></tr>
+              <tr><td><strong>Univariate (Categorical)</strong></td><td>Counts, %, bar/pie chart, missing values</td><td><a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=3408s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:56:48</a></td></tr>
+              <tr><td><strong>Bivariate Analysis</strong></td><td>Target vs every key column (<code>crosstab</code>, grouped stats, box/KDE)</td><td><a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=4355s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:12:35</a></td></tr>
+              <tr><td><strong>Feature Engineering</strong></td><td>Individual fare, family size, deck letter from Cabin, titles from Name</td><td><a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=5800s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:36:40</a></td></tr>
             </tbody>
           </table>
         </div>
-        
       </section>
 
-      <section id="univariate" class="note-section content-section">
-        <h2><span class="section-number">02.</span> Univariate Analysis (1 Column at a Time)</h2>
-        <p><strong>Golden habit:</strong> After every plot, write <strong>2&ndash;3 bullet conclusions</strong> in a Markdown cell (shape, skew, outliers, missing %, suspicious values!).</p>
-        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
-<span class="kw">import</span> seaborn <span class="kw">as</span> sns
+      <section id="eda-univariate" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Univariate Analysis (Exact Checklist + Theory)</h2>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">Step 2A &mdash; Numerical Column Audit (Distribution, Skew &amp; Missing %)</h3> <a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=2205s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:36:45</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>What skew tells you:</strong> <code>skew &approx; 0</code> means roughly symmetric (bell curve). <strong><code>skew &gt; 1</code> = strongly right-skewed</strong> (long right tail of extreme high values &mdash; e.g., Titanic <code>fare</code>!), meaning you should use <strong>median instead of mean</strong> and consider a <code>log</code> transform for linear ML models!<br><em>(Output below uses a 12-row Titanic sample; swap with <code>sns.load_dataset('titanic')</code> for all 891 rows!)</em></p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Descriptive stats, skewness &amp; missing percentage</span>
+<span class="func">print</span>(df[[<span class="str">&quot;age&quot;</span>, <span class="str">&quot;fare&quot;</span>]].<span class="func">describe</span>().<span class="func">round</span>(<span class="num">2</span>))
+<span class="func">print</span>(<span class="str">&quot;\nAge skew:&quot;</span>, <span class="func">round</span>(<span class="func">float</span>(df[<span class="str">&quot;age&quot;</span>].<span class="func">skew</span>()), <span class="num">2</span>),
+      <span class="str">&quot;| Missing %:&quot;</span>, <span class="func">round</span>(<span class="func">float</span>(df[<span class="str">&quot;age&quot;</span>].<span class="func">isna</span>().<span class="func">mean</span>() * <span class="num">100</span>), <span class="num">1</span>))
+<span class="func">print</span>(<span class="str">&quot;Fare skew:&quot;</span>, <span class="func">round</span>(<span class="func">float</span>(df[<span class="str">&quot;fare&quot;</span>].<span class="func">skew</span>()), <span class="num">2</span>))</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>age   fare
+count  11.00  12.00
+mean   28.64  26.12
+std    18.05  21.55
+min     2.00   7.25
+25%    18.00   8.36
+50%    27.00  18.89
+75%    36.50  35.52
+max    58.00  71.28
 
-df = sns.<span class="func">load_dataset</span>(<span class="str">&quot;titanic&quot;</span>)
+Age skew: 0.12 | Missing %: 8.3
+Fare skew: 1.09</code></pre></div></div>
 
-<span class="com"># Numerical column audit (e.g., age / fare)</span>
-<span class="func">print</span>(df[<span class="str">&quot;age&quot;</span>].<span class="func">describe</span>())
-<span class="func">print</span>(<span class="str">&quot;Age skew:&quot;</span>, <span class="func">round</span>(df[<span class="str">&quot;age&quot;</span>].<span class="func">skew</span>(), <span class="num">2</span>), <span class="str">&quot;| Missing %:&quot;</span>, <span class="func">round</span>(df[<span class="str">&quot;age&quot;</span>].<span class="func">isna</span>().<span class="func">mean</span>() * <span class="num">100</span>, <span class="num">1</span>))
-<span class="func">print</span>(<span class="str">&quot;Fare skew:&quot;</span>, <span class="func">round</span>(df[<span class="str">&quot;fare&quot;</span>].<span class="func">skew</span>(), <span class="num">2</span>))   <span class="com"># Strongly right-skewed!</span>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">Step 2B &mdash; Categorical Column Audit (Class Balance &amp; %)</h3> <a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=3545s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:59:05</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>Why check <code>normalize=True</code>?</strong> Raw counts don&rsquo;t tell you class imbalance clearly! Percentages immediately reveal if one class dominates (e.g., 90% vs 10% &rarr; Accuracy lies!).</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="func">print</span>(<span class="str">&quot;Survived %:&quot;</span>)
+<span class="func">print</span>((df[<span class="str">&quot;survived&quot;</span>].<span class="func">value_counts</span>(normalize=<span class="bool">True</span>) * <span class="num">100</span>).<span class="func">round</span>(<span class="num">1</span>))
+<span class="func">print</span>(<span class="str">&quot;\nPclass counts:&quot;</span>)
+<span class="func">print</span>(df[<span class="str">&quot;pclass&quot;</span>].<span class="func">value_counts</span>().<span class="func">sort_index</span>())</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>Survived %:
+survived
+1    58.3
+0    41.7
+Name: proportion, dtype: float64
 
-<span class="com"># Categorical column audit</span>
-<span class="func">print</span>(<span class="str">&quot;\nSurvived %:\n&quot;</span>, (df[<span class="str">&quot;survived&quot;</span>].<span class="func">value_counts</span>(normalize=<span class="bool">True</span>) * <span class="num">100</span>).<span class="func">round</span>(<span class="num">1</span>))</code></pre></div>
+Pclass counts:
+pclass
+1    4
+2    1
+3    7
+Name: count, dtype: int64</code></pre></div></div>
       </section>
 
-      <section id="bivariate" class="note-section content-section">
-        <h2><span class="section-number">03.</span> Bivariate &amp; Multivariate Analysis (Relationships!)</h2>
-        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Categorical vs Categorical -&gt; pd.crosstab with row percentages!</span>
-<span class="func">print</span>(<span class="str">&quot;Survival % by Pclass:\n&quot;</span>, (pd.<span class="func">crosstab</span>(df[<span class="str">&quot;pclass&quot;</span>], df[<span class="str">&quot;survived&quot;</span>], normalize=<span class="str">&quot;index&quot;</span>) * <span class="num">100</span>).<span class="func">round</span>(<span class="num">1</span>))
-<span class="func">print</span>(<span class="str">&quot;\nSurvival % by Sex:\n&quot;</span>, (pd.<span class="func">crosstab</span>(df[<span class="str">&quot;sex&quot;</span>], df[<span class="str">&quot;survived&quot;</span>], normalize=<span class="str">&quot;index&quot;</span>) * <span class="num">100</span>).<span class="func">round</span>(<span class="num">1</span>))
+      <section id="eda-bivariate" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Bivariate Analysis &amp; Hypothesis-Driven Feature Engineering</h2>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">Step 3A &mdash; Categorical vs. Target (<code>pd.crosstab</code> Row Percentages!)</h3> <a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=4355s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:12:35</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>Critical Trap:</strong> Raw <code>crosstab</code> counts mislead when groups have different sizes! Always pass <strong><code>normalize='index'</code></strong> so every row sums to <strong>100%</strong> and you compare true survival <em>rates</em>.</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="func">print</span>(<span class="str">&quot;Survival % by Pclass:&quot;</span>)
+<span class="func">print</span>((pd.<span class="func">crosstab</span>(df[<span class="str">&quot;pclass&quot;</span>], df[<span class="str">&quot;survived&quot;</span>], normalize=<span class="str">&quot;index&quot;</span>) * <span class="num">100</span>).<span class="func">round</span>(<span class="num">1</span>))
+<span class="func">print</span>(<span class="str">&quot;\nSurvival % by Sex:&quot;</span>)
+<span class="func">print</span>((pd.<span class="func">crosstab</span>(df[<span class="str">&quot;sex&quot;</span>], df[<span class="str">&quot;survived&quot;</span>], normalize=<span class="str">&quot;index&quot;</span>) * <span class="num">100</span>).<span class="func">round</span>(<span class="num">1</span>))</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>Survival % by Pclass:
+survived     0      1
+pclass               
+1         25.0   75.0
+2          0.0  100.0
+3         57.1   42.9
 
-<span class="com"># Numerical vs Categorical -&gt; compare mean / median / boxplot</span>
-<span class="func">print</span>(<span class="str">&quot;\nAvg Age by Survival:\n&quot;</span>, df.<span class="func">groupby</span>(<span class="str">&quot;survived&quot;</span>)[<span class="str">&quot;age&quot;</span>].<span class="func">agg</span>([<span class="str">&quot;count&quot;</span>, <span class="str">&quot;mean&quot;</span>, <span class="str">&quot;median&quot;</span>]).<span class="func">round</span>(<span class="num">1</span>))</code></pre></div>
-        
+Survival % by Sex:
+survived      0      1
+sex                   
+female      0.0  100.0
+male      100.0    0.0</code></pre></div></div>
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.03rem;">Step 3B &mdash; Numerical vs. Target &amp; Feature Engineering Ideas</h3> <a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=5800s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:36:40</a></div><p style="margin:0 0 0.7rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>Session 29 Insight:</strong> Titanic&rsquo;s <code>fare</code> column wasn&rsquo;t the <em>individual</em> ticket price &mdash; families shared a single ticket! Creating <code>family_size = sibsp + parch + 1</code> and <code>fare_per_person = fare / family_size</code> turned a noisy column into a clean predictive feature!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="func">print</span>(<span class="str">&quot;Avg Age by Survival:&quot;</span>)
+<span class="func">print</span>(df.<span class="func">groupby</span>(<span class="str">&quot;survived&quot;</span>)[<span class="str">&quot;age&quot;</span>].<span class="func">agg</span>([<span class="str">&quot;count&quot;</span>, <span class="str">&quot;mean&quot;</span>, <span class="str">&quot;median&quot;</span>]).<span class="func">round</span>(<span class="num">1</span>))
+
+df[<span class="str">&quot;family_size&quot;</span>] = df[<span class="str">&quot;sibsp&quot;</span>] + df[<span class="str">&quot;parch&quot;</span>] + <span class="num">1</span>
+df[<span class="str">&quot;fare_per_person&quot;</span>] = (df[<span class="str">&quot;fare&quot;</span>] / df[<span class="str">&quot;family_size&quot;</span>]).<span class="func">round</span>(<span class="num">2</span>)
+<span class="func">print</span>(<span class="str">&quot;\nEngineered columns (first 4 rows):&quot;</span>)
+<span class="func">print</span>(df[[<span class="str">&quot;fare&quot;</span>, <span class="str">&quot;family_size&quot;</span>, <span class="str">&quot;fare_per_person&quot;</span>]].<span class="func">head</span>(<span class="num">4</span>))</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>Avg Age by Survival:
+          count  mean  median
+survived                     
+0             4  28.2    28.5
+1             7  28.9    27.0
+
+Engineered columns (first 4 rows):
+    fare  family_size  fare_per_person
+0   7.25            2             3.62
+1  71.28            2            35.64
+2   7.92            1             7.92
+3  53.10            2            26.55</code></pre></div></div>
       </section>
+
 
       <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
-        <a href="month-3-visualization.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 1: Visualization</a>
+        <a href="month-3-visualization.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 1: Matplotlib &amp; Seaborn</a>
         <a href="month-3-feature-engineering.html" class="btn-primary" style="text-decoration:none !important;">Week 3: Feature Engineering &rarr;</a>
       </div>
     </main>
   </div>
 
-  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 3: Week 2 • EDA</span><a href="month-3.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 3</a></div></footer>
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 3: Week 2 • EDA Process (Complete)</span><a href="month-3.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 3</a></div></footer>
   <script src="script.js"></script>
 </body>
 </html>

@@ -34,8 +34,9 @@
       </div>
       <ul class="sidebar-nav">
         <li><a href="#roadmap" class="sidebar-link">1. 23-Video FE Roadmap</a></li>
-        <li><a href="#pipeline-code" class="sidebar-link">2. sklearn Pipeline Code</a></li>
-        <li><a href="#iqr" class="sidebar-link">3. IQR Outlier Capping</a></li>
+        <li><a href="#fe-theory" class="sidebar-link">2. Technique Picker Guide</a></li>
+        <li><a href="#pipeline-code" class="sidebar-link">3. sklearn Pipeline Code</a></li>
+        <li><a href="#iqr" class="sidebar-link">4. IQR Outlier Capping</a></li>
       </ul>
     </aside>
 
@@ -73,8 +74,28 @@
         </div>
       </section>
 
+      <section id="fe-theory" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Quick Theory Guide: Which Technique Should I Pick?</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Problem</th><th>Technique</th><th>Plain-English Rule (When to Use!)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Scaling</strong></td><td><code>StandardScaler</code></td><td>Centers mean=0, std=1 &mdash; <strong>default</strong> for Linear, Logistic, KNN, SVM, PCA</td></tr>
+              <tr><td><strong>Scaling</strong></td><td><code>MinMaxScaler</code></td><td>Squishes values to <code>[0, 1]</code> &mdash; great for images/neural nets; <em>sensitive to outliers!</em></td></tr>
+              <tr><td><strong>Scaling</strong></td><td><code>RobustScaler</code></td><td>Uses Median &amp; IQR &mdash; <strong>best when outliers exist!</strong> (Trees don&rsquo;t need scaling at all!)</td></tr>
+              <tr><td><strong>Encoding</strong></td><td><code>OrdinalEncoder</code></td><td>Ordered categories ONLY (<code>Low &lt; Med &lt; High</code>, <code>BSc &lt; MSc &lt; PhD</code>)</td></tr>
+              <tr><td><strong>Encoding</strong></td><td><code>OneHotEncoder</code></td><td>Unordered categories (<code>City</code>, <code>Gender</code>) &mdash; avoids fake <code>Red &gt; Blue</code> math! Use <code>drop="first"</code> for Linear models.</td></tr>
+              <tr><td><strong>Encoding</strong></td><td><code>LabelEncoder</code></td><td><strong>ONLY for target column <code>y</code></strong> (never for input features <code>X</code>!)</td></tr>
+              <tr><td><strong>Skewness</strong></td><td><code>Log</code> / <code>Yeo-Johnson</code></td><td>Right-skewed positive numbers &rarr; <code>np.log1p()</code>. Has zeros/negatives &rarr; <strong>Yeo-Johnson</strong> (Box-Cox needs strictly &gt;0!).</td></tr>
+              <tr><td><strong>Missing Data</strong></td><td><code>Simple / KNN / MICE</code></td><td>&lt;5% missing &rarr; Simple (median/mode) or drop. Strong correlation between columns &rarr; KNN or Iterative (MICE)!</td></tr>
+              <tr><td><strong>Outliers</strong></td><td>Z-score vs IQR</td><td>Bell-curve data &rarr; Z-score (&plusmn;3&sigma;). Skewed data &rarr; <strong>IQR (<code>Q1&minus;1.5&middot;IQR</code> to <code>Q3+1.5&middot;IQR</code>)</strong>!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section id="pipeline-code" class="note-section content-section">
-        <h2><span class="section-number">02.</span> Production-Ready <code>sklearn</code> Preprocessing Pipeline</h2>
+        <h2><span class="section-number">03.</span> Production-Ready <code>sklearn</code> Preprocessing Pipeline</h2>
         <div class="concept-box">
           <div class="concept-title">Rule #1: Always Fit on <code>X_train</code> Only!</div>
           <p>Never compute mean/median/scaler on the full dataset before <code>train_test_split()</code> &mdash; that causes <strong>Data Leakage</strong>. Wrapping everything inside <code>ColumnTransformer</code> + <code>Pipeline</code> prevents leakage automatically and plugs straight into FastAPI in Month 8!</p>
@@ -112,7 +133,7 @@ preprocessor = <span class="func">ColumnTransformer</span>([
       </section>
 
       <section id="iqr" class="note-section content-section">
-        <h2><span class="section-number">03.</span> IQR Outlier Detection &amp; Capping (10 Lines)</h2>
+        <h2><span class="section-number">04.</span> IQR Outlier Detection &amp; Capping (10 Lines)</h2>
         <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
 
 <span class="kw">def</span> <span class="func">cap_outliers_iqr</span>(series):
