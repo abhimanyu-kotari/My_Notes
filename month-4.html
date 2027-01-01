@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Month 4: SQL &amp; BI Tools (Power BI) | Tech Notes</title>
+  <meta name="description" content="Month 4 curriculum: SQL basics & joins, advanced SQL (subqueries, CTEs, window functions), Power BI dashboards & DAX, and HR/Sales Portfolio Piece #2.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span class="nav-brand-text">Notes</span></a>
+      <div class="nav-actions">
+        <a href="index.html" class="nav-link" style="font-size: 0.9rem;">&larr; Home</a>
+        <a href="ai-roadmap.html" class="nav-btn-action"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg><span>AI Roadmap</span></a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding: 2.75rem 1.5rem 1.75rem;">
+    <div class="hero-badge"><a href="index.html" style="color:inherit;text-decoration:none;">Home</a> &nbsp;/&nbsp; Month 4</div>
+    <h1 class="hero-title" style="font-size: 2.4rem; margin-bottom: 0.45rem;">Month 4: SQL &amp; BI Tools (Power BI)</h1>
+    <p class="hero-subtitle" style="margin-bottom: 0; max-width: 740px;">
+      Query data directly from databases and communicate insights through interactive dashboards. <strong>8&ndash;10 hrs/week</strong> &bull; 4 clean cards with exact YouTube timestamps &amp; Portfolio Piece #2!
+    </p>
+  </header>
+
+  <main class="main-container" style="padding-top: 0.5rem;">
+    <div class="clean-cards-grid cols-2">
+
+      <article class="min-card">
+        <div class="min-card-top"><div class="min-icon">01</div><span class="min-pill">Week 1 &bull; SQL Basics</span></div>
+        <h3 class="min-title"><a href="month-4-sql-basics.html">SQL Basics: DB Theory, DDL/DML, GROUP BY &amp; JOINS</a></h3>
+        <a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=10800s" target="_blank" rel="noopener" class="min-yt-pill">&#9654; CampusX SQL Course (5h 42m) &#8599;</a>
+        <div class="min-footer"><a href="month-4-sql-basics.html" class="btn-primary min-open-btn">Open Notes &rarr;</a></div>
+      </article>
+
+      <article class="min-card accent-indigo">
+        <div class="min-card-top"><div class="min-icon">02</div><span class="min-pill">Week 2 &bull; Advanced SQL</span></div>
+        <h3 class="min-title"><a href="month-4-sql-advanced.html">Advanced SQL: Subqueries, CTEs &amp; Window Functions</a></h3>
+        <a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=19535s" target="_blank" rel="noopener" class="min-yt-pill">&#9654; CampusX Subquery (05:25:35) &#8599;</a>
+        <div class="min-footer"><a href="month-4-sql-advanced.html" class="btn-primary min-open-btn">Open Notes &rarr;</a></div>
+      </article>
+
+      <article class="min-card accent-blue">
+        <div class="min-card-top"><div class="min-icon">03</div><span class="min-pill">Week 3 &bull; Power BI</span></div>
+        <h3 class="min-title"><a href="month-4-powerbi.html">Power BI: Power Query, Star Schema, DAX &amp; Dashboards</a></h3>
+        <a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=1800s" target="_blank" rel="noopener" class="min-yt-pill">&#9654; Sheryians Power BI (5h 16m) &#8599;</a>
+        <div class="min-footer"><a href="month-4-powerbi.html" class="btn-primary min-open-btn">Open Notes &rarr;</a></div>
+      </article>
+
+      <article class="min-card accent-green">
+        <div class="min-card-top"><div class="min-icon">04</div><span class="min-pill">Week 4 &bull; Project</span></div>
+        <h3 class="min-title"><a href="month-4-project.html">How to Do Week 4 Project (Portfolio Piece #2)</a></h3>
+        <span class="min-pill" style="align-self:flex-start;">HR / Sales Dashboard &bull; &ge;4 KPIs &amp; &ge;3 Visuals</span>
+        <div class="min-footer"><a href="month-4-project.html" class="btn-primary min-open-btn">Open Project Guide &rarr;</a></div>
+      </article>
+
+    </div>
+
+    <section style="margin-top: 2.75rem;">
+      <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-color); padding-bottom:0.65rem; margin-bottom:0.85rem;">
+        <h2 style="margin:0; border:none; font-size:1.25rem;">Month 4 Weekly Plan (8&ndash;10 hrs / week)</h2>
+        <span class="prio-badge prio-must">4 Weeks</span>
+      </div>
+      <div class="table-scroll-wrap">
+        <table class="video-map-table">
+          <thead><tr><th>Week</th><th>Focus</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Week 1</strong></td><td>SQL basics &mdash; DB keys, ER diagrams, <code>SELECT</code>, <code>WHERE</code>, <code>GROUP BY</code>, <code>CASE</code>, <code>JOINS</code></td><td>15+ solved SQL queries on a real dataset</td></tr>
+            <tr><td><strong>Week 2</strong></td><td>Advanced SQL &mdash; Subqueries, CTEs (<code>WITH</code>), Window Functions (<code>RANK</code>, <code>LAG/LEAD</code>)</td><td>Analytics query sheet (top-N, YoY growth, running totals)</td></tr>
+            <tr><td><strong>Week 3</strong></td><td>Power BI &mdash; Power Query ETL, Star Schema relationships, DAX measures, KPIs</td><td>Clean <code>.pbix</code> model with working DAX measures</td></tr>
+            <tr><td><strong>Week 4</strong></td><td>Build a full interactive HR or Sales dashboard (&ge;4 KPIs + &ge;3 interactive visuals)</td><td>Publish <strong>Portfolio Piece #2</strong> on GitHub with screenshots + README</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="margin-top: 2rem;">
+      <div class="concept-box">
+        <div class="concept-title">Official Course Resources</div>
+        <p style="margin-bottom:0.4rem;">
+          <strong>1. SQL Course (CampusX):</strong> <a href="https://www.youtube.com/watch?v=nopIGY1zJE0" target="_blank" rel="noopener">Complete SQL Course For Data Science (5h 42m) &#8599;</a> &bull;
+          <a href="https://drive.google.com/file/d/17TXqIYnNmZYg9fd-raO3jIjFmXrYFH1z/view?usp=share_link" target="_blank" rel="noopener">Dataset Link &#8599;</a>
+        </p>
+        <p style="margin:0;">
+          <strong>2. Power BI Course (Sheryians AI School &mdash; Dhanesh Malviya):</strong> <a href="https://www.youtube.com/watch?v=Te8ROybkRnQ" target="_blank" rel="noopener">Complete Power BI Course (5h 16m) &#8599;</a> &bull;
+          <a href="https://github.com/master-dhanesh/YT-Power-BI-Practice-Sheet" target="_blank" rel="noopener">Practice Files (GitHub) &#8599;</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo"><span class="logo-box">AK</span><span class="logo-text">Tech Notes</span></div>
+          <p class="footer-tagline">Practical notes for SQL Querying, Business Intelligence, Power BI &amp; AI Engineering.</p>
+        </div>
+        <div class="footer-nav">
+          <div class="footer-col">
+            <h4 class="footer-heading">Month 4</h4>
+            <ul class="footer-links" style="list-style:none; padding:0; margin:0;">
+              <li><a href="month-4-sql-basics.html">SQL Basics &amp; Joins</a></li>
+              <li><a href="month-4-sql-advanced.html">Advanced SQL</a></li>
+              <li><a href="month-4-powerbi.html">Power BI &amp; DAX</a></li>
+              <li><a href="month-4-project.html">Portfolio Project #2</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-heading">Site</h4>
+            <ul class="footer-links" style="list-style:none; padding:0; margin:0;">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="month-1.html">Month 1</a></li>
+              <li><a href="month-2.html">Month 2</a></li>
+              <li><a href="month-3.html">Month 3</a></li>
+              <li><a href="month-8.html">Month 8</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Abhimanyu Kotari. Tech Notes.</p></div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

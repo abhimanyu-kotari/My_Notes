@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power BI: Power Query, Star Schema, DAX &amp; Dashboards | Month 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
+      <div class="nav-actions">
+        <a href="month-4.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 4</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 3 • Power BI</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#pbi-map" class="sidebar-link">1. Workflow &amp; Timestamps</a></li>
+        <li><a href="#connect-etl" class="sidebar-link">2. Data &amp; Power Query</a></li>
+        <li><a href="#modeling" class="sidebar-link">3. Star Schema Model</a></li>
+        <li><a href="#dax" class="sidebar-link">4. DAX Measures</a></li>
+        <li><a href="#visuals-publish" class="sidebar-link">5. Visuals, Publish &amp; RLS</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 3 • Power BI</span>
+          <a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=1800s" target="_blank" rel="noopener" class="ts-link">&#9654; Sheryians Power BI (5h 16m)</a> <a href="https://github.com/master-dhanesh/YT-Power-BI-Practice-Sheet" target="_blank" rel="noopener" class="ts-link" style="background:rgba(59,130,246,0.16); color:#60a5fa;">Practice Files &#8599;</a>
+        </div>
+        <h1 class="lecture-main-title">Power BI: Power Query, Star Schema, DAX &amp; Dashboards</h1>
+        <p class="lecture-lead"><strong>What is Power BI?</strong> Microsoft&rsquo;s business intelligence tool for turning raw SQL/CSV tables into live, clickable executive dashboards.<br><strong>Why do we use it?</strong> Non-technical managers don&rsquo;t read Jupyter notebooks &mdash; they open a dashboard with KPIs, filters, and trends to make decisions!</p>
+      </div>
+
+
+      <section id="pbi-map" class="note-section content-section">
+        <h2><span class="section-number">01.</span> Power BI Workflow &amp; Video Timestamps (5h 16m)</h2>
+        <div class="workflow-strip">
+          <span class="wf-step">1. Get Data</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step">2. Power Query (Clean)</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step">3. Star Schema Model</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step">4. DAX Measures</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step">5. Visuals &amp; KPIs</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step">6. Publish &amp; RLS</span>
+        </div>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Section</th><th>What&rsquo;s Shown on Screen</th><th>Timestamp</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Introduction</strong></td><td>Data Analyst vs BI Developer, Power BI Desktop workflow</td><td><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=1800s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:30:00</a></td></tr>
+              <tr><td><strong>Data Preparation</strong></td><td>Connecting sources, <code>Import</code> vs <code>DirectQuery</code> storage modes</td><td><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=3300s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:55:00</a></td></tr>
+              <tr><td><strong>Power Query Editor</strong></td><td>Cleaning rows, Custom Columns, Applied Steps history</td><td><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=5100s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:25:00</a></td></tr>
+              <tr><td><strong>Data Modeling</strong></td><td><code>Fact_Sales</code> &amp; <code>Dim_*</code> tables, grouping, date hierarchies</td><td><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=8700s" target="_blank" rel="noopener" class="ts-link">&#9654; 02:25:00</a></td></tr>
+              <tr><td><strong>DAX Columns &amp; Logic</strong></td><td><code>LOOKUPVALUE</code>, calculated columns, conditional buckets</td><td><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=10500s" target="_blank" rel="noopener" class="ts-link">&#9654; 02:55:00</a></td></tr>
+              <tr><td><strong>Measures &amp; Visuals</strong></td><td><code>DISTINCTCOUNT</code>, KPI cards, treemap, filled map</td><td><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=14100s" target="_blank" rel="noopener" class="ts-link">&#9654; 03:55:00</a></td></tr>
+              <tr><td><strong>Dashboard &amp; Bookmarks</strong></td><td>Selection pane, Bookmarks, interactive page navigation</td><td><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=15900s" target="_blank" rel="noopener" class="ts-link">&#9654; 04:25:00</a></td></tr>
+              <tr><td><strong>Publishing to Service</strong></td><td>Publishing <code>.pbix</code> report to Power BI workspace</td><td><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=17400s" target="_blank" rel="noopener" class="ts-link">&#9654; 04:50:00</a></td></tr>
+              <tr><td><strong>Row-Level Security</strong></td><td>Creating region security roles (<code>[Region] = "South"</code>)</td><td><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=18500s" target="_blank" rel="noopener" class="ts-link">&#9654; 05:08:20</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.9rem; color:var(--text-secondary);">Practice dataset &amp; files from instructor Dhanesh Malviya: <a href="https://github.com/master-dhanesh/YT-Power-BI-Practice-Sheet" target="_blank" rel="noopener">YT-Power-BI-Practice-Sheet (GitHub) &#8599;</a></p>
+      </section>
+
+      <section id="connect-etl" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Connecting Data &amp; Power Query ETL</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Storage Mode</th><th>How It Works</th><th>When to Use</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Import Mode</strong></td><td>Copies &amp; compresses data inside <code>.pbix</code> RAM</td><td><strong>Default choice</strong> &mdash; super fast, full DAX support (&lt;1 GB datasets)</td></tr>
+              <tr><td><strong>DirectQuery</strong></td><td>Leaves data in SQL DB; runs live queries per click</td><td>Huge/real-time tables (100M+ rows) where copying isn&rsquo;t allowed</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card"><img src="assets/month4/pbi-02-interface.jpg" alt="Power BI Section 1 introduction whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Overview: Prepare &rarr; Model &rarr; Visuals (Data Analyst vs BI Developer)</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=1800s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:30:00</a></figcaption></figure>
+          <figure class="video-shot-card"><img src="assets/month4/pbi-03-connect.jpg" alt="Power BI Import vs DirectQuery slide" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Choosing between Import mode (fast) and DirectQuery (live SQL)</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=3300s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:55:00</a></figcaption></figure>
+        </div>
+        <p><strong>Power Query Editor</strong> is Power BI&rsquo;s built-in ETL kitchen: every click (trim whitespace, fix types, split columns, replace nulls, add Custom Column) is recorded in the <strong>Applied Steps</strong> pane so refreshing next month repeats every cleanup automatically!</p>
+        <figure class="video-shot-card"><img src="assets/month4/pbi-04-pquery1.jpg" alt="Power Query Editor custom column dialog" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Power Query Editor: Building a Custom Column with recorded Applied Steps</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=5100s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:25:00</a></figcaption></figure>
+      </section>
+
+      <section id="modeling" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Data Modeling &amp; Star Schema</h2>
+        <div class="concept-box">
+          <div class="concept-title">Star Schema = Fast, Bug-Free Dashboards</div>
+          <p>Put <strong>numbers &amp; events</strong> in one central <strong>Fact Table</strong> (<code>Fact_Sales</code>: SaleID, Date, ProductID, CustomerID, Quantity, Sales) and put <strong>descriptions</strong> in surrounding <strong>Dimension Tables</strong> (<code>Dim_Date</code>, <code>Dim_Customers</code>, <code>Dim_Products</code>). Connect them with <strong>1-to-Many (1 : *)</strong> relationships &mdash; never smash everything into one giant flat spreadsheet!</p>
+        </div>
+        <figure class="video-shot-card"><img src="assets/month4/pbi-06-model.jpg" alt="Power BI Star Schema Dim and Fact tables" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Real model in video: Dim_Customers, Dim_Date & Fact_Sales powering a grouped Matrix</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=8700s" target="_blank" rel="noopener" class="ts-link">&#9654; 02:25:00</a></figcaption></figure>
+      </section>
+
+      <section id="dax" class="note-section content-section">
+        <h2><span class="section-number">04.</span> DAX Essentials (Measures vs. Calculated Columns)</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Concept</th><th>Calculated Column</th><th>Measure (Preferred for KPIs!)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>When it runs</strong></td><td>Once at data refresh (stored in RAM)</td><td>Dynamically on every slicer/filter click</td></tr>
+              <tr><td><strong>Use for</strong></td><td>Slicers, row-level labels (<code>High / Low</code>)</td><td>Totals, averages, ratios, YoY growth %</td></tr>
+              <tr><td><strong>File size</strong></td><td>Increases <code>.pbix</code> size</td><td>Tiny &mdash; stores only the formula</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">dax (core measures)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com">// 1. Basic KPI Measures (use DIVIDE to safely handle divide-by-zero!)</span>
+Total Sales = <span class="func">SUM</span>(Fact_Sales<span class="cls">[TotalSales]</span>)
+Total Orders = <span class="func">DISTINCTCOUNT</span>(Fact_Sales<span class="cls">[SaleID]</span>)
+Total Customers = <span class="func">DISTINCTCOUNT</span>(Fact_Sales<span class="cls">[CustomerID]</span>)
+Avg Order Value = <span class="func">DIVIDE</span>(<span class="cls">[Total Sales]</span>, <span class="cls">[Total Orders]</span>, <span class="num">0</span>)
+
+<span class="com">// 2. Profit Margin %</span>
+Profit Margin % =
+<span class="func">DIVIDE</span>(<span class="func">SUM</span>(Fact_Sales<span class="cls">[Profit]</span>), <span class="cls">[Total Sales]</span>, <span class="num">0</span>)
+
+<span class="com">// 3. CALCULATE changes the filter context (THE most important DAX function!)</span>
+High Value Sales =
+<span class="func">CALCULATE</span>(
+    <span class="cls">[Total Sales]</span>,
+    Fact_Sales<span class="cls">[TotalSales]</span> &gt; <span class="num">1000</span>
+)
+
+<span class="com">// 4. Time Intelligence (requires a connected Dim_Date table!)</span>
+Sales LY = <span class="func">CALCULATE</span>(<span class="cls">[Total Sales]</span>, <span class="func">SAMEPERIODLASTYEAR</span>(Dim_Date<span class="cls">[Date]</span>))
+YoY Growth % = <span class="func">DIVIDE</span>(<span class="cls">[Total Sales]</span> - <span class="cls">[Sales LY]</span>, <span class="cls">[Sales LY]</span>, <span class="num">0</span>)
+YTD Sales = <span class="func">TOTALYTD</span>(<span class="cls">[Total Sales]</span>, Dim_Date<span class="cls">[Date]</span>)
+
+<span class="com">// 5. Lookup Column example (shown in video)</span>
+ProductName =
+<span class="func">LOOKUPVALUE</span>(
+    Dim_Products<span class="cls">[ProductName]</span>,
+    Dim_Products<span class="cls">[ProductID]</span>, Fact_Sales<span class="cls">[ProductID]</span>
+)</code></pre></div>
+        <figure class="video-shot-card"><img src="assets/month4/pbi-07-dax1.jpg" alt="DAX LOOKUPVALUE in Power BI Table View" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Video demo: Writing LOOKUPVALUE() calculated column in Table View</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=10500s" target="_blank" rel="noopener" class="ts-link">&#9654; 02:55:00</a></figcaption></figure>
+      </section>
+
+      <section id="visuals-publish" class="note-section content-section">
+        <h2><span class="section-number">05.</span> Interactive Visuals, Bookmarks, Publish &amp; RLS</h2>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card"><img src="assets/month4/pbi-09-visuals.jpg" alt="Power BI KPI card, treemap and map visuals" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Combining KPI card (41.99K), DISTINCTCOUNT measure, bar, treemap & map</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=14100s" target="_blank" rel="noopener" class="ts-link">&#9654; 03:55:00</a></figcaption></figure>
+          <figure class="video-shot-card"><img src="assets/month4/pbi-10-dash1.jpg" alt="Power BI dashboard with Selection and Bookmarks panes" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Making dashboards interactive with Bookmarks & Selection pane toggles</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=15900s" target="_blank" rel="noopener" class="ts-link">&#9654; 04:25:00</a></figcaption></figure>
+        </div>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card"><img src="assets/month4/pbi-11-dash2.jpg" alt="Publishing pbix to Power BI Service" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> One-click Publish dialog to share dashboards via Power BI Service</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=17400s" target="_blank" rel="noopener" class="ts-link">&#9654; 04:50:00</a></figcaption></figure>
+          <figure class="video-shot-card"><img src="assets/month4/pbi-12-publish.jpg" alt="Power BI Manage Security Roles RLS" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Row-Level Security (RLS): Restricting data so South managers only see South rows</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=18500s" target="_blank" rel="noopener" class="ts-link">&#9654; 05:08:20</a></figcaption></figure>
+        </div>
+        <div class="concept-box">
+          <div class="concept-title">5-Rule Dashboard Design Checklist</div>
+          <ul style="margin:0.3rem 0 0; padding-left:1.25rem;">
+            <li><strong>Top row = 4&ndash;5 KPI Cards</strong> (headline numbers + YoY delta or target).</li>
+            <li><strong>Max 2&ndash;3 brand colors</strong> + muted gray for secondary bars (never rainbow charts!).</li>
+            <li><strong>F-shaped reading order:</strong> Big KPIs top &rarr; Trends/Breakdown middle &rarr; Detail table bottom.</li>
+            <li><strong>Clear action titles:</strong> Write <em>&ldquo;Sales by Region (East leads at 42%)&rdquo;</em>, not just <em>&ldquo;Chart 1&rdquo;</em>.</li>
+            <li><strong>Clean slicers:</strong> Date, Region/Department, Category &mdash; tucked neatly in one left or top bar.</li>
+          </ul>
+        </div>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-4-sql-advanced.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 2: Advanced SQL</a>
+        <a href="month-4-project.html" class="btn-primary" style="text-decoration:none !important;">Week 4: Portfolio Project #2 &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 4: Week 3 • Power BI</span><a href="month-4.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 4</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

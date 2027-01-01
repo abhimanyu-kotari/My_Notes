@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SQL Basics: DB Theory, DDL/DML, GROUP BY &amp; JOINS | Month 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
+      <div class="nav-actions">
+        <a href="month-4.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 4</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 1 • SQL Basics</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#video-map" class="sidebar-link">1. Video Chapters</a></li>
+        <li><a href="#db-theory" class="sidebar-link">2. DB Theory, Keys &amp; ER</a></li>
+        <li><a href="#ddl-dml" class="sidebar-link">3. DDL, DML &amp; DQL</a></li>
+        <li><a href="#select-order" class="sidebar-link">4. SELECT &amp; Execution Order</a></li>
+        <li><a href="#groupby-case" class="sidebar-link">5. GROUP BY, HAVING &amp; CASE</a></li>
+        <li><a href="#joins" class="sidebar-link">6. SQL Joins &amp; UNION</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 1 • SQL Basics</span>
+          <a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=3000s" target="_blank" rel="noopener" class="ts-link">&#9654; CampusX SQL Course (5h 42m)</a>
+        </div>
+        <h1 class="lecture-main-title">SQL Basics: DB Theory, DDL/DML, GROUP BY &amp; JOINS</h1>
+        <p class="lecture-lead"><strong>What is SQL?</strong> The universal language for asking questions to relational databases like MySQL and PostgreSQL.<br><strong>Why do we use it?</strong> Almost every Data Analyst, Data Scientist, and AI Engineer interview starts with SQL &mdash; real company data lives in databases, not tidy CSVs!</p>
+      </div>
+
+
+      <section id="video-map" class="note-section content-section">
+        <h2><span class="section-number">01.</span> CampusX SQL Video Chapters (5h 42m)</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Chapter</th><th>What You Learn</th><th>Timestamp</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Database Theory</strong></td><td>Files vs DBMS, Relational DBs, MySQL vs SQL</td><td><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=3000s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:50:00</a></td></tr>
+              <tr><td><strong>Database Keys</strong></td><td>Super, Candidate, Primary, Foreign, Composite, Surrogate</td><td><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=4980s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:23:00</a></td></tr>
+              <tr><td><strong>SQL Commands &amp; Types</strong></td><td>DDL / DML / DQL / DCL / TCL + SQL Data Types</td><td><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=6660s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:51:00</a></td></tr>
+              <tr><td><strong>ER Diagram</strong></td><td>Entities, relationships (1:1, 1:N, M:N), schema blueprint</td><td><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=7050s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:57:30</a></td></tr>
+              <tr><td><strong>DDL Queries</strong></td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code>, constraints</td><td><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=8300s" target="_blank" rel="noopener" class="ts-link">&#9654; 02:18:20</a></td></tr>
+              <tr><td><strong>DML &amp; SELECT Queries</strong></td><td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, <code>SELECT</code>, <code>WHERE</code>, <code>LIKE</code></td><td><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=10800s" target="_blank" rel="noopener" class="ts-link">&#9654; 03:00:00</a></td></tr>
+              <tr><td><strong>GROUP BY Queries</strong></td><td>Aggregates, grouping, <code>HAVING</code>, sorting, <code>LIMIT</code></td><td><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=14880s" target="_blank" rel="noopener" class="ts-link">&#9654; 04:08:00</a></td></tr>
+              <tr><td><strong>CASE Statement</strong></td><td>IF-ELSE logic inside SQL queries</td><td><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=16920s" target="_blank" rel="noopener" class="ts-link">&#9654; 04:42:00</a></td></tr>
+              <tr><td><strong>SQL Joins</strong></td><td>Inner, Left, Right, Full Outer, Self &amp; Cross Joins</td><td><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=17280s" target="_blank" rel="noopener" class="ts-link">&#9654; 04:48:00</a></td></tr>
+              <tr><td><strong>Subqueries</strong></td><td>Covered in Week 2 (Advanced SQL)</td><td><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=19535s" target="_blank" rel="noopener" class="ts-link">&#9654; 05:25:35</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.9rem; color:var(--text-secondary);">Dataset used in video: <a href="https://drive.google.com/file/d/17TXqIYnNmZYg9fd-raO3jIjFmXrYFH1z/view?usp=share_link" target="_blank" rel="noopener">Download CampusX SQL Dataset &#8599;</a></p>
+      </section>
+
+      <section id="db-theory" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Files vs Databases, Keys &amp; ER Diagrams</h2>
+        <div class="concept-box">
+          <div class="concept-title">Why do companies use SQL databases instead of Excel / CSV?</div>
+          <p>Excel works great for a few thousand rows. Try storing <strong>50 million bank transactions</strong> with 1,000 users editing at the same time &mdash; Excel crashes! A <strong>Relational Database (DBMS)</strong> like MySQL or PostgreSQL keeps data in linked tables with <strong>rules, speed (indexes), security, and zero duplicate chaos</strong>. <strong>SQL</strong> (Structured Query Language) is the language you use to talk to it.</p>
+        </div>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card"><img src="assets/month4/sql-01-db-theory.jpg" alt="Use-cases for files vs databases slide" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> When plain files are enough vs when you need a real DBMS</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=3600s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:00:00</a></figcaption></figure>
+          <figure class="video-shot-card"><img src="assets/month4/sql-02-keys.jpg" alt="Whiteboard of database keys" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> All 7 Database Keys: Super, Candidate, Primary, Alternate, Foreign, Composite, Surrogate</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=5400s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:30:00</a></figcaption></figure>
+        </div>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Key Type</th><th>Simple Meaning</th><th>Example (<code>users</code> table)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Super Key</strong></td><td>Any column(s) that uniquely identify a row</td><td><code>(emp_id)</code> or <code>(emp_id, email)</code></td></tr>
+              <tr><td><strong>Candidate Key</strong></td><td>Minimal super key (no extra useless columns)</td><td><code>emp_id</code>, <code>email</code>, <code>aadhaar</code></td></tr>
+              <tr><td><strong>Primary Key (PK)</strong></td><td>The ONE candidate key you officially pick (unique + NOT NULL)</td><td><code>emp_id</code></td></tr>
+              <tr><td><strong>Alternate Key</strong></td><td>Candidate keys you didn&rsquo;t pick as Primary</td><td><code>email</code>, <code>aadhaar</code></td></tr>
+              <tr><td><strong>Foreign Key (FK)</strong></td><td>A column pointing to another table&rsquo;s Primary Key</td><td><code>orders.user_id &rarr; users.emp_id</code></td></tr>
+              <tr><td><strong>Composite Key</strong></td><td>A Primary Key made from 2+ columns together</td><td><code>(order_id, product_id)</code></td></tr>
+              <tr><td><strong>Surrogate Key</strong></td><td>A fake auto-number ID created just to be the PK</td><td><code>id INT AUTO_INCREMENT</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card"><img src="assets/month4/sql-03-commands.jpg" alt="SQL Data Types reference screen" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Picking the right column data type (INT, VARCHAR, DECIMAL, DATE) prevents bugs</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=6840s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:54:00</a></figcaption></figure>
+          <figure class="video-shot-card"><img src="assets/month4/sql-04-er-diagram.jpg" alt="ER Diagram for food delivery app" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> ER Diagram blueprint linking Customer, Restaurants, Food & Orders tables</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=7560s" target="_blank" rel="noopener" class="ts-link">&#9654; 02:06:00</a></figcaption></figure>
+        </div>
+      </section>
+
+      <section id="ddl-dml" class="note-section content-section">
+        <h2><span class="section-number">03.</span> SQL Command Types: DDL vs DML vs DQL</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Group</th><th>Full Name</th><th>Commands</th><th>Think of it as...</th></tr></thead>
+            <tbody>
+              <tr><td><strong>DDL</strong></td><td>Data Definition</td><td><code>CREATE</code>, <code>ALTER</code>, <code>DROP</code>, <code>TRUNCATE</code></td><td>Building or demolishing the <em>table structure</em></td></tr>
+              <tr><td><strong>DML</strong></td><td>Data Manipulation</td><td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code></td><td>Adding, editing, or deleting <em>rows</em> inside a table</td></tr>
+              <tr><td><strong>DQL</strong></td><td>Data Query</td><td><code>SELECT</code></td><td>Reading &amp; analyzing data (90% of Data Science!)</td></tr>
+              <tr><td><strong>DCL</strong></td><td>Data Control</td><td><code>GRANT</code>, <code>REVOKE</code></td><td>Giving/removing user permissions</td></tr>
+              <tr><td><strong>TCL</strong></td><td>Transaction Control</td><td><code>COMMIT</code>, <code>ROLLBACK</code>, <code>SAVEPOINT</code></td><td>Save / Undo changes safely</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">sql (ddl + dml)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com">-- DDL: Create a clean table with constraints</span>
+<span class="kw">CREATE</span> <span class="kw">TABLE</span> employees (
+    emp_id     <span class="kw">INT</span> <span class="kw">PRIMARY</span> <span class="kw">KEY</span> <span class="kw">AUTO_INCREMENT</span>,
+    full_name  <span class="kw">VARCHAR</span>(<span class="num">100</span>) <span class="kw">NOT</span> <span class="kw">NULL</span>,
+    dept       <span class="kw">VARCHAR</span>(<span class="num">50</span>)  <span class="kw">DEFAULT</span> <span class="str">&#x27;General&#x27;</span>,
+    salary     <span class="kw">DECIMAL</span>(<span class="num">10</span>,<span class="num">2</span>) <span class="kw">CHECK</span> (salary &gt; <span class="num">0</span>),
+    hire_date  <span class="kw">DATE</span> <span class="kw">NOT</span> <span class="kw">NULL</span>
+);
+
+<span class="com">-- DML: Insert, Update &amp; Delete rows safely (ALWAYS include WHERE!)</span>
+<span class="kw">INSERT</span> <span class="kw">INTO</span> employees (full_name, dept, salary, hire_date)
+<span class="kw">VALUES</span>
+    (<span class="str">&#x27;Aarav Sharma&#x27;</span>, <span class="str">&#x27;Analytics&#x27;</span>, <span class="num">85000</span>, <span class="str">&#x27;2024-02-10&#x27;</span>),
+    (<span class="str">&#x27;Diya Patel&#x27;</span>,   <span class="str">&#x27;Engineering&#x27;</span>, <span class="num">110000</span>, <span class="str">&#x27;2023-07-15&#x27;</span>),
+    (<span class="str">&#x27;Rohan Verma&#x27;</span>,  <span class="str">&#x27;Analytics&#x27;</span>, <span class="num">92000</span>, <span class="str">&#x27;2022-11-01&#x27;</span>);
+
+<span class="kw">UPDATE</span> employees
+<span class="kw">SET</span> salary = salary * <span class="num">1.10</span>
+<span class="kw">WHERE</span> dept = <span class="str">&#x27;Analytics&#x27;</span>;
+
+<span class="com">-- DELETE removes specific rows (can undo in transaction)</span>
+<span class="com">-- TRUNCATE empties the whole table fast (resets auto-increment)</span>
+<span class="com">-- DROP destroys both rows AND the table itself!</span>
+<span class="kw">DELETE</span> <span class="kw">FROM</span> employees <span class="kw">WHERE</span> emp_id = <span class="num">3</span>;</code></pre></div>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card"><img src="assets/month4/sql-05-ddl.jpg" alt="phpMyAdmin DDL query editor" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Running DDL commands like TRUNCATE TABLE inside phpMyAdmin</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=9000s" target="_blank" rel="noopener" class="ts-link">&#9654; 02:30:00</a></figcaption></figure>
+          <figure class="video-shot-card"><img src="assets/month4/sql-06-dml.jpg" alt="phpMyAdmin UPDATE query" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Writing a DML UPDATE statement (never forget the WHERE clause!)</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=13200s" target="_blank" rel="noopener" class="ts-link">&#9654; 03:40:00</a></figcaption></figure>
+        </div>
+      </section>
+
+      <section id="select-order" class="note-section content-section">
+        <h2><span class="section-number">04.</span> SELECT, Filtering &amp; SQL Execution Order</h2>
+        <div class="concept-box">
+          <div class="concept-title">Huge Beginner Secret: SQL Does NOT Run Top-to-Bottom!</div>
+          <p>You <em>write</em> <code>SELECT</code> first, but the database <em>executes</em> <code>FROM</code> first! That&rsquo;s why you cannot use a <code>SELECT</code> alias inside <code>WHERE</code> &mdash; <code>WHERE</code> runs before <code>SELECT</code> even exists.</p>
+        </div>
+        <div class="workflow-strip">
+          <span class="wf-step">1. FROM / JOIN</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step">2. WHERE</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step">3. GROUP BY</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step">4. HAVING</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step">5. SELECT</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step">6. ORDER BY</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step">7. LIMIT</span>
+        </div>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">sql (select + where)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com">-- Core filtering operators: WHERE, BETWEEN, IN, LIKE, IS NULL</span>
+<span class="kw">SELECT</span> <span class="kw">DISTINCT</span> title, director, (worldwide_gross - budget) <span class="kw">AS</span> profit
+<span class="kw">FROM</span> movies
+<span class="kw">WHERE</span> genre <span class="kw">IN</span> (<span class="str">&#x27;Action&#x27;</span>, <span class="str">&#x27;Drama&#x27;</span>)
+  <span class="kw">AND</span> release_year <span class="kw">BETWEEN</span> <span class="num">2015</span> <span class="kw">AND</span> <span class="num">2024</span>
+  <span class="kw">AND</span> title <span class="kw">LIKE</span> <span class="str">&#x27;%war%&#x27;</span>          <span class="com">-- % = any chars, _ = single char</span>
+  <span class="kw">AND</span> budget <span class="kw">IS</span> <span class="kw">NOT</span> <span class="kw">NULL</span>          <span class="com">-- NEVER use budget != NULL!</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> profit <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">5</span>;</code></pre></div>
+      </section>
+
+      <section id="groupby-case" class="note-section content-section">
+        <h2><span class="section-number">05.</span> GROUP BY, HAVING &amp; CASE Statements</h2>
+        <p>Use <strong><code>WHERE</code></strong> to filter <em>individual rows before grouping</em>, and <strong><code>HAVING</code></strong> to filter <em>groups after aggregating</em> (e.g., directors with at least 3 movies).</p>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">sql (groupby + case)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com">-- GROUP BY + HAVING: Top directors by average profit (min 3 movies)</span>
+<span class="kw">SELECT</span>
+    director,
+    <span class="func">COUNT</span>(*) <span class="kw">AS</span> movie_count,
+    <span class="func">ROUND</span>(<span class="func">AVG</span>(worldwide_gross - budget) / 1e7, <span class="num">2</span>) <span class="kw">AS</span> avg_profit_cr
+<span class="kw">FROM</span> movies
+<span class="kw">WHERE</span> budget &gt; <span class="num">0</span>                  <span class="com">-- Filter ROWS before grouping</span>
+<span class="kw">GROUP</span> <span class="kw">BY</span> director
+<span class="kw">HAVING</span> <span class="func">COUNT</span>(*) &gt;= <span class="num">3</span>              <span class="com">-- Filter GROUPS after grouping</span>
+<span class="kw">ORDER</span> <span class="kw">BY</span> avg_profit_cr <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">5</span>;
+
+<span class="com">-- CASE WHEN: Create custom categories (IF-ELSE inside SQL)</span>
+<span class="kw">SELECT</span>
+    title,
+    (worldwide_gross - budget) <span class="kw">AS</span> profit,
+    <span class="kw">CASE</span>
+        <span class="kw">WHEN</span> (worldwide_gross - budget) &gt; <span class="num">1000000000</span> <span class="kw">THEN</span> <span class="str">&#x27;SUPER HIT&#x27;</span>
+        <span class="kw">WHEN</span> (worldwide_gross - budget) &gt; <span class="num">0</span>          <span class="kw">THEN</span> <span class="str">&#x27;HIT&#x27;</span>
+        <span class="kw">ELSE</span> <span class="str">&#x27;FLOP&#x27;</span>
+    <span class="kw">END</span> <span class="kw">AS</span> verdict
+<span class="kw">FROM</span> movies;</code></pre></div>
+        <div class="output-box"><div class="output-label">Sample Output (GROUP BY)</div><pre><code>+--------------------+-------------+---------------+
+| director           | movie_count | avg_profit_cr |
++--------------------+-------------+---------------+
+| S.S. Rajamouli     |           4 |        302.42 |
+| Nitish Tiwari      |           3 |        292.78 |
+| Rajkumar Hirani    |           5 |        278.41 |
++--------------------+-------------+---------------+</code></pre></div>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card"><img src="assets/month4/sql-07-groupby.jpg" alt="phpMyAdmin GROUP BY query results" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> CampusX demo: GROUP BY director ORDER BY avg_profit DESC LIMIT 5</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=15600s" target="_blank" rel="noopener" class="ts-link">&#9654; 04:20:00</a></figcaption></figure>
+          <figure class="video-shot-card"><img src="assets/month4/sql-08-case.jpg" alt="phpMyAdmin CASE WHEN statement" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> CampusX demo: Tagging movies as SUPER HIT using CASE WHEN</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=17100s" target="_blank" rel="noopener" class="ts-link">&#9654; 04:45:00</a></figcaption></figure>
+        </div>
+      </section>
+
+      <section id="joins" class="note-section content-section">
+        <h2><span class="section-number">06.</span> SQL Joins &amp; UNION</h2>
+        <p>Joins stitch related tables back together using a matching key (usually <code>table1.id = table2.table1_id</code>).</p>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Join Type</th><th>What Rows Survive?</th><th>Real-World Use</th></tr></thead>
+            <tbody>
+              <tr><td><strong>INNER JOIN</strong></td><td>Only matching rows in BOTH tables</td><td>Orders that have valid customer records</td></tr>
+              <tr><td><strong>LEFT JOIN</strong></td><td>ALL rows from left + matching from right (else <code>NULL</code>)</td><td>All customers, including those who placed 0 orders!</td></tr>
+              <tr><td><strong>RIGHT JOIN</strong></td><td>ALL rows from right + matching from left (else <code>NULL</code>)</td><td>Mirror image of LEFT JOIN</td></tr>
+              <tr><td><strong>FULL OUTER JOIN</strong></td><td>ALL rows from both tables (matches + unmatched)</td><td>Reconciling two systems (Note: emulate in MySQL via <code>LEFT UNION RIGHT</code>)</td></tr>
+              <tr><td><strong>SELF JOIN</strong></td><td>Table joined to itself using aliases <code>e</code> &amp; <code>m</code></td><td>Employee paired with their Manager&rsquo;s name</td></tr>
+              <tr><td><strong>CROSS JOIN</strong></td><td>Every row paired with every row (<code>M &times; N</code>)</td><td>All size &times; color product combinations</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">sql (joins)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com">-- LEFT JOIN: Find customers AND their total spend (even if 0 orders)</span>
+<span class="kw">SELECT</span>
+    c.customer_id,
+    c.full_name,
+    <span class="func">COALESCE</span>(<span class="func">SUM</span>(o.amount), <span class="num">0</span>) <span class="kw">AS</span> total_spent
+<span class="kw">FROM</span> customers <span class="kw">AS</span> c
+<span class="kw">LEFT</span> <span class="kw">JOIN</span> orders <span class="kw">AS</span> o
+    <span class="kw">ON</span> c.customer_id = o.customer_id
+<span class="kw">GROUP</span> <span class="kw">BY</span> c.customer_id, c.full_name
+<span class="kw">ORDER</span> <span class="kw">BY</span> total_spent <span class="kw">DESC</span>;
+
+<span class="com">-- SELF JOIN: Show each employee with their manager&#x27;s name</span>
+<span class="kw">SELECT</span> e.full_name <span class="kw">AS</span> employee, m.full_name <span class="kw">AS</span> manager
+<span class="kw">FROM</span> employees <span class="kw">AS</span> e
+<span class="kw">LEFT</span> <span class="kw">JOIN</span> employees <span class="kw">AS</span> m
+    <span class="kw">ON</span> e.manager_id = m.emp_id;</code></pre></div>
+        <div class="output-box"><div class="output-label">Sample Output (LEFT JOIN)</div><pre><code>+-------------+--------------+-------------+
+| customer_id | full_name    | total_spent |
++-------------+--------------+-------------+
+|         101 | Diya Patel   |    12450.00 |
+|         102 | Aarav Sharma |     4200.00 |
+|         103 | Neha Kulkarni|        0.00 |  &lt;-- Kept by LEFT JOIN!
++-------------+--------------+-------------+</code></pre></div>
+        <figure class="video-shot-card"><img src="assets/month4/sql-09-joins.jpg" alt="SQL Joins Venn diagram whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Venn diagram: INNER, LEFT OUTER, RIGHT OUTER & FULL OUTER JOIN</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=18000s" target="_blank" rel="noopener" class="ts-link">&#9654; 05:00:00</a></figcaption></figure>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-4.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Month 4 Hub</a>
+        <a href="month-4-sql-advanced.html" class="btn-primary" style="text-decoration:none !important;">Week 2: Advanced SQL &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 4: Week 1 • SQL Basics</span><a href="month-4.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 4</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

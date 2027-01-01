@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Do Week 4 Project (Portfolio Piece #2) | Month 4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
+      <div class="nav-actions">
+        <a href="month-4.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 4</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 4 • Project Guide</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#steps" class="sidebar-link">1. 8-Step Flowchart</a></li>
+        <li><a href="#sql-queries" class="sidebar-link">2. SQL Validation Queries</a></li>
+        <li><a href="#dax-kpis" class="sidebar-link">3. DAX KPI Formulas</a></li>
+        <li><a href="#wireframe" class="sidebar-link">4. Dashboard Wireframe</a></li>
+        <li><a href="#readme" class="sidebar-link">5. README.md Template</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 4 • Portfolio #2</span>
+          <span class="prio-badge prio-must">Step-by-Step Guide</span>
+        </div>
+        <h1 class="lecture-main-title">How to Do Week 4 Project (Portfolio Piece #2)</h1>
+        <p class="lecture-lead"><strong>What is this milestone?</strong> Your second recruiter-ready GitHub portfolio piece: a complete <strong>HR or Sales interactive BI dashboard</strong> with <strong>&ge;4 KPIs and &ge;3 interactive visuals</strong>, verified with SQL and documented with a clean <code>README.md</code>!</p>
+      </div>
+
+
+      <section id="steps" class="note-section content-section">
+        <h2><span class="section-number">01.</span> Step-by-Step Project Flowchart (Portfolio Piece #2)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Month 4 Milestone Requirement</div>
+          <p>Build a <strong>Power BI (or Tableau) dashboard</strong> for <strong>HR Analytics</strong> or <strong>Sales Analysis</strong> with <strong>at least 4 KPIs</strong> and <strong>at least 3 interactive visuals</strong> &mdash; backed by real SQL validation queries &mdash; and publish it to GitHub as <strong>Portfolio Piece #2</strong>.</p>
+        </div>
+        <div class="lab-flowchart">
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 1</span><h3 class="flow-step-title">Choose 1 Dataset &amp; Define 4 Business Questions</h3></div><ul class="flow-step-actions"><li><strong>Option A (Sales):</strong> Superstore / E-Commerce Sales (Revenue, Profit, Margin %, YoY Growth).</li><li><strong>Option B (HR):</strong> IBM HR Attrition (Total Employees, Attrition Count, Attrition Rate %, Avg Salary).</li><li>Write 4 questions first: <em>Which region drives profit? Which month dips? Where do employees quit most?</em></li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 2</span><h3 class="flow-step-title">Load into SQL &amp; Verify Ground-Truth Numbers</h3></div><ul class="flow-step-actions"><li>Import the CSV into MySQL/PostgreSQL (or SQLite) and run validation queries (row count, NULLs, total revenue/attrition).</li><li>Save your <code>sql/analysis_queries.sql</code> file &mdash; you will commit it to GitHub AND use it to double-check your Power BI cards!</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 3</span><h3 class="flow-step-title">Clean Data in Power Query (ETL)</h3></div><ul class="flow-step-actions"><li><strong>Get Data &rarr; Transform Data</strong>: fix data types (dates, currency), trim spaces, handle NULLs, remove duplicates.</li><li>Split into clean <strong>Fact</strong> + <strong>Dimension</strong> tables (e.g., <code>Fact_Sales</code>, <code>Dim_Customer</code>, <code>Dim_Product</code>, <code>Dim_Date</code>).</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 4</span><h3 class="flow-step-title">Build Star Schema Relationships in Model View</h3></div><ul class="flow-step-actions"><li>Connect <code>Dim_*</code> (1 side) &rarr; <code>Fact_*</code> (* side) using <strong>single-direction</strong> 1-to-many filters.</li><li>Mark <code>Dim_Date[Date]</code> as Date Table so Time Intelligence (<code>YTD</code>, <code>SAMEPERIODLASTYEAR</code>) works smoothly!</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 5</span><h3 class="flow-step-title">Create a <code>_Measures</code> Table &amp; Write 4+ DAX KPIs</h3></div><ul class="flow-step-actions"><li>Keep every DAX formula tidy inside one dedicated table (<code>Home &rarr; Enter Data &rarr; _Measures</code>).</li><li>Cross-check every single KPI card against your Step 2 SQL output &mdash; they must match to the penny!</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 6</span><h3 class="flow-step-title">Build 4 KPI Cards + 3+ Interactive Visuals &amp; Slicers</h3></div><ul class="flow-step-actions"><li>Follow the wireframe in Section 04 below: <strong>KPI strip at top</strong>, <strong>Trend Line + Bar + Donut/Map in middle</strong>, <strong>Top-N Table bottom</strong>.</li><li>Add slicers (<code>Year</code>, <code>Region/Dept</code>, <code>Category</code>) + verify clicking any bar cross-filters every other chart!</li><li>Bonus polish: add a <em>&ldquo;Reset Filters&rdquo;</em> bookmark button (<a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=15900s" target="_blank" rel="noopener" class="ts-link">&#9654; 04:25:00</a>).</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 7</span><h3 class="flow-step-title">Export High-Res Screenshots &amp; Write 3&ndash;5 Insights</h3></div><ul class="flow-step-actions"><li>Take clean PNG screenshots of your dashboard (Default view + 1 filtered view), plus export a PDF copy.</li><li>Write insights with <strong>exact numbers</strong> (e.g., <em>&ldquo;Sales Dept attrition hit 20.6% &mdash; 1.7&times; the company average of 16.1%.&rdquo;</em>).</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 8</span><h3 class="flow-step-title">Publish to GitHub (+ Power BI Service Link!)</h3></div><ul class="flow-step-actions"><li>Repo structure: <code>dashboard.pbix</code>, <code>sql/analysis_queries.sql</code>, <code>images/dashboard.png</code>, <code>data/</code>, and a polished <code>README.md</code>.</li><li>If you have a work/student Microsoft account, publish to Power BI Service (<a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=17400s" target="_blank" rel="noopener" class="ts-link">&#9654; 04:50:00</a>) and paste the live link!</li></ul></div>
+        </div>
+      </section>
+
+      <section id="sql-queries" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Starter SQL Validation Queries (Sales &amp; HR)</h2>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">sql (project validation)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com">-- === OPTION A: SALES DASHBOARD VALIDATION (Ground Truth) ===</span>
+<span class="kw">SELECT</span>
+    <span class="func">COUNT</span>(<span class="kw">DISTINCT</span> order_id)                        <span class="kw">AS</span> total_orders,
+    <span class="func">ROUND</span>(<span class="func">SUM</span>(sales), <span class="num">2</span>)                            <span class="kw">AS</span> total_revenue,
+    <span class="func">ROUND</span>(<span class="func">SUM</span>(profit), <span class="num">2</span>)                           <span class="kw">AS</span> total_profit,
+    <span class="func">ROUND</span>(<span class="func">SUM</span>(profit) * <span class="num">100.0</span> / <span class="func">SUM</span>(sales), <span class="num">2</span>)      <span class="kw">AS</span> profit_margin_pct
+<span class="kw">FROM</span> superstore_sales;
+
+<span class="com">-- Top 3 sub-categories per region using Window Function + CTE</span>
+<span class="kw">WITH</span> ranked_cats <span class="kw">AS</span> (
+    <span class="kw">SELECT</span>
+        region,
+        sub_category,
+        <span class="func">ROUND</span>(<span class="func">SUM</span>(sales), <span class="num">2</span>) <span class="kw">AS</span> cat_sales,
+        <span class="func">DENSE_RANK</span>() <span class="kw">OVER</span> (<span class="kw">PARTITION</span> <span class="kw">BY</span> region <span class="kw">ORDER</span> <span class="kw">BY</span> <span class="func">SUM</span>(sales) <span class="kw">DESC</span>) <span class="kw">AS</span> rnk
+    <span class="kw">FROM</span> superstore_sales
+    <span class="kw">GROUP</span> <span class="kw">BY</span> region, sub_category
+)
+<span class="kw">SELECT</span> region, sub_category, cat_sales, rnk
+<span class="kw">FROM</span> ranked_cats
+<span class="kw">WHERE</span> rnk &lt;= <span class="num">3</span>;
+
+<span class="com">-- === OPTION B: HR ATTRITION DASHBOARD VALIDATION ===</span>
+<span class="kw">SELECT</span>
+    department,
+    <span class="func">COUNT</span>(*)                                                          <span class="kw">AS</span> headcount,
+    <span class="func">SUM</span>(<span class="kw">CASE</span> <span class="kw">WHEN</span> attrition = <span class="str">&#x27;Yes&#x27;</span> <span class="kw">THEN</span> <span class="num">1</span> <span class="kw">ELSE</span> <span class="num">0</span> <span class="kw">END</span>)                <span class="kw">AS</span> left_count,
+    <span class="func">ROUND</span>(<span class="func">AVG</span>(<span class="kw">CASE</span> <span class="kw">WHEN</span> attrition = <span class="str">&#x27;Yes&#x27;</span> <span class="kw">THEN</span> <span class="num">1.0</span> <span class="kw">ELSE</span> <span class="num">0.0</span> <span class="kw">END</span>)*<span class="num">100</span>, <span class="num">1</span>) <span class="kw">AS</span> attrition_rate_pct
+<span class="kw">FROM</span> hr_employees
+<span class="kw">GROUP</span> <span class="kw">BY</span> department
+<span class="kw">ORDER</span> <span class="kw">BY</span> attrition_rate_pct <span class="kw">DESC</span>;</code></pre></div>
+      </section>
+
+      <section id="dax-kpis" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Ready-to-Paste DAX KPIs (&ge;4 Required)</h2>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">dax (kpi measures)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com">// === SALES KPIs ===</span>
+Total Revenue = <span class="func">SUM</span>(Fact_Sales<span class="cls">[Sales]</span>)
+Total Profit  = <span class="func">SUM</span>(Fact_Sales<span class="cls">[Profit]</span>)
+Profit Margin % = <span class="func">DIVIDE</span>(<span class="cls">[Total Profit]</span>, <span class="cls">[Total Revenue]</span>, <span class="num">0</span>)
+Total Orders  = <span class="func">DISTINCTCOUNT</span>(Fact_Sales<span class="cls">[OrderID]</span>)
+YoY Revenue % =
+<span class="kw">VAR</span> RevLY = <span class="func">CALCULATE</span>(<span class="cls">[Total Revenue]</span>, <span class="func">SAMEPERIODLASTYEAR</span>(Dim_Date<span class="cls">[Date]</span>))
+<span class="kw">RETURN</span> <span class="func">DIVIDE</span>(<span class="cls">[Total Revenue]</span> - RevLY, RevLY, <span class="num">0</span>)
+
+<span class="com">// === HR ATTRITION KPIs ===</span>
+Total Employees = <span class="func">COUNTROWS</span>(hr_employees)
+Attrition <span class="func">Count</span> = <span class="func">CALCULATE</span>(<span class="func">COUNTROWS</span>(hr_employees), hr_employees<span class="cls">[Attrition]</span> = <span class="str">&quot;Yes&quot;</span>)
+Attrition Rate % = <span class="func">DIVIDE</span>(<span class="cls">[Attrition Count]</span>, <span class="cls">[Total Employees]</span>, <span class="num">0</span>)
+Avg Monthly Income = <span class="func">AVERAGE</span>(hr_employees<span class="cls">[MonthlyIncome]</span>)
+Avg Tenure (Years) = <span class="func">AVERAGE</span>(hr_employees<span class="cls">[YearsAtCompany]</span>)</code></pre></div>
+      </section>
+
+      <section id="wireframe" class="note-section content-section">
+        <h2><span class="section-number">04.</span> Dashboard Layout Wireframe (Copy This Structure!)</h2>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">layout wireframe</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>+------------------------------------------------------------------------------+
+|  SALES / HR EXECUTIVE DASHBOARD              [Year v] [Region v] [Reset Btn] |
++------------------+------------------+------------------+---------------------+
+|   KPI CARD 1     |   KPI CARD 2     |   KPI CARD 3     |     KPI CARD 4      |
+|  Total Revenue   |   Total Profit   |  Profit Margin   |     YoY Growth      |
+|    $2.30M        |     $286.4K      |      12.5%       |      +18.4% ▲       |
++------------------+------------------+------------------+---------------------+
+|                                              |                               |
+|  VISUAL 1 (Line Chart)                       |  VISUAL 2 (Horizontal Bar)    |
+|  Monthly Revenue Trend (2023 vs 2024)        |  Profit by Region / Dept      |
+|                                              |                               |
++----------------------------------------------+-------------------------------+
+|  VISUAL 3 (Donut / Treemap / Map)            |  DETAIL TABLE (Top 10)        |
+|  Share by Category / Job Role                |  Product/Dept | Rev | Margin  |
++----------------------------------------------+-------------------------------+</code></pre></div>
+      </section>
+
+      <section id="readme" class="note-section content-section">
+        <h2><span class="section-number">05.</span> Recruiter-Ready <code>README.md</code> Template</h2>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">markdown (README.md)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code># Sales / HR Analytics Dashboard (SQL + Power BI)
+
+Interactive executive dashboard built with **SQL validation queries**, **Power Query ETL**,
+**Star Schema modeling**, and **DAX measures**.
+
+![Dashboard Preview](images/dashboard.png)
+
+## Key KPIs Tracked
+- **KPI 1:** Total Revenue / Total Employees
+- **KPI 2:** Total Profit / Attrition Count
+- **KPI 3:** Profit Margin % / Attrition Rate %
+- **KPI 4:** YoY Growth % / Average Tenure
+
+## Top 3 Insights
+1. **[Insight #1 with real number]** — e.g., West region drove 34% of revenue with 14.9% margin.
+2. **[Insight #2 with real number]** — e.g., Q4 accounted for 38% of annual orders.
+3. **[Recommendation]** — Actionable business decision backed by data.
+
+## Tools &amp; Repo Structure
+- `sql/analysis_queries.sql` — Ground-truth KPI &amp; window function queries
+- `dashboard.pbix` — Complete Power BI report (Star Schema + DAX)
+- `images/` — Dashboard screenshots</code></pre></div>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-4-powerbi.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 3: Power BI</a>
+        <a href="month-4.html" class="btn-primary" style="text-decoration:none !important;">Back to Month 4 &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 4: Week 4 • Portfolio Project #2</span><a href="month-4.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 4</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
