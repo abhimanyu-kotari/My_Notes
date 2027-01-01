@@ -3,17 +3,53 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Microsoft Azure Zero to Hero Modules | Tech Notes</title>
-  <meta name="description" content="Master Microsoft Azure for AI Engineering: Full 8h20m video priority map, 9 section-wise modules with real YouTube screenshots, VNet & Private Endpoints, ACA, Blob Storage, Entra ID RBAC, Cost Management, SSL/TLS, and Interview Q&As.">
+  <title>Microsoft Azure Zero to Hero | Tech Notes</title>
+  <meta name="description" content="Clean module cards for Microsoft Azure Zero to Hero (Modules 1 to 9 + AI Interview Prep) with direct YouTube video timestamps.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <style>
-    /* Clean, non-glowing icon box */
-    .azure-icon-box {
-      width: 42px;
-      height: 42px;
+    .azure-clean-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin-top: 1.5rem;
+    }
+    @media (max-width: 980px) {
+      .azure-clean-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 600px) {
+      .azure-clean-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .az-min-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .az-min-card:hover {
+      transform: translateY(-3px);
+      border-color: #0078d4;
+      box-shadow: var(--shadow-md);
+    }
+    .az-min-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+    }
+    .az-min-icon {
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       background: var(--bg-secondary);
       border: 1px solid var(--border-color);
@@ -21,79 +57,85 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: none !important;
     }
-    .azure-icon-box svg {
-      width: 22px;
-      height: 22px;
+    .az-min-icon svg {
+      width: 19px;
+      height: 19px;
       stroke: var(--text-primary);
     }
-    .module-card-header {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.85rem;
-      margin-bottom: 0.85rem;
-    }
-    .module-header-meta {
-      flex: 1;
-      min-width: 0;
-    }
-    .module-badge-row {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.35rem;
-    }
-    .timeframe-badge {
+    .az-mod-pill {
       font-family: var(--font-mono);
-      font-size: 0.74rem;
-      font-weight: 600;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
       color: var(--text-secondary);
       background: var(--bg-secondary);
       border: 1px solid var(--border-color);
-      padding: 0.15rem 0.5rem;
-      border-radius: 5px;
+      padding: 0.22rem 0.6rem;
+      border-radius: 9999px;
+      white-space: nowrap;
+    }
+    .az-min-title {
+      margin: 0;
+      font-size: 1.12rem;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+      flex: 1;
+    }
+    .az-min-title a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .az-min-title a:hover {
+      color: #0078d4;
+    }
+    [data-theme="dark"] .az-min-title a:hover {
+      color: #50e6ff;
+    }
+    .az-yt-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
-    }
-    /* Compact Sub-Topics Grid */
-    .subtopics-compact-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.45rem;
-      margin: 0.9rem 0;
-    }
-    @media (max-width: 520px) {
-      .subtopics-compact-list {
-        grid-template-columns: 1fr;
-      }
-    }
-    .subtopic-item {
-      display: flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      padding: 0.4rem 0.65rem;
+      gap: 0.42rem;
+      align-self: flex-start;
+      font-family: var(--font-mono);
       font-size: 0.78rem;
       font-weight: 600;
-      color: var(--text-primary);
-      transition: border-color 0.15s ease;
-    }
-    .subtopic-item:hover {
-      border-color: var(--text-muted);
-    }
-    .subtopic-icon {
-      font-size: 0.88rem;
-      flex-shrink: 0;
-    }
-    .subtopic-name {
+      color: #dc2626;
+      background: rgba(239, 68, 68, 0.08);
+      border: 1px solid rgba(239, 68, 68, 0.28);
+      padding: 0.3rem 0.65rem;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: background 0.15s ease, border-color 0.15s ease;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    }
+    .az-yt-link:hover {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(239, 68, 68, 0.5);
+      text-decoration: none;
+    }
+    [data-theme="dark"] .az-yt-link {
+      color: #f87171;
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.32);
+    }
+    .az-min-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-color);
+    }
+    .az-open-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 0.55rem 1rem;
+      font-size: 0.88rem;
+    }
+    .az-min-card.az-bonus {
+      border-left: 3px solid #0078d4;
     }
   </style>
 </head>
@@ -108,7 +150,7 @@
       </a>
 
       <div class="nav-actions">
-        <a href="month-8.html" class="nav-link" style="font-size: 0.9rem; margin-right: 0.5rem;">← Back to Month 8</a>
+        <a href="month-8.html" class="nav-link" style="font-size: 0.9rem; margin-right: 0.5rem;">&larr; Month 8</a>
         <a href="ai-roadmap.html" class="nav-btn-action"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg><span>AI Roadmap</span></a>
         <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
           <span class="theme-toggle-icon">
@@ -120,664 +162,185 @@
   </nav>
 
   <!-- Page Header -->
-  <header class="hero" style="padding: 2.75rem 1.5rem 2.25rem;">
+  <header class="hero" style="padding: 2.5rem 1.5rem 1.75rem;">
     <div class="hero-badge">
-      <a href="index.html" style="color: inherit; text-decoration: none;">Technologies</a> &nbsp;/&nbsp; <a href="month-8.html" style="color: inherit; text-decoration: none;">Month 8</a> &nbsp;/&nbsp; Microsoft Azure
+      <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> &nbsp;/&nbsp; <a href="month-8.html" style="color: inherit; text-decoration: none;">Month 8</a> &nbsp;/&nbsp; Microsoft Azure
     </div>
-    <h1 class="hero-title" style="font-size: 2.4rem; margin-bottom: 0.5rem;">Microsoft Azure (Zero to Hero)</h1>
-    <p class="hero-subtitle" style="margin-bottom: 1.15rem; max-width: 820px;">
-      Structured, practical, and beginner-friendly reference guides for Microsoft Azure: Cloud Architecture, Virtual Machines, Docker &amp; Containers, Azure Container Instances (ACI), Azure Container Apps (ACA), Blob Storage, and Entra ID IAM &amp; RBAC.
+    <h1 class="hero-title" style="font-size: 2.3rem; margin-bottom: 0.45rem;">Microsoft Azure (Zero to Hero)</h1>
+    <p class="hero-subtitle" style="margin-bottom: 1rem; max-width: 720px;">
+      Pick a module below, or click any red timestamp to jump straight to that exact spot in the YouTube video.
     </p>
-
-    <!-- Source References Strip -->
-    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 1.15rem;">
-      <a href="https://youtu.be/M1erI5a2wxQ" target="_blank" rel="noopener" class="card-action-btn-secondary" style="font-size: 0.82rem; padding: 0.4rem 0.8rem;" title="Microsoft AZURE in ONE VIDEO by MPrashant">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="#ef4444" style="flex-shrink: 0;"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-        Source Video: Azure in One Video (8h 20m) ↗
+    <div style="display: flex; gap: 0.65rem; flex-wrap: wrap; justify-content: center;">
+      <a href="https://youtu.be/M1erI5a2wxQ" target="_blank" rel="noopener" class="card-action-btn-secondary" style="font-size: 0.82rem; padding: 0.4rem 0.85rem;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#ef4444" style="flex-shrink: 0;"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        Full Video (8h 20m) &#8599;
       </a>
-      <a href="https://github.com/abhimanyu-kotari/Azure-zero-to-hero/tree/main" target="_blank" rel="noopener" class="card-action-btn-secondary" style="font-size: 0.82rem; padding: 0.4rem 0.8rem;">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink: 0;"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-        GitHub Masterclass Repository ↗
+      <a href="https://github.com/abhimanyu-kotari/Azure-zero-to-hero/tree/main" target="_blank" rel="noopener" class="card-action-btn-secondary" style="font-size: 0.82rem; padding: 0.4rem 0.85rem;">
+        GitHub Repo &#8599;
       </a>
-      <a href="azure-ai-interviews.html#yt-screenshots" class="card-action-btn-secondary" style="font-size: 0.82rem; padding: 0.4rem 0.8rem;">
-        &#128248; How to Capture YT Screenshots
-      </a>
-    </div>
-
-    <div class="stats-strip">
-      <span class="stat-badge"><span>&#9729;&#65039;</span> 9 Video Modules (1&ndash;9)</span>
-      <span class="stat-badge"><span>&#128247;</span> Real YT Screenshots &amp; Workflows</span>
-      <span class="stat-badge"><span>&#128218;</span> Topic Definitions Included</span>
-      <span class="stat-badge"><span>&#128737;&#65039;</span> Zero-Bill Teardown Protocol</span>
     </div>
   </header>
 
-  <!-- Main Modules Grid -->
-  <main class="main-container">
-
-    <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
-      <h2 style="margin: 0; border: none; font-size: 1.35rem;">Azure Modules (1 &ndash; 9, Video Order)</h2>
-      <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">9 Modules + Interview Guide</span>
+  <!-- Minimal Modules Grid -->
+  <main class="main-container" style="padding-top: 0.75rem;">
+    <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.65rem;">
+      <h2 style="margin: 0; border: none; font-size: 1.25rem;">Modules 1 &ndash; 9</h2>
+      <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">Click timestamp &rarr; YouTube</span>
     </div>
 
-    <div class="modules-container">
+    <div class="azure-clean-grid">
 
-      <!-- ======================================================== -->
-      <!-- MODULE 1: CLOUD COMPUTING & AZURE BASICS -->
-      <!-- ======================================================== -->
-      <article class="module-box active-module">
-        <div class="module-card-header">
-          <div class="azure-icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
-            </svg>
+      <!-- MODULE 1 -->
+      <article class="az-min-card">
+        <div class="az-min-top">
+          <div class="az-min-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
           </div>
-          <div class="module-header-meta">
-            <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 1</span>
-              <span class="timeframe-badge">⏱️ 00:04:32 - 00:51:42</span>
-            </div>
-            <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
-              <a href="azure-lecture-1.html" style="color: inherit; text-decoration: none;">Cloud Computing &amp; Azure Basics</a>
-            </h3>
-          </div>
+          <span class="az-mod-pill">Module 1</span>
         </div>
-
-        <p class="card-desc" style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.6rem;">
-          Software engineer's dilemma, 8GB host carving mini-VMs, Oracle VirtualBox &amp; Parallels, Type 1 bare-metal vs Type 2 hosted, Zomato app cloud architecture, and the ₹0 spending protection safeguard.
-        </p>
-
-        <!-- Compact Sub-Topics -->
-        <div class="subtopics-compact-list">
-          <div class="subtopic-item">
-            <span class="subtopic-icon">💻</span>
-            <span class="subtopic-name">VirtualBox &amp; Mini-VMs</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">⚡</span>
-            <span class="subtopic-name">Type 1 Bare-Metal vs Type 2</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🍕</span>
-            <span class="subtopic-name">IaaS / PaaS / SaaS Pyramid</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🛡️</span>
-            <span class="subtopic-name">Zomato App &amp; Free Credits</span>
-          </div>
-        </div>
-
-        <div class="card-tags" style="margin-bottom: 1.25rem;">
-          <span class="tag">Virtualization</span>
-          <span class="tag">Hypervisors</span>
-          <span class="tag">Shared Responsibility</span>
-          <span class="tag">CapEx vs OpEx</span>
-          <span class="tag">Spending Protection</span>
-        </div>
-
-        <div class="card-footer">
-          <div class="card-meta">
-            <span>⏱️ 22 min read</span>
-          </div>
-          <a href="azure-lecture-1.html" class="btn-primary">
-            Open Notes
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
+        <h3 class="az-min-title"><a href="azure-lecture-1.html">Cloud Computing &amp; Azure Basics</a></h3>
+        <a href="https://youtu.be/M1erI5a2wxQ?t=272" target="_blank" rel="noopener" class="az-yt-link" title="Open in YouTube at 00:04:32">&#9654; 00:04:32 &ndash; 00:51:42 &#8599;</a>
+        <div class="az-min-footer">
+          <a href="azure-lecture-1.html" class="btn-primary az-open-btn">Open Notes &rarr;</a>
         </div>
       </article>
 
-      <!-- ======================================================== -->
-      <!-- MODULE 2: COMPUTE (VIRTUAL MACHINES) -->
-      <!-- ======================================================== -->
-      <article class="module-box active-module">
-        <div class="module-card-header">
-          <div class="azure-icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-              <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-              <line x1="6" y1="6" x2="6.01" y2="6"></line>
-              <line x1="6" y1="18" x2="6.01" y2="18"></line>
-            </svg>
+      <!-- MODULE 2 -->
+      <article class="az-min-card">
+        <div class="az-min-top">
+          <div class="az-min-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
           </div>
-          <div class="module-header-meta">
-            <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 2</span>
-              <span class="timeframe-badge">⏱️ 00:51:42 - 01:44:43</span>
-            </div>
-            <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
-              <a href="azure-lecture-2.html" style="color: inherit; text-decoration: none;">Compute (Azure Virtual Machines)</a>
-            </h3>
-          </div>
+          <span class="az-mod-pill">Module 2</span>
         </div>
-
-        <p class="card-desc" style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.6rem;">
-          Computer vs 24/7 server, Ubuntu Apache2 cloud-init, in-portal CLI terminal, Windows Server 2022 setup, RDP Port 3389 connection, IIS web server, Port 80 NSG trap, and Stopped vs Deallocated.
-        </p>
-
-        <!-- Compact Sub-Topics -->
-        <div class="subtopics-compact-list">
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🌐</span>
-            <span class="subtopic-name">Apache2 Cloud-Init Script</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🖥️</span>
-            <span class="subtopic-name">Windows Server 2022 &amp; RDP</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🛡️</span>
-            <span class="subtopic-name">Port 80 NSG Timeout Fix</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">⚙️</span>
-            <span class="subtopic-name">IIS Installation &amp; B2s Sizing</span>
-          </div>
-        </div>
-
-        <div class="card-tags" style="margin-bottom: 1.25rem;">
-          <span class="tag">Ubuntu Linux</span>
-          <span class="tag">Windows Server</span>
-          <span class="tag">RDP 3389</span>
-          <span class="tag">Apache &amp; IIS</span>
-          <span class="tag">NSG Port 80</span>
-        </div>
-
-        <div class="card-footer">
-          <div class="card-meta">
-            <span>⏱️ 26 min read</span>
-          </div>
-          <a href="azure-lecture-2.html" class="btn-primary">
-            Open Notes
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
+        <h3 class="az-min-title"><a href="azure-lecture-2.html">Azure Virtual Machines (Linux &amp; Windows)</a></h3>
+        <a href="https://youtu.be/M1erI5a2wxQ?t=3103" target="_blank" rel="noopener" class="az-yt-link" title="Open in YouTube at 00:51:43">&#9654; 00:51:43 &ndash; 01:44:39 &#8599;</a>
+        <div class="az-min-footer">
+          <a href="azure-lecture-2.html" class="btn-primary az-open-btn">Open Notes &rarr;</a>
         </div>
       </article>
 
-      <!-- ======================================================== -->
-      <!-- MODULE 8: VIRTUAL NETWORK (VNET), NSGS & PRIVATE ENDPOINTS -->
-      <!-- ======================================================== -->
-      <article class="module-box active-module">
-        <div class="module-card-header">
-          <div class="azure-icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="6" height="6" rx="1"></rect>
-              <rect x="15" y="3" width="6" height="6" rx="1"></rect>
-              <rect x="9" y="15" width="6" height="6" rx="1"></rect>
-              <path d="M6 9v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9"></path>
-              <line x1="12" y1="13" x2="12" y2="15"></line>
-            </svg>
+      <!-- MODULE 3 -->
+      <article class="az-min-card">
+        <div class="az-min-top">
+          <div class="az-min-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="6" height="6" rx="1"></rect><rect x="15" y="3" width="6" height="6" rx="1"></rect><rect x="9" y="15" width="6" height="6" rx="1"></rect><path d="M6 9v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9"></path><line x1="12" y1="13" x2="12" y2="15"></line></svg>
           </div>
-          <div class="module-header-meta">
-            <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 3</span>
-              <span class="timeframe-badge">&#9201;&#65039; 02:29:44 - 03:36:13</span>
-              <span class="prio-badge prio-must">Must Watch</span>
-            </div>
-            <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
-              <a href="azure-lecture-8-vnet.html" style="color: inherit; text-decoration: none;">Virtual Network (VNet), NSGs &amp; Private Endpoints</a>
-            </h3>
-          </div>
+          <span class="az-mod-pill">Module 3</span>
         </div>
-
-        <p class="card-desc" style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.6rem;">
-          Private networking for AI apps: VNet CIDR &amp; subnets, NSG firewall rules, Bastion &amp; DNS Zone skim, Service vs Private Endpoints, VNet Integration, and the Private DNS Zone trap that breaks LLM/Storage calls.
-        </p>
-
-        <div class="subtopics-compact-list">
-          <div class="subtopic-item"><span class="subtopic-icon">&#128274;</span><span class="subtopic-name">VNet, CIDR &amp; Subnets</span></div>
-          <div class="subtopic-item"><span class="subtopic-icon">&#128737;&#65039;</span><span class="subtopic-name">NSG Firewall Rules</span></div>
-          <div class="subtopic-item"><span class="subtopic-icon">&#128268;</span><span class="subtopic-name">Service vs Private Endpoint</span></div>
-          <div class="subtopic-item"><span class="subtopic-icon">&#127760;</span><span class="subtopic-name">Private DNS Zone Trap</span></div>
-        </div>
-
-        <div class="card-tags" style="margin-bottom: 1.25rem;">
-          <span class="tag">VNet</span>
-          <span class="tag">Subnets</span>
-          <span class="tag">NSG</span>
-          <span class="tag">Private Endpoint</span>
-          <span class="tag">2 YT Screenshots</span>
-        </div>
-
-        <div class="card-footer">
-          <div class="card-meta"><span>&#9201;&#65039; 14 min read</span></div>
-          <a href="azure-lecture-8-vnet.html" class="btn-primary">
-            Open Notes
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
+        <h3 class="az-min-title"><a href="azure-lecture-8-vnet.html">Virtual Network (VNet), Subnets &amp; NSGs</a></h3>
+        <a href="https://youtu.be/M1erI5a2wxQ?t=8984" target="_blank" rel="noopener" class="az-yt-link" title="Open in YouTube at 02:29:44">&#9654; 02:29:44 &ndash; 03:36:13 &#8599;</a>
+        <div class="az-min-footer">
+          <a href="azure-lecture-8-vnet.html" class="btn-primary az-open-btn">Open Notes &rarr;</a>
         </div>
       </article>
 
-      <!-- ======================================================== -->
-      <!-- MODULE 3: DOCKER & CONTAINERIZATION BASICS -->
-      <!-- ======================================================== -->
-      <article class="module-box active-module">
-        <div class="module-card-header">
-          <div class="azure-icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 14h6m-6-3h6m-6-3h6m8 6h2m-2-3h2m-2-3h2M2 20h20a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1Z"></path>
-            </svg>
+      <!-- MODULE 4 -->
+      <article class="az-min-card">
+        <div class="az-min-top">
+          <div class="az-min-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14h6m-6-3h6m-6-3h6m8 6h2m-2-3h2m-2-3h2M2 20h20a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H2a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1Z"></path></svg>
           </div>
-          <div class="module-header-meta">
-            <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 4</span>
-              <span class="timeframe-badge">⏱️ 03:49:20 - 03:56:53</span>
-            </div>
-            <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
-              <a href="azure-lecture-3.html" style="color: inherit; text-decoration: none;">Docker &amp; Containerization Basics</a>
-            </h3>
-          </div>
+          <span class="az-mod-pill">Module 4</span>
         </div>
-
-        <p class="card-desc" style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.6rem;">
-          Solving "It works on my machine!", VM vs Container architecture (shared kernel), the 1956 shipping container analogy, Dockerfile structure, image baking, and port forwarding (<code>-p 8080:80</code>).
-        </p>
-
-        <!-- Compact Sub-Topics -->
-        <div class="subtopics-compact-list">
-          <div class="subtopic-item">
-            <span class="subtopic-icon">📦</span>
-            <span class="subtopic-name">Shipping Container Analogy</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">⚡</span>
-            <span class="subtopic-name">VMs vs Docker Containers</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">📄</span>
-            <span class="subtopic-name">Dockerfile Structure</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🔌</span>
-            <span class="subtopic-name">Port Forwarding (-p 8080:80)</span>
-          </div>
-        </div>
-
-        <div class="card-tags" style="margin-bottom: 1.25rem;">
-          <span class="tag">Docker</span>
-          <span class="tag">Containers</span>
-          <span class="tag">Dockerfile</span>
-          <span class="tag">Port Forwarding</span>
-          <span class="tag">Docker CLI</span>
-        </div>
-
-        <div class="card-footer">
-          <div class="card-meta">
-            <span>⏱️ 18 min read</span>
-          </div>
-          <a href="azure-lecture-3.html" class="btn-primary">
-            Open Notes
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
+        <h3 class="az-min-title"><a href="azure-lecture-3.html">Docker &amp; Containerization Basics</a></h3>
+        <a href="https://youtu.be/M1erI5a2wxQ?t=13760" target="_blank" rel="noopener" class="az-yt-link" title="Open in YouTube at 03:49:20">&#9654; 03:49:20 &ndash; 03:56:53 &#8599;</a>
+        <div class="az-min-footer">
+          <a href="azure-lecture-3.html" class="btn-primary az-open-btn">Open Notes &rarr;</a>
         </div>
       </article>
 
-      <!-- ======================================================== -->
-      <!-- MODULE 4: AZURE CONTAINER INSTANCES (ACI) -->
-      <!-- ======================================================== -->
-      <article class="module-box active-module">
-        <div class="module-card-header">
-          <div class="azure-icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
-              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
-              <line x1="12" y1="22.08" x2="12" y2="12"></line>
-            </svg>
+      <!-- MODULE 5 -->
+      <article class="az-min-card">
+        <div class="az-min-top">
+          <div class="az-min-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
           </div>
-          <div class="module-header-meta">
-            <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 5</span>
-              <span class="timeframe-badge">⏱️ 04:23:35 - 04:29:29</span>
-            </div>
-            <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
-              <a href="azure-lecture-4.html" style="color: inherit; text-decoration: none;">Azure Container Instances (ACI)</a>
-            </h3>
-          </div>
+          <span class="az-mod-pill">Module 5</span>
         </div>
-
-        <p class="card-desc" style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.6rem;">
-          Pure serverless container execution: Running containers in seconds without managing VMs or Kubernetes. Decision matrix between ACI, ACA, and AKS, Container Groups, restart policies, and per-second billing.
-        </p>
-
-        <!-- Compact Sub-Topics -->
-        <div class="subtopics-compact-list">
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🚀</span>
-            <span class="subtopic-name">Zero VM Management</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">⚖️</span>
-            <span class="subtopic-name">ACI vs ACA vs AKS</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🔄</span>
-            <span class="subtopic-name">Restart Policies</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">⏱️</span>
-            <span class="subtopic-name">Per-Second Billing</span>
-          </div>
-        </div>
-
-        <div class="card-tags" style="margin-bottom: 1.25rem;">
-          <span class="tag">Azure ACI</span>
-          <span class="tag">Serverless</span>
-          <span class="tag">Container Groups</span>
-          <span class="tag">Batch Jobs</span>
-          <span class="tag">az container</span>
-        </div>
-
-        <div class="card-footer">
-          <div class="card-meta">
-            <span>⏱️ 16 min read</span>
-          </div>
-          <a href="azure-lecture-4.html" class="btn-primary">
-            Open Notes
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
+        <h3 class="az-min-title"><a href="azure-lecture-4.html">Azure Container Instances (ACI)</a></h3>
+        <a href="https://youtu.be/M1erI5a2wxQ?t=15812" target="_blank" rel="noopener" class="az-yt-link" title="Open in YouTube at 04:23:32">&#9654; 04:23:32 &ndash; 04:29:29 &#8599;</a>
+        <div class="az-min-footer">
+          <a href="azure-lecture-4.html" class="btn-primary az-open-btn">Open Notes &rarr;</a>
         </div>
       </article>
 
-      <!-- ======================================================== -->
-      <!-- MODULE 5: AZURE CONTAINER APPS (ACA) -->
-      <!-- ======================================================== -->
-      <article class="module-box active-module">
-        <div class="module-card-header">
-          <div class="azure-icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-              <polyline points="2 17 12 22 22 17"></polyline>
-              <polyline points="2 12 12 17 22 12"></polyline>
-            </svg>
+      <!-- MODULE 6 -->
+      <article class="az-min-card">
+        <div class="az-min-top">
+          <div class="az-min-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
           </div>
-          <div class="module-header-meta">
-            <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 6</span>
-              <span class="timeframe-badge">⏱️ 04:29:35 - 04:38:00</span>
-            </div>
-            <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
-              <a href="azure-lecture-5.html" style="color: inherit; text-decoration: none;">Azure Container Apps (ACA)</a>
-            </h3>
-          </div>
+          <span class="az-mod-pill">Module 6</span>
         </div>
-
-        <p class="card-desc" style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.6rem;">
-          Serverless microservices on Kubernetes without cluster management: Envoy ingress, KEDA event-driven autoscaling, Revisions for zero-downtime Canary traffic splitting, and scaling to 0 replicas ($0 idle cost).
-        </p>
-
-        <!-- Compact Sub-Topics -->
-        <div class="subtopics-compact-list">
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🚚</span>
-            <span class="subtopic-name">Food Truck Festival Model</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🌐</span>
-            <span class="subtopic-name">Built-In Envoy Ingress</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🔀</span>
-            <span class="subtopic-name">Revisions &amp; Canary Splits</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">📉</span>
-            <span class="subtopic-name">KEDA Scale-to-Zero ($0)</span>
-          </div>
-        </div>
-
-        <div class="card-tags" style="margin-bottom: 1.25rem;">
-          <span class="tag">Azure ACA</span>
-          <span class="tag">Microservices</span>
-          <span class="tag">KEDA</span>
-          <span class="tag">Canary Deployments</span>
-          <span class="tag">Envoy Ingress</span>
-        </div>
-
-        <div class="card-footer">
-          <div class="card-meta">
-            <span>⏱️ 20 min read</span>
-          </div>
-          <a href="azure-lecture-5.html" class="btn-primary">
-            Open Notes
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
+        <h3 class="az-min-title"><a href="azure-lecture-5.html">Azure Container Apps (ACA)</a></h3>
+        <a href="https://youtu.be/M1erI5a2wxQ?t=16169" target="_blank" rel="noopener" class="az-yt-link" title="Open in YouTube at 04:29:29">&#9654; 04:29:29 &ndash; 04:38:36 &#8599;</a>
+        <div class="az-min-footer">
+          <a href="azure-lecture-5.html" class="btn-primary az-open-btn">Open Notes &rarr;</a>
         </div>
       </article>
 
-      <!-- ======================================================== -->
-      <!-- MODULE 6: AZURE BLOB STORAGE -->
-      <!-- ======================================================== -->
-      <article class="module-box active-module">
-        <div class="module-card-header">
-          <div class="azure-icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-              <polyline points="17 8 12 3 7 8"></polyline>
-              <line x1="12" y1="3" x2="12" y2="15"></line>
-            </svg>
+      <!-- MODULE 7 -->
+      <article class="az-min-card">
+        <div class="az-min-top">
+          <div class="az-min-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
           </div>
-          <div class="module-header-meta">
-            <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 7</span>
-              <span class="timeframe-badge">⏱️ 04:43:48 - 05:25:13</span>
-            </div>
-            <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
-              <a href="azure-lecture-6.html" style="color: inherit; text-decoration: none;">Azure Blob Storage</a>
-            </h3>
-          </div>
+          <span class="az-mod-pill">Module 7</span>
         </div>
-
-        <p class="card-desc" style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.6rem;">
-          Massive unstructured object storage: Storage Account hierarchy (Account &rarr; Container &rarr; Blob), 3-24 char naming, Block/Append/Page blobs, Hot/Cool/Cold/Archive tiers, 11-16 nines redundancy, SAS tokens, and static websites via <code>$web</code>.
-        </p>
-
-        <!-- Compact Sub-Topics -->
-        <div class="subtopics-compact-list">
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🏢</span>
-            <span class="subtopic-name">Amazon Warehouse Model</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🧊</span>
-            <span class="subtopic-name">Access Tiers &amp; Rehydration</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🛡️</span>
-            <span class="subtopic-name">Redundancy (LRS to GZRS)</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🌐</span>
-            <span class="subtopic-name">Static Website ($web)</span>
-          </div>
-        </div>
-
-        <div class="card-tags" style="margin-bottom: 1.25rem;">
-          <span class="tag">Blob Storage</span>
-          <span class="tag">Object Storage</span>
-          <span class="tag">Access Tiers</span>
-          <span class="tag">SAS Tokens</span>
-          <span class="tag">$web Static Site</span>
-        </div>
-
-        <div class="card-footer">
-          <div class="card-meta">
-            <span>⏱️ 24 min read</span>
-          </div>
-          <a href="azure-lecture-6.html" class="btn-primary">
-            Open Notes
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
+        <h3 class="az-min-title"><a href="azure-lecture-6.html">Azure Blob Storage</a></h3>
+        <a href="https://youtu.be/M1erI5a2wxQ?t=17020" target="_blank" rel="noopener" class="az-yt-link" title="Open in YouTube at 04:43:40">&#9654; 04:43:40 &ndash; 05:25:07 &#8599;</a>
+        <div class="az-min-footer">
+          <a href="azure-lecture-6.html" class="btn-primary az-open-btn">Open Notes &rarr;</a>
         </div>
       </article>
 
-      <!-- ======================================================== -->
-      <!-- MODULE 7: IDENTITY & ACCESS MANAGEMENT (IAM) -->
-      <!-- ======================================================== -->
-      <article class="module-box active-module">
-        <div class="module-card-header">
-          <div class="azure-icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              <circle cx="12" cy="11" r="3"></circle>
-              <path d="M7 18.5a5 5 0 0 1 10 0"></path>
-            </svg>
+      <!-- MODULE 8 -->
+      <article class="az-min-card">
+        <div class="az-min-top">
+          <div class="az-min-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><circle cx="12" cy="11" r="3"></circle></svg>
           </div>
-          <div class="module-header-meta">
-            <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 8</span>
-              <span class="timeframe-badge">⏱️ 05:25:13 - 05:57:29</span>
-            </div>
-            <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
-              <a href="azure-lecture-7.html" style="color: inherit; text-decoration: none;">Identity and Access Management (IAM)</a>
-            </h3>
-          </div>
+          <span class="az-mod-pill">Module 8</span>
         </div>
-
-        <p class="card-desc" style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.6rem;">
-          Enterprise cloud governance and Zero Trust: Authentication (AuthN) vs Authorization (AuthZ), Airport passport analogy, Entra ID principals, Managed Identities (no passwords in code!), the RBAC formula, and scope inheritance.
-        </p>
-
-        <!-- Compact Sub-Topics -->
-        <div class="subtopics-compact-list">
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🛂</span>
-            <span class="subtopic-name">Airport Passport Analogy</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">🔑</span>
-            <span class="subtopic-name">Managed Identities</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">📐</span>
-            <span class="subtopic-name">The RBAC Formula</span>
-          </div>
-          <div class="subtopic-item">
-            <span class="subtopic-icon">👑</span>
-            <span class="subtopic-name">Owner vs. Contributor</span>
-          </div>
-        </div>
-
-        <div class="card-tags" style="margin-bottom: 1.25rem;">
-          <span class="tag">Azure IAM</span>
-          <span class="tag">Entra ID</span>
-          <span class="tag">Azure RBAC</span>
-          <span class="tag">Managed Identities</span>
-          <span class="tag">Zero Trust</span>
-        </div>
-
-        <div class="card-footer">
-          <div class="card-meta">
-            <span>⏱️ 22 min read</span>
-          </div>
-          <a href="azure-lecture-7.html" class="btn-primary">
-            Open Notes
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
+        <h3 class="az-min-title"><a href="azure-lecture-7.html">Entra ID &amp; RBAC (IAM)</a></h3>
+        <a href="https://youtu.be/M1erI5a2wxQ?t=19507" target="_blank" rel="noopener" class="az-yt-link" title="Open in YouTube at 05:25:07">&#9654; 05:25:07 &ndash; 05:57:26 &#8599;</a>
+        <div class="az-min-footer">
+          <a href="azure-lecture-7.html" class="btn-primary az-open-btn">Open Notes &rarr;</a>
         </div>
       </article>
 
-      <!-- ======================================================== -->
-      <!-- MODULE 9: TAGS, COST MANAGEMENT, TEARDOWN & SSL/TLS -->
-      <!-- ======================================================== -->
-      <article class="module-box active-module">
-        <div class="module-card-header">
-          <div class="azure-icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="12" y1="1" x2="12" y2="23"></line>
-              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
-            </svg>
+      <!-- MODULE 9 -->
+      <article class="az-min-card">
+        <div class="az-min-top">
+          <div class="az-min-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
           </div>
-          <div class="module-header-meta">
-            <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 9</span>
-              <span class="timeframe-badge">&#9201;&#65039; 07:19:01 - 08:20:05</span>
-              <span class="prio-badge prio-must">Must Watch</span>
-            </div>
-            <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
-              <a href="azure-lecture-9-cost-ssl.html" style="color: inherit; text-decoration: none;">Tags, Cost Management, Teardown &amp; SSL/TLS</a>
-            </h3>
-          </div>
+          <span class="az-mod-pill">Module 9</span>
         </div>
-
-        <p class="card-desc" style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.6rem;">
-          Protect your wallet and secure your API: project tagging, Budget alerts, common hidden-bill traps, one-command Resource Group teardown, and HTTPS/TLS handshake basics for FastAPI endpoints.
-        </p>
-
-        <div class="subtopics-compact-list">
-          <div class="subtopic-item"><span class="subtopic-icon">&#127991;&#65039;</span><span class="subtopic-name">Azure Resource Tags</span></div>
-          <div class="subtopic-item"><span class="subtopic-icon">&#128176;</span><span class="subtopic-name">Cost Analysis &amp; Budgets</span></div>
-          <div class="subtopic-item"><span class="subtopic-icon">&#129529;</span><span class="subtopic-name">One-Command Teardown</span></div>
-          <div class="subtopic-item"><span class="subtopic-icon">&#128272;</span><span class="subtopic-name">SSL/TLS Handshake</span></div>
-        </div>
-
-        <div class="card-tags" style="margin-bottom: 1.25rem;">
-          <span class="tag">Cost Alerts</span>
-          <span class="tag">Tags</span>
-          <span class="tag">az group delete</span>
-          <span class="tag">HTTPS / TLS</span>
-          <span class="tag">2 YT Screenshots</span>
-        </div>
-
-        <div class="card-footer">
-          <div class="card-meta"><span>&#9201;&#65039; 10 min read</span></div>
-          <a href="azure-lecture-9-cost-ssl.html" class="btn-primary">
-            Open Notes
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
+        <h3 class="az-min-title"><a href="azure-lecture-9-cost-ssl.html">Tags, Cost Management &amp; SSL/TLS</a></h3>
+        <a href="https://youtu.be/M1erI5a2wxQ?t=26341" target="_blank" rel="noopener" class="az-yt-link" title="Open in YouTube at 07:19:01">&#9654; 07:19:01 &ndash; 08:20:05 &#8599;</a>
+        <div class="az-min-footer">
+          <a href="azure-lecture-9-cost-ssl.html" class="btn-primary az-open-btn">Open Notes &rarr;</a>
         </div>
       </article>
 
-      <!-- ======================================================== -->
-      <!-- BONUS: AI ENGINEERING INTERVIEWS & CONFUSING PARTS -->
-      <!-- ======================================================== -->
-      <article class="module-box active-module" style="border-left: 3px solid #0078d4;">
-        <div class="module-card-header">
-          <div class="azure-icon-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="10"></circle>
-              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
-              <line x1="12" y1="17" x2="12.01" y2="17"></line>
-            </svg>
+      <!-- INTERVIEW PREP -->
+      <article class="az-min-card az-bonus">
+        <div class="az-min-top">
+          <div class="az-min-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
           </div>
-          <div class="module-header-meta">
-            <div class="module-badge-row">
-              <span class="card-lecture-no">INTERVIEW PREP</span>
-              <span class="timeframe-badge">&#129302; AI Engineering Focus</span>
-            </div>
-            <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
-              <a href="azure-ai-interviews.html" style="color: inherit; text-decoration: none;">Azure AI Interviews, Confusing Parts &amp; YT Screenshot Guide</a>
-            </h3>
-          </div>
+          <span class="az-mod-pill">Bonus</span>
         </div>
-
-        <p class="card-desc" style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.6rem;">
-          Researched Azure AI Engineer interview prep: 8 side-by-side confusing concept pairs, 12 real interview Q&amp;As, 4 common traps, 3 methods to capture YouTube screenshots, and Month 8 project readiness.
-        </p>
-
-        <div class="subtopics-compact-list">
-          <div class="subtopic-item"><span class="subtopic-icon">&#9878;&#65039;</span><span class="subtopic-name">8 Confusing Concept Pairs</span></div>
-          <div class="subtopic-item"><span class="subtopic-icon">&#128172;</span><span class="subtopic-name">12 Real Interview Q&amp;As</span></div>
-          <div class="subtopic-item"><span class="subtopic-icon">&#128248;</span><span class="subtopic-name">YouTube Screenshot Guide</span></div>
-          <div class="subtopic-item"><span class="subtopic-icon">&#128640;</span><span class="subtopic-name">Project Readiness Flow</span></div>
-        </div>
-
-        <div class="card-tags" style="margin-bottom: 1.25rem;">
-          <span class="tag">Managed Identity</span>
-          <span class="tag">ACA vs ACI vs AKS</span>
-          <span class="tag">RBAC 403 Trap</span>
-          <span class="tag">RAG Architecture</span>
-        </div>
-
-        <div class="card-footer">
-          <div class="card-meta"><span>&#9201;&#65039; 16 min read</span></div>
-          <a href="azure-ai-interviews.html" class="btn-primary">
-            Open Guide
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-          </a>
+        <h3 class="az-min-title"><a href="azure-ai-interviews.html">Azure AI Interviews &amp; Confusing Parts</a></h3>
+        <a href="azure-ai-interviews.html#yt-screenshots" class="az-mod-pill" style="text-decoration:none; align-self:flex-start;">&#128248; YT Screenshot Guide</a>
+        <div class="az-min-footer">
+          <a href="azure-ai-interviews.html" class="btn-primary az-open-btn">Open Guide &rarr;</a>
         </div>
       </article>
 
     </div>
-
   </main>
 
   <!-- Footer -->
@@ -790,34 +353,29 @@
             <span class="logo-text">Tech Notes</span>
           </div>
           <p class="footer-tagline">
-            Exhaustive, practical, and beginner-friendly reference guides for Cloud Engineering, Machine Learning, and Generative AI.
+            Clean, practical notes for Microsoft Azure, FastAPI Deployment, and AI Engineering.
           </p>
         </div>
         <div class="footer-nav">
           <div class="footer-col">
-            <h4 class="footer-heading">Month 8 Modules</h4>
+            <h4 class="footer-heading">Month 8</h4>
             <ul class="footer-links">
               <li><a href="month-8.html">Month 8 Overview</a></li>
-              <li><a href="azure.html">Microsoft Azure (Zero to Hero)</a></li>
-              <li><a href="azure-lecture-8-vnet.html">Module 3: VNet &amp; Private Endpoints</a></li>
-              <li><a href="azure-lecture-9-cost-ssl.html">Module 9: Cost &amp; SSL/TLS</a></li>
-              <li><a href="azure-ai-interviews.html">AI Interviews &amp; Confusing Parts</a></li>
-              <li><a href="azure-ai-interviews.html#yt-screenshots">How to Take YT Screenshots</a></li>
+              <li><a href="azure.html">Azure Zero to Hero</a></li>
+              <li><a href="azure-ai-interviews.html">AI Interview Prep</a></li>
             </ul>
           </div>
           <div class="footer-col">
-            <h4 class="footer-heading">Technologies</h4>
+            <h4 class="footer-heading">Site</h4>
             <ul class="footer-links">
-              <li><a href="index.html">Main Dashboard</a></li>
-              <li><a href="month-1.html">Month 1 Foundations</a></li>
-              <li><a href="deep-learning.html">Deep Learning</a></li>
-              <li><a href="ai-roadmap.html">AI &amp; GenAI Roadmap</a></li>
+              <li><a href="index.html">Home Dashboard</a></li>
+              <li><a href="ai-roadmap.html">AI Roadmap</a></li>
             </ul>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <p>&copy; 2026 Abhimanyu Kotari. Built with precision for aspiring Cloud &amp; AI Engineers.</p>
+        <p>&copy; 2026 Abhimanyu Kotari. Built for aspiring Cloud &amp; AI Engineers.</p>
       </div>
     </div>
   </footer>
