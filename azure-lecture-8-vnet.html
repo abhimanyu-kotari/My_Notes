@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 08: Virtual Network (VNet), NSGs &amp; Private Endpoints | Azure Zero to Hero</title>
+  <meta name="description" content="Azure Virtual Network (VNet), Subnets, NSG rules, Bastion, DNS Zones, Service vs Private Endpoints, and VNet Integration for AI Engineers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .azure-accent { color: #0078d4; }
+    [data-theme="dark"] .azure-accent { color: #50e6ff; }
+    .video-shot-card {
+      margin: 1.5rem 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .video-shot-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background: #0b0e14;
+    }
+    .video-shot-cap {
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+    .ts-link {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #50e6ff;
+      background: rgba(0, 120, 212, 0.14);
+      border: 1px solid rgba(0, 120, 212, 0.35);
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    [data-theme="light"] .ts-link { color: #0369a1; }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+    @media (max-width: 720px) {
+      .comparison-grid { grid-template-columns: 1fr; }
+    }
+    .compare-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 1.15rem;
+    }
+    .compare-box h4 { margin: 0 0 0.5rem; font-size: 1rem; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
+        <span>Tech Notes</span>
+      </a>
+      <div class="nav-actions">
+        <a href="azure.html" class="nav-link" style="font-size: 0.9rem; margin-right: 0.25rem;">&larr; Azure Hub</a>
+        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+          <span class="sidebar-btn-text">Contents</span>
+        </button>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Module 08 Index</div>
+        <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-group-label">Video 02:29:44 &ndash; 03:36:13</li>
+        <li><a href="#why-vnet" class="sidebar-link active">1. Why VNet Matters for AI</a></li>
+        <li><a href="#vnet-basics" class="sidebar-link">2. VNet, CIDR &amp; Subnets</a></li>
+        <li><a href="#nsg" class="sidebar-link">3. Network Security Groups</a></li>
+        <li><a href="#bastion-dns" class="sidebar-link">4. Bastion &amp; DNS Zones (Skim)</a></li>
+        <li><a href="#endpoints" class="sidebar-link">5. Service vs Private Endpoints</a></li>
+        <li><a href="#vnet-integration" class="sidebar-link">6. VNet Integration &amp; DNS Trap</a></li>
+        <li><a href="#cli" class="sidebar-link">7. Copyable CLI &amp; Cleanup</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <header class="tutorial-hero">
+        <div class="breadcrumb" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> /
+          <a href="month-8.html" style="color: inherit; text-decoration: none;">Month 8</a> /
+          <a href="azure.html" style="color: inherit; text-decoration: none;">Azure Zero to Hero</a> /
+          <span class="azure-accent">Module 08: VNet &amp; Networking</span>
+        </div>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
+          <span class="tag">Module 08</span>
+          <span class="tag">Video: 02:29:44 &ndash; 03:36:13</span>
+          <span class="tag" style="color: #4ade80; border-color: rgba(74, 222, 128, 0.35);">High Priority for AI Interviews</span>
+        </div>
+        <h1 class="tutorial-main-title">Azure Virtual Network (VNet), NSGs &amp; Private Endpoints</h1>
+        <p class="tutorial-lead">
+          How much networking an AI Engineer actually needs: understand VNets, Subnets, and NSG firewalls, skim Bastion &amp; DNS, and master the #1 enterprise AI interview topic &mdash; <strong>Private Endpoints + Private DNS Zones + VNet Integration</strong>.
+        </p>
+      </header>
+
+      <section id="why-vnet" class="note-section">
+        <h2>1. How Much of This Video Section Do You Need?</h2>
+        <div class="table-wrap">
+          <table class="acad-table">
+            <thead>
+              <tr><th>Timestamp</th><th>Topic</th><th>Priority for Month 8 &amp; AI Engineer</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>02:29:44 &ndash; 03:10:24</code></td><td>VNet, Subnets, IP Addressing &amp; NSG</td><td><strong>MUST WATCH (Core)</strong> &mdash; essential for deploying &amp; securing APIs</td></tr>
+              <tr><td><code>03:10:24 &ndash; 03:12:07</code></td><td>Azure Bastion Host</td><td><strong>SKIM (2 min)</strong> &mdash; know it lets you SSH/RDP without public IPs</td></tr>
+              <tr><td><code>03:12:07 &ndash; 03:36:13</code></td><td>Azure DNS Zone</td><td><strong>SKIM (5 min)</strong> &mdash; focus on <em>Private DNS Zones</em> for OpenAI / Blob endpoints</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <figure class="video-shot-card">
+          <img src="assets/azure-yt/m8_vnet.jpg" alt="Azure Virtual Network VNet section from MPrashant video" loading="lazy">
+          <figcaption class="video-shot-cap">
+            <span><strong>Actual Video Frame:</strong> Azure Virtual Network (VNet) walkthrough (MPrashant)</span>
+            <a href="https://youtu.be/M1erI5a2wxQ?t=9900" target="_blank" rel="noopener" class="ts-link">&#9654; Jump to 02:45:00</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="vnet-basics" class="note-section">
+        <h2>2. VNet, Address Space (CIDR) &amp; Subnets</h2>
+        <p>Think of an <strong>Azure Virtual Network (VNet)</strong> as your own private, gated office building inside Azure's datacenter. Resources placed inside cannot be reached by random people on the internet unless you explicitly open a door.</p>
+        <ul>
+          <li><strong>Address Space (CIDR):</strong> The total pool of private IP addresses for the building. Common default: <code>10.0.0.0/16</code> (65,536 private IPs).</li>
+          <li><strong>Subnets:</strong> Rooms inside that building that slice up the address space:
+            <ul>
+              <li><code>subnet-api</code> (<code>10.0.1.0/24</code>) &rarr; FastAPI / Azure Container Apps</li>
+              <li><code>subnet-private-endpoints</code> (<code>10.0.2.0/24</code>) &rarr; Private IPs for Azure OpenAI, AI Search &amp; Blob Storage</li>
+              <li><code>subnet-db</code> (<code>10.0.3.0/24</code>) &rarr; Database (never directly public)</li>
+            </ul>
+          </li>
+          <li><strong>Azure reserves 5 IPs per subnet</strong> (not 2 like standard networking!), so a <code>/24</code> subnet (256 IPs) gives you <strong>251 usable IPs</strong>.</li>
+        </ul>
+      </section>
+
+      <section id="nsg" class="note-section">
+        <h2>3. Network Security Groups (NSGs) &mdash; Your Firewall</h2>
+        <p>An <strong>NSG</strong> is a stateful packet-filtering firewall attached to a Subnet or a VM's network interface (NIC). It evaluates <strong>Inbound</strong> and <strong>Outbound</strong> rules ordered by <strong>Priority (100 to 4096)</strong> &mdash; <strong>lower number wins</strong>.</p>
+        <div class="table-wrap">
+          <table class="acad-table">
+            <thead>
+              <tr><th>Port</th><th>Protocol</th><th>Used For (AI / FastAPI Context)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>22</code></td><td>SSH</td><td>Linux VM shell access (restrict to your IP only!)</td></tr>
+              <tr><td><code>80</code></td><td>HTTP</td><td>Standard web traffic (redirect to 443 in production)</td></tr>
+              <tr><td><code>443</code></td><td>HTTPS</td><td><strong>FastAPI public endpoint, Azure OpenAI &amp; Blob APIs</strong></td></tr>
+              <tr><td><code>3389</code></td><td>RDP</td><td>Windows VM remote desktop</td></tr>
+              <tr><td><code>8000</code></td><td>Custom TCP</td><td>Default local Uvicorn/FastAPI dev port (inside container)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="bastion-dns" class="note-section">
+        <h2>4. Bastion Host &amp; DNS Zones (Quick Overview)</h2>
+        <ul>
+          <li><strong>Azure Bastion:</strong> Lets you SSH/RDP into private VMs right inside the Azure Portal over TLS (port <code>443</code>) so your VMs do <em>not</em> need public IP addresses or open ports <code>22/3389</code>.</li>
+          <li><strong>Public DNS Zone:</strong> Maps friendly domains (e.g., <code>api.myaiapp.com</code>) to public IPs.</li>
+          <li><strong>Private DNS Zone (CRITICAL for AI!):</strong> Resolves service names like <code>my-openai.openai.azure.com</code> to a <strong>private IP</strong> inside your VNet when using Private Endpoints.</li>
+        </ul>
+        <figure class="video-shot-card">
+          <img src="assets/azure-yt/m8_bastion_dns.jpg" alt="Azure Bastion and DNS Zone section from MPrashant video" loading="lazy">
+          <figcaption class="video-shot-cap">
+            <span><strong>Actual Video Frame:</strong> Azure Bastion / DNS Zone configuration (MPrashant)</span>
+            <a href="https://youtu.be/M1erI5a2wxQ?t=11880" target="_blank" rel="noopener" class="ts-link">&#9654; Jump to 03:18:00</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="endpoints" class="note-section">
+        <h2>5. Confusing Part #1: Service Endpoint vs. Private Endpoint</h2>
+        <div class="comparison-grid">
+          <div class="compare-box">
+            <h4>Service Endpoint</h4>
+            <ul>
+              <li>Traffic stays on Microsoft's backbone network.</li>
+              <li>Target service (Blob / OpenAI) <strong>STILL HAS a public IP</strong>.</li>
+              <li>Firewall simply restricts access to your subnet.</li>
+              <li>Cannot completely disable public network access.</li>
+            </ul>
+          </div>
+          <div class="compare-box" style="border-color: rgba(0, 120, 212, 0.45);">
+            <h4 class="azure-accent">Private Endpoint (Enterprise AI Standard)</h4>
+            <ul>
+              <li>Assigns a <strong>private IP</strong> from your VNet directly to the AI/Storage service.</li>
+              <li>Lets you set <code>publicNetworkAccess: Disabled</code>.</li>
+              <li>Requires a <strong>Private DNS Zone</strong> so URLs resolve to the private IP.</li>
+              <li>Always the right interview answer for &ldquo;block all public access to Azure OpenAI.&rdquo;</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="vnet-integration" class="note-section">
+        <h2>6. Confusing Part #2: VNet Integration vs. Private Endpoint + DNS Trap</h2>
+        <ul>
+          <li><strong>VNet Integration (Outbound):</strong> Lets your FastAPI App Service / Container App <em>call out</em> to private resources inside your VNet (private Azure AI Search, private OpenAI, private Blob Storage).</li>
+          <li><strong>Private Endpoint (Inbound):</strong> Lets <em>other clients inside the VNet</em> securely call <em>into</em> your FastAPI app or Azure service.</li>
+          <li><strong>The #1 DNS Trap:</strong> After creating a Private Endpoint for Azure OpenAI or Blob Storage, apps suddenly fail to connect until you link the matching <strong>Private DNS Zone</strong> (<code>privatelink.openai.azure.com</code>, <code>privatelink.blob.core.windows.net</code>, or <code>privatelink.search.windows.net</code>) to your VNet!</li>
+        </ul>
+      </section>
+
+      <section id="cli" class="note-section">
+        <h2>7. Copyable Azure CLI Commands (Lab &amp; Teardown)</h2>
+        <div class="code-wrapper">
+          <div class="code-header"><span>azure-cli (bash)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code># 1. Create a Resource Group for Month 8 networking lab
+az group create --name rg-month8-net --location eastus
+
+# 2. Create a VNet (10.0.0.0/16) with an API subnet (10.0.1.0/24)
+az network vnet create \
+  --resource-group rg-month8-net \
+  --name vnet-ai-lab \
+  --address-prefix 10.0.0.0/16 \
+  --subnet-name subnet-api \
+  --subnet-prefix 10.0.1.0/24
+
+# 3. Create an NSG allowing HTTPS (443) only
+az network nsg create -g rg-month8-net -n nsg-api
+az network nsg rule create -g rg-month8-net --nsg-name nsg-api \
+  -n allow-https --priority 100 --destination-port-ranges 443 --access Allow
+
+# 4. Zero-bill teardown when done
+az group delete --name rg-month8-net --yes --no-wait</code></pre>
+        </div>
+
+        <div class="tutorial-bottom-nav">
+          <a href="azure-lecture-2.html" class="btn-acad-ghost">&larr; Previous: Module 02 (VMs)</a>
+          <a href="azure-lecture-3.html" class="btn-acad-primary">Next: Module 03 (Docker Basics) &rarr;</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="acad-footer">
+    <div class="acad-footer-inner">
+      <span><strong style="color: var(--acad-text-primary);">Tech Notes</strong> &mdash; Azure Module 08: VNet &amp; Networking</span>
+      <a href="azure.html" style="color: var(--acad-accent); text-decoration: none;">&larr; Back to Azure Hub</a>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

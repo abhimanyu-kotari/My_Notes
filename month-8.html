@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Month 8: Cloud Engineering | Tech Notes</title>
-  <meta name="description" content="Month 8 curriculum: Enterprise Cloud Engineering, Google Cloud Platform (GCP), IAM Security, Resource Hierarchy, and Production Deployment.">
+  <title>Month 8: Azure Cloud + FastAPI Deployment | Tech Notes</title>
+  <meta name="description" content="Month 8 AI Engineering roadmap: Microsoft Azure Zero to Hero (filtered for AI Engineers with real YouTube screenshots), FastAPI Deployment (coming soon), Milestone Project #5, and Azure AI Engineering Interview Q&As.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -21,9 +21,8 @@
       </a>
 
       <div class="nav-actions">
-        <a href="index.html" class="nav-link" style="font-size: 0.9rem; margin-right: 0.5rem;">← Back to Home</a>
-        <a href="month-1.html" class="nav-link" style="font-size: 0.9rem; margin-right: 0.5rem;">Month 1</a>
-        <a href="ai-roadmap.html" class="nav-btn-action"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg><span>AI Roadmap</span></a>
+        <a href="index.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Home</a>
+        <a href="ai-roadmap.html" class="nav-btn-action" style="white-space: nowrap;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg><span>AI Roadmap</span></a>
         <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
           <span class="theme-toggle-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
@@ -36,111 +35,82 @@
   <!-- Page Header / Hero -->
   <header class="hero" style="padding: 3rem 1.5rem 2.25rem;">
     <div class="hero-badge">
-      <a href="index.html" style="color: inherit; text-decoration: none;">Technologies</a> &nbsp;/&nbsp; Month 8: Cloud Engineering
+      <a href="index.html" style="color: inherit; text-decoration: none;">Technologies</a> &nbsp;/&nbsp; Month 8: Azure Cloud + FastAPI Deployment
     </div>
-    <h1 class="hero-title" style="font-size: 2.5rem; margin-bottom: 0.5rem;">Month 8: Cloud Engineering</h1>
+    <h1 class="hero-title" style="font-size: 2.5rem; margin-bottom: 0.5rem;">Month 8: Azure Cloud + FastAPI Deployment</h1>
     <p class="hero-subtitle" style="margin-bottom: 0;">
-      Enterprise cloud computing, scalable architecture, and production infrastructure. Select a cloud technology below to explore complete lecture modules, real console UI navigation, and copyable CLI command libraries.
+      A model sitting in a notebook isn&rsquo;t a production skill &mdash; learn how to serve it with FastAPI, containerize it with Docker, and host it live on <strong>Microsoft Azure</strong>. Focused 100% on <strong>Azure for AI Engineering</strong> (no GCP bloat).
     </p>
 
     <div class="stats-strip">
-      <span class="stat-badge">
-        <span>☁️</span> Google Cloud Platform (GCP)
-      </span>
-      <span class="stat-badge" style="background: rgba(0, 120, 212, 0.1); border-color: rgba(0, 120, 212, 0.3); color: #0078D4;">
-        <span>🔷</span> Microsoft Azure (Zero to Hero)
+      <span class="stat-badge" style="background: rgba(0, 120, 212, 0.12); border-color: rgba(0, 120, 212, 0.35); color: #50e6ff;">
+        <span>&#128311;</span> Microsoft Azure (Zero to Hero)
       </span>
       <span class="stat-badge">
-        <span>🛡️</span> Zero-Risk Teardown Protocol
+        <span>&#9889;</span> FastAPI (Not Started Yet)
+      </span>
+      <span class="stat-badge">
+        <span>&#128640;</span> Milestone Project #5 (After FastAPI)
+      </span>
+      <span class="stat-badge">
+        <span>&#9201;&#65039;</span> 12&ndash;14 hrs / week
       </span>
     </div>
   </header>
 
-  <!-- Main Modules Grid -->
+  <!-- Main Content -->
   <main class="main-container">
-    
+
+    <!-- MONTH 8 CARDS GRID -->
     <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
       <div>
-        <h2 style="margin: 0; border: none; font-size: 1.45rem;">Month 8 Subjects</h2>
-        <p style="margin: 0.25rem 0 0; font-size: 0.92rem; color: var(--text-secondary);">Select a subject below to explore detailed lecture notes, console guides, and CLI references.</p>
+        <h2 style="margin: 0; border: none; font-size: 1.45rem;">Month 8 Learning Tracks</h2>
+        <p style="margin: 0.25rem 0 0; font-size: 0.92rem; color: var(--text-secondary);">Start with Azure Zero to Hero &amp; Interview Prep. FastAPI and the live deployment project unlock right after you share your FastAPI resources.</p>
       </div>
-      <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;">Month 8 &bull; 2 Cloud Platforms Available</span>
+      <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;">Month 8 &bull; AI Engineering Track</span>
     </div>
 
-    <!-- Month 8 Technologies Grid (DevCollab-Style Modern Cards) -->
     <div class="tech-select-grid">
 
-      <!-- THE GOOGLE CLOUD PLATFORM CARD -->
-      <a href="gcp.html" class="tech-select-card" id="gcp-card" title="Click to view Google Cloud Platform Modules">
-        <div class="card-banner-wrapper">
-          <img src="assets/card-banner-gcp.jpg" alt="Google Cloud Platform Architecture" class="card-banner-img">
-          <span class="card-banner-badge-left">Google Cloud</span>
-          <span class="card-banner-badge-right">
-            <span class="badge-dot-green"></span> Available
-          </span>
-        </div>
-        <div class="card-body-content">
-          <h3 class="card-heading">Google Cloud Platform (GCP)</h3>
-          <p class="card-summary">
-            Master Google Cloud core services: Cloud Console navigation, IAM &amp; Permissions security model, Resource Hierarchy, Projects, Compute Engine (VMs), Cloud Storage (GCS), APIs, in-browser Cloud Shell, and production teardown protocol.
-          </p>
-          <div class="card-focus-bar">
-            <span class="card-focus-label">Curriculum</span>
-            <span class="card-focus-val">3 Comprehensive Modules</span>
-          </div>
-          <div class="card-tags-row">
-            <span class="card-tag-pill">Console</span>
-            <span class="card-tag-pill">IAM &amp; Security</span>
-            <span class="card-tag-pill">Compute Engine</span>
-            <span class="card-tag-pill">Cloud Shell</span>
-          </div>
-          <div class="card-bottom-row">
-            <span class="card-meta-text">3 Lecture Modules</span>
-            <span class="card-action-btn">
-              View GCP Modules &rarr;
-            </span>
-          </div>
-        </div>
-      </a>
-
-      <!-- THE MICROSOFT AZURE CARD -->
+      <!-- CARD 1: MICROSOFT AZURE (ZERO TO HERO) -->
       <div class="tech-select-card" id="azure-card" title="Microsoft Azure Zero to Hero">
         <div class="card-banner-wrapper">
           <img src="assets/card-banner-azure.jpg" alt="Microsoft Azure Cloud Engineering" class="card-banner-img">
           <span class="card-banner-badge-left">Microsoft Azure</span>
           <span class="card-banner-badge-right">
-            <span class="badge-dot-green"></span> Available
+            <span class="badge-dot-green"></span> 9 Modules Ready
           </span>
         </div>
         <div class="card-body-content">
           <h3 class="card-heading">
-            <a href="azure.html" style="color: inherit; text-decoration: none;">Microsoft Azure (Zero to Hero)</a>
+            <a href="azure.html" style="color: inherit; text-decoration: none;">Azure Zero to Hero (AI Engineer Edition)</a>
           </h3>
           <p class="card-summary">
-            Master Microsoft Azure from scratch: Cloud architecture, Virtual Machines, Docker &amp; Containers, Azure Container Instances (ACI), Azure Container Apps (ACA), Blob Storage, and Entra ID IAM &amp; RBAC.
+            Every section of MPrashant&rsquo;s 8h 20m video mapped into <strong>MUST WATCH / SKIM / SKIP</strong>, with 9 structured module notes and <strong>12 real screenshots captured directly from the YouTube video</strong>.
           </p>
           <div class="card-focus-bar">
             <span class="card-focus-label">Curriculum</span>
-            <span class="card-focus-val">7 Comprehensive Modules (Video &amp; Notes)</span>
+            <span class="card-focus-val">9 Modules + Full 00:00&ndash;08:20 Video Map</span>
           </div>
           <div class="card-tags-row">
-            <span class="card-tag-pill">Azure VMs</span>
-            <span class="card-tag-pill">Docker &amp; Containers</span>
+            <span class="card-tag-pill">VMs &amp; VNet</span>
+            <span class="card-tag-pill">Docker &amp; ACA</span>
             <span class="card-tag-pill">Blob Storage</span>
             <span class="card-tag-pill">Entra ID RBAC</span>
+            <span class="card-tag-pill">Cost &amp; TLS</span>
           </div>
           <div class="card-bottom-row" style="flex-direction: column; align-items: stretch; gap: 0.65rem;">
             <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
-              <span class="card-meta-text">7 Master Modules</span>
+              <span class="card-meta-text">9 Modules &bull; 12 YT Frames</span>
               <a href="azure.html" class="card-action-btn">
-                View Modules &rarr;
+                Open Azure Hub &rarr;
               </a>
             </div>
             <div style="display: flex; gap: 0.5rem; justify-content: flex-end; flex-wrap: wrap;">
-              <a href="https://github.com/abhimanyu-kotari/Azure-zero-to-hero/tree/main" target="_blank" rel="noopener" class="card-action-btn-secondary" style="font-size: 0.8rem; padding: 0.4rem 0.75rem;" title="Azure Notes on GitHub">
+              <a href="https://github.com/abhimanyu-kotari/Azure-zero-to-hero/tree/main" target="_blank" rel="noopener" class="card-action-btn-secondary" style="font-size: 0.8rem; padding: 0.4rem 0.75rem;">
                 GitHub Repo &nearr;
               </a>
-              <a href="https://youtu.be/M1erI5a2wxQ?si=SMT4NuqOs4zYHanG" target="_blank" rel="noopener" class="card-action-btn-secondary" style="font-size: 0.8rem; padding: 0.4rem 0.75rem;" title="Microsoft AZURE in ONE VIDEO by MPrashant">
+              <a href="https://youtu.be/M1erI5a2wxQ" target="_blank" rel="noopener" class="card-action-btn-secondary" style="font-size: 0.8rem; padding: 0.4rem 0.75rem;">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="#ef4444" style="flex-shrink: 0;"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                 YouTube (MPrashant) &nearr;
               </a>
@@ -149,7 +119,177 @@
         </div>
       </div>
 
+      <!-- CARD 2: AZURE AI ENGINEERING INTERVIEWS & CONFUSING PARTS -->
+      <a href="azure-ai-interviews.html" class="tech-select-card" id="azure-interviews-card" title="Azure AI Engineering Interview Q&As and Confusing Concepts">
+        <div class="card-banner-wrapper" style="background: linear-gradient(135deg, #0b192c 0%, #004e8c 55%, #0078d4 100%); display: flex; align-items: center; justify-content: center;">
+          <div style="text-align: center; padding: 1.5rem; color: #ffffff;">
+            <div style="font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; margin-bottom: 0.4rem;">Interview Readiness</div>
+            <div style="font-size: 1.6rem; font-weight: 800; line-height: 1.2;">Azure AI<br>Q&amp;As &amp; Traps</div>
+          </div>
+          <span class="card-banner-badge-left">AI Engineering</span>
+          <span class="card-banner-badge-right">
+            <span class="badge-dot-green"></span> Ready
+          </span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-heading">Interview Q&amp;As, Confusing Parts &amp; Screenshot Guide</h3>
+          <p class="card-summary">
+            Researched interview questions asked for Azure AI Engineer roles, 8 confusing side-by-side comparisons (Service vs Private Endpoint, Managed Identity, RBAC <code>403</code> trap, ACA vs ACI vs AKS), plus 3 ways to capture YouTube screenshots.
+          </p>
+          <div class="card-focus-bar">
+            <span class="card-focus-label">Includes</span>
+            <span class="card-focus-val">8 Confusing Pairs &bull; 12 Q&amp;As &bull; YT Guide</span>
+          </div>
+          <div class="card-tags-row">
+            <span class="card-tag-pill">Private Endpoint</span>
+            <span class="card-tag-pill">Managed Identity</span>
+            <span class="card-tag-pill">RBAC 403 Trap</span>
+            <span class="card-tag-pill">YT Screenshots</span>
+          </div>
+          <div class="card-bottom-row">
+            <span class="card-meta-text">16 min read</span>
+            <span class="card-action-btn">
+              Open Interview Guide &rarr;
+            </span>
+          </div>
+        </div>
+      </a>
+
+      <!-- CARD 3: FASTAPI (NOT STARTED PLACEHOLDER) -->
+      <div class="tech-select-card" id="fastapi-card" style="opacity: 0.92; border-style: dashed;">
+        <div class="card-banner-wrapper" style="background: linear-gradient(135deg, #064e3b 0%, #059669 100%); display: flex; align-items: center; justify-content: center;">
+          <div style="text-align: center; padding: 1.5rem; color: #ffffff;">
+            <div style="font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; margin-bottom: 0.4rem;">Week 3 Track</div>
+            <div style="font-size: 1.6rem; font-weight: 800; line-height: 1.2;">FastAPI<br>for ML Models</div>
+          </div>
+          <span class="card-banner-badge-left">API Serving</span>
+          <span class="card-banner-badge-right">Coming Soon</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-heading">FastAPI for Machine Learning (Not Started Yet)</h3>
+          <p class="card-summary">
+            Placeholder for Week 3 notes once you start FastAPI and share your resources (roadmap suggests <em>CampusX &mdash; FastAPI for Machine Learning</em>). Will cover REST APIs, Pydantic validation, loading ML models, and <code>/predict</code> + <code>/health</code> endpoints.
+          </p>
+          <div class="card-focus-bar">
+            <span class="card-focus-label">Status</span>
+            <span class="card-focus-val">Waiting for your FastAPI resources</span>
+          </div>
+          <div class="card-tags-row">
+            <span class="card-tag-pill">REST API</span>
+            <span class="card-tag-pill">Pydantic</span>
+            <span class="card-tag-pill">Uvicorn</span>
+            <span class="card-tag-pill">Swagger /docs</span>
+          </div>
+          <div class="card-bottom-row">
+            <span class="card-meta-text">Planned: Week 3</span>
+            <span class="card-action-btn-secondary" style="font-size: 0.82rem; padding: 0.4rem 0.8rem; cursor: default;">
+              Notes Pending
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 4: MILESTONE PROJECT #5 (AFTER FASTAPI) -->
+      <div class="tech-select-card" id="project-card" style="opacity: 0.92; border-style: dashed;">
+        <div class="card-banner-wrapper" style="background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 60%, #6366f1 100%); display: flex; align-items: center; justify-content: center;">
+          <div style="text-align: center; padding: 1.5rem; color: #ffffff;">
+            <div style="font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; margin-bottom: 0.4rem;">Week 4 Milestone</div>
+            <div style="font-size: 1.55rem; font-weight: 800; line-height: 1.2;">Portfolio Piece #5<br>Live ML API</div>
+          </div>
+          <span class="card-banner-badge-left">Capstone Project</span>
+          <span class="card-banner-badge-right">After FastAPI</span>
+        </div>
+        <div class="card-body-content">
+          <h3 class="card-heading">Deploy Month 6 Model on Azure Container Apps</h3>
+          <p class="card-summary">
+            Build this <strong>after finishing FastAPI</strong>: wrap your Month 6 classification model in FastAPI, package it with a slim <code>Dockerfile</code>, push to Azure Container Registry (ACR), and deploy publicly with HTTPS &amp; scale-to-zero on Azure Container Apps (ACA).
+          </p>
+          <div class="card-focus-bar">
+            <span class="card-focus-label">Pipeline</span>
+            <span class="card-focus-val">Model &rarr; FastAPI &rarr; Docker &rarr; ACR &rarr; ACA</span>
+          </div>
+          <div class="card-tags-row">
+            <span class="card-tag-pill">Month 6 Model</span>
+            <span class="card-tag-pill">Docker</span>
+            <span class="card-tag-pill">Azure ACR</span>
+            <span class="card-tag-pill">Azure ACA</span>
+          </div>
+          <div class="card-bottom-row">
+            <span class="card-meta-text">Planned: Week 4</span>
+            <a href="azure-ai-interviews.html#project-ready" class="card-action-btn-secondary" style="font-size: 0.82rem; padding: 0.4rem 0.8rem;">
+              View Checklist &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
     </div>
+
+    <!-- MONTH 8 TIME FRAMES TABLE (FROM ROADMAP IMAGE: 12-14 HRS/WEEK) -->
+    <section id="timeframes" style="margin-top: 3rem;">
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; margin-bottom: 0.85rem;">
+        <div>
+          <h2 style="margin: 0; border: none; font-size: 1.45rem;">Month 8 Study Time Frames (12&ndash;14 hrs / week)</h2>
+          <p style="margin: 0.25rem 0 0; font-size: 0.92rem; color: var(--text-secondary);">Exact week-by-week schedule mapping your Month 8 roadmap to MPrashant&rsquo;s Azure video timestamps so you finish in 4 weeks without wasting hours on unnecessary DevOps sections.</p>
+        </div>
+        <span class="prio-badge prio-must">Total Video Watched: ~3.5&ndash;4 hrs / 8h 20m</span>
+      </div>
+
+      <div class="table-scroll-wrap">
+        <table class="video-map-table">
+          <thead>
+            <tr>
+              <th>Week</th>
+              <th>Goal &amp; Focus</th>
+              <th>Exact Azure Video Timestamps</th>
+              <th>Est. Time</th>
+              <th>What to Skip This Week</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Week 1</strong><br><span style="font-size: 0.78rem; color: var(--text-muted);">~12 hrs</span></td>
+              <td><strong>Cloud Fundamentals, VMs &amp; VNet</strong><br>Modules 01, 02 &amp; 08 + Free Account + Budget Alert</td>
+              <td>
+                <a href="https://youtu.be/M1erI5a2wxQ?t=0" target="_blank" rel="noopener" class="ts-link">&#9654; 00:00&ndash;01:44</a>
+                <a href="https://youtu.be/M1erI5a2wxQ?t=8984" target="_blank" rel="noopener" class="ts-link" style="margin-top: 0.25rem;">&#9654; 02:29&ndash;03:12</a>
+              </td>
+              <td>~3 hrs video<br>~9 hrs notes + lab</td>
+              <td>Skip VMSS lab clicks (just skim concept), skip Static Web App</td>
+            </tr>
+            <tr>
+              <td><strong>Week 2</strong><br><span style="font-size: 0.78rem; color: var(--text-muted);">~13 hrs</span></td>
+              <td><strong>Docker, Containers (ACI/ACA), Blob Storage, IAM &amp; Cost/TLS</strong><br>Modules 03, 04, 05, 06, 07 &amp; 09</td>
+              <td>
+                <a href="https://youtu.be/M1erI5a2wxQ?t=13760" target="_blank" rel="noopener" class="ts-link">&#9654; 03:49&ndash;03:56</a>
+                <a href="https://youtu.be/M1erI5a2wxQ?t=15812" target="_blank" rel="noopener" class="ts-link" style="margin-top: 0.25rem;">&#9654; 04:23&ndash;04:38</a>
+                <a href="https://youtu.be/M1erI5a2wxQ?t=17020" target="_blank" rel="noopener" class="ts-link" style="margin-top: 0.25rem;">&#9654; 04:43&ndash;05:57</a>
+                <a href="https://youtu.be/M1erI5a2wxQ?t=26341" target="_blank" rel="noopener" class="ts-link" style="margin-top: 0.25rem;">&#9654; 07:19&ndash;07:27</a>
+              </td>
+              <td>~2.5 hrs video<br>~10.5 hrs Docker + labs</td>
+              <td>Skip AKS, Front Door, Data Factory, Terraform &amp; Bicep</td>
+            </tr>
+            <tr>
+              <td><strong>Week 3</strong><br><span style="font-size: 0.78rem; color: var(--text-muted);">~12&ndash;14 hrs</span></td>
+              <td><strong>FastAPI for Machine Learning</strong><br>Build REST API around your Month 6 model (Pydantic, <code>/predict</code>, <code>/health</code>)</td>
+              <td><span style="font-size: 0.84rem; color: var(--text-secondary);">Your FastAPI resources<br>(share when ready &rarr; notes added!)</span></td>
+              <td>~12&ndash;14 hrs<br>coding + testing</td>
+              <td>Don&rsquo;t touch Azure yet &mdash; test everything locally first with Swagger <code>/docs</code></td>
+            </tr>
+            <tr>
+              <td><strong>Week 4</strong><br><span style="font-size: 0.78rem; color: var(--text-muted);">~12&ndash;14 hrs</span></td>
+              <td><strong>Milestone Project #5 + Interview Prep</strong><br>Dockerize FastAPI &rarr; push to ACR &rarr; deploy on Azure Container Apps (HTTPS) + review Q&amp;As</td>
+              <td>
+                <a href="https://youtu.be/M1erI5a2wxQ?t=28476" target="_blank" rel="noopener" class="ts-link">&#9654; 07:54&ndash;08:08</a>
+                <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">(SSL/TLS skim + teardown!)</div>
+              </td>
+              <td>~10 hrs deploy<br>~3 hrs interview prep</td>
+              <td>Remember: set <code>minReplicas: 0</code> &amp; delete unused test Resource Groups!</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
   </main>
 
@@ -163,7 +303,7 @@
             <span class="logo-text">Tech Notes</span>
           </div>
           <p class="footer-tagline">
-            Exhaustive, practical, and beginner-friendly reference guides for Cloud Engineering, Machine Learning, and Generative AI.
+            Exhaustive, practical, and beginner-friendly reference guides for Azure Cloud Engineering, FastAPI Deployment, and Generative AI.
           </p>
         </div>
         <div class="footer-nav">
@@ -171,12 +311,12 @@
             <h4 class="footer-heading">Month 8 Subjects</h4>
             <ul class="footer-links">
               <li><a href="azure.html">Microsoft Azure (Zero to Hero)</a></li>
-              <li><a href="gcp.html">Google Cloud Platform (GCP)</a></li>
-              <li><a href="https://github.com/abhimanyu-kotari/Azure-zero-to-hero/tree/main" target="_blank" rel="noopener">Microsoft Azure Notes (GitHub) ↗</a></li>
-              <li><a href="https://youtu.be/M1erI5a2wxQ?si=SMT4NuqOs4zYHanG" target="_blank" rel="noopener">Azure in One Video (YouTube) ↗</a></li>
-              <li><a href="gcp-lecture-1.html">Lecture 1: Architecture &amp; Console</a></li>
-              <li><a href="gcp-lecture-2.html">Lecture 2: Projects &amp; IAM Security</a></li>
-              <li><a href="gcp-lecture-3.html">Lecture 3: Regions, APIs &amp; Shell</a></li>
+              <li><a href="azure-lecture-8-vnet.html">Module 08: VNet &amp; Private Endpoints</a></li>
+              <li><a href="azure-lecture-9-cost-ssl.html">Module 09: Cost &amp; SSL/TLS</a></li>
+              <li><a href="azure-ai-interviews.html">Azure AI Interviews &amp; Confusing Parts</a></li>
+              <li><a href="azure-ai-interviews.html#yt-screenshots">How to Capture YT Screenshots</a></li>
+              <li><a href="https://github.com/abhimanyu-kotari/Azure-zero-to-hero/tree/main" target="_blank" rel="noopener">Azure Notes (GitHub) &#8599;</a></li>
+              <li><a href="https://youtu.be/M1erI5a2wxQ" target="_blank" rel="noopener">Azure in One Video (YouTube) &#8599;</a></li>
             </ul>
           </div>
           <div class="footer-col">
@@ -184,9 +324,9 @@
             <ul class="footer-links">
               <li><a href="index.html">Main Dashboard</a></li>
               <li><a href="month-1.html">Month 1 Foundations</a></li>
-              <li><a href="month-8.html">Month 8 Cloud Engineering</a></li>
+              <li><a href="month-8.html">Month 8 Azure + FastAPI</a></li>
               <li><a href="deep-learning.html">Deep Learning</a></li>
-              <li><a href="ai-roadmap.html" class="nav-btn-action"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg><span>AI Roadmap</span></a></li>
+              <li><a href="ai-roadmap.html">AI Roadmap</a></li>
             </ul>
           </div>
         </div>

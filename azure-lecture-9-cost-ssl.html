@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 09: Tags, Cost Management &amp; SSL/TLS | Azure Zero to Hero</title>
+  <meta name="description" content="Azure Tags, Billing & Cost Alerts, Zero-Bill Safety Protocol, and SSL/TLS (HTTPS) essentials for deploying FastAPI AI services.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .azure-accent { color: #0078d4; }
+    [data-theme="dark"] .azure-accent { color: #50e6ff; }
+    .video-shot-card {
+      margin: 1.5rem 0;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .video-shot-card img { width: 100%; height: auto; display: block; background: #0b0e14; }
+    .video-shot-cap {
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+    .ts-link {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #50e6ff;
+      background: rgba(0, 120, 212, 0.14);
+      border: 1px solid rgba(0, 120, 212, 0.35);
+      padding: 0.22rem 0.6rem;
+      border-radius: 5px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    [data-theme="light"] .ts-link { color: #0369a1; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
+        <span>Tech Notes</span>
+      </a>
+      <div class="nav-actions">
+        <a href="azure.html" class="nav-link" style="font-size: 0.9rem; margin-right: 0.25rem;">&larr; Azure Hub</a>
+        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Navigation">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+          <span class="sidebar-btn-text">Contents</span>
+        </button>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Module 09 Index</div>
+        <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-group-label">Video 07:19 &amp; 07:54</li>
+        <li><a href="#tags" class="sidebar-link active">1. Azure Tags</a></li>
+        <li><a href="#cost" class="sidebar-link">2. Billing &amp; Cost Alerts</a></li>
+        <li><a href="#teardown" class="sidebar-link">3. Zero-Surprise-Bill Checklist</a></li>
+        <li><a href="#ssl-tls" class="sidebar-link">4. SSL/TLS (HTTPS) for APIs</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <header class="tutorial-hero">
+        <div class="breadcrumb" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> /
+          <a href="month-8.html" style="color: inherit; text-decoration: none;">Month 8</a> /
+          <a href="azure.html" style="color: inherit; text-decoration: none;">Azure Zero to Hero</a> /
+          <span class="azure-accent">Module 09: Cost &amp; SSL/TLS</span>
+        </div>
+        <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.85rem;">
+          <span class="tag">Module 09</span>
+          <span class="tag">07:19:01 &ndash; 07:27:57</span>
+          <span class="tag">07:54:36 &ndash; 08:20:05</span>
+        </div>
+        <h1 class="tutorial-main-title">Azure Tags, Cost Management &amp; SSL/TLS (HTTPS)</h1>
+        <p class="tutorial-lead">
+          Protect your free credits during Month 8 practice, track spending per AI project with tags &amp; budget alerts, and understand HTTPS/TLS certificates before exposing your FastAPI endpoint publicly.
+        </p>
+      </header>
+
+      <section id="tags" class="note-section">
+        <h2>1. Azure Tags &mdash; Organizing Your AI Projects</h2>
+        <p>Tags are simple <code>key:value</code> labels attached to Resource Groups or individual Azure resources so you can filter bills and know <em>why</em> something exists.</p>
+        <div class="table-wrap">
+          <table class="acad-table">
+            <thead><tr><th>Tag Key</th><th>Example Value</th><th>Why It Helps</th></tr></thead>
+            <tbody>
+              <tr><td><code>project</code></td><td><code>month8-fastapi</code></td><td>Groups all API + Storage + Registry costs together</td></tr>
+              <tr><td><code>env</code></td><td><code>learning</code> / <code>prod</code></td><td>Distinguishes throwaway labs from portfolio live apps</td></tr>
+              <tr><td><code>owner</code></td><td><code>abhimanyu</code></td><td>Identifies responsible engineer in team subscriptions</td></tr>
+              <tr><td><code>auto-delete</code></td><td><code>yes</code></td><td>Flags lab resources safe to wipe after practicing</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="cost" class="note-section">
+        <h2>2. Billing &amp; Cost Management (Set Alerts First!)</h2>
+        <figure class="video-shot-card">
+          <img src="assets/azure-yt/m9_cost_mgmt.jpg" alt="Azure Billing and Cost Management frame from MPrashant video" loading="lazy">
+          <figcaption class="video-shot-cap">
+            <span><strong>Actual Video Frame:</strong> Azure Billing &amp; Cost Management (MPrashant)</span>
+            <a href="https://youtu.be/M1erI5a2wxQ?t=26610" target="_blank" rel="noopener" class="ts-link">&#9654; Jump to 07:23:30</a>
+          </figcaption>
+        </figure>
+        <ul>
+          <li><strong>Cost Analysis:</strong> Filter by Resource Group or Tag to see daily spend broken down by service (VMs, Container Apps, Storage, ACR).</li>
+          <li><strong>Budget Alerts:</strong> Create a monthly budget (e.g., <strong>₹500 / $5</strong>) with email alerts at <strong>50%</strong>, <strong>80%</strong>, and <strong>100%</strong> forecasted spend.</li>
+          <li><strong>Biggest AI Beginner Bill Traps:</strong>
+            <ul>
+              <li>Leaving a VM in <em>Stopped</em> state (OS shutdown) instead of <strong>Stopped (Deallocated)</strong> &mdash; compute keeps billing!</li>
+              <li>Orphaned <strong>Public IP addresses</strong>, <strong>Managed Disks</strong>, or <strong>Load Balancers</strong> left behind after deleting only a VM.</li>
+              <li>Leaving <code>minReplicas: 1</code> on Container Apps when nobody is hitting your portfolio demo (use <strong>scale-to-zero</strong>!).</li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section id="teardown" class="note-section">
+        <h2>3. One-Command Zero-Bill Teardown Protocol</h2>
+        <p>Put every practice experiment inside its own dedicated Resource Group (e.g., <code>rg-month8-lab</code>). When finished practicing, delete the entire Resource Group so zero disks, NICs, or Public IPs remain:</p>
+        <div class="code-wrapper">
+          <div class="code-header"><span>azure-cli (bash)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code># List all resource groups to verify what is still running
+az group list --output table
+
+# Wipe the entire lab cleanly (VM + Disk + NIC + Public IP + NSG + VNet)
+az group delete --name rg-month8-lab --yes --no-wait</code></pre>
+        </div>
+      </section>
+
+      <section id="ssl-tls" class="note-section">
+        <h2>4. Understand SSL/TLS (HTTPS) for Public FastAPI APIs</h2>
+        <figure class="video-shot-card">
+          <img src="assets/azure-yt/m9_ssl_tls.jpg" alt="SSL/TLS explanation frame from MPrashant video" loading="lazy">
+          <figcaption class="video-shot-cap">
+            <span><strong>Actual Video Frame:</strong> Understanding SSL/TLS encryption (MPrashant)</span>
+            <a href="https://youtu.be/M1erI5a2wxQ?t=28920" target="_blank" rel="noopener" class="ts-link">&#9654; Jump to 08:02:00</a>
+          </figcaption>
+        </figure>
+        <ul>
+          <li><strong>Why HTTPS Matters:</strong> Plain HTTP (port <code>80</code>) sends user prompts, API keys, and prediction inputs in clear text. HTTPS (TLS over port <code>443</code>) encrypts data in transit.</li>
+          <li><strong>TLS Handshake (3-Line Interview Summary):</strong> Client verifies the server's SSL certificate (signed by a Certificate Authority) &rarr; client &amp; server use <em>asymmetric</em> crypto (public/private keys) to safely exchange a fast session key &rarr; all API traffic uses <em>symmetric</em> encryption.</li>
+          <li><strong>Good News for Month 8:</strong> When you deploy FastAPI to <strong>Azure Container Apps</strong> (or App Service), Azure automatically provisions and renews free managed TLS certificates (<code>https://your-app.region.azurecontainerapps.io</code>)!</li>
+        </ul>
+
+        <div class="tutorial-bottom-nav">
+          <a href="azure-lecture-7.html" class="btn-acad-ghost">&larr; Previous: Module 07 (IAM &amp; RBAC)</a>
+          <a href="azure-ai-interviews.html" class="btn-acad-primary">Next: AI Interview Q&amp;As &amp; Traps &rarr;</a>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="acad-footer">
+    <div class="acad-footer-inner">
+      <span><strong style="color: var(--acad-text-primary);">Tech Notes</strong> &mdash; Azure Module 09: Cost &amp; SSL/TLS</span>
+      <a href="azure.html" style="color: var(--acad-accent); text-decoration: none;">&larr; Back to Azure Hub</a>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
