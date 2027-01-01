@@ -3769,3 +3769,195 @@ body {
 [data-theme="light"] .wf-arrow {
   color: #0284c7;
 }
+
+/* ============================================================ */
+/* VERTICAL STEP-BY-STEP LAB FLOWCHART (AZURE HANDS-ON MODULES) */
+/* ============================================================ */
+.lab-flowchart {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  margin: 1.25rem 0 2rem;
+}
+
+.flow-step-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid #0078d4;
+  border-radius: 12px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.flow-step-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.55rem;
+}
+
+.flow-step-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: #0078d4;
+  color: #ffffff;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  flex-shrink: 0;
+}
+
+.flow-step-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  flex: 1;
+  min-width: 180px;
+}
+
+.flow-portal-path {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #50e6ff;
+  background: rgba(0, 120, 212, 0.12);
+  border: 1px solid rgba(0, 120, 212, 0.3);
+  padding: 0.18rem 0.55rem;
+  border-radius: 5px;
+  margin: 0.1rem 0 0.6rem;
+  display: inline-block;
+  word-break: break-word;
+}
+
+[data-theme="light"] .flow-portal-path {
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.08);
+  border-color: rgba(2, 132, 199, 0.28);
+}
+
+.flow-step-actions {
+  margin: 0.4rem 0 0.75rem;
+  padding-left: 1.2rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.flow-step-actions li {
+  margin-bottom: 0.28rem;
+}
+
+.flow-step-actions strong {
+  color: var(--text-primary);
+}
+
+.flow-step-card .video-shot-card {
+  margin: 0.65rem 0 0;
+}
+
+.flow-arrow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  color: #50e6ff;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1;
+  user-select: none;
+}
+
+[data-theme="light"] .flow-arrow {
+  color: #0284c7;
+}
+
+.flow-subgrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+
+.flow-subbox {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0.85rem 0.95rem;
+  font-size: 0.88rem;
+}
+
+.flow-subbox h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.flow-subbox ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 720px) {
+  .flow-subgrid {
+    grid-template-columns: 1fr;
+  }
+  .flow-step-card {
+    padding: 0.95rem 0.9rem;
+  }
+}
+
+.theory-divider {
+  margin: 2.75rem 0 1.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-left: 4px solid #8b5cf6;
+  border-radius: 10px;
+}
+
+.theory-divider h2 {
+  margin: 0 0 0.25rem !important;
+  border: none !important;
+  padding: 0 !important;
+  font-size: 1.25rem !important;
+}
+
+.theory-divider p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.lab-quick-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.85rem 0 1.5rem;
+}
+
+.lab-pill-link {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.34rem 0.7rem;
+  border-radius: 9999px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.lab-pill-link:hover {
+  border-color: #0078d4;
+  color: #50e6ff;
+  text-decoration: none;
+}
+
+[data-theme="light"] .lab-pill-link:hover {
+  color: #0369a1;
+}

@@ -3,134 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lecture 4: Azure Container Instances (ACI) | Microsoft Azure Zero to Hero</title>
+  <title>Module 5: Azure Container Instances (ACI) | Azure Zero to Hero</title>
+  <meta name="description" content="Step-by-step visual flowchart to launch a serverless Docker container on ACI, plus ACI vs ACA vs AKS theory.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <style>
-    .azure-accent { color: #0078d4; }
-    [data-theme="dark"] .azure-accent { color: #50e6ff; }
-    .console-ui-mockup {
-      background: #181c24;
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      overflow: hidden;
-      margin: 1.5rem 0;
-      box-shadow: var(--shadow-md);
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-    }
-    .console-ui-topbar {
-      background: #10141c;
-      padding: 0.65rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border-color);
-      color: #e2e8f0;
-    }
-    .console-ui-body {
-      display: flex;
-      min-height: 220px;
-    }
-    .console-ui-sidebar {
-      width: 220px;
-      background: #131720;
-      border-right: 1px solid var(--border-color);
-      padding: 0.75rem 0;
-    }
-    .console-ui-menu-item {
-      padding: 0.45rem 1rem;
-      color: #94a3b8;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .console-ui-menu-item.active {
-      background: rgba(0, 120, 212, 0.18);
-      color: #50e6ff;
-      border-left: 3px solid #0078d4;
-    }
-    .console-ui-canvas {
-      flex: 1;
-      padding: 1.25rem;
-      background: #0f1218;
-      color: #cbd5e1;
-    }
-    .click-path-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: rgba(0, 120, 212, 0.12);
-      border: 1px solid rgba(0, 120, 212, 0.35);
-      color: #0078d4;
-      padding: 0.35rem 0.75rem;
-      border-radius: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin: 0.5rem 0;
-    }
-    [data-theme="dark"] .click-path-badge {
-      background: rgba(0, 120, 212, 0.2);
-      border-color: rgba(80, 230, 255, 0.45);
-      color: #50e6ff;
-    }
-    .callout-warning {
-      background: rgba(234, 179, 8, 0.12);
-      border-left: 4px solid #eab308;
-      border-radius: 6px;
-      padding: 1rem 1.25rem;
-      margin: 1.25rem 0;
-      color: var(--text-primary);
-    }
-    .callout-danger {
-      background: rgba(239, 68, 68, 0.12);
-      border-left: 4px solid #ef4444;
-      border-radius: 6px;
-      padding: 1rem 1.25rem;
-      margin: 1.25rem 0;
-      color: var(--text-primary);
-    }
-    .callout-tip {
-      background: rgba(34, 197, 94, 0.12);
-      border-left: 4px solid #22c55e;
-      border-radius: 6px;
-      padding: 1rem 1.25rem;
-      margin: 1.25rem 0;
-      color: var(--text-primary);
-    }
-    .hierarchy-tree {
-      background: #0d1117;
-      color: #e6edf3;
-      border: 1px solid #30363d;
-      border-radius: 10px;
-      padding: 1.5rem;
-      margin: 1.5rem 0;
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      line-height: 1.7;
-      overflow-x: auto;
-      box-shadow: var(--shadow-md);
-    }
-  </style>
 </head>
 <body>
-
-  <!-- Navigation Bar -->
   <nav class="navbar">
     <div class="nav-container">
       <a href="index.html" class="nav-brand">
         <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
         <span>Tech Notes</span>
       </a>
-
       <div class="nav-actions">
-        <a href="azure.html" class="nav-link" style="font-size: 0.9rem; margin-right: 0.5rem;">← Azure Hub</a>
-        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Table of Contents">
+        <a href="azure.html" class="nav-link" style="font-size: 0.9rem; margin-right: 0.25rem;">&larr; Azure Hub</a>
+        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Navigation">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
-          <span class="sidebar-btn-text">Hide Contents</span>
+          <span class="sidebar-btn-text">Contents</span>
         </button>
         <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
           <span class="theme-toggle-icon">
@@ -141,306 +32,102 @@
     </div>
   </nav>
 
-  <!-- Mobile Backdrop Overlay for Drawer -->
   <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
-  <!-- Docs Layout: Sticky Sidebar + Main Content -->
   <div class="docs-layout">
-
-    <!-- Sticky Table of Contents -->
     <aside class="sidebar" id="sidebarNav">
       <div class="sidebar-header">
-        <div class="sidebar-title">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-          Module 5 Contents
-        </div>
+        <div class="sidebar-title">Module 5 Contents</div>
         <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
       <ul class="sidebar-nav">
-        <li><a href="#timeframe" class="sidebar-link">Source Timeframe</a></li>
-        <li><a href="#what-is-aci" class="sidebar-link">1. What is ACI?</a></li>
-        <li><a href="#serverless-theory" class="sidebar-link">2. Serverless Execution Theory</a></li>
-        <li><a href="#decision-matrix" class="sidebar-link">3. ACI vs. ACA vs. AKS</a></li>
-        <li><a href="#container-groups" class="sidebar-link">4. Container Groups Theory</a></li>
-        <li><a href="#restart-policies" class="sidebar-link">5. Restart Policies</a></li>
-        <li><a href="#per-second-billing" class="sidebar-link">6. Per-Second Billing Model</a></li>
-        <li><a href="#cli-deployment" class="sidebar-link">7. Hands-On CLI Deployment</a></li>
-        <li><a href="#summary-checklist" class="sidebar-link">8. Summary Checklist</a></li>
+        <li class="sidebar-group-label">Module 5 &bull; 04:23:32 – 04:29:29</li>
+        <li><a href="#what-is" class="sidebar-link active">What is ACI?</a></li>
+        <li><a href="#aci-lab" class="sidebar-link">ACI Lab Flowchart</a></li>
+        <li><a href="#theory" class="sidebar-link">ACI vs ACA vs AKS</a></li>
       </ul>
     </aside>
 
-    <!-- Main Notes Content -->
     <main class="docs-content">
-      <div class="lecture-header">
+      <header class="tutorial-hero">
         <div class="breadcrumb" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
-          <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> &rsaquo;
-          <a href="month-8.html" style="color: inherit; text-decoration: none;">Month 8</a> &rsaquo;
-          <a href="azure.html" style="color: inherit; text-decoration: none;">Microsoft Azure</a> &rsaquo;
-          <span style="color: var(--text-primary);">Module 5</span>
+          <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> /
+          <a href="month-8.html" style="color: inherit; text-decoration: none;">Month 8</a> /
+          <a href="azure.html" style="color: inherit; text-decoration: none;">Azure Zero to Hero</a> /
+          <span style="color: #50e6ff;">Module 5</span>
         </div>
-        <div class="lecture-badge-row">
-          <span class="card-badge badge-active">Module 5</span>
-          <span class="tag">ACI</span>
-          <span class="tag">Serverless</span>
-          <span class="tag">Container Groups</span>
-          <span class="tag">Restart Policies</span>
-          <span class="tag">Per-Second Billing</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; margin-bottom:0.85rem;">
+          <span class="tag">MODULE 5</span>
+          <a href="https://youtu.be/M1erI5a2wxQ?t=15812" target="_blank" rel="noopener" class="ts-link">&#9654; Watch 04:23:32 – 04:29:29</a>
+          <span class="prio-badge prio-must">Step-by-Step Lab</span>
         </div>
-        <h1 class="lecture-main-title">Azure Container Instances (ACI) — Theory &amp; Concepts</h1>
-        <p class="lecture-lead">
-          Azure Container Instances answers a simple question: what if you could run a Docker container in the cloud <em>without ever thinking about servers?</em> No VMs to provision, no OS to patch, no cluster to manage. ACI achieves this through the serverless execution model — understanding <em>why</em> that works, what a Container Group is, how restart policies control container lifecycle, and why per-second billing changes economics completely.
-        </p>
+        <h1 class="tutorial-main-title" style="margin:0 0 0.65rem;">Module 5: Azure Container Instances (ACI)</h1>
+        <p style="margin:0; color:var(--text-secondary); line-height:1.6;">Step-by-step visual flowchart to launch a serverless Docker container on ACI, plus ACI vs ACA vs AKS theory.</p>
+      </header>
+
+
+      <section id="what-is" class="note-section">
+        <h2>What is Azure Container Instances (ACI)?</h2>
+        <div class="topic-def-box">
+          <span class="topic-def-label">Simple Definition</span>
+          <span><strong>Azure Container Instances (ACI)</strong> is the <strong>fastest way to run ONE Docker container in Azure</strong> without creating a VM or managing Kubernetes. You just give Azure your image name + CPU/RAM + Port, and it runs in seconds billed per second.</span>
+        </div>
+      </section>
+
+      <section id="aci-lab" class="note-section">
+        <h2>Step-by-Step Lab Flowchart: Deploy a Container on ACI</h2>
+        <div class="lab-flowchart">
+<div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 1</span><h3 class="flow-step-title">Open Container Instances &amp; Pick Image Source</h3></div><div class="flow-portal-path">Azure Portal &rarr; Container instances &rarr; + Create &rarr; Basics tab</div><ul class="flow-step-actions"><li>Search <strong>Container instances</strong> &rarr; click <strong>+ Create</strong>.</li><li>Pick Resource Group (e.g., <code>rg-aci-demo</code>), give a name (<code>candy-store</code>), and select Region.</li><li>Choose <strong>Image source</strong>: Docker Hub (public), <strong>Azure Container Registry (ACR)</strong>, or other registry.</li></ul><figure class="video-shot-card"><img src="assets/azure-yt/m5a_aci_basics.jpg" alt="Create container instance Basics tab" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Basics tab &mdash; container name, region &amp; image source</span><a href="https://youtu.be/M1erI5a2wxQ?t=15885" target="_blank" rel="noopener" class="ts-link">&#9654; 04:24:45</a></figcaption></figure><figure class="video-shot-card"><img src="assets/azure-yt/labs/aci_01_042515.jpg" alt="ACI image source selection showing ACR and Docker Hub" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Selecting image source (ACR / Docker Hub) &amp; OS type (Linux)</span><a href="https://youtu.be/M1erI5a2wxQ?t=15915" target="_blank" rel="noopener" class="ts-link">&#9654; 04:25:15</a></figcaption></figure></div>
+<div class="flow-arrow">&darr;</div>
+<div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 2</span><h3 class="flow-step-title">Set Networking &amp; Expose Port</h3></div><div class="flow-portal-path">Create container instance &rarr; Networking tab</div><ul class="flow-step-actions"><li>Select <strong>Public</strong> networking if you want a browser-accessible endpoint.</li><li>Enter a unique <strong>DNS name label</strong> and expose your app&rsquo;s <strong>Port</strong> (e.g., <code>80</code> or <code>8000</code> TCP).</li><li>Click <strong>Review + create &rarr; Create</strong>.</li></ul><figure class="video-shot-card"><img src="assets/azure-yt/m4_aci.jpg" alt="ACI Networking tab showing Public IP, DNS label, and Port 80 TCP" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Networking tab &mdash; Public access, DNS label &amp; Port 80 TCP</span><a href="https://youtu.be/M1erI5a2wxQ?t=15960" target="_blank" rel="noopener" class="ts-link">&#9654; 04:26:00</a></figcaption></figure></div>
+<div class="flow-arrow">&darr;</div>
+<div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 3</span><h3 class="flow-step-title">Verify Container Status Is Running</h3></div><div class="flow-portal-path">Container instances &rarr; Refresh list</div><ul class="flow-step-actions"><li>Confirm Status flips to <strong>Running</strong> (takes ~20&ndash;40 seconds).</li></ul><figure class="video-shot-card"><img src="assets/azure-yt/labs/aci_02_042645.jpg" alt="Azure Container instances list showing candy-store Running" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Container Instances list &mdash; status Running!</span><a href="https://youtu.be/M1erI5a2wxQ?t=16005" target="_blank" rel="noopener" class="ts-link">&#9654; 04:26:45</a></figcaption></figure></div>
+<div class="flow-arrow">&darr;</div>
+<div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 4</span><h3 class="flow-step-title">Inspect Logs &amp; Test Your App</h3></div><div class="flow-portal-path">Your Container Instance &rarr; Settings &rarr; Containers &rarr; Logs / Connect</div><ul class="flow-step-actions"><li>Open <strong>Containers &rarr; Logs</strong> to see stdout logs (e.g., <code>app listening at localhost:3000</code>).</li><li>Delete the container / RG when done so per-second billing stops immediately!</li></ul><figure class="video-shot-card"><img src="assets/azure-yt/labs/aci_03_042730.jpg" alt="ACI container details showing Running state and Logs tab" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Checking live container state &amp; logs</span><a href="https://youtu.be/M1erI5a2wxQ?t=16050" target="_blank" rel="noopener" class="ts-link">&#9654; 04:27:30</a></figcaption></figure></div>
+</div>
+      </section>
+
+      <div class="theory-divider" id="theory">
+        <h2>Theory &amp; Key Concepts (Read After the Lab)</h2>
+        <p>Use this comparison in interviews whenever asked <em>&ldquo;ACI vs. ACA vs. AKS?&rdquo;</em></p>
       </div>
 
-      <section id="timeframe" class="note-section content-section" style="padding-bottom: 0.5rem;">
-        <div style="background: rgba(0,120,212,0.1); border: 1px solid rgba(0,120,212,0.3); border-radius: 8px; padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-          <div style="display: flex; align-items: center; gap: 0.6rem;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="#0078d4"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
-            <span style="font-weight: 700; color: var(--text-primary);">Source Video Timeframe:</span>
-            <span style="font-family: var(--font-mono); color: #0078d4; font-weight: 700;">04:23:35 to 04:29:29</span>
-          </div>
-          <a href="https://youtu.be/M1erI5a2wxQ?t=15815" target="_blank" rel="noopener" class="card-action-btn-secondary" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;">Watch Video Segment &#8599;</a>
-        </div>
-        <figure class="video-shot-card">
-          <img src="assets/azure-yt/m4_aci.jpg" alt="Azure Container Instance creation blade showing Networking type and Port 80 TCP" loading="lazy">
-          <figcaption class="video-shot-cap">
-            <span><strong>Actual Video Frame:</strong> Creating an Azure Container Instance &mdash; Networking, DNS label &amp; Port 80 (MPrashant)</span>
-            <a href="https://youtu.be/M1erI5a2wxQ?t=15960" target="_blank" rel="noopener" class="ts-link">&#9654; Jump to 04:26:00</a>
-          </figcaption>
-        </figure>
-      </section>
-
-      <section id="what-is-aci" class="note-section content-section">
-        <h2><span class="section-number">01.</span> What is Azure Container Instances (ACI)?</h2>
-        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Azure Container Instances (ACI)</strong> is Azure&rsquo;s simplest serverless container service &mdash; pass a Docker image, CPU, and RAM, and Azure runs it in seconds without provisioning VMs or Kubernetes.</span></div>
-        <div class="workflow-strip"><span class="wf-step">Docker Image</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Select Region &amp; vCPU/RAM</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Set Networking / Port</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Container Live (Per-Second Billing)</span></div>
-        <figure class="video-shot-card"><img src="assets/azure-yt/m5a_aci_basics.jpg" alt="Azure Create container instance Basics tab showing region, SKU, and image source" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Create Container Instance &mdash; Basics tab (image source &amp; region)</span><a href="https://youtu.be/M1erI5a2wxQ?t=15885" target="_blank" rel="noopener" class="ts-link">&#9654; 04:24:45</a></figcaption></figure>
-        <p><strong>Azure Container Instances (ACI)</strong> is Microsoft Azure's pure serverless container runtime. It is the fastest way to run a container in the cloud — you provide a Docker image, specify CPU and RAM requirements, and Azure runs the container within seconds, with zero infrastructure management on your part.</p>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.25rem 0;">
-          <div style="background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.3); border-radius: 10px; padding: 1.25rem;">
-            <h4 style="color: #ef4444; margin-top: 0;">Traditional Approach (Before ACI)</h4>
-            <ol style="margin: 0; padding-left: 1.25rem; font-size: 0.9rem; color: var(--text-secondary);">
-              <li>Create an Azure Virtual Machine (3–5 min wait)</li>
-              <li>SSH into the VM and run <code>apt update</code></li>
-              <li>Install Docker Engine on the VM</li>
-              <li>Pull your Docker image</li>
-              <li>Configure NSG firewall rules</li>
-              <li>Run the container manually</li>
-              <li>Keep paying for the VM 24/7, even when idle</li>
-            </ol>
-          </div>
-          <div style="background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.3); border-radius: 10px; padding: 1.25rem;">
-            <h4 style="color: #34d399; margin-top: 0;">With ACI (Serverless Containers)</h4>
-            <ol style="margin: 0; padding-left: 1.25rem; font-size: 0.9rem; color: var(--text-secondary);">
-              <li>Provide: image URL, CPU, RAM, port</li>
-              <li>ACI provisions everything in ~10 seconds</li>
-              <li>Container is live with a public FQDN</li>
-              <li>Pay only while the container is running</li>
-              <li>Delete with one command — billing stops instantly</li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section id="serverless-theory" class="note-section content-section">
-        <h2><span class="section-number">02.</span> Serverless Execution Theory — What "Serverless" Actually Means</h2>
-        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Serverless</strong> means you do <em>not</em> manage, patch, or keep idle servers running &mdash; the cloud provider automatically handles infrastructure and bills you only while your code executes.</span></div>
-        <p><strong>Serverless does not mean "no servers exist."</strong> Servers absolutely exist — you simply do not <em>own, manage, patch, or provision</em> them. Microsoft's Azure infrastructure manages a large pool of bare-metal servers. When you request an ACI container, Azure's control plane allocates resources from this shared pool on-demand, runs your container, and returns the resources to the pool when you're done.</p>
-
-        <div class="callout-tip">
-          <strong>The Core Serverless Value Proposition:</strong> You declare <em>what</em> you want to run (a container image), not <em>where</em> it should run (a specific server). Azure's orchestration layer handles placement, scheduling, health monitoring, and restart logic. This is called the "serverless abstraction."
-        </div>
-
-        <h4>Cold Start vs. Warm Start in ACI</h4>
-        <div style="overflow-x: auto; margin: 1rem 0;">
-          <table class="notes-table" style="width:100%; border-collapse:collapse; font-size: 0.88rem;">
-            <thead><tr style="background: var(--bg-card);">
-              <th style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Scenario</th>
-              <th style="padding:0.65rem 1rem; border:1px solid var(--border-color);">What Happens</th>
-              <th style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Typical Time</th>
-            </tr></thead>
+      <section class="note-section">
+        <figure class="video-shot-card"><img src="assets/azure-yt/m5a_aci_running.jpg" alt="ACI summary slide highlighting best use cases" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Summary slide: Best for simple, short-lived, zero-infra containers</span><a href="https://youtu.be/M1erI5a2wxQ?t=16095" target="_blank" rel="noopener" class="ts-link">&#9654; 04:28:15</a></figcaption></figure>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Service</th><th>Best Use Case</th><th>Scale to Zero?</th><th>Use for Month 8 FastAPI?</th></tr></thead>
             <tbody>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600;">Cold Start</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">No pre-warmed container. Azure must pull the image (if not cached), allocate resources, and launch the process from scratch.</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); color:#f59e0b;">5–15 seconds</td></tr>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600;">Subsequent Runs</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Image is cached in the Azure region. Resource allocation is faster because Azure pre-warms infrastructure.</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); color:#22c55e;">2–5 seconds</td></tr>
+              <tr><td><strong>ACI</strong></td><td>One-off scripts, batch ML jobs, quick tests</td><td>No (billed while running)</td><td>Only for simple tests</td></tr>
+              <tr><td><strong>ACA</strong></td><td>REST APIs, FastAPI ML services, microservices</td><td><strong>Yes ($0 idle!)</strong></td><td><strong>YES &mdash; Best choice!</strong></td></tr>
+              <tr><td><strong>AKS</strong></td><td>Large multi-team enterprise Kubernetes</td><td>Complex setup</td><td>Overkill for Month 8</td></tr>
             </tbody>
           </table>
         </div>
-        <p style="color: var(--text-secondary); font-size: 0.9rem;"><em>Note: ACI cold starts are measured in seconds (not milliseconds like a simple function), because launching a full container process is heavier than a function invocation. For sub-second cold starts, use Azure Functions instead.</em></p>
+        <div class="topic-def-box">
+          <span class="topic-def-label">Restart Policies</span>
+          <span><code>Always</code> = keep restarting (APIs) &bull; <code>OnFailure</code> = retry only if exit code &ne; 0 (batch ML jobs) &bull; <code>Never</code> = run once and stop.</span>
+        </div>
+        <div class="code-wrapper"><div class="code-header"><span>azure-cli (bash)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div><pre><code>az container create -g rg-aci-demo --name my-api --image nginx --ports 80 --dns-name-label my-aci-demo123
+az group delete --name rg-aci-demo --yes --no-wait</code></pre></div>
       </section>
 
-      <section id="decision-matrix" class="note-section content-section">
-        <h2><span class="section-number">03.</span> ACI vs. ACA vs. AKS — Choosing the Right Container Service</h2>
-        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Decision rule:</strong> <strong>ACI</strong> = one-off scripts &amp; batch jobs, <strong>ACA</strong> = FastAPI web APIs &amp; microservices (scale-to-zero + HTTPS), <strong>AKS</strong> = large multi-team enterprise Kubernetes clusters.</span></div>
-        <figure class="video-shot-card"><img src="assets/azure-yt/m5a_aci_running.jpg" alt="Azure Container Instances summary slide highlighting best use cases" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> ACI overview: simple, short-lived, zero-infrastructure containers</span><a href="https://youtu.be/M1erI5a2wxQ?t=16095" target="_blank" rel="noopener" class="ts-link">&#9654; 04:28:15</a></figcaption></figure>
-        <div style="overflow-x: auto; margin: 1rem 0;">
-          <table class="notes-table" style="width:100%; border-collapse:collapse; font-size: 0.88rem;">
-            <thead><tr style="background: var(--bg-card);">
-              <th style="padding:0.75rem 1rem; border:1px solid var(--border-color);">Dimension</th>
-              <th style="padding:0.75rem 1rem; border:1px solid var(--border-color); color: #60a5fa;">ACI</th>
-              <th style="padding:0.75rem 1rem; border:1px solid var(--border-color); color: #34d399;">ACA</th>
-              <th style="padding:0.75rem 1rem; border:1px solid var(--border-color); color: #f59e0b;">AKS</th>
-            </tr></thead>
-            <tbody>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600;">Abstraction Level</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Single container / container group</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Managed microservices platform</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Full Kubernetes cluster</td></tr>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600;">Autoscaling</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">No built-in autoscaling</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">KEDA event-driven (HTTP, queues)</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">HPA + KEDA + cluster autoscaler</td></tr>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600;">Networking / Ingress</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Direct public IP / FQDN</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Built-in Envoy ingress + TLS</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Custom ingress controllers</td></tr>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600;">Best For</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Batch jobs, CI/CD runners, quick tests, isolated tasks</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Modern microservices, event-driven apps</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Complex enterprise distributed systems</td></tr>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600;">Complexity</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); color:#22c55e;">&#9679; Low</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); color:#f59e0b;">&#9679;&#9679; Medium</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); color:#ef4444;">&#9679;&#9679;&#9679; High</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
 
-      <section id="container-groups" class="note-section content-section">
-        <h2><span class="section-number">04.</span> Container Groups — ACI's Fundamental Resource Unit</h2>
-        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span>A <strong>Container Group</strong> is a collection of containers scheduled on the same host machine that share the same IP, lifecycle, ports, and local storage volumes (like a Kubernetes Pod).</span></div>
-        <p>In ACI, the top-level deployable unit is a <strong>Container Group</strong> — a collection of one or more containers that are co-scheduled on the same physical host machine. This concept is directly analogous to a <strong>Pod</strong> in Kubernetes.</p>
-
-        <div class="hierarchy-tree">Container Group: "web-and-sidecar"
-  ├── Container 1: nginx (port 80)        ← Main web server
-  │     - Shares local network with Container 2
-  │     - Communicates via localhost:9090
-  └── Container 2: log-forwarder (port 9090) ← Sidecar pattern
-        - Reads nginx access logs from shared volume
-        - Ships logs to Azure Monitor
-
-Shared Resources within the group:
-  ✓ Same lifecycle    (start/stop together)
-  ✓ Same localhost    (containers talk via 127.0.0.1)
-  ✓ Same storage volumes (mounted to both containers)
-  ✗ NOT shared: CPU/RAM (each container has own allocation)</div>
-
-        <div class="callout-tip">
-          <strong>The Sidecar Pattern:</strong> The classic use case for multi-container groups is the "sidecar" architecture — a main application container paired with a helper container that handles cross-cutting concerns like logging, monitoring, or configuration refresh. The sidecar lives alongside the main container, sharing its network and storage, without modifying the main container's code.
-        </div>
-      </section>
-
-      <section id="restart-policies" class="note-section content-section">
-        <h2><span class="section-number">05.</span> Restart Policies — Matching Container Lifecycle to Your Workload</h2>
-        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span>A <strong>Restart Policy</strong> tells Azure what to do when a container exits: <code>Always</code> (web APIs), <code>OnFailure</code> (retryable ML jobs), or <code>Never</code> (run-once scripts).</span></div>
-        <div style="overflow-x: auto; margin: 1rem 0;">
-          <table class="notes-table" style="width:100%; border-collapse:collapse;">
-            <thead><tr style="background: var(--bg-card);">
-              <th style="padding:0.75rem 1rem; border:1px solid var(--border-color);">Policy</th>
-              <th style="padding:0.75rem 1rem; border:1px solid var(--border-color);">Restart Trigger</th>
-              <th style="padding:0.75rem 1rem; border:1px solid var(--border-color);">Ideal Use Case</th>
-            </tr></thead>
-            <tbody>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600; color:#60a5fa;">Always <em>(default)</em></td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Restarts automatically on crash OR successful exit (exit code 0 or non-zero)</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Long-running web services, HTTP APIs, background queue listeners — anything that must stay up permanently</td></tr>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600; color:#f59e0b;">OnFailure</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Restarts only when the container exits with a non-zero (error) exit code</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">ETL batch jobs, database backup routines, scheduled data transformations</td></tr>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600; color:#22c55e;">Never</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Runs exactly once to completion — never restarted regardless of exit code</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">One-time migration scripts, CI/CD build agents, database seeding tasks</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout-warning">
-          <strong>Billing implication of "Always" on a task container:</strong> If you run a data processing script with <code>--restart-policy Always</code>, ACI will restart it in a loop after each completion — costing you money indefinitely! Always use <code>Never</code> or <code>OnFailure</code> for one-shot tasks.
-        </div>
-      </section>
-
-      <section id="per-second-billing" class="note-section content-section">
-        <h2><span class="section-number">06.</span> Per-Second Billing — The Economics of Serverless Containers</h2>
-        <p>ACI uses <strong>per-second billing</strong> measured against allocated vCPU cores and GiB of memory. You pay only for the duration the container group is in a "Running" state.</p>
-
-        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.5rem; margin: 1.25rem 0;">
-          <h4 style="margin-top: 0; color: #0078d4;">Real Cost Example</h4>
-          <p>A nightly ETL script running 1 vCPU + 1.5 GiB RAM for <strong>8 minutes</strong> at approx. $0.000012/vCPU-second and $0.0000013/GiB-second:</p>
-          <div class="hierarchy-tree">vCPU cost:   1 core × 480 seconds × $0.0000012 = $0.000576
-Memory cost: 1.5 GiB × 480 seconds × $0.0000013 = $0.000936
-─────────────────────────────────────────────────────
-Total:  $0.001512  (~0.15 US cents per nightly job run)
-
-Compare to: Keeping a B1s VM running 24/7 = ~$7.59/month
-            Your 30 nightly jobs        = ~$0.045/month
-            Savings: 99.4%</div>
-        </div>
-
-        <p><strong>Key rule:</strong> ACI billing starts the moment the container group transitions to "Running" state and stops the moment you delete the container group or it exits (for <code>Never</code> restart policy). There is no charge for stopped or terminated groups.</p>
-      </section>
-
-      <section id="cli-deployment" class="note-section content-section">
-        <h2><span class="section-number">07.</span> Hands-On: Deploying ACI via Azure CLI</h2>
-        <pre class="code-block" style="background: #0d1117; color: #e6edf3; border-radius: 10px; padding: 1.5rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.7;"><code><span style="color:#8b949e;"># 1. Create a Resource Group</span>
-az group create --name RG-ContainerDemo --location eastus
-
-<span style="color:#8b949e;"># 2. Deploy a container with a public DNS label</span>
-az container create   --resource-group RG-ContainerDemo   --name my-first-aci   --image mcr.microsoft.com/azuredocs/aci-helloworld   --dns-name-label myunique-student-demo   --ports 80   --cpu 1   --memory 1.5   --restart-policy Never
-
-<span style="color:#8b949e;"># 3. Check status and get the public URL</span>
-az container show   --resource-group RG-ContainerDemo   --name my-first-aci   --query "{Status:instanceView.state, URL:ipAddress.fqdn}"   --output table
-
-<span style="color:#8b949e;"># 4. View live logs</span>
-az container logs --resource-group RG-ContainerDemo --name my-first-aci
-
-<span style="color:#8b949e;"># 5. Delete the container (billing stops)</span>
-az container delete --resource-group RG-ContainerDemo --name my-first-aci --yes</code></pre>
-      </section>
-
-      <section id="summary-checklist" class="note-section content-section">
-        <h2><span class="section-number">08.</span> Summary Checklist</h2>
-        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.5rem;">
-          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
-            <li style="display: flex; align-items: flex-start; gap: 0.6rem;"><input type="checkbox" id="m4chk1" style="margin-top: 0.25rem;"><label for="m4chk1">I understand that <strong>ACI is serverless</strong> — Azure manages all infrastructure; I only provide the container image.</label></li>
-            <li style="display: flex; align-items: flex-start; gap: 0.6rem;"><input type="checkbox" id="m4chk2" style="margin-top: 0.25rem;"><label for="m4chk2">I know what a <strong>cold start</strong> is and why ACI has 5–15 second cold starts (image pull + resource allocation).</label></li>
-            <li style="display: flex; align-items: flex-start; gap: 0.6rem;"><input type="checkbox" id="m4chk3" style="margin-top: 0.25rem;"><label for="m4chk3">I can choose between <strong>ACI</strong> (simple isolated jobs), <strong>ACA</strong> (microservices + autoscaling), and <strong>AKS</strong> (full Kubernetes control).</label></li>
-            <li style="display: flex; align-items: flex-start; gap: 0.6rem;"><input type="checkbox" id="m4chk4" style="margin-top: 0.25rem;"><label for="m4chk4">I know the 3 <strong>Restart Policies</strong>: Always (web services), OnFailure (batch jobs), Never (one-shot tasks).</label></li>
-            <li style="display: flex; align-items: flex-start; gap: 0.6rem;"><input type="checkbox" id="m4chk5" style="margin-top: 0.25rem;"><label for="m4chk5">I understand <strong>Container Groups</strong> as pods — containers sharing lifecycle, localhost, and volumes.</label></li>
-          </ul>
-        </div>
-        <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1.25rem; flex-wrap: wrap; gap: 1rem;">
-          <a href="azure-lecture-3.html" class="btn-secondary" style="text-decoration: none !important;">&#8592; Previous: Module 4 (Docker)</a>
-          <a href="azure-lecture-5.html" class="btn-primary" style="text-decoration: none !important;">Next: Module 6: Container Apps (ACA) &#8594;</a>
-        </div>
-      </section>
-
+      <div class="tutorial-bottom-nav" style="margin-top:2rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="azure-lecture-3.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Module 4: Docker Basics</a>
+        <a href="azure-lecture-5.html" class="btn-primary" style="text-decoration:none !important;">Module 6: Container Apps (ACA) &rarr;</a>
+      </div>
     </main>
   </div>
-  </div>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <div class="footer-logo">
-            <span class="logo-box">AK</span>
-            <span class="logo-text">Tech Notes</span>
-          </div>
-          <p class="footer-tagline">
-            Exhaustive, practical, and beginner-friendly reference guides for Cloud Engineering, Machine Learning, and Generative AI.
-          </p>
-        </div>
-        <div class="footer-nav">
-          <div class="footer-col">
-            <h4 class="footer-heading">Microsoft Azure Modules</h4>
-            <ul class="footer-links">
-              <li><a href="azure-lecture-1.html">Module 1: Cloud &amp; Azure Basics</a></li>
-              <li><a href="azure-lecture-2.html">Module 2: Virtual Machines</a></li>
-              <li><a href="azure-lecture-3.html">Module 4: Docker Basics</a></li>
-              <li><a href="azure-lecture-4.html">Module 5: Container Instances (ACI)</a></li>
-              <li><a href="azure-lecture-5.html">Module 6: Container Apps (ACA)</a></li>
-              <li><a href="azure-lecture-6.html">Module 7: Blob Storage</a></li>
-              <li><a href="azure-lecture-7.html">Module 8: IAM &amp; RBAC</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4 class="footer-heading">Navigation</h4>
-            <ul class="footer-links">
-              <li><a href="azure.html">Azure Module Hub</a></li>
-              <li><a href="month-8.html">Month 8 Overview</a></li>
-              <li><a href="index.html">Main Dashboard</a></li>
-              <li><a href="ai-roadmap.html">AI Roadmap</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 Abhimanyu Kotari. Built with precision for aspiring Cloud &amp; AI Engineers.</p>
-      </div>
+  <footer class="acad-footer">
+    <div class="acad-footer-inner">
+      <span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Azure Module 5</span>
+      <a href="azure.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Azure Hub</a>
     </div>
   </footer>
-
   <script src="script.js"></script>
 </body>
 </html>

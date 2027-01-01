@@ -3,134 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lecture 7: Identity and Access Management (IAM) | Microsoft Azure Zero to Hero</title>
+  <title>Module 8: Entra ID & RBAC (IAM) | Azure Zero to Hero</title>
+  <meta name="description" content="Step-by-step visual flowchart to create a user and assign least-privilege RBAC roles, plus Managed Identity & 403 trap theory.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <style>
-    .azure-accent { color: #0078d4; }
-    [data-theme="dark"] .azure-accent { color: #50e6ff; }
-    .console-ui-mockup {
-      background: #181c24;
-      border: 1px solid var(--border-color);
-      border-radius: 12px;
-      overflow: hidden;
-      margin: 1.5rem 0;
-      box-shadow: var(--shadow-md);
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-    }
-    .console-ui-topbar {
-      background: #10141c;
-      padding: 0.65rem 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--border-color);
-      color: #e2e8f0;
-    }
-    .console-ui-body {
-      display: flex;
-      min-height: 220px;
-    }
-    .console-ui-sidebar {
-      width: 220px;
-      background: #131720;
-      border-right: 1px solid var(--border-color);
-      padding: 0.75rem 0;
-    }
-    .console-ui-menu-item {
-      padding: 0.45rem 1rem;
-      color: #94a3b8;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .console-ui-menu-item.active {
-      background: rgba(0, 120, 212, 0.18);
-      color: #50e6ff;
-      border-left: 3px solid #0078d4;
-    }
-    .console-ui-canvas {
-      flex: 1;
-      padding: 1.25rem;
-      background: #0f1218;
-      color: #cbd5e1;
-    }
-    .click-path-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: rgba(0, 120, 212, 0.12);
-      border: 1px solid rgba(0, 120, 212, 0.35);
-      color: #0078d4;
-      padding: 0.35rem 0.75rem;
-      border-radius: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin: 0.5rem 0;
-    }
-    [data-theme="dark"] .click-path-badge {
-      background: rgba(0, 120, 212, 0.2);
-      border-color: rgba(80, 230, 255, 0.45);
-      color: #50e6ff;
-    }
-    .callout-warning {
-      background: rgba(234, 179, 8, 0.12);
-      border-left: 4px solid #eab308;
-      border-radius: 6px;
-      padding: 1rem 1.25rem;
-      margin: 1.25rem 0;
-      color: var(--text-primary);
-    }
-    .callout-danger {
-      background: rgba(239, 68, 68, 0.12);
-      border-left: 4px solid #ef4444;
-      border-radius: 6px;
-      padding: 1rem 1.25rem;
-      margin: 1.25rem 0;
-      color: var(--text-primary);
-    }
-    .callout-tip {
-      background: rgba(34, 197, 94, 0.12);
-      border-left: 4px solid #22c55e;
-      border-radius: 6px;
-      padding: 1rem 1.25rem;
-      margin: 1.25rem 0;
-      color: var(--text-primary);
-    }
-    .hierarchy-tree {
-      background: #0d1117;
-      color: #e6edf3;
-      border: 1px solid #30363d;
-      border-radius: 10px;
-      padding: 1.5rem;
-      margin: 1.5rem 0;
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      line-height: 1.7;
-      overflow-x: auto;
-      box-shadow: var(--shadow-md);
-    }
-  </style>
 </head>
 <body>
-
-  <!-- Navigation Bar -->
   <nav class="navbar">
     <div class="nav-container">
       <a href="index.html" class="nav-brand">
         <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
         <span>Tech Notes</span>
       </a>
-
       <div class="nav-actions">
-        <a href="azure.html" class="nav-link" style="font-size: 0.9rem; margin-right: 0.5rem;">← Azure Hub</a>
-        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Table of Contents">
+        <a href="azure.html" class="nav-link" style="font-size: 0.9rem; margin-right: 0.25rem;">&larr; Azure Hub</a>
+        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Navigation">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
-          <span class="sidebar-btn-text">Hide Contents</span>
+          <span class="sidebar-btn-text">Contents</span>
         </button>
         <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
           <span class="theme-toggle-icon">
@@ -141,411 +32,102 @@
     </div>
   </nav>
 
-  <!-- Mobile Backdrop Overlay for Drawer -->
   <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
 
-  <!-- Docs Layout: Sticky Sidebar + Main Content -->
   <div class="docs-layout">
-
-    <!-- Sticky Table of Contents -->
     <aside class="sidebar" id="sidebarNav">
       <div class="sidebar-header">
-        <div class="sidebar-title">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-          Module 8 Contents
-        </div>
+        <div class="sidebar-title">Module 8 Contents</div>
         <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
       <ul class="sidebar-nav">
-        <li><a href="#timeframe" class="sidebar-link">Source Timeframe</a></li>
-        <li><a href="#what-is-iam" class="sidebar-link">1. AuthN vs. AuthZ — The Core Theory</a></li>
-        <li><a href="#airport-analogy" class="sidebar-link">2. Airport Security Analogy</a></li>
-        <li><a href="#entra-id" class="sidebar-link">3. Microsoft Entra ID Deep Dive</a></li>
-        <li><a href="#tenant-theory" class="sidebar-link">4. Tenant Architecture Theory</a></li>
-        <li><a href="#managed-identities" class="sidebar-link">5. Managed Identities — No Passwords</a></li>
-        <li><a href="#rbac-formula" class="sidebar-link">6. RBAC Formula Explained</a></li>
-        <li><a href="#scope-hierarchy" class="sidebar-link">7. Scope Hierarchy &amp; Inheritance</a></li>
-        <li><a href="#builtin-roles" class="sidebar-link">8. Built-In Roles &amp; Data Plane Roles</a></li>
-        <li><a href="#hands-on-portal" class="sidebar-link">9. Role Assignment Walkthrough</a></li>
-        <li><a href="#cli-commands" class="sidebar-link">10. CLI Commands</a></li>
-        <li><a href="#summary-checklist" class="sidebar-link">11. Summary Checklist</a></li>
+        <li class="sidebar-group-label">Module 8 &bull; 05:25:07 – 05:57:26</li>
+        <li><a href="#what-is" class="sidebar-link active">What is Entra ID & RBAC?</a></li>
+        <li><a href="#iam-lab" class="sidebar-link">IAM & RBAC Flowchart</a></li>
+        <li><a href="#theory" class="sidebar-link">403 Trap & Managed Identity</a></li>
       </ul>
     </aside>
 
-    <!-- Main Notes Content -->
     <main class="docs-content">
-      <div class="lecture-header">
+      <header class="tutorial-hero">
         <div class="breadcrumb" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
-          <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> &rsaquo;
-          <a href="month-8.html" style="color: inherit; text-decoration: none;">Month 8</a> &rsaquo;
-          <a href="azure.html" style="color: inherit; text-decoration: none;">Microsoft Azure</a> &rsaquo;
-          <span style="color: var(--text-primary);">Module 8</span>
+          <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> /
+          <a href="month-8.html" style="color: inherit; text-decoration: none;">Month 8</a> /
+          <a href="azure.html" style="color: inherit; text-decoration: none;">Azure Zero to Hero</a> /
+          <span style="color: #50e6ff;">Module 8</span>
         </div>
-        <div class="lecture-badge-row">
-          <span class="card-badge badge-active">Module 8</span>
-          <span class="tag">IAM</span>
-          <span class="tag">Entra ID</span>
-          <span class="tag">RBAC</span>
-          <span class="tag">Managed Identities</span>
-          <span class="tag">PIM</span>
-          <span class="tag">Zero Trust</span>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; margin-bottom:0.85rem;">
+          <span class="tag">MODULE 8</span>
+          <a href="https://youtu.be/M1erI5a2wxQ?t=19507" target="_blank" rel="noopener" class="ts-link">&#9654; Watch 05:25:07 – 05:57:26</a>
+          <span class="prio-badge prio-must">Step-by-Step Lab</span>
         </div>
-        <h1 class="lecture-main-title">Identity &amp; Access Management — Theory, Entra ID &amp; RBAC</h1>
-        <p class="lecture-lead">
-          Cloud security begins with identity. Before any firewall rule, any network policy, or any encryption key — you must answer two questions: <em>Who is trying to access this resource?</em> (Authentication) and <em>What are they allowed to do?</em> (Authorization). This module covers the full theory: how Microsoft Entra ID manages identities as a cloud directory, why the RBAC permission model uses a three-part formula, how scope inheritance flows down the Azure resource hierarchy, and why Managed Identities eliminate the most dangerous anti-pattern in cloud development — hardcoded credentials.
-        </p>
+        <h1 class="tutorial-main-title" style="margin:0 0 0.65rem;">Module 8: Entra ID & RBAC (IAM)</h1>
+        <p style="margin:0; color:var(--text-secondary); line-height:1.6;">Step-by-step visual flowchart to create a user and assign least-privilege RBAC roles, plus Managed Identity & 403 trap theory.</p>
+      </header>
+
+
+      <section id="what-is" class="note-section">
+        <h2>What is Microsoft Entra ID &amp; RBAC?</h2>
+        <div class="topic-def-box">
+          <span class="topic-def-label">Simple Definition</span>
+          <span><strong>Microsoft Entra ID</strong> (formerly Azure AD) manages <strong>WHO</strong> can sign in (users, apps, Managed Identities). <strong>Azure RBAC</strong> controls <strong>WHAT</strong> they are allowed to touch and <strong>WHERE</strong> &mdash; using one simple formula: <strong>Who + Role + Scope = Role Assignment</strong>.</span>
+        </div>
+      </section>
+
+      <section id="iam-lab" class="note-section">
+        <h2>Step-by-Step Lab Flowchart: Create a User &amp; Assign Least-Privilege Access</h2>
+        <div class="lab-flowchart">
+<div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 1</span><h3 class="flow-step-title">Open Microsoft Entra ID &rarr; Create a New User</h3></div><div class="flow-portal-path">Azure Portal &rarr; Microsoft Entra ID &rarr; Users &rarr; + New user &rarr; Create new user</div><ul class="flow-step-actions"><li>Open <strong>Microsoft Entra ID</strong> from the portal menu.</li><li>Go to <strong>Users &rarr; + New user</strong>, enter User Principal Name (e.g., <code>alex@...</code>), Display name, and password.</li><li>Click <strong>Review + create &rarr; Create</strong>.</li></ul><figure class="video-shot-card"><img src="assets/azure-yt/m8i_entra_users.jpg" alt="Entra ID Create new user form" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Creating a new user inside Microsoft Entra ID</span><a href="https://youtu.be/M1erI5a2wxQ?t=19710" target="_blank" rel="noopener" class="ts-link">&#9654; 05:28:30</a></figcaption></figure><figure class="video-shot-card"><img src="assets/azure-yt/labs/iam_01_053000.jpg" alt="Bottom of Create new user form showing Review + create button" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Finishing user creation &mdash; Review + create</span><a href="https://youtu.be/M1erI5a2wxQ?t=19800" target="_blank" rel="noopener" class="ts-link">&#9654; 05:30:00</a></figcaption></figure></div>
+<div class="flow-arrow">&darr;</div>
+<div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 2</span><h3 class="flow-step-title">Remember the RBAC Formula Before Assigning</h3></div><div class="flow-portal-path">Mental Check: Who &rarr; What &rarr; Where</div><ul class="flow-step-actions"><li><strong>Who:</strong> <code>alex</code> (or your FastAPI app&rsquo;s Managed Identity).</li><li><strong>What:</strong> Role (<code>Reader</code>, <code>Contributor</code>, <code>Storage Blob Data Reader</code>).</li><li><strong>Where:</strong> Scope (Subscription, Resource Group, or single Storage Account).</li></ul><figure class="video-shot-card"><img src="assets/azure-yt/labs/iam_02_053600.jpg" alt="RBAC formula slide showing Who What Where" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> The RBAC formula: Who? &rarr; What? &rarr; Where?</span><a href="https://youtu.be/M1erI5a2wxQ?t=20160" target="_blank" rel="noopener" class="ts-link">&#9654; 05:36:00</a></figcaption></figure></div>
+<div class="flow-arrow">&darr;</div>
+<div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 3</span><h3 class="flow-step-title">Open Resource Group &rarr; Access Control (IAM)</h3></div><div class="flow-portal-path">Resource groups &rarr; myapp-dev-rg &rarr; Access control (IAM) &rarr; + Add &rarr; Add role assignment</div><ul class="flow-step-actions"><li>Open ONLY the Resource Group you want the user to access (least privilege!).</li><li>Click <strong>Access control (IAM) &rarr; + Add &rarr; Add role assignment</strong>.</li></ul><figure class="video-shot-card"><img src="assets/azure-yt/labs/iam_03_054000.jpg" alt="Resource Group IAM blade showing Grant access to this resource" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Access Control (IAM) &mdash; clicking Add role assignment</span><a href="https://youtu.be/M1erI5a2wxQ?t=20400" target="_blank" rel="noopener" class="ts-link">&#9654; 05:40:00</a></figcaption></figure></div>
+<div class="flow-arrow">&darr;</div>
+<div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 4</span><h3 class="flow-step-title">Pick the Role &amp; Assign Member</h3></div><div class="flow-portal-path">Add role assignment &rarr; Role tab &rarr; Members tab &rarr; Review + assign</div><ul class="flow-step-actions"><li>Search and pick the smallest role needed (e.g., <strong>Reader</strong> to view only, not delete!).</li><li>On the <strong>Members</strong> tab, select <code>alex</code> &rarr; click <strong>Review + assign</strong> twice.</li></ul><figure class="video-shot-card"><img src="assets/azure-yt/m7_entra_rbac.jpg" alt="Add role assignment Role tab showing Reader and built-in roles" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Selecting a built-in RBAC role (Reader / Contributor)</span><a href="https://youtu.be/M1erI5a2wxQ?t=20280" target="_blank" rel="noopener" class="ts-link">&#9654; 05:38:00</a></figcaption></figure></div>
+<div class="flow-arrow">&darr;</div>
+<div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 5</span><h3 class="flow-step-title">Verify Least Privilege by Logging In as the New User</h3></div><div class="flow-portal-path">Incognito Browser &rarr; portal.azure.com &rarr; Sign in as alex</div><ul class="flow-step-actions"><li>Sign in as <code>alex</code> in an Incognito window.</li><li>Notice they see <strong>&ldquo;You don&rsquo;t have permission to view credits&rdquo;</strong> and see <strong>ONLY</strong> <code>myapp-dev-rg</code> &mdash; zero access to anything else!</li></ul><figure class="video-shot-card"><img src="assets/azure-yt/labs/iam_05_054630.jpg" alt="Azure portal signed in as alex showing restricted credit access" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Logged in as alex &mdash; billing/credits safely hidden!</span><a href="https://youtu.be/M1erI5a2wxQ?t=20790" target="_blank" rel="noopener" class="ts-link">&#9654; 05:46:30</a></figcaption></figure><figure class="video-shot-card"><img src="assets/azure-yt/labs/iam_06_054900.jpg" alt="Resource groups list for alex showing only myapp-dev-rg" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Least privilege working: alex sees ONLY myapp-dev-rg</span><a href="https://youtu.be/M1erI5a2wxQ?t=20940" target="_blank" rel="noopener" class="ts-link">&#9654; 05:49:00</a></figcaption></figure></div>
+</div>
+      </section>
+
+      <div class="theory-divider" id="theory">
+        <h2>Theory &amp; Key Concepts (Read After the Lab)</h2>
+        <p>Three exam &amp; interview facts you MUST remember for AI apps on Azure:</p>
       </div>
 
-      <section id="timeframe" class="note-section content-section" style="padding-bottom: 0.5rem;">
-        <div style="background: rgba(0,120,212,0.1); border: 1px solid rgba(0,120,212,0.3); border-radius: 8px; padding: 0.75rem 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-          <div style="display: flex; align-items: center; gap: 0.6rem;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="#0078d4"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
-            <span style="font-weight: 700; color: var(--text-primary);">Source Video Timeframe:</span>
-            <span style="font-family: var(--font-mono); color: #0078d4; font-weight: 700;">05:25:13 to 05:57:29</span>
-          </div>
-          <a href="https://youtu.be/M1erI5a2wxQ?t=19513" target="_blank" rel="noopener" class="card-action-btn-secondary" style="font-size: 0.8rem; padding: 0.35rem 0.75rem;">Watch Video Segment &#8599;</a>
+      <section class="note-section">
+        <figure class="video-shot-card"><img src="assets/azure-yt/labs/iam_04_054200.jpg" alt="Tenant definition slide from MPrashant video" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> What is a Tenant? Dedicated Entra ID identity directory</span><a href="https://youtu.be/M1erI5a2wxQ?t=20520" target="_blank" rel="noopener" class="ts-link">&#9654; 05:42:00</a></figcaption></figure>
+        <div class="topic-def-box">
+          <span class="topic-def-label">403 Trap!</span>
+          <span><strong>Control Plane vs. Data Plane (Biggest Beginner Trap):</strong> Assigning <code>Contributor</code> on a Storage Account lets you edit/delete the <em>account</em> (control plane), <strong>NOT</strong> read/upload blobs inside it! To avoid <code>403 AuthorizationPermissionMismatch</code>, also assign <strong><code>Storage Blob Data Contributor</code></strong> (or <code>Reader</code>).</span>
         </div>
-        <figure class="video-shot-card">
-          <img src="assets/azure-yt/m7_entra_rbac.jpg" alt="Azure IAM Add role assignment blade showing Job function roles and built-in roles" loading="lazy">
-          <figcaption class="video-shot-cap">
-            <span><strong>Actual Video Frame:</strong> Access Control (IAM) &mdash; <em>Add role assignment</em> &amp; built-in RBAC roles (MPrashant)</span>
-            <a href="https://youtu.be/M1erI5a2wxQ?t=20280" target="_blank" rel="noopener" class="ts-link">&#9654; Jump to 05:38:00</a>
-          </figcaption>
-        </figure>
-      </section>
-
-      <section id="what-is-iam" class="note-section content-section">
-        <h2><span class="section-number">01.</span> AuthN vs. AuthZ — The Foundational Theory</h2>
-        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Authentication (AuthN)</strong> proves <em>who you are</em> (login, token, Managed Identity). <strong>Authorization (AuthZ)</strong> checks <em>what you are allowed to do</em> (RBAC roles &amp; permissions).</span></div>
-        <p>All of cloud security rests on two distinct processes that are often confused but are fundamentally different operations happening in sequence:</p>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.25rem 0;">
-          <div style="background: rgba(59,130,246,0.08); border: 1px solid rgba(59,130,246,0.3); border-radius: 10px; padding: 1.25rem;">
-            <h4 style="color: #60a5fa; margin-top: 0;">Authentication (AuthN) — "Who Are You?"</h4>
-            <p style="font-size: 0.9rem; color: var(--text-secondary);">The process of verifying the claimed identity of a user, computer, or application. The system asks: <em>"Prove that you are who you say you are."</em></p>
-            <p style="font-size: 0.9rem; color: var(--text-secondary);">Methods: Password + username, Multi-Factor Authentication (MFA), OAuth2/OIDC tokens, X.509 certificates, biometrics.</p>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">In Azure: Microsoft Entra ID performs authentication and issues a JWT access token.</p>
-          </div>
-          <div style="background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.3); border-radius: 10px; padding: 1.25rem;">
-            <h4 style="color: #34d399; margin-top: 0;">Authorization (AuthZ) — "What Can You Do?"</h4>
-            <p style="font-size: 0.9rem; color: var(--text-secondary);">Once identity is confirmed, the system checks what <em>actions</em> that identity is permitted to perform and on which resources.</p>
-            <p style="font-size: 0.9rem; color: var(--text-secondary);">Methods: RBAC role assignments, Azure Policy, Attribute-Based Access Control (ABAC).</p>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">In Azure: Azure Resource Manager (ARM) evaluates the authenticated identity's RBAC role assignments at the target resource scope.</p>
-          </div>
+        <div class="topic-def-box">
+          <span class="topic-def-label">Managed Identity</span>
+          <span><strong>Zero API Keys in Production:</strong> Turn on <strong>System-assigned Managed Identity</strong> on your Container App/VM and give it the RBAC role on Blob Storage or Azure OpenAI. Then Python uses <code>DefaultAzureCredential()</code> &mdash; zero hardcoded secrets!</span>
         </div>
-
-        <div class="callout-tip">
-          <strong>The sequence matters:</strong> Authentication always happens BEFORE authorization. You cannot check what someone is allowed to do until you have verified who they are. If authentication fails, authorization is never evaluated.
+        <div class="workflow-strip">
+          <span class="wf-step">Management Group</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step">Subscription</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step">Resource Group</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step">Resource (Permissions inherit downward!)</span>
         </div>
       </section>
 
-      <section id="airport-analogy" class="note-section content-section">
-        <h2><span class="section-number">02.</span> Airport Security Analogy</h2>
-        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.5rem; margin: 1.25rem 0;">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
-            <div style="text-align: center; padding: 1rem; background: rgba(59,130,246,0.08); border-radius: 8px;">
-              <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">&#127959;</div>
-              <strong style="color: #60a5fa;">Passport (AuthN)</strong>
-              <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0.5rem 0 0;">Immigration desk checks your photo and biometrics. This is <strong>authentication</strong> — confirming your identity is real.</p>
-            </div>
-            <div style="text-align: center; padding: 1rem; background: rgba(16,185,129,0.08); border-radius: 8px;">
-              <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">&#127801;</div>
-              <strong style="color: #34d399;">Boarding Pass (AuthZ)</strong>
-              <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0.5rem 0 0;">Once past passport control, your boarding pass defines your seat, lounge access, and gate. This is <strong>authorization</strong> — your allowed scope.</p>
-            </div>
-            <div style="text-align: center; padding: 1rem; background: rgba(168,85,247,0.08); border-radius: 8px;">
-              <div style="font-size: 1.5rem; margin-bottom: 0.5rem;">&#128737;</div>
-              <strong style="color: #a855f7;">RFID Badge (Managed Identity)</strong>
-              <p style="font-size: 0.85rem; color: var(--text-secondary); margin: 0.5rem 0 0;">A pilot's biometric airport badge. No password to remember — the airport system automatically recognizes the pilot's authorized access level.</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
-      <section id="entra-id" class="note-section content-section">
-        <h2><span class="section-number">03.</span> Microsoft Entra ID — Cloud Identity Directory Deep Dive</h2>
-        <p><strong>Microsoft Entra ID</strong> (formerly Azure Active Directory / Azure AD) is Microsoft's cloud-native identity and access management service. It is <em>not</em> the same as on-premise Windows Server Active Directory — it is a cloud-first directory designed for internet-scale authentication using modern protocols (OAuth2, OIDC, SAML 2.0).</p>
-
-        <h4>The 4 Types of Security Principals in Entra ID</h4>
-        <div style="overflow-x: auto; margin: 1rem 0;">
-          <table class="notes-table" style="width:100%; border-collapse:collapse; font-size: 0.88rem;">
-            <thead><tr style="background: var(--bg-card);">
-              <th style="padding:0.75rem 1rem; border:1px solid var(--border-color);">Principal Type</th>
-              <th style="padding:0.75rem 1rem; border:1px solid var(--border-color);">What It Represents</th>
-              <th style="padding:0.75rem 1rem; border:1px solid var(--border-color);">Real Example</th>
-              <th style="padding:0.75rem 1rem; border:1px solid var(--border-color);">Key Properties</th>
-            </tr></thead>
-            <tbody>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600; color:#60a5fa;">User</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">A human being with an interactive login session</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">alice@company.com (developer), bob@company.com (admin)</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Requires password + optional MFA. Can be internal (member) or external (guest via B2B).</td></tr>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600; color:#34d399;">Group</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">A collection of users (or other groups) managed together</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">DevOps-Engineers, Frontend-Team, Cloud-Admins</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">RBAC roles assigned to a group cascade to all members. Easier to manage than individual assignments.</td></tr>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600; color:#f59e0b;">Service Principal</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">A machine identity for applications and automation scripts</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">GitHub Actions runner, Terraform automation bot, Jenkins CI</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Authenticates using a client secret or certificate. Must be rotated manually — this is the security risk of service principals.</td></tr>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600; color:#a855f7;">Managed Identity</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">An Azure-managed machine identity for Azure resources</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">An Azure VM accessing Blob Storage without any password</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">No secrets to manage. Azure automatically rotates certificates. Cannot be used outside Azure.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="tenant-theory" class="note-section content-section">
-        <h2><span class="section-number">04.</span> Tenant Architecture Theory</h2>
-        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span>A <strong>Tenant</strong> is your organization&rsquo;s dedicated, isolated instance of Microsoft Entra ID containing your users, domains, and linked Azure subscriptions.</span></div>
-        <figure class="video-shot-card"><img src="assets/azure-yt/m8i_role_members.jpg" alt="Entra ID Default Directory Properties showing Tenant ID and region" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Default Directory Properties &mdash; finding your Tenant ID &amp; data location</span><a href="https://youtu.be/M1erI5a2wxQ?t=20640" target="_blank" rel="noopener" class="ts-link">&#9654; 05:44:00</a></figcaption></figure>
-        <p>When an organization signs up for Microsoft 365 or Azure, Microsoft creates a dedicated <strong>Tenant</strong> — a private, isolated instance of Entra ID belonging exclusively to that organization. Think of a tenant as your company's private directory database in Microsoft's cloud.</p>
-
-        <div class="hierarchy-tree">Microsoft Entra ID Global Infrastructure
-  ├── Tenant: contoso.onmicrosoft.com   (Contoso Corp)
-  │     ├── Users: alice@contoso.com, bob@contoso.com
-  │     ├── Groups: DevOps-Team, Finance-Admins
-  │     ├── Apps: Contoso ERP, GitHub Enterprise
-  │     └── Azure Subscriptions: Sub-Production, Sub-Dev
-  │
-  └── Tenant: fabrikam.onmicrosoft.com  (Fabrikam Ltd)
-        ├── Users: carol@fabrikam.com
-        └── Azure Subscriptions: Sub-Main
-
-ZERO cross-tenant data leakage. Fabrikam cannot see Contoso's users.</div>
-
-        <div class="callout-tip">
-          <strong>Tenant ID vs. Subscription ID:</strong> These are two different concepts. A single Entra ID Tenant can have <em>multiple</em> Azure Subscriptions linked to it (e.g., Production, Development, Sandbox). The Tenant manages identity; the Subscription manages billing and resource grouping. When you run <code>az login</code>, you authenticate to your tenant. When you run <code>az account set</code>, you select which subscription's resources to work with.
-        </div>
-      </section>
-
-      <section id="managed-identities" class="note-section content-section">
-        <h2><span class="section-number">05.</span> Managed Identities — Eliminating Credential Sprawl</h2>
-        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Microsoft Entra ID</strong> (formerly Azure AD) is Azure&rsquo;s cloud identity directory that stores users, groups, app registrations, and Managed Identities and issues login tokens.</span></div>
-        <figure class="video-shot-card"><img src="assets/azure-yt/m8i_iam_blade.jpg" alt="Azure Portal welcome screen highlighting Manage Microsoft Entra ID" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Opening Microsoft Entra ID from the Azure Portal</span><a href="https://youtu.be/M1erI5a2wxQ?t=20040" target="_blank" rel="noopener" class="ts-link">&#9654; 05:34:00</a></figcaption></figure>
-        <figure class="video-shot-card"><img src="assets/azure-yt/m8i_entra_users.jpg" alt="Entra ID Create new user form in Azure portal" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Creating a user inside Microsoft Entra ID</span><a href="https://youtu.be/M1erI5a2wxQ?t=19710" target="_blank" rel="noopener" class="ts-link">&#9654; 05:28:30</a></figcaption></figure>
-        <p>The most dangerous security mistake in cloud development is embedding credentials inside code:</p>
-        <pre class="code-block" style="background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; padding: 1.25rem; font-size: 0.85rem; overflow-x: auto;"><code style="color: #ef4444;">// ❌ NEVER DO THIS — API keys in source code
-const storageKey = "DefaultEndpointsProtocol=https;AccountName=mystorage;AccountKey=abc123..."
-// This key is now in your git history FOREVER — even if you delete the commit</code></pre>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.25rem 0;">
-          <div style="background: var(--bg-card); border: 1px solid rgba(59,130,246,0.3); border-radius: 10px; padding: 1.25rem;">
-            <h4 style="color: #60a5fa; margin-top: 0;">System-Assigned Managed Identity</h4>
-            <p style="font-size: 0.88rem; color: var(--text-secondary);">Created automatically and tied to a <em>single specific Azure resource</em> (e.g., one VM). When the VM is deleted, Entra ID automatically deletes the identity.</p>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;"><strong>Use when:</strong> One resource, one identity. Simple 1:1 mapping. The resource will never be shared with another service.</p>
-          </div>
-          <div style="background: var(--bg-card); border: 1px solid rgba(16,185,129,0.3); border-radius: 10px; padding: 1.25rem;">
-            <h4 style="color: #34d399; margin-top: 0;">User-Assigned Managed Identity</h4>
-            <p style="font-size: 0.88rem; color: var(--text-secondary);">Created as a <em>standalone Azure resource</em>. Can be assigned to multiple VMs, Container Apps, or Functions. When one VM is deleted, the identity persists.</p>
-            <p style="font-size: 0.85rem; color: var(--text-muted); margin: 0;"><strong>Use when:</strong> Multiple resources share the same identity (e.g., 5 worker VMs all need to access the same Storage Account).</p>
-          </div>
-        </div>
-
-        <div class="hierarchy-tree">How Managed Identity Works at Runtime:
-
-1. Developer deploys VM with System-Assigned Managed Identity enabled
-2. Entra ID creates a Service Principal for the VM automatically
-3. Azure grants the VM's identity "Storage Blob Data Reader" on the target storage account
-
-At runtime inside the VM:
-4. App calls: http://169.254.169.254/metadata/identity/oauth2/token (Instance Metadata Service)
-5. Azure IMDS returns a fresh JWT access token (valid 1 hour, auto-rotated)
-6. App uses the token to call the Blob Storage REST API
-7. Azure validates the token signature against Entra ID — grants access
-
-NO passwords. NO secrets. NO rotation headaches.</div>
-      </section>
-
-      <section id="rbac-formula" class="note-section content-section">
-        <h2><span class="section-number">06.</span> Azure RBAC — The Three-Part Permission Formula</h2>
-        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span>A <strong>Managed Identity</strong> gives an Azure app (like FastAPI on Container Apps) an automatic, passwordless Entra ID identity so your code calls Blob Storage or Azure OpenAI with <strong>zero API keys in <code>.env</code></strong>.</span></div>
-        <p>Every access decision in Azure RBAC is determined by exactly three components combined into a <strong>Role Assignment</strong>:</p>
-
-        <div style="background: rgba(0,120,212,0.08); border: 2px solid rgba(0,120,212,0.4); border-radius: 10px; padding: 1.5rem; margin: 1.25rem 0; text-align: center;">
-          <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-primary); letter-spacing: 0.02em;">
-            Role Assignment = Security Principal + Role Definition + Scope
-          </div>
-          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; margin-top: 1.25rem; text-align: left;">
-            <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
-              <div style="color: #60a5fa; font-weight: 700; margin-bottom: 0.5rem;">Security Principal</div>
-              <div style="font-size: 0.85rem; color: var(--text-secondary);">WHO gets access<br><em>Alice, DevOps-Group, GitHub-Actions-SP, VM Managed Identity</em></div>
-            </div>
-            <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
-              <div style="color: #34d399; font-weight: 700; margin-bottom: 0.5rem;">Role Definition</div>
-              <div style="font-size: 0.85rem; color: var(--text-secondary);">WHAT actions they can perform<br><em>Reader, Contributor, Owner, Storage Blob Data Reader</em></div>
-            </div>
-            <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
-              <div style="color: #f59e0b; font-weight: 700; margin-bottom: 0.5rem;">Scope</div>
-              <div style="font-size: 0.85rem; color: var(--text-secondary);">WHERE the permission applies<br><em>Management Group, Subscription, Resource Group, or specific Resource</em></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="callout-tip">
-          <strong>Practical Example:</strong> "Alice (<em>principal</em>) has the Contributor role (<em>role</em>) on the rg-ecommerce-prod resource group (<em>scope</em>)." This means Alice can create, modify, and delete any resource inside <code>rg-ecommerce-prod</code> — but has zero permissions on any other resource group or subscription.
-        </div>
-      </section>
-
-      <section id="scope-hierarchy" class="note-section content-section">
-        <h2><span class="section-number">07.</span> Scope Hierarchy &amp; Permission Inheritance</h2>
-        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Scope Inheritance:</strong> A role assigned at a higher level (e.g., Subscription or Resource Group) automatically flows <em>downward</em> to every resource inside it.</span></div>
-        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>RBAC (Role-Based Access Control)</strong> grants permissions using one formula: <strong>Security Principal (Who) + Role Definition (What) + Scope (Where) = Role Assignment</strong>.</span></div>
-        <div class="workflow-strip"><span class="wf-step">Security Principal (Who)</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Role Definition (What)</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Scope (Where)</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Role Assignment</span></div>
-        <div class="hierarchy-tree">[1. Management Groups]   ← Organizational governance across subscriptions
-         │  Assign: Azure Policy, Compliance Standards
-         │  Permissions set here apply to ALL child subscriptions
-         ▼
-[2. Subscriptions]       ← Billing boundary and high-level access control
-         │  Assign: Billing Administrators, Cost Management
-         │  Permissions set here apply to ALL child resource groups
-         ▼
-[3. Resource Groups]     ← Project lifecycle container (recommended RBAC level)
-         │  Assign: Developer access per project
-         │  Permissions set here apply to ALL resources in the group
-         ▼
-[4. Individual Resources] ← Finest grain (specific VM, Storage Account, etc.)
-           Assign: Emergency break-glass access or service-to-service identity</div>
-
-        <div style="overflow-x: auto; margin: 1.25rem 0;">
-          <table class="notes-table" style="width:100%; border-collapse:collapse; font-size: 0.88rem;">
-            <thead><tr style="background: var(--bg-card);">
-              <th style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Inheritance Rule</th>
-              <th style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Example</th>
-            </tr></thead>
-            <tbody>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600;">Parent permissions flow down</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Reader on Subscription &#8594; Reader on every Resource Group and Resource within it</td></tr>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600;">Deny overrides Allow</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">If Deny Assignment blocks deletion, even Owner cannot delete that resource</td></tr>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600;">Least Privilege best practice</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Grant access at <strong>Resource Group</strong> level, not Subscription level, to limit blast radius</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section id="builtin-roles" class="note-section content-section">
-        <h2><span class="section-number">08.</span> Built-In Roles &amp; Data Plane Roles</h2>
-        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Control Plane vs. Data Plane:</strong> <code>Contributor</code> lets you manage/delete a Storage Account itself (control plane), <em>NOT</em> read blobs inside it &mdash; for reading blobs you need <code>Storage Blob Data Reader/Contributor</code> (data plane).</span></div>
-        <div style="overflow-x: auto; margin: 1rem 0;">
-          <table class="notes-table" style="width:100%; border-collapse:collapse; font-size: 0.88rem;">
-            <thead><tr style="background: var(--bg-card);">
-              <th style="padding:0.75rem 1rem; border:1px solid var(--border-color);">Role</th>
-              <th style="padding:0.75rem 1rem; border:1px solid var(--border-color);">Read</th>
-              <th style="padding:0.75rem 1rem; border:1px solid var(--border-color);">Create/Update/Delete</th>
-              <th style="padding:0.75rem 1rem; border:1px solid var(--border-color);">Grant Access</th>
-              <th style="padding:0.75rem 1rem; border:1px solid var(--border-color);">Ideal For</th>
-            </tr></thead>
-            <tbody>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600; color:#ef4444;">Owner</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); text-align:center; color:#22c55e;">&#10003;</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); text-align:center; color:#22c55e;">&#10003;</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); text-align:center; color:#ef4444; font-weight:700;">&#10003;</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Cloud admins and subscription owners. Full power including IAM management.</td></tr>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600; color:#f59e0b;">Contributor</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); text-align:center; color:#22c55e;">&#10003;</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); text-align:center; color:#22c55e;">&#10003;</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); text-align:center; color:#ef4444;">&#10007;</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Developers and DevOps engineers. Full resource management, cannot touch IAM.</td></tr>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600; color:#60a5fa;">Reader</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); text-align:center; color:#22c55e;">&#10003;</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); text-align:center; color:#ef4444;">&#10007;</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); text-align:center; color:#ef4444;">&#10007;</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Auditors, interns, monitoring tools. Read-only view of resources and configuration.</td></tr>
-              <tr><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); font-weight:600; color:#a855f7;">User Access Admin</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); text-align:center; color:#22c55e;">&#10003;</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); text-align:center; color:#ef4444;">&#10007;</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color); text-align:center; color:#ef4444; font-weight:700;">&#10003;</td><td style="padding:0.65rem 1rem; border:1px solid var(--border-color);">Security officers who manage role assignments but cannot touch resource configurations.</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="callout-warning">
-          <strong>Control Plane vs. Data Plane — The Critical Distinction:</strong><br>
-          The <code>Contributor</code> role on a Storage Account lets you change firewall rules, modify the account configuration, and even <em>delete the entire storage account</em>. But by default, it does <strong>NOT</strong> allow you to <em>read the files inside containers</em>. That is the <strong>data plane</strong>. To access blobs, you need separate data-plane roles:<br>
-          <code>Storage Blob Data Reader</code> — read blobs<br>
-          <code>Storage Blob Data Contributor</code> — read, write, and delete blobs<br>
-          <code>Key Vault Secrets User</code> — read secrets from Key Vault
-        </div>
-
-        <div class="callout-tip">
-          <strong>Privileged Identity Management (PIM):</strong> In production enterprise environments, you should never have standing Owner or Contributor permissions. PIM (a premium Entra ID feature) enables <strong>Just-In-Time (JIT) access</strong> — a developer requests elevated permissions for a 4-hour window, a manager approves it, and Azure automatically revokes the permissions when the timer expires. This follows the Zero Trust security model: "assume breach, verify explicitly, use least privilege."
-        </div>
-      </section>
-
-      <section id="hands-on-portal" class="note-section content-section">
-        <h2><span class="section-number">09.</span> Step-by-Step Role Assignment in Azure Portal</h2>
-        <div class="hierarchy-tree">Azure Portal → Target Resource Group (e.g., rg-ecommerce-prod)
-  └── Left Menu: "Access control (IAM)"
-        └── Tab: "Role assignments" → see all current assignments
-              └── Button: "+ Add" → "Add role assignment"
-                    └── Step 1 — Role: Search "Contributor" → Select → Next
-                    └── Step 2 — Members:
-                          "Assign access to" = User, group, or service principal
-                          Click "+ Select members" → search alice@company.com
-                          Select → Next
-                    └── Step 3 — Review + assign → Review Principal + Role + Scope
-                          Click "Review + assign"
-                          ✓ Permission active within seconds</div>
-      </section>
-
-      <section id="cli-commands" class="note-section content-section">
-        <h2><span class="section-number">10.</span> Essential CLI Commands for IAM</h2>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1.25rem 0;">
-          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
-            <h4 style="color: #38bdf8; margin-top: 0;">List &amp; Assign Roles</h4>
-            <pre style="font-size: 0.8rem; margin: 0; overflow-x: auto;"><code>az role assignment list   --resource-group my-rg --output table
-
-az role assignment create   --assignee "alice@company.com"   --role "Contributor"   --resource-group "my-rg"</code></pre>
-          </div>
-          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
-            <h4 style="color: #34d399; margin-top: 0;">Managed Identity Assignment</h4>
-            <pre style="font-size: 0.8rem; margin: 0; overflow-x: auto;"><code>az role assignment create   --assignee-object-id "&lt;managed-identity-id&gt;"   --role "Storage Blob Data Reader"   --scope "/subscriptions/&lt;sub&gt;/resourceGroups/my-rg/providers/Microsoft.Storage/storageAccounts/mystorage"</code></pre>
-          </div>
-        </div>
-      </section>
-
-      <section id="summary-checklist" class="note-section content-section">
-        <h2><span class="section-number">11.</span> Summary Checklist</h2>
-        <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.5rem;">
-          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.75rem;">
-            <li style="display: flex; align-items: flex-start; gap: 0.6rem;"><input type="checkbox" id="m7chk1" style="margin-top: 0.25rem;"><label for="m7chk1">I can clearly explain the difference between <strong>Authentication (AuthN)</strong> and <strong>Authorization (AuthZ)</strong> and why AuthN always comes first.</label></li>
-            <li style="display: flex; align-items: flex-start; gap: 0.6rem;"><input type="checkbox" id="m7chk2" style="margin-top: 0.25rem;"><label for="m7chk2">I know the 4 security principal types in <strong>Entra ID</strong>: Users, Groups, Service Principals, and Managed Identities — and when to use each.</label></li>
-            <li style="display: flex; align-items: flex-start; gap: 0.6rem;"><input type="checkbox" id="m7chk3" style="margin-top: 0.25rem;"><label for="m7chk3">I understand why <strong>Managed Identities</strong> eliminate credential sprawl and how the Instance Metadata Service (IMDS) provides automatic token rotation.</label></li>
-            <li style="display: flex; align-items: flex-start; gap: 0.6rem;"><input type="checkbox" id="m7chk4" style="margin-top: 0.25rem;"><label for="m7chk4">I can explain the RBAC formula: <strong>Security Principal + Role Definition + Scope = Role Assignment</strong>.</label></li>
-            <li style="display: flex; align-items: flex-start; gap: 0.6rem;"><input type="checkbox" id="m7chk5" style="margin-top: 0.25rem;"><label for="m7chk5">I understand the 4-level scope hierarchy and that permissions <strong>inherit downwards</strong>: Management Groups &#8594; Subscriptions &#8594; Resource Groups &#8594; Resources.</label></li>
-            <li style="display: flex; align-items: flex-start; gap: 0.6rem;"><input type="checkbox" id="m7chk6" style="margin-top: 0.25rem;"><label for="m7chk6">I know the control-plane/data-plane distinction: <strong>Contributor</strong> does NOT grant access to blob data; you need <code>Storage Blob Data Contributor</code> for that.</label></li>
-            <li style="display: flex; align-items: flex-start; gap: 0.6rem;"><input type="checkbox" id="m7chk7" style="margin-top: 0.25rem;"><label for="m7chk7">I can explain <strong>PIM (Just-In-Time access)</strong> and why it is the enterprise standard for Zero Trust security.</label></li>
-          </ul>
-        </div>
-        <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1.25rem; flex-wrap: wrap; gap: 1rem;">
-          <a href="azure-lecture-6.html" class="btn-secondary" style="text-decoration: none !important;">&#8592; Previous: Module 7: Blob Storage</a>
-          <a href="azure-lecture-9-cost-ssl.html" class="btn-primary" style="text-decoration: none !important;">Next: Module 9: Cost &amp; SSL/TLS &#8594;</a>
-        </div>
-      </section>
-
+      <div class="tutorial-bottom-nav" style="margin-top:2rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="azure-lecture-6.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Module 7: Blob Storage</a>
+        <a href="azure-lecture-9-cost-ssl.html" class="btn-primary" style="text-decoration:none !important;">Module 9: Cost &amp; SSL/TLS &rarr;</a>
+      </div>
     </main>
   </div>
-  </div>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <div class="footer-logo">
-            <span class="logo-box">AK</span>
-            <span class="logo-text">Tech Notes</span>
-          </div>
-          <p class="footer-tagline">
-            Exhaustive, practical, and beginner-friendly reference guides for Cloud Engineering, Machine Learning, and Generative AI.
-          </p>
-        </div>
-        <div class="footer-nav">
-          <div class="footer-col">
-            <h4 class="footer-heading">Microsoft Azure Modules</h4>
-            <ul class="footer-links">
-              <li><a href="azure-lecture-1.html">Module 1: Cloud &amp; Azure Basics</a></li>
-              <li><a href="azure-lecture-2.html">Module 2: Virtual Machines</a></li>
-              <li><a href="azure-lecture-3.html">Module 4: Docker Basics</a></li>
-              <li><a href="azure-lecture-4.html">Module 5: Container Instances (ACI)</a></li>
-              <li><a href="azure-lecture-5.html">Module 6: Container Apps (ACA)</a></li>
-              <li><a href="azure-lecture-6.html">Module 7: Blob Storage</a></li>
-              <li><a href="azure-lecture-7.html">Module 8: IAM &amp; RBAC</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4 class="footer-heading">Navigation</h4>
-            <ul class="footer-links">
-              <li><a href="azure.html">Azure Module Hub</a></li>
-              <li><a href="month-8.html">Month 8 Overview</a></li>
-              <li><a href="index.html">Main Dashboard</a></li>
-              <li><a href="ai-roadmap.html">AI Roadmap</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 Abhimanyu Kotari. Built with precision for aspiring Cloud &amp; AI Engineers.</p>
-      </div>
+  <footer class="acad-footer">
+    <div class="acad-footer-inner">
+      <span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Azure Module 8</span>
+      <a href="azure.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Azure Hub</a>
     </div>
   </footer>
-
   <script src="script.js"></script>
 </body>
 </html>

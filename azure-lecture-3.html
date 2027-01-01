@@ -216,6 +216,28 @@
         </figure>
       </section>
 
+      
+      <section id="docker-quick-flowchart" class="note-section">
+        <h2>Step-by-Step Workflow: Dockerize Any App (Same Steps for FastAPI!)</h2>
+        <div class="topic-def-box">
+          <span class="topic-def-label">Simple Definition</span>
+          <span><strong>Docker</strong> wraps your code, Python/Node runtime, and installed libraries inside one portable box (a <em>container</em>) so it runs the exact same way on your laptop and on Azure.</span>
+        </div>
+        <div class="lab-flowchart">
+<div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 1</span><h3 class="flow-step-title">Start with Your Working App Folder</h3></div><div class="flow-portal-path">VS Code &rarr; Project folder</div><ul class="flow-step-actions"><li>Make sure your app runs locally first (e.g., <code>main.py</code> + <code>requirements.txt</code> for FastAPI).</li></ul><figure class="video-shot-card"><img src="assets/azure-yt/m4d_docker_intro.jpg" alt="VS Code showing project files before Dockerizing" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Sample app folder before creating a Dockerfile</span><a href="https://youtu.be/M1erI5a2wxQ?t=13815" target="_blank" rel="noopener" class="ts-link">&#9654; 03:50:15</a></figcaption></figure></div>
+<div class="flow-arrow">&darr;</div>
+<div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 2</span><h3 class="flow-step-title">Create a Dockerfile</h3></div><div class="flow-portal-path">Project root &rarr; New file: Dockerfile</div><ul class="flow-step-actions"><li>Copy the base image (<code>FROM</code>), set <code>WORKDIR</code>, install deps (<code>RUN</code>), expose port, and set startup command (<code>CMD</code>).</li></ul><figure class="video-shot-card"><img src="assets/azure-yt/m4d_docker_build.jpg" alt="Complete Dockerfile in VS Code" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Complete Dockerfile pattern (same structure for FastAPI)</span><a href="https://youtu.be/M1erI5a2wxQ?t=13920" target="_blank" rel="noopener" class="ts-link">&#9654; 03:52:00</a></figcaption></figure></div>
+<div class="flow-arrow">&darr;</div>
+<div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 3</span><h3 class="flow-step-title">Build the Image &amp; Check Size</h3></div><div class="flow-portal-path">Terminal inside project folder</div><ul class="flow-step-actions"><li>Run <code>docker build -t my-api:v1 .</code> then check with <code>docker images</code>.</li></ul><figure class="video-shot-card"><img src="assets/azure-yt/m3_docker_aks.jpg" alt="Terminal running docker images showing built image size" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Inspecting built image with docker images</span><a href="https://youtu.be/M1erI5a2wxQ?t=13980" target="_blank" rel="noopener" class="ts-link">&#9654; 03:53:00</a></figcaption></figure></div>
+<div class="flow-arrow">&darr;</div>
+<div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 4</span><h3 class="flow-step-title">Run Locally &amp; Push to Azure ACR</h3></div><div class="flow-portal-path">Terminal</div><ul class="flow-step-actions"><li>Test locally: <code>docker run -p 8000:8000 my-api:v1</code>.</li><li>Push to Azure Container Registry (ACR) &rarr; deploy in <strong>Module 6 (Azure Container Apps)</strong>!</li></ul></div>
+</div>
+      </section>
+      <div class="theory-divider">
+        <h2>Theory &amp; Deep Concepts (Read After the Workflow)</h2>
+        <p>Keep scrolling for how containers work under the hood (Namespaces, cgroups, Image layers, Port Forwarding).</p>
+      </div>
+
       <!-- SECTION 1 -->
       <section id="works-on-my-machine" class="note-section content-section">
         <h2><span class="section-number">01.</span> The "It Works on My Machine!" Crisis</h2>
