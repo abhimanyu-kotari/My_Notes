@@ -158,23 +158,23 @@
         <h2>6. Python Code Lab: Binomial, Poisson, Log &amp; Box-Cox</h2>
         <div class="code-wrapper">
           <div class="code-header"><span>python (scipy + numpy)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-          <pre><code>import numpy as np
-from scipy import stats
+          <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> scipy <span class="kw">import</span> stats
 
-# 1. Binomial: P(exactly 2 of 3 friends like the movie, p=0.5)
-print("Binomial P(X=2):", round(stats.binom.pmf(k=2, n=3, p=0.5), 4))  # 0.375
+<span class="com"># 1. Binomial: P(exactly 2 of 3 friends like the movie, p=0.5)</span>
+<span class="func">print</span>(<span class="str">&quot;Binomial P(X=2):&quot;</span>, <span class="func">round</span>(stats.binom.<span class="func">pmf</span>(k=<span class="num">2</span>, n=<span class="num">3</span>, p=<span class="num">0.5</span>), <span class="num">4</span>))  <span class="com"># 0.375</span>
 
-# 2. Poisson: Avg 4 support tickets/hr -> P(exactly 6 tickets next hour)
-print("Poisson P(X=6):", round(stats.poisson.pmf(k=6, mu=4), 4))
+<span class="com"># 2. Poisson: Avg 4 support tickets/hr -&gt; P(exactly 6 tickets next hour)</span>
+<span class="func">print</span>(<span class="str">&quot;Poisson P(X=6):&quot;</span>, <span class="func">round</span>(stats.poisson.<span class="func">pmf</span>(k=<span class="num">6</span>, mu=<span class="num">4</span>), <span class="num">4</span>))
 
-# 3. Fix right-skewed income data using Log & Box-Cox
-incomes = np.array([25, 30, 32, 35, 40, 42, 48, 55, 180, 450], dtype=float)
-log_incomes = np.log1p(incomes)                       # Safe even if value == 0
-boxcox_incomes, best_lambda = stats.boxcox(incomes)   # Strictly positive only (&gt;0)
+<span class="com"># 3. Fix right-skewed income data using Log &amp; Box-Cox</span>
+incomes = np.<span class="func">array</span>([<span class="num">25</span>, <span class="num">30</span>, <span class="num">32</span>, <span class="num">35</span>, <span class="num">40</span>, <span class="num">42</span>, <span class="num">48</span>, <span class="num">55</span>, <span class="num">180</span>, <span class="num">450</span>], dtype=<span class="func">float</span>)
+log_incomes = np.<span class="func">log1p</span>(incomes)                       <span class="com"># Safe even if value == 0</span>
+boxcox_incomes, best_lambda = stats.<span class="func">boxcox</span>(incomes)   <span class="com"># Strictly positive only (&gt;0)</span>
 
-print(f"Skew before: {stats.skew(incomes):.2f}")
-print(f"Skew after log1p: {stats.skew(log_incomes):.2f}")
-print(f"Skew after Box-Cox (lambda={best_lambda:.2f}): {stats.skew(boxcox_incomes):.2f}")</code></pre>
+<span class="func">print</span>(<span class="str">f&quot;Skew before: {stats.skew(incomes):.2f}&quot;</span>)
+<span class="func">print</span>(<span class="str">f&quot;Skew after log1p: {stats.skew(log_incomes):.2f}&quot;</span>)
+<span class="func">print</span>(<span class="str">f&quot;Skew after Box-Cox (lambda={best_lambda:.2f}): {stats.skew(boxcox_incomes):.2f}&quot;</span>)</code></pre>
         </div>
       </section>
 

@@ -174,28 +174,28 @@
         <h2>6. Python Code Lab: PMF, PDF, CDF &amp; KDE in 15 Lines</h2>
         <div class="code-wrapper">
           <div class="code-header"><span>python (scipy + numpy + seaborn)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-          <pre><code>import numpy as np
-from scipy import stats
+          <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> scipy <span class="kw">import</span> stats
 
-# 1. PMF (Discrete): P(rolling exactly 3 on a fair die)
-die_pmf = 1 / 6
-print("PMF P(X=3):", round(die_pmf, 4))
+<span class="com"># 1. PMF (Discrete): P(rolling exactly 3 on a fair die)</span>
+die_pmf = <span class="num">1</span> / <span class="num">6</span>
+<span class="func">print</span>(<span class="str">&quot;PMF P(X=3):&quot;</span>, <span class="func">round</span>(die_pmf, <span class="num">4</span>))
 
-# 2. PDF & CDF (Continuous): Heights ~ Normal(mean=170 cm, std=8 cm)
-height_dist = stats.norm(loc=170, scale=8)
+<span class="com"># 2. PDF &amp; CDF (Continuous): Heights ~ Normal(mean=170 cm, std=8 cm)</span>
+height_dist = stats.<span class="func">norm</span>(loc=<span class="num">170</span>, scale=<span class="num">8</span>)
 
-# Probability someone is between 165 cm and 180 cm -> F(180) - F(165)
-prob_range = height_dist.cdf(180) - height_dist.cdf(165)
-print(f"P(165 &lt;= Height &lt;= 180) = {prob_range:.4f} ({prob_range*100:.1f}%)")
+<span class="com"># Probability someone is between 165 cm and 180 cm -&gt; F(180) - F(165)</span>
+prob_range = height_dist.<span class="func">cdf</span>(<span class="num">180</span>) - height_dist.<span class="func">cdf</span>(<span class="num">165</span>)
+<span class="func">print</span>(<span class="str">f&quot;P(165 &lt;= Height &lt;= 180) = {prob_range:.4f} ({prob_range*100:.1f}%)&quot;</span>)
 
-# Reverse lookup (Percent Point Function = Inverse CDF): 95th percentile height
-p95 = height_dist.ppf(0.95)
-print(f"95th percentile height = {p95:.2f} cm")
+<span class="com"># Reverse lookup (Percent Point Function = Inverse CDF): 95th percentile height</span>
+p95 = height_dist.<span class="func">ppf</span>(<span class="num">0.95</span>)
+<span class="func">print</span>(<span class="str">f&quot;95th percentile height = {p95:.2f} cm&quot;</span>)
 
-# 3. Non-Parametric KDE on real/sample data
-samples = np.random.normal(loc=170, scale=8, size=500)
-kde = stats.gaussian_kde(samples, bw_method="scott")  # Scott's bandwidth rule
-print("Estimated density at 170 cm:", round(float(kde(170)), 4))</code></pre>
+<span class="com"># 3. Non-Parametric KDE on real/sample data</span>
+samples = np.random.<span class="func">normal</span>(loc=<span class="num">170</span>, scale=<span class="num">8</span>, size=<span class="num">500</span>)
+kde = stats.<span class="func">gaussian_kde</span>(samples, bw_method=<span class="str">&quot;scott&quot;</span>)  <span class="com"># Scott&#x27;s bandwidth rule</span>
+<span class="func">print</span>(<span class="str">&quot;Estimated density at 170 cm:&quot;</span>, <span class="func">round</span>(<span class="func">float</span>(<span class="func">kde</span>(<span class="num">170</span>)), <span class="num">4</span>))</code></pre>
         </div>
       </section>
 

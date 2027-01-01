@@ -155,30 +155,30 @@
         <h2>4. Python Code Lab: Simulate CLT, Compute 95% CI &amp; Run t-Test</h2>
         <div class="code-wrapper">
           <div class="code-header"><span>python (numpy + scipy.stats)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-          <pre><code>import numpy as np
-from scipy import stats
+          <pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> scipy <span class="kw">import</span> stats
 
-rng = np.random.default_rng(42)
+rng = np.random.<span class="func">default_rng</span>(<span class="num">42</span>)
 
-# 1. CLT Simulation: start with VERY skewed exponential data
-pop = rng.exponential(scale=10.0, size=50_000)
-sample_means = [rng.choice(pop, size=40, replace=False).mean() for _ in range(1000)]
-print(f"Pop mean: {pop.mean():.2f} | Mean of sample means: {np.mean(sample_means):.2f}")
-print(f"Theoretical SE: {pop.std()/np.sqrt(40):.2f} | Observed SE: {np.std(sample_means):.2f}")
+<span class="com"># 1. CLT Simulation: start with VERY skewed exponential data</span>
+pop = rng.<span class="func">exponential</span>(scale=<span class="num">10.0</span>, size=50_000)
+sample_means = [rng.<span class="func">choice</span>(pop, size=<span class="num">40</span>, replace=<span class="bool">False</span>).<span class="func">mean</span>() <span class="kw">for</span> _ <span class="kw">in</span> <span class="func">range</span>(<span class="num">1000</span>)]
+<span class="func">print</span>(<span class="str">f&quot;Pop mean: {pop.mean():.2f} | Mean of sample means: {np.mean(sample_means):.2f}&quot;</span>)
+<span class="func">print</span>(<span class="str">f&quot;Theoretical SE: {pop.std()/np.sqrt(40):.2f} | Observed SE: {np.std(sample_means):.2f}&quot;</span>)
 
-# 2. 95% Confidence Interval (unknown sigma -> Student's t-interval)
-sample = np.array([49.7, 50.2, 48.9, 51.1, 49.4, 50.5, 49.0, 50.1])
-ci_low, ci_high = stats.t.interval(
-    confidence=0.95,
-    df=len(sample) - 1,
-    loc=sample.mean(),
-    scale=stats.sem(sample)
+<span class="com"># 2. 95% Confidence Interval (unknown sigma -&gt; Student&#x27;s t-interval)</span>
+sample = np.<span class="func">array</span>([<span class="num">49.7</span>, <span class="num">50.2</span>, <span class="num">48.9</span>, <span class="num">51.1</span>, <span class="num">49.4</span>, <span class="num">50.5</span>, <span class="num">49.0</span>, <span class="num">50.1</span>])
+ci_low, ci_high = stats.t.<span class="func">interval</span>(
+    confidence=<span class="num">0.95</span>,
+    df=<span class="func">len</span>(sample) - <span class="num">1</span>,
+    loc=sample.<span class="func">mean</span>(),
+    scale=stats.<span class="func">sem</span>(sample)
 )
-print(f"95% CI: [{ci_low:.2f}, {ci_high:.2f}]")
+<span class="func">print</span>(<span class="str">f&quot;95% CI: [{ci_low:.2f}, {ci_high:.2f}]&quot;</span>)
 
-# 3. One-sample t-test (H0: true mean == 50)
-t_stat, p_val = stats.ttest_1samp(sample, popmean=50.0)
-print(f"t = {t_stat:.3f}, p-value = {p_val:.4f} ->", "Reject H0" if p_val &lt; 0.05 else "Fail to reject H0")</code></pre>
+<span class="com"># 3. One-sample t-test (H0: true mean == 50)</span>
+t_stat, p_val = stats.<span class="func">ttest_1samp</span>(sample, popmean=<span class="num">50.0</span>)
+<span class="func">print</span>(<span class="str">f&quot;t = {t_stat:.3f}, p-value = {p_val:.4f} -&gt;&quot;</span>, <span class="str">&quot;Reject H0&quot;</span> <span class="kw">if</span> p_val &lt; <span class="num">0.05</span> <span class="kw">else</span> <span class="str">&quot;Fail to reject H0&quot;</span>)</code></pre>
         </div>
       </section>
 

@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Module 11: Week 4 Practice Scripts &amp; Mini Projects | Python</title>
-  <meta name="description" content="Month 1 Week 4 milestone mini projects from the roadmap: Unit Converter, Expense Tracker (JSON + try/except), Basic CSV Data Cleaner, and starter practice drills.">
+  <title>Week 4 Practice Scripts & Mini Projects | Complete Python Study Notes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,151 +38,205 @@
         </button>
       </div>
       <ul class="sidebar-nav">
-        <li class="sidebar-group-label">Week 4 Mini Projects</li>
-        <li><a href="#proj1" class="sidebar-link active">1. Unit Converter CLI</a></li>
+        <li><a href="#proj1" class="sidebar-link">1. Unit Converter CLI</a></li>
         <li><a href="#proj2" class="sidebar-link">2. Expense Tracker (JSON)</a></li>
         <li><a href="#proj3" class="sidebar-link">3. Basic CSV Data Cleaner</a></li>
-        <li><a href="#drills" class="sidebar-link">4. 10 Quick Practice Drills</a></li>
+        <li><a href="#drills" class="sidebar-link">4. 10 Practice Drills</a></li>
       </ul>
     </aside>
 
     <main class="docs-content">
-      <header class="tutorial-hero">
-        <div class="breadcrumb" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
-          <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> /
-          <a href="month-1.html" style="color: inherit; text-decoration: none;">Month 1</a> /
-          <a href="python.html" style="color: inherit; text-decoration: none;">Python</a> /
-          <span style="color: #50e6ff;">Module 11</span>
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Module 11 Notes</span>
+          <span class="tag">Theory + Analogies</span>
+          <span class="tag">Syntax Highlighted</span>
+          <span class="tag">Expected Outputs</span>
         </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.85rem;">
-          <span class="tag">MODULE 11</span>
-          <span class="prio-badge prio-must">Roadmap Milestone</span>
-        </div>
-        <h1 class="tutorial-main-title" style="margin:0 0 0.65rem;">Week 4 Practice Scripts &amp; Mini Projects</h1>
-        <p style="margin:0; color:var(--text-secondary); line-height:1.6;">The exact 3 Python mini-projects listed on your Month 1 roadmap &mdash; combining loops, dicts, functions, file I/O, JSON, and <code>try/except</code>.</p>
-      </header>
+        <h1 class="lecture-main-title">Week 4 Practice Scripts & Mini Projects</h1>
+        <p class="lecture-lead"><strong>What is this topic?</strong> The exact 3 hands-on Python mini-projects from your Month 1 roadmap &mdash; explained step by step with planning notes, color-highlighted code, expected terminal outputs, and 10 practice drills.<br><strong>Why do we build them?</strong> Reading syntax isn&rsquo;t enough &mdash; combining dictionaries, file I/O, JSON, and error handling into tiny working tools locks everything into memory.</p>
+      </div>
 
-      <section id="proj1" class="note-section">
-        <h2>Project 1: Unit Converter CLI</h2>
-        <div class="code-wrapper">
-          <div class="code-header"><span>unit_converter.py</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-          <pre><code>CONVERSIONS = {
-    "1": ("km -> miles", lambda v: v * 0.621371),
-    "2": ("C -> F",      lambda v: (v * 9 / 5) + 32),
-    "3": ("kg -> lbs",   lambda v: v * 2.20462),
+
+      <section id="proj1" class="note-section content-section">
+        <h2><span class="section-number">01.</span> Mini Project 1: Unit Converter CLI</h2>
+        <div class="concept-box">
+          <div class="concept-title">Goal &amp; Skills Practiced</div>
+          <p><strong>What it builds:</strong> A simple menu app converting km &rarr; miles, &deg;C &rarr; &deg;F, and kg &rarr; lbs.<br>
+          <strong>Concepts combined:</strong> Dictionaries, <code>lambda</code> functions, <code>input()</code>, <code>if not in</code> checks, and <code>try / except ValueError</code>.</p>
+        </div>
+        <h3>How to Think About It Before Coding (3 Steps)</h3>
+        <ol>
+          <li>Store each conversion option in a dictionary so you don&rsquo;t need messy <code>if/elif/elif</code> chains.</li>
+          <li>Show the menu, read the user&rsquo;s choice, and verify it actually exists in the dictionary.</li>
+          <li>Convert the user&rsquo;s number with <code>float()</code> inside <code>try/except</code> so typing <code>"abc"</code> won&rsquo;t crash.</li>
+        </ol>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">unit_converter.py</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Map each menu number to (display_label, conversion_formula)</span>
+CONVERSIONS = {
+    <span class="str">&quot;1&quot;</span>: (<span class="str">&quot;km -&gt; miles&quot;</span>, <span class="kw">lambda</span> v: v * <span class="num">0.621371</span>),
+    <span class="str">&quot;2&quot;</span>: (<span class="str">&quot;C -&gt; F&quot;</span>,      <span class="kw">lambda</span> v: (v * <span class="num">9</span> / <span class="num">5</span>) + <span class="num">32</span>),
+    <span class="str">&quot;3&quot;</span>: (<span class="str">&quot;kg -&gt; lbs&quot;</span>,   <span class="kw">lambda</span> v: v * <span class="num">2.20462</span>),
 }
 
-def main():
-    for key, (label, _) in CONVERSIONS.items():
-        print(f"{key}. {label}")
-    choice = input("Pick option (1-3): ").strip()
-    if choice not in CONVERSIONS:
-        print("Invalid option.")
-        return
-    try:
-        val = float(input("Enter value: "))
-    except ValueError:
-        print("Please enter a valid number.")
-        return
-    label, fn = CONVERSIONS[choice]
-    print(f"{label}: {val} -> {fn(val):.2f}")
+<span class="kw">def</span> <span class="func">main</span>():
+    <span class="func">print</span>(<span class="str">&quot;=== Unit Converter ===&quot;</span>)
+    <span class="kw">for</span> key, (label, _) <span class="kw">in</span> CONVERSIONS.<span class="func">items</span>():
+        <span class="func">print</span>(<span class="str">f&quot;{key}. {label}&quot;</span>)
 
-if __name__ == "__main__":
-    main()</code></pre>
-        </div>
+    choice = <span class="func">input</span>(<span class="str">&quot;Pick option (1-3): &quot;</span>).<span class="func">strip</span>()
+    <span class="kw">if</span> choice <span class="kw">not</span> <span class="kw">in</span> CONVERSIONS:
+        <span class="func">print</span>(<span class="str">&quot;Invalid option. Please run again and pick 1, 2, or 3.&quot;</span>)
+        <span class="kw">return</span>
+
+    <span class="kw">try</span>:
+        value = <span class="func">float</span>(<span class="func">input</span>(<span class="str">&quot;Enter value to convert: &quot;</span>))
+    <span class="kw">except</span> <span class="cls">ValueError</span>:
+        <span class="func">print</span>(<span class="str">&quot;Error: please enter a valid number (like 10 or 37.5).&quot;</span>)
+        <span class="kw">return</span>
+
+    label, formula = CONVERSIONS[choice]
+    <span class="func">print</span>(<span class="str">f&quot;{label}: {value} -&gt; {formula(value):.2f}&quot;</span>)
+
+<span class="kw">if</span> __name__ == <span class="str">&quot;__main__&quot;</span>:
+    <span class="func">main</span>()</code></pre></div>
+        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0; padding:0; background:transparent; color:inherit; font-family:var(--font-mono); font-size:0.85rem; white-space:pre-wrap;">=== Unit Converter ===
+1. km -> miles
+2. C -> F
+3. kg -> lbs
+Pick option (1-3): 1
+Enter value to convert: 10
+km -> miles: 10.0 -> 6.21</pre></div>
       </section>
 
-      <section id="proj2" class="note-section">
-        <h2>Project 2: Expense Tracker (Saved to JSON)</h2>
-        <div class="code-wrapper">
-          <div class="code-header"><span>expense_tracker.py</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-          <pre><code>import json
-from pathlib import Path
-
-DB = Path("expenses.json")
-
-def load_expenses() -&gt; list[dict]:
-    if not DB.exists():
-        return []
-    return json.loads(DB.read_text(encoding="utf-8"))
-
-def add_expense(item: str, amount: float, category: str = "general"):
-    if amount &lt;= 0:
-        raise ValueError("Amount must be positive")
-    data = load_expenses()
-    data.append({"item": item.strip(), "amount": amount, "category": category})
-    DB.write_text(json.dumps(data, indent=2), encoding="utf-8")
-
-def summary():
-    data = load_expenses()
-    total = sum(e["amount"] for e in data)
-    by_cat: dict[str, float] = {}
-    for e in data:
-        by_cat[e["category"]] = by_cat.get(e["category"], 0.0) + e["amount"]
-    print(f"Total spent: {total:.2f}")
-    print("By category:", by_cat)
-
-if __name__ == "__main__":
-    add_expense("Coffee", 120, "food")
-    add_expense("Books", 450, "study")
-    summary()</code></pre>
+      <section id="proj2" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Mini Project 2: Expense Tracker (Saved to JSON)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Goal &amp; Skills Practiced</div>
+          <p><strong>What it builds:</strong> A personal expense tracker that remembers your spending even after you close Python.<br>
+          <strong>Concepts combined:</strong> File I/O (Module 7), <code>json</code>, <code>pathlib.Path</code>, dictionaries, <code>raise ValueError</code>, and <code>.get()</code> aggregation (the same logic as SQL <code>GROUP BY</code>!).</p>
         </div>
+        <h3>Why Use JSON Instead of a Plain <code>.txt</code> File?</h3>
+        <p>A plain text file stores just raw strings, so reading numbers back takes manual splitting. <strong>JSON</strong> preserves Python lists, dictionaries, strings, and numbers natively &mdash; and JSON is the <em>exact format</em> FastAPI APIs send and receive in Month 8!</p>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">expense_tracker.py</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> json
+<span class="kw">from</span> pathlib <span class="kw">import</span> <span class="cls">Path</span>
+
+DB_FILE = <span class="cls">Path</span>(<span class="str">&quot;expenses.json&quot;</span>)
+
+<span class="kw">def</span> <span class="func">load_expenses</span>():
+    <span class="com"># Return an empty list if the file hasn&#x27;t been created yet</span>
+    <span class="kw">if</span> <span class="kw">not</span> DB_FILE.<span class="func">exists</span>():
+        <span class="kw">return</span> []
+    <span class="kw">return</span> json.<span class="func">loads</span>(DB_FILE.<span class="func">read_text</span>(encoding=<span class="str">&quot;utf-8&quot;</span>))
+
+<span class="kw">def</span> <span class="func">add_expense</span>(item, amount, category=<span class="str">&quot;general&quot;</span>):
+    <span class="kw">if</span> amount &lt;= <span class="num">0</span>:
+        <span class="kw">raise</span> <span class="cls">ValueError</span>(<span class="str">&quot;Amount must be greater than zero!&quot;</span>)
+    data = <span class="func">load_expenses</span>()
+    data.<span class="func">append</span>({
+        <span class="str">&quot;item&quot;</span>: item.<span class="func">strip</span>(),
+        <span class="str">&quot;amount&quot;</span>: amount,
+        <span class="str">&quot;category&quot;</span>: category.<span class="func">lower</span>()
+    })
+    DB_FILE.<span class="func">write_text</span>(json.<span class="func">dumps</span>(data, indent=<span class="num">2</span>), encoding=<span class="str">&quot;utf-8&quot;</span>)
+
+<span class="kw">def</span> <span class="func">print_summary</span>():
+    data = <span class="func">load_expenses</span>()
+    total = <span class="func">sum</span>(row[<span class="str">&quot;amount&quot;</span>] <span class="kw">for</span> row <span class="kw">in</span> data)
+
+    <span class="com"># Group totals by category using dict.get()</span>
+    by_category = {}
+    <span class="kw">for</span> row <span class="kw">in</span> data:
+        cat = row[<span class="str">&quot;category&quot;</span>]
+        by_category[cat] = by_category.<span class="func">get</span>(cat, <span class="num">0.0</span>) + row[<span class="str">&quot;amount&quot;</span>]
+
+    <span class="func">print</span>(<span class="str">f&quot;Total spent: {total:.2f}&quot;</span>)
+    <span class="kw">for</span> cat, amt <span class="kw">in</span> by_category.<span class="func">items</span>():
+        <span class="func">print</span>(<span class="str">f&quot;  - {cat}: {amt:.2f}&quot;</span>)
+
+<span class="kw">if</span> __name__ == <span class="str">&quot;__main__&quot;</span>:
+    <span class="func">add_expense</span>(<span class="str">&quot;Coffee&quot;</span>, <span class="num">120</span>, <span class="str">&quot;food&quot;</span>)
+    <span class="func">add_expense</span>(<span class="str">&quot;Python Book&quot;</span>, <span class="num">450</span>, <span class="str">&quot;study&quot;</span>)
+    <span class="func">add_expense</span>(<span class="str">&quot;Lunch&quot;</span>, <span class="num">180</span>, <span class="str">&quot;food&quot;</span>)
+    <span class="func">print_summary</span>()</code></pre></div>
+        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0; padding:0; background:transparent; color:inherit; font-family:var(--font-mono); font-size:0.85rem; white-space:pre-wrap;">Total spent: 750.00
+  - food: 300.00
+  - study: 450.00</pre></div>
       </section>
 
-      <section id="proj3" class="note-section">
-        <h2>Project 3: Basic CSV Data Cleaner (Real Data Science Prep!)</h2>
-        <div class="code-wrapper">
-          <div class="code-header"><span>csv_cleaner.py</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-          <pre><code>import csv
+      <section id="proj3" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Mini Project 3: Basic CSV Data Cleaner (Real Data Science!)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Goal &amp; Real-World Connection</div>
+          <p><strong>What it builds:</strong> A script that reads a messy sales CSV and writes a clean CSV with zero extra spaces, zero broken numbers, zero negative sales, and zero duplicate rows.<br>
+          <strong>Why it matters:</strong> Real datasets are always messy &mdash; before learning Pandas in Month 2, building a cleaner in pure Python shows you <em>exactly</em> what Pandas does under the hood!</p>
+        </div>
+        <h3>The 4 Cleaning Rules Applied Row-by-Row</h3>
+        <ul>
+          <li><strong>Trim &amp; standardize text:</strong> <code>"  alice smith "</code> &rarr; <code>"Alice Smith"</code> using <code>.strip().title()</code>.</li>
+          <li><strong>Catch bad numbers:</strong> If <code>amount</code> is <code>"N/A"</code> or blank, <code>try/except ValueError</code> safely skips it instead of crashing.</li>
+          <li><strong>Drop invalid business values:</strong> Skip empty customer names or <code>amount &lt;= 0</code>.</li>
+          <li><strong>Deduplicate fast with a <code>set</code>:</strong> Checking <code>key in seen</code> takes instant $O(1)$ time (Module 4!).</li>
+        </ul>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">csv_cleaner.py</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> csv
 
-def clean_sales_csv(input_path: str, output_path: str):
-    seen = set()
+<span class="kw">def</span> <span class="func">clean_sales_csv</span>(input_path, output_path):
+    seen = <span class="func">set</span>()          <span class="com"># Tracks unique (customer, date, amount) rows</span>
     cleaned_rows = []
-    skipped = 0
+    skipped = <span class="num">0</span>
 
-    with open(input_path, newline="", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            name = row["customer"].strip().title()
-            try:
-                amount = float(row["amount"].strip())
-            except (ValueError, AttributeError):
-                skipped += 1
-                continue
-            key = (name, row["date"].strip(), amount)
-            if not name or amount &lt;= 0 or key in seen:
-                skipped += 1
-                continue
-            seen.add(key)
-            cleaned_rows.append({"customer": name, "date": row["date"].strip(), "amount": amount})
+    <span class="kw">with</span> <span class="func">open</span>(input_path, newline=<span class="str">&quot;&quot;</span>, encoding=<span class="str">&quot;utf-8&quot;</span>) <span class="kw">as</span> infile:
+        reader = csv.<span class="cls">DictReader</span>(infile)
+        <span class="kw">for</span> row <span class="kw">in</span> reader:
+            name = row[<span class="str">&quot;customer&quot;</span>].<span class="func">strip</span>().<span class="func">title</span>()
+            date = row[<span class="str">&quot;date&quot;</span>].<span class="func">strip</span>()
+            <span class="kw">try</span>:
+                amount = <span class="func">float</span>(row[<span class="str">&quot;amount&quot;</span>].<span class="func">strip</span>())
+            <span class="kw">except</span> (<span class="cls">ValueError</span>, <span class="cls">AttributeError</span>):
+                skipped += <span class="num">1</span>
+                <span class="kw">continue</span>
 
-    with open(output_path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["customer", "date", "amount"])
-        writer.writeheader()
-        writer.writerows(cleaned_rows)
+            key = (name, date, amount)
+            <span class="kw">if</span> <span class="kw">not</span> name <span class="kw">or</span> amount &lt;= <span class="num">0</span> <span class="kw">or</span> key <span class="kw">in</span> seen:
+                skipped += <span class="num">1</span>
+                <span class="kw">continue</span>
 
-    print(f"Saved {len(cleaned_rows)} clean rows | Skipped {skipped} bad/duplicate rows")</code></pre>
+            seen.<span class="func">add</span>(key)
+            cleaned_rows.<span class="func">append</span>({<span class="str">&quot;customer&quot;</span>: name, <span class="str">&quot;date&quot;</span>: date, <span class="str">&quot;amount&quot;</span>: amount})
+
+    <span class="kw">with</span> <span class="func">open</span>(output_path, <span class="str">&quot;w&quot;</span>, newline=<span class="str">&quot;&quot;</span>, encoding=<span class="str">&quot;utf-8&quot;</span>) <span class="kw">as</span> outfile:
+        writer = csv.<span class="cls">DictWriter</span>(outfile, fieldnames=[<span class="str">&quot;customer&quot;</span>, <span class="str">&quot;date&quot;</span>, <span class="str">&quot;amount&quot;</span>])
+        writer.<span class="func">writeheader</span>()
+        writer.<span class="func">writerows</span>(cleaned_rows)
+
+    <span class="func">print</span>(<span class="str">f&quot;Saved {len(cleaned_rows)} clean rows | Skipped {skipped} bad/duplicate rows&quot;</span>)</code></pre></div>
+        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0; padding:0; background:transparent; color:inherit; font-family:var(--font-mono); font-size:0.85rem; white-space:pre-wrap;">Saved 18 clean rows | Skipped 4 bad/duplicate rows</pre></div>
+      </section>
+
+      <section id="drills" class="note-section content-section">
+        <h2><span class="section-number">04.</span> 10 Practice Drills (With Hints!)</h2>
+        <p>Try writing each one yourself inside a Jupyter/Colab notebook before checking hints &mdash; this builds real coding confidence:</p>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>#</th><th>Problem</th><th>Concept Tested</th><th>Quick Hint</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>Reverse a string without <code>[::-1]</code></td><td>Loops &amp; Strings</td><td>Prepend each char: <code>rev = ch + rev</code></td></tr>
+              <tr><td>2</td><td>Count word frequencies in a sentence</td><td>Dictionaries</td><td><code>counts[w] = counts.get(w, 0) + 1</code></td></tr>
+              <tr><td>3</td><td>Find 2nd largest number without sorting</td><td>Conditionals &amp; Loops</td><td>Track <code>first</code> and <code>second</code></td></tr>
+              <tr><td>4</td><td>Remove duplicates keeping original order</td><td>Sets + Lists</td><td>Use a <code>seen</code> set while appending</td></tr>
+              <tr><td>5</td><td>Check if two words are anagrams</td><td>Strings</td><td>Compare <code>sorted(a.lower()) == sorted(b.lower())</code></td></tr>
+              <tr><td>6</td><td>Flatten <code>[[1,2],[3,4],[5]]</code></td><td>Comprehensions</td><td><code>[x for row in grid for x in row]</code></td></tr>
+              <tr><td>7</td><td>Mean, median &amp; variance from scratch</td><td>Stats Bridge</td><td>Reuse formulas from Statistics Module 2!</td></tr>
+              <tr><td>8</td><td>Simulate 10,000 coin tosses &rarr; P(Heads)</td><td>Probability Bridge</td><td><code>random.choice(["H", "T"])</code></td></tr>
+              <tr><td>9</td><td>Top 5 most common words in a <code>.txt</code> file</td><td>File I/O + Sorting</td><td><code>sorted(counts.items(), key=lambda x: x[1], reverse=True)[:5]</code></td></tr>
+              <tr><td>10</td><td><code>Student</code> class with safe <code>add_mark()</code></td><td>OOP + Errors</td><td><code>raise ValueError</code> if mark not in 0&ndash;100</td></tr>
+            </tbody>
+          </table>
         </div>
       </section>
 
-      <section id="drills" class="note-section">
-        <h2>4. 10 Quick Practice Drills (Try Without Looking!)</h2>
-        <ol style="line-height: 1.85; color: var(--text-secondary);">
-          <li>Reverse a string without using <code>[::-1]</code>.</li>
-          <li>Count frequency of each word in a sentence using a dictionary.</li>
-          <li>Find the 2nd largest number in a list without sorting.</li>
-          <li>Remove duplicates from a list while keeping original order.</li>
-          <li>Check if two strings are anagrams (<code>"listen"</code>, <code>"silent"</code>).</li>
-          <li>Flatten a nested list <code>[[1, 2], [3, 4], [5]]</code> using a list comprehension.</li>
-          <li>Compute mean, median, and variance of a list from scratch (connects to Statistics!).</li>
-          <li>Simulate 10,000 coin tosses with <code>random.choice</code> and print empirical P(Heads).</li>
-          <li>Read a text file and print the top 5 most common words.</li>
-          <li>Create a <code>Student</code> class with <code>add_mark()</code> and <code>average()</code> methods + error check for marks outside 0&ndash;100.</li>
-        </ol>
-      </section>
 
-      <div class="tutorial-bottom-nav" style="margin-top:2rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
-        <a href="python-lecture-10-errors-essentials.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Module 10: Errors &amp; Essentials</a>
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="python-lecture-10-errors-essentials.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Module 10: Errors & Essentials</a>
         <a href="statistics.html" class="btn-primary" style="text-decoration:none !important;">Next: Statistics &rarr;</a>
       </div>
     </main>

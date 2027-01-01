@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Module 10: Error Handling, Modules &amp; Pythonic Essentials | Python</title>
-  <meta name="description" content="Missing Month 1 Python essentials for Data Science & FastAPI: try/except/finally error handling, modules & virtual environments, comprehensions, lambda, enumerate/zip, and type hints.">
+  <title>Error Handling, Modules & Pythonic Essentials | Complete Python Study Notes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -39,171 +38,245 @@
         </button>
       </div>
       <ul class="sidebar-nav">
-        <li class="sidebar-group-label">Month 1 &bull; Week 2 Gap Fill</li>
-        <li><a href="#errors" class="sidebar-link active">1. Error Handling (try / except)</a></li>
-        <li><a href="#exceptions" class="sidebar-link">2. Common Exceptions Table</a></li>
-        <li><a href="#venv" class="sidebar-link">3. Modules, pip &amp; venv</a></li>
-        <li><a href="#comprehensions" class="sidebar-link">4. List &amp; Dict Comprehensions</a></li>
-        <li><a href="#lambda" class="sidebar-link">5. lambda, zip &amp; enumerate</a></li>
-        <li><a href="#type-hints" class="sidebar-link">6. Type Hints (FastAPI Ready!)</a></li>
+        <li><a href="#errors" class="sidebar-link">1. Error Handling (try / except)</a></li>
+        <li><a href="#exceptions" class="sidebar-link">2. 6 Common Exceptions</a></li>
+        <li><a href="#venv" class="sidebar-link">3. Modules, pip & venv</a></li>
+        <li><a href="#comprehensions" class="sidebar-link">4. List & Dict Comprehensions</a></li>
+        <li><a href="#lambda" class="sidebar-link">5. lambda, enumerate & zip</a></li>
+        <li><a href="#type-hints" class="sidebar-link">6. Type Hints (FastAPI Ready)</a></li>
       </ul>
     </aside>
 
     <main class="docs-content">
-      <header class="tutorial-hero">
-        <div class="breadcrumb" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
-          <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> /
-          <a href="month-1.html" style="color: inherit; text-decoration: none;">Month 1</a> /
-          <a href="python.html" style="color: inherit; text-decoration: none;">Python</a> /
-          <span style="color: #50e6ff;">Module 10</span>
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Module 10 Notes</span>
+          <span class="tag">Theory + Analogies</span>
+          <span class="tag">Syntax Highlighted</span>
+          <span class="tag">Expected Outputs</span>
         </div>
-        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.85rem;">
-          <span class="tag">MODULE 10</span>
-          <span class="prio-badge prio-must">Essential for DS &amp; FastAPI</span>
-        </div>
-        <h1 class="tutorial-main-title" style="margin:0 0 0.65rem;">Error Handling, Modules &amp; Pythonic Essentials</h1>
-        <p style="margin:0; color:var(--text-secondary); line-height:1.6;">Fills the exact Month 1 roadmap topics missing from Modules 1&ndash;9 so you&rsquo;re ready for Pandas, Machine Learning, and FastAPI without surprises.</p>
-      </header>
+        <h1 class="lecture-main-title">Error Handling, Modules & Pythonic Essentials</h1>
+        <p class="lecture-lead"><strong>What is this topic?</strong> The everyday Python safety tools and shortcuts that turn beginner scripts into reliable, Data-Science-ready code: catching crashes safely, isolating project libraries with <code>venv</code>, writing clean 1-line comprehensions, using <code>lambda</code> / <code>enumerate</code> / <code>zip</code>, and adding Type Hints.<br><strong>Why do we use it?</strong> Every Pandas pipeline, Machine Learning script, and FastAPI server (Month 8!) uses these exact patterns daily.</p>
+      </div>
 
-      <section id="errors" class="note-section">
-        <h2>1. Error Handling (<code>try / except / else / finally</code>)</h2>
-        <div class="topic-def-box">
-          <span class="topic-def-label">Simple Definition</span>
-          <span><strong>Error Handling</strong> catches runtime crashes gracefully so your script or FastAPI server prints a clean message (or returns HTTP 400) instead of crashing completely.</span>
+
+      <section id="errors" class="note-section content-section">
+        <h2><span class="section-number">01.</span> Error Handling (<code>try / except / else / finally</code>)</h2>
+
+        <h3>Why Do Programs Crash?</h3>
+        <p>Normally, if Python hits <strong>one</strong> problem &mdash; like dividing by zero, reading a missing CSV file, or a user typing <code>"hello"</code> when you expected an age &mdash; Python <strong>immediately stops the entire program</strong> and prints a scary red traceback.</p>
+        <p>In real software (especially a live FastAPI server or a data pipeline processing 100,000 rows), one bad row should <strong>never</strong> crash the whole app!</p>
+
+        <div class="concept-box">
+          <div class="concept-title">Real-Life Analogy: A Car&rsquo;s Airbag &amp; Seatbelt</div>
+          <p>When you drive normally, the <strong>airbag (<code>except</code>)</strong> does nothing &mdash; your <strong><code>try</code></strong> code runs smoothly.</p>
+          <p>If an unexpected accident (error) happens, instead of disaster, the <strong>airbag catches you safely</strong>, handles the situation gracefully, and lets you continue cleanly. And <strong><code>finally</code></strong> is like turning off the engine and stepping out safely &mdash; it runs <em>no matter what happened!</em></p>
         </div>
-        <div class="workflow-strip">
-          <span class="wf-step">try (risky code)</span><span class="wf-arrow">&rarr;</span>
-          <span class="wf-step">except (if error)</span><span class="wf-arrow">&rarr;</span>
-          <span class="wf-step">else (if no error)</span><span class="wf-arrow">&rarr;</span>
-          <span class="wf-step">finally (always runs)</span>
-        </div>
-        <div class="code-wrapper">
-          <div class="code-header"><span>python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-          <pre><code>def safe_divide(a: float, b: float):
-    try:
+
+        <h3>The 4 Keywords Explained Simply</h3>
+        <ul>
+          <li><strong><code>try:</code></strong> Put the "risky" code here (code that <em>might</em> fail, like dividing, opening a file, or converting text to a number).</li>
+          <li><strong><code>except SomeError:</code></strong> Runs <strong>only if</strong> that error happens inside <code>try</code>. Lets you print a friendly message or return a fallback value instead of crashing.</li>
+          <li><strong><code>else:</code></strong> (Optional) Runs <strong>only if NO error</strong> happened inside <code>try</code>.</li>
+          <li><strong><code>finally:</code></strong> (Optional) <strong>Always runs</strong> at the end &mdash; whether there was an error or not (great for cleanup like closing connections or printing "Done").</li>
+        </ul>
+
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Example 1: Handling user input safely without crashing</span>
+<span class="kw">def</span> <span class="func">safe_divide</span>(a, b):
+    <span class="kw">try</span>:
+        <span class="com"># Risky code: b might be 0, or a/b might be text</span>
         result = a / b
-    except ZeroDivisionError:
-        return "Error: cannot divide by zero"
-    except TypeError:
-        return "Error: pass numbers only"
-    else:
-        return round(result, 4)
-    finally:
-        print("Division check finished")
+    <span class="kw">except</span> <span class="cls">ZeroDivisionError</span>:
+        <span class="kw">return</span> <span class="str">&quot;Cannot divide by zero!&quot;</span>
+    <span class="kw">except</span> <span class="cls">TypeError</span>:
+        <span class="kw">return</span> <span class="str">&quot;Please pass numbers only!&quot;</span>
+    <span class="kw">else</span>:
+        <span class="com"># Runs ONLY when try succeeded with zero errors</span>
+        <span class="kw">return</span> <span class="func">round</span>(result, <span class="num">2</span>)
+    <span class="kw">finally</span>:
+        <span class="com"># ALWAYS runs at the end</span>
+        <span class="func">print</span>(<span class="str">&quot;-&gt; Check completed&quot;</span>)
 
-print(safe_divide(10, 4))   # 2.5
-print(safe_divide(10, 0))   # Error: cannot divide by zero
+<span class="func">print</span>(<span class="str">&quot;Test 1:&quot;</span>, <span class="func">safe_divide</span>(<span class="num">10</span>, <span class="num">4</span>))
+<span class="func">print</span>(<span class="str">&quot;Test 2:&quot;</span>, <span class="func">safe_divide</span>(<span class="num">10</span>, <span class="num">0</span>))
+<span class="func">print</span>(<span class="str">&quot;Test 3:&quot;</span>, <span class="func">safe_divide</span>(<span class="str">&quot;ten&quot;</span>, <span class="num">2</span>))</code></pre></div>
+        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0; padding:0; background:transparent; color:inherit; font-family:var(--font-mono); font-size:0.85rem; white-space:pre-wrap;">-> Check completed
+Test 1: 2.5
+-> Check completed
+Test 2: Cannot divide by zero!
+-> Check completed
+Test 3: Please pass numbers only!</pre></div>
 
-# Raising your own error when input is invalid (common in ML pipelines)
-def set_probability(p: float):
-    if not 0.0 &lt;= p &lt;= 1.0:
-        raise ValueError(f"Probability must be in [0, 1], got {p}")
-    return p</code></pre>
+        <h3>Raising Your Own Errors (<code>raise</code>)</h3>
+        <p>Sometimes Python won&rsquo;t catch a <em>logic</em> mistake automatically. For example, Python happily lets you store <code>probability = 5.0</code> &mdash; even though in math, probabilities must always be between <code>0</code> and <code>1</code>! Use <code>raise ValueError(...)</code> to stop invalid data early.</p>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Reject impossible values immediately using raise</span>
+<span class="kw">def</span> <span class="func">set_probability</span>(p):
+    <span class="kw">if</span> p &lt; <span class="num">0</span> <span class="kw">or</span> p &gt; <span class="num">1</span>:
+        <span class="kw">raise</span> <span class="cls">ValueError</span>(<span class="str">f&quot;Probability must be between 0 and 1, got {p}&quot;</span>)
+    <span class="kw">return</span> p
+
+<span class="func">print</span>(<span class="func">set_probability</span>(<span class="num">0.75</span>))  <span class="com"># Valid!</span>
+<span class="com"># set_probability(1.5)        # Raises ValueError with our clear message</span></code></pre></div>
+        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0; padding:0; background:transparent; color:inherit; font-family:var(--font-mono); font-size:0.85rem; white-space:pre-wrap;">0.75</pre></div>
+        <div class="callout callout-warning">
+          <div class="callout-icon">&#9888;&#65039;</div>
+          <div class="callout-content">
+            <div class="callout-title">Common Beginner Mistake: Bare <code>except:</code></div>
+            <p>Never write empty <code>except: pass</code>! It silently hides bugs and makes debugging a nightmare. Always catch the <strong>specific error name</strong> (like <code>ValueError</code> or <code>FileNotFoundError</code>).</p>
+          </div>
         </div>
       </section>
 
-      <section id="exceptions" class="note-section">
-        <h2>2. Common Exceptions You&rsquo;ll Hit Every Day</h2>
+      <section id="exceptions" class="note-section content-section">
+        <h2><span class="section-number">02.</span> The 6 Common Exceptions You&rsquo;ll See Every Day</h2>
+        <p>When Python shows a red error, read the <strong>very last line</strong> first &mdash; it tells you the exact exception name and why it happened:</p>
         <div class="table-scroll-wrap">
           <table class="video-map-table">
-            <thead><tr><th>Exception</th><th>When It Happens</th><th>Quick Fix</th></tr></thead>
+            <thead><tr><th>Exception Name</th><th>Code That Causes It</th><th>Why It Happens</th><th>How to Fix It</th></tr></thead>
             <tbody>
-              <tr><td><code>ValueError</code></td><td><code>int("abc")</code> or wrong value range</td><td>Validate input before converting</td></tr>
-              <tr><td><code>TypeError</code></td><td><code>"age: " + 21</code> (wrong types)</td><td>Use f-string: <code>f"age: {21}"</code></td></tr>
-              <tr><td><code>KeyError</code></td><td><code>data["missing"]</code> in a dict</td><td>Use <code>data.get("missing", default)</code></td></tr>
-              <tr><td><code>IndexError</code></td><td>List index out of bounds</td><td>Check <code>len(items)</code> first</td></tr>
-              <tr><td><code>FileNotFoundError</code></td><td>Wrong CSV/model path</td><td>Check path with <code>pathlib.Path.exists()</code></td></tr>
-              <tr><td><code>ZeroDivisionError</code></td><td>Dividing by 0 (e.g., precision when TP+FP=0)</td><td>Guard denominator or use <code>try/except</code></td></tr>
+              <tr><td><code>ValueError</code></td><td><code>int("abc")</code></td><td>Right type (string), wrong <em>content</em></td><td>Check input with <code>try/except ValueError</code></td></tr>
+              <tr><td><code>TypeError</code></td><td><code>"Age: " + 21</code></td><td>Mixing incompatible types</td><td>Use an f-string: <code>f"Age: 21"</code></td></tr>
+              <tr><td><code>KeyError</code></td><td><code>d["missing"]</code></td><td>Dictionary key doesn&rsquo;t exist</td><td>Use <code>d.get("missing", None)</code></td></tr>
+              <tr><td><code>IndexError</code></td><td><code>[10, 20][5]</code></td><td>Position doesn&rsquo;t exist in list</td><td>Check <code>len(lst)</code> before indexing</td></tr>
+              <tr><td><code>FileNotFoundError</code></td><td><code>open("nope.csv")</code></td><td>Wrong filename or folder path</td><td>Verify path with <code>Path("...").exists()</code></td></tr>
+              <tr><td><code>ZeroDivisionError</code></td><td><code>10 / 0</code></td><td>Denominator is zero</td><td>Check <code>if b != 0</code> before dividing</td></tr>
             </tbody>
           </table>
         </div>
       </section>
 
-      <section id="venv" class="note-section">
-        <h2>3. Modules, Packages &amp; Virtual Environments (<code>venv</code>)</h2>
-        <div class="topic-def-box">
-          <span class="topic-def-label">Simple Definition</span>
-          <span>A <strong>virtual environment (<code>venv</code>)</strong> is an isolated folder of Python packages for <em>one</em> project so NumPy/FastAPI versions in Project A never break Project B.</span>
-        </div>
-        <div class="code-wrapper">
-          <div class="code-header"><span>bash / powershell</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-          <pre><code># 1. Create virtual environment inside your project
-python -m venv .venv
+      <section id="venv" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Modules, <code>pip</code> &amp; Virtual Environments (<code>venv</code>)</h2>
 
-# 2. Activate (Windows PowerShell)
+        <h3>What is a Module vs. Package?</h3>
+        <ul>
+          <li><strong>Module:</strong> Just a single <code>.py</code> file (e.g., <code>math.py</code> or your own <code>helpers.py</code>) that you reuse with <code>import math</code>.</li>
+          <li><strong>Package / Library:</strong> A folder of modules written by other engineers (like <code>numpy</code>, <code>pandas</code>, <code>fastapi</code>), installed from the internet using <strong><code>pip</code></strong>.</li>
+        </ul>
+
+        <div class="concept-box">
+          <div class="concept-title">Real-Life Analogy: Separate Kitchen Toolkits (Virtual Environment)</div>
+          <p>Suppose Project A (an old college script) needs <code>pandas 1.5</code>, while Project B (your Month 8 FastAPI app) needs <code>pandas 2.2</code>. If you install everything globally into one shared box, installing Project B <strong>breaks Project A!</strong></p>
+          <p>A <strong>Virtual Environment (<code>.venv</code>)</strong> gives <em>each project its own separate mini-Python folder</em> so projects never clash with each other.</p>
+        </div>
+
+        <h3>Step-by-Step Setup (Windows &amp; Mac/Linux)</h3>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">bash / powershell</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Step 1: Create a fresh virtual environment inside your project folder</span>
+<span class="func">python</span> <span class="num">-m</span> venv .venv
+
+<span class="com"># Step 2: Activate it (your terminal prompt will show (.venv))</span>
+<span class="com"># Windows PowerShell:</span>
 .venv\Scripts\Activate.ps1
-#    (Mac/Linux: source .venv/bin/activate)
+<span class="com"># Mac / Linux:</span>
+<span class="func">source</span> .venv/bin/activate
 
-# 3. Install packages & save exact versions (needed for Docker in Month 8!)
-pip install numpy pandas scipy matplotlib
-pip freeze &gt; requirements.txt</code></pre>
-        </div>
+<span class="com"># Step 3: Install libraries ONLY inside this project</span>
+<span class="func">pip</span> install numpy pandas scipy matplotlib
+
+<span class="com"># Step 4: Save exact versions (required for Docker in Month 8!)</span>
+<span class="func">pip</span> freeze &gt; requirements.txt</code></pre></div>
+        <p><strong>Remember:</strong> Whenever you share a project on GitHub, push <code>requirements.txt</code> &mdash; do <strong>NOT</strong> push the giant <code>.venv/</code> folder (put <code>.venv/</code> inside <code>.gitignore</code>).</p>
       </section>
 
-      <section id="comprehensions" class="note-section">
-        <h2>4. List &amp; Dict Comprehensions (Clean 1-Liners)</h2>
-        <div class="code-wrapper">
-          <div class="code-header"><span>python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-          <pre><code>nums = [1, 2, 3, 4, 5, 6]
+      <section id="comprehensions" class="note-section content-section">
+        <h2><span class="section-number">04.</span> List &amp; Dictionary Comprehensions</h2>
 
-# Filter even numbers & square them
-even_squares = [x**2 for x in nums if x % 2 == 0]
-print(even_squares)  # [4, 16, 36]
+        <h3>What Is a Comprehension?</h3>
+        <p>A <strong>comprehension</strong> is simply a <strong>shorter, cleaner, faster way to build a list or dictionary from a loop in ONE line</strong>. Data scientists use it constantly for cleaning column names, filtering rows, and transforming numbers.</p>
 
-# Clean column names in a DataFrame / CSV header
-raw_cols = ["  Age ", "Annual Income", "Churn? "]
-clean_cols = [c.strip().lower().replace(" ", "_") for c in raw_cols]
-print(clean_cols)    # ['age', 'annual_income', 'churn?']
-
-# Dict comprehension: map word -> length
-words = ["python", "bayes", "stats"]
-lengths = {w: len(w) for w in words}
-print(lengths)       # {'python': 6, 'bayes': 5, 'stats': 5}</code></pre>
+        <div class="concept-box">
+          <div class="concept-title">Mental Pattern to Memorize</div>
+          <p><code>[<strong>what_to_keep</strong> &nbsp;for &nbsp;<strong>item</strong> &nbsp;in &nbsp;<strong>source_list</strong> &nbsp;if &nbsp;<strong>condition</strong>]</code></p>
         </div>
+
+        <h3>Compare: Old <code>for</code> Loop vs. Clean Comprehension</h3>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>nums = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>]
+
+<span class="com"># OLD WAY (4 lines)</span>
+old_way = []
+<span class="kw">for</span> x <span class="kw">in</span> nums:
+    <span class="kw">if</span> x % <span class="num">2</span> == <span class="num">0</span>:
+        old_way.<span class="func">append</span>(x ** <span class="num">2</span>)
+
+<span class="com"># PYTHONIC WAY (1 line — does the exact same thing!)</span>
+new_way = [x ** <span class="num">2</span> <span class="kw">for</span> x <span class="kw">in</span> nums <span class="kw">if</span> x % <span class="num">2</span> == <span class="num">0</span>]
+
+<span class="func">print</span>(<span class="str">&quot;Old way:&quot;</span>, old_way)
+<span class="func">print</span>(<span class="str">&quot;New way:&quot;</span>, new_way)
+
+<span class="com"># Real Data Science Example: cleaning messy CSV column names</span>
+raw_cols = [<span class="str">&quot;  Age &quot;</span>, <span class="str">&quot;Annual Income&quot;</span>, <span class="str">&quot;Is Active&quot;</span>]
+clean_cols = [col.<span class="func">strip</span>().<span class="func">lower</span>().<span class="func">replace</span>(<span class="str">&quot; &quot;</span>, <span class="str">&quot;_&quot;</span>) <span class="kw">for</span> col <span class="kw">in</span> raw_cols]
+<span class="func">print</span>(<span class="str">&quot;Cleaned columns:&quot;</span>, clean_cols)
+
+<span class="com"># Dictionary Comprehension: build a {word: length} lookup table</span>
+words = [<span class="str">&quot;python&quot;</span>, <span class="str">&quot;bayes&quot;</span>, <span class="str">&quot;stats&quot;</span>]
+word_lengths = {w: <span class="func">len</span>(w) <span class="kw">for</span> w <span class="kw">in</span> words}
+<span class="func">print</span>(<span class="str">&quot;Word lengths:&quot;</span>, word_lengths)</code></pre></div>
+        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0; padding:0; background:transparent; color:inherit; font-family:var(--font-mono); font-size:0.85rem; white-space:pre-wrap;">Old way: [4, 16, 36]
+New way: [4, 16, 36]
+Cleaned columns: ['age', 'annual_income', 'is_active']
+Word lengths: {'python': 6, 'bayes': 5, 'stats': 5}</pre></div>
       </section>
 
-      <section id="lambda" class="note-section">
-        <h2>5. <code>lambda</code>, <code>enumerate()</code> &amp; <code>zip()</code></h2>
-        <div class="code-wrapper">
-          <div class="code-header"><span>python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-          <pre><code># lambda: tiny one-line anonymous function (used heavily with pandas .apply())
-square = lambda x: x ** 2
-scores = [("Alice", 88), ("Bob", 95), ("Cara", 72)]
-scores_sorted = sorted(scores, key=lambda pair: pair[1], reverse=True)
-print(scores_sorted)  # [('Bob', 95), ('Alice', 88), ('Cara', 72)]
+      <section id="lambda" class="note-section content-section">
+        <h2><span class="section-number">05.</span> <code>lambda</code>, <code>enumerate()</code> &amp; <code>zip()</code></h2>
 
-# enumerate(): loop with index AND value cleanly
-features = ["age", "income", "tenure"]
-for i, name in enumerate(features, start=1):
-    print(f"{i}. {name}")
+        <h3>1. <code>lambda</code> &mdash; A Tiny 1-Line Throwaway Function</h3>
+        <p>When you only need a super-simple 1-line function <em>once</em> (for example, sorting by the second item in a tuple or applying a quick rule in Pandas <code>df.apply()</code>), writing a full <code>def</code> feels too long. Use <strong><code>lambda input: output</code></strong>!</p>
 
-# zip(): pair two lists side-by-side
-actual = [1, 0, 1, 1]
-pred   = [1, 0, 0, 1]
-correct = sum(a == p for a, p in zip(actual, pred))
-print(f"Accuracy: {correct / len(actual):.2%}")  # 75.00%</code></pre>
-        </div>
+        <h3>2. <code>enumerate()</code> &mdash; Loop With Index + Value Together</h3>
+        <p>Instead of manually managing a counter variable <code>i = 0; i += 1</code>, <code>enumerate()</code> hands you both the index number and the value automatically.</p>
+
+        <h3>3. <code>zip()</code> &mdash; Walk Through Two Lists Side-by-Side</h3>
+        <p>Perfect in ML when comparing <code>actual_labels</code> against <code>predicted_labels</code> one by one!</p>
+
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># 1. lambda: sort students by marks (index 1 of each tuple)</span>
+scores = [(<span class="str">&quot;Alice&quot;</span>, <span class="num">88</span>), (<span class="str">&quot;Bob&quot;</span>, <span class="num">95</span>), (<span class="str">&quot;Cara&quot;</span>, <span class="num">72</span>)]
+ranked = <span class="func">sorted</span>(scores, key=<span class="kw">lambda</span> pair: pair[<span class="num">1</span>], reverse=<span class="bool">True</span>)
+<span class="func">print</span>(<span class="str">&quot;Ranked:&quot;</span>, ranked)
+
+<span class="com"># 2. enumerate(): print numbered list without manual counter</span>
+features = [<span class="str">&quot;age&quot;</span>, <span class="str">&quot;income&quot;</span>, <span class="str">&quot;tenure&quot;</span>]
+<span class="kw">for</span> num, name <span class="kw">in</span> <span class="func">enumerate</span>(features, start=<span class="num">1</span>):
+    <span class="func">print</span>(<span class="str">f&quot;{num}. {name}&quot;</span>)
+
+<span class="com"># 3. zip(): compare actual vs predicted labels (ML accuracy!)</span>
+actual = [<span class="num">1</span>, <span class="num">0</span>, <span class="num">1</span>, <span class="num">1</span>]
+pred   = [<span class="num">1</span>, <span class="num">0</span>, <span class="num">0</span>, <span class="num">1</span>]
+matches = <span class="func">sum</span>(a == p <span class="kw">for</span> a, p <span class="kw">in</span> <span class="func">zip</span>(actual, pred))
+<span class="func">print</span>(<span class="str">f&quot;Accuracy: {matches / len(actual):.2%}&quot;</span>)</code></pre></div>
+        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0; padding:0; background:transparent; color:inherit; font-family:var(--font-mono); font-size:0.85rem; white-space:pre-wrap;">Ranked: [('Bob', 95), ('Alice', 88), ('Cara', 72)]
+1. age
+2. income
+3. tenure
+Accuracy: 75.00%</pre></div>
       </section>
 
-      <section id="type-hints" class="note-section">
-        <h2>6. Type Hints (Required for FastAPI &amp; Pydantic!)</h2>
-        <div class="topic-def-box">
-          <span class="topic-def-label">Why Learn Now</span>
-          <span>FastAPI (Month 8 Week 3) uses Python <strong>type hints</strong> to automatically validate JSON inputs and generate interactive Swagger docs at <code>/docs</code>.</span>
-        </div>
-        <div class="code-wrapper">
-          <div class="code-header"><span>python</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
-          <pre><code>from typing import Optional
+      <section id="type-hints" class="note-section content-section">
+        <h2><span class="section-number">06.</span> Type Hints (Essential for FastAPI in Month 8!)</h2>
 
-def predict_risk(age: int, income: float, city: Optional[str] = None) -&gt; dict[str, float | str]:
-    score = 0.8 if income &lt; 30000 and age &lt; 25 else 0.2
-    return {"risk_score": score, "city": city or "unknown"}
-
-print(predict_risk(22, 24000))</code></pre>
+        <div class="concept-box">
+          <div class="concept-title">What Are Type Hints?</div>
+          <p><strong>Type hints</strong> are clear labels showing what type of data a function expects (<code>age: int</code>) and what it returns (<code>-&gt; float</code>). Python itself still runs dynamically &mdash; but <strong>VS Code gives smarter autocomplete</strong>, teammates understand your code immediately, and <strong>FastAPI / Pydantic automatically validates API requests!</strong></p>
         </div>
+
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> typing <span class="kw">import</span> <span class="cls">Optional</span>
+
+<span class="com"># Type hints read like clear documentation right in the function header</span>
+<span class="kw">def</span> <span class="func">predict_risk</span>(age: <span class="func">int</span>, income: <span class="func">float</span>, city: <span class="cls">Optional</span>[<span class="func">str</span>] = <span class="bool">None</span>) -&gt; <span class="func">dict</span>:
+    score = <span class="num">0.8</span> <span class="kw">if</span> (income &lt; <span class="num">30000</span> <span class="kw">and</span> age &lt; <span class="num">25</span>) <span class="kw">else</span> <span class="num">0.2</span>
+    <span class="kw">return</span> {<span class="str">&quot;risk_score&quot;</span>: score, <span class="str">&quot;city&quot;</span>: city <span class="kw">or</span> <span class="str">&quot;unknown&quot;</span>}
+
+<span class="com"># Calling the function normally</span>
+<span class="func">print</span>(<span class="func">predict_risk</span>(<span class="num">22</span>, <span class="num">24000</span>))
+<span class="func">print</span>(<span class="func">predict_risk</span>(<span class="num">34</span>, <span class="num">85000</span>, <span class="str">&quot;Bengaluru&quot;</span>))</code></pre></div>
+        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0; padding:0; background:transparent; color:inherit; font-family:var(--font-mono); font-size:0.85rem; white-space:pre-wrap;">{'risk_score': 0.8, 'city': 'unknown'}
+{'risk_score': 0.2, 'city': 'Bengaluru'}</pre></div>
       </section>
 
-      <div class="tutorial-bottom-nav" style="margin-top:2rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
         <a href="lecture-9.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Module 9: OOP Part 2</a>
         <a href="python-lecture-11-practice-projects.html" class="btn-primary" style="text-decoration:none !important;">Module 11: Mini Projects &rarr;</a>
       </div>
