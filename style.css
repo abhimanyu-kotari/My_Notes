@@ -3692,3 +3692,80 @@ body {
 .video-map-table tbody tr:hover {
   background: var(--bg-secondary);
 }
+
+/* Crisp Topic Definition Box (placed right under topic headings) */
+.topic-def-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin: 0.75rem 0 1.15rem;
+  padding: 0.78rem 1rem;
+  background: rgba(0, 120, 212, 0.08);
+  border: 1px solid rgba(0, 120, 212, 0.28);
+  border-left: 3.5px solid #0078d4;
+  border-radius: 8px;
+  font-size: 0.91rem;
+  line-height: 1.55;
+  color: var(--text-primary);
+}
+
+.topic-def-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #50e6ff;
+  background: rgba(0, 120, 212, 0.16);
+  border: 1px solid rgba(0, 120, 212, 0.35);
+  padding: 0.14rem 0.48rem;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 0.14rem;
+}
+
+[data-theme="light"] .topic-def-box {
+  background: rgba(2, 132, 199, 0.06);
+  border-color: rgba(2, 132, 199, 0.25);
+  border-left-color: #0284c7;
+}
+
+[data-theme="light"] .topic-def-label {
+  color: #0369a1;
+  background: rgba(2, 132, 199, 0.12);
+  border-color: rgba(2, 132, 199, 0.3);
+}
+
+/* Simple Visual Workflow Strip */
+.workflow-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 1rem 0 1.25rem;
+  padding: 0.85rem 1rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.wf-step {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.34rem 0.68rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+}
+
+.wf-arrow {
+  color: #50e6ff;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+[data-theme="light"] .wf-arrow {
+  color: #0284c7;
+}

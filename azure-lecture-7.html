@@ -152,7 +152,7 @@
       <div class="sidebar-header">
         <div class="sidebar-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-          Module 7 Contents
+          Module 8 Contents
         </div>
         <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -181,10 +181,10 @@
           <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> &rsaquo;
           <a href="month-8.html" style="color: inherit; text-decoration: none;">Month 8</a> &rsaquo;
           <a href="azure.html" style="color: inherit; text-decoration: none;">Microsoft Azure</a> &rsaquo;
-          <span style="color: var(--text-primary);">Module 7</span>
+          <span style="color: var(--text-primary);">Module 8</span>
         </div>
         <div class="lecture-badge-row">
-          <span class="card-badge badge-active">Module 07</span>
+          <span class="card-badge badge-active">Module 8</span>
           <span class="tag">IAM</span>
           <span class="tag">Entra ID</span>
           <span class="tag">RBAC</span>
@@ -218,6 +218,7 @@
 
       <section id="what-is-iam" class="note-section content-section">
         <h2><span class="section-number">01.</span> AuthN vs. AuthZ — The Foundational Theory</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Authentication (AuthN)</strong> proves <em>who you are</em> (login, token, Managed Identity). <strong>Authorization (AuthZ)</strong> checks <em>what you are allowed to do</em> (RBAC roles &amp; permissions).</span></div>
         <p>All of cloud security rests on two distinct processes that are often confused but are fundamentally different operations happening in sequence:</p>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.25rem 0;">
@@ -288,6 +289,8 @@
 
       <section id="tenant-theory" class="note-section content-section">
         <h2><span class="section-number">04.</span> Tenant Architecture Theory</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span>A <strong>Tenant</strong> is your organization&rsquo;s dedicated, isolated instance of Microsoft Entra ID containing your users, domains, and linked Azure subscriptions.</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m8i_role_members.jpg" alt="Entra ID Default Directory Properties showing Tenant ID and region" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Default Directory Properties &mdash; finding your Tenant ID &amp; data location</span><a href="https://youtu.be/M1erI5a2wxQ?t=20640" target="_blank" rel="noopener" class="ts-link">&#9654; 05:44:00</a></figcaption></figure>
         <p>When an organization signs up for Microsoft 365 or Azure, Microsoft creates a dedicated <strong>Tenant</strong> — a private, isolated instance of Entra ID belonging exclusively to that organization. Think of a tenant as your company's private directory database in Microsoft's cloud.</p>
 
         <div class="hierarchy-tree">Microsoft Entra ID Global Infrastructure
@@ -310,6 +313,9 @@ ZERO cross-tenant data leakage. Fabrikam cannot see Contoso's users.</div>
 
       <section id="managed-identities" class="note-section content-section">
         <h2><span class="section-number">05.</span> Managed Identities — Eliminating Credential Sprawl</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Microsoft Entra ID</strong> (formerly Azure AD) is Azure&rsquo;s cloud identity directory that stores users, groups, app registrations, and Managed Identities and issues login tokens.</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m8i_iam_blade.jpg" alt="Azure Portal welcome screen highlighting Manage Microsoft Entra ID" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Opening Microsoft Entra ID from the Azure Portal</span><a href="https://youtu.be/M1erI5a2wxQ?t=20040" target="_blank" rel="noopener" class="ts-link">&#9654; 05:34:00</a></figcaption></figure>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m8i_entra_users.jpg" alt="Entra ID Create new user form in Azure portal" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Creating a user inside Microsoft Entra ID</span><a href="https://youtu.be/M1erI5a2wxQ?t=19710" target="_blank" rel="noopener" class="ts-link">&#9654; 05:28:30</a></figcaption></figure>
         <p>The most dangerous security mistake in cloud development is embedding credentials inside code:</p>
         <pre class="code-block" style="background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.3); border-radius: 8px; padding: 1.25rem; font-size: 0.85rem; overflow-x: auto;"><code style="color: #ef4444;">// ❌ NEVER DO THIS — API keys in source code
 const storageKey = "DefaultEndpointsProtocol=https;AccountName=mystorage;AccountKey=abc123..."
@@ -345,6 +351,7 @@ NO passwords. NO secrets. NO rotation headaches.</div>
 
       <section id="rbac-formula" class="note-section content-section">
         <h2><span class="section-number">06.</span> Azure RBAC — The Three-Part Permission Formula</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span>A <strong>Managed Identity</strong> gives an Azure app (like FastAPI on Container Apps) an automatic, passwordless Entra ID identity so your code calls Blob Storage or Azure OpenAI with <strong>zero API keys in <code>.env</code></strong>.</span></div>
         <p>Every access decision in Azure RBAC is determined by exactly three components combined into a <strong>Role Assignment</strong>:</p>
 
         <div style="background: rgba(0,120,212,0.08); border: 2px solid rgba(0,120,212,0.4); border-radius: 10px; padding: 1.5rem; margin: 1.25rem 0; text-align: center;">
@@ -374,6 +381,9 @@ NO passwords. NO secrets. NO rotation headaches.</div>
 
       <section id="scope-hierarchy" class="note-section content-section">
         <h2><span class="section-number">07.</span> Scope Hierarchy &amp; Permission Inheritance</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Scope Inheritance:</strong> A role assigned at a higher level (e.g., Subscription or Resource Group) automatically flows <em>downward</em> to every resource inside it.</span></div>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>RBAC (Role-Based Access Control)</strong> grants permissions using one formula: <strong>Security Principal (Who) + Role Definition (What) + Scope (Where) = Role Assignment</strong>.</span></div>
+        <div class="workflow-strip"><span class="wf-step">Security Principal (Who)</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Role Definition (What)</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Scope (Where)</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Role Assignment</span></div>
         <div class="hierarchy-tree">[1. Management Groups]   ← Organizational governance across subscriptions
          │  Assign: Azure Policy, Compliance Standards
          │  Permissions set here apply to ALL child subscriptions
@@ -406,6 +416,7 @@ NO passwords. NO secrets. NO rotation headaches.</div>
 
       <section id="builtin-roles" class="note-section content-section">
         <h2><span class="section-number">08.</span> Built-In Roles &amp; Data Plane Roles</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Control Plane vs. Data Plane:</strong> <code>Contributor</code> lets you manage/delete a Storage Account itself (control plane), <em>NOT</em> read blobs inside it &mdash; for reading blobs you need <code>Storage Blob Data Reader/Contributor</code> (data plane).</span></div>
         <div style="overflow-x: auto; margin: 1rem 0;">
           <table class="notes-table" style="width:100%; border-collapse:collapse; font-size: 0.88rem;">
             <thead><tr style="background: var(--bg-card);">
@@ -483,8 +494,8 @@ az role assignment create   --assignee "alice@company.com"   --role "Contributor
           </ul>
         </div>
         <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1.25rem; flex-wrap: wrap; gap: 1rem;">
-          <a href="azure-lecture-6.html" class="btn-secondary" style="text-decoration: none !important;">&#8592; Previous: Module 06 (Blob Storage)</a>
-          <a href="azure-lecture-9-cost-ssl.html" class="btn-primary" style="text-decoration: none !important;">Next: Module 09 (Cost &amp; SSL/TLS) &#8594;</a>
+          <a href="azure-lecture-6.html" class="btn-secondary" style="text-decoration: none !important;">&#8592; Previous: Module 7: Blob Storage</a>
+          <a href="azure-lecture-9-cost-ssl.html" class="btn-primary" style="text-decoration: none !important;">Next: Module 9: Cost &amp; SSL/TLS &#8594;</a>
         </div>
       </section>
 
@@ -509,13 +520,13 @@ az role assignment create   --assignee "alice@company.com"   --role "Contributor
           <div class="footer-col">
             <h4 class="footer-heading">Microsoft Azure Modules</h4>
             <ul class="footer-links">
-              <li><a href="azure-lecture-1.html">Module 01: Cloud &amp; Azure Basics</a></li>
-              <li><a href="azure-lecture-2.html">Module 02: Virtual Machines</a></li>
-              <li><a href="azure-lecture-3.html">Module 03: Docker Basics</a></li>
-              <li><a href="azure-lecture-4.html">Module 04: Container Instances (ACI)</a></li>
-              <li><a href="azure-lecture-5.html">Module 05: Container Apps (ACA)</a></li>
-              <li><a href="azure-lecture-6.html">Module 06: Blob Storage</a></li>
-              <li><a href="azure-lecture-7.html">Module 07: IAM &amp; RBAC</a></li>
+              <li><a href="azure-lecture-1.html">Module 1: Cloud &amp; Azure Basics</a></li>
+              <li><a href="azure-lecture-2.html">Module 2: Virtual Machines</a></li>
+              <li><a href="azure-lecture-3.html">Module 4: Docker Basics</a></li>
+              <li><a href="azure-lecture-4.html">Module 5: Container Instances (ACI)</a></li>
+              <li><a href="azure-lecture-5.html">Module 6: Container Apps (ACA)</a></li>
+              <li><a href="azure-lecture-6.html">Module 7: Blob Storage</a></li>
+              <li><a href="azure-lecture-7.html">Module 8: IAM &amp; RBAC</a></li>
             </ul>
           </div>
           <div class="footer-col">

@@ -152,7 +152,7 @@
       <div class="sidebar-header">
         <div class="sidebar-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-          Module 3 Contents
+          Module 4 Contents
         </div>
         <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -180,10 +180,10 @@
           <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> &rsaquo; 
           <a href="month-8.html" style="color: inherit; text-decoration: none;">Month 8</a> &rsaquo; 
           <a href="azure.html" style="color: inherit; text-decoration: none;">Microsoft Azure</a> &rsaquo; 
-          <span style="color: var(--text-primary);">Module 3</span>
+          <span style="color: var(--text-primary);">Module 4</span>
         </div>
         <div class="lecture-badge-row">
-          <span class="card-badge badge-active">Module 03</span>
+          <span class="card-badge badge-active">Module 4</span>
           <span class="tag">Docker</span>
           <span class="tag">Containerization</span>
           <span class="tag">Linux Namespaces</span>
@@ -219,6 +219,9 @@
       <!-- SECTION 1 -->
       <section id="works-on-my-machine" class="note-section content-section">
         <h2><span class="section-number">01.</span> The "It Works on My Machine!" Crisis</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Docker</strong> is a containerization platform that packages your code, runtime, libraries, and OS dependencies into one portable unit (a <em>container</em>) so it runs identically on your laptop and on Azure.</span></div>
+        <div class="workflow-strip"><span class="wf-step">Write Code</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Write Dockerfile</span><span class="wf-arrow">&rarr;</span><span class="wf-step">docker build &rarr; Image</span><span class="wf-arrow">&rarr;</span><span class="wf-step">docker run &rarr; Container</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Push to Registry (ACR)</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m4d_docker_intro.jpg" alt="VS Code showing sample OnlineExamApp project files before Dockerizing" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Sample app folder structure before writing a Dockerfile</span><a href="https://youtu.be/M1erI5a2wxQ?t=13815" target="_blank" rel="noopener" class="ts-link">&#9654; 03:50:15</a></figcaption></figure>
         <p>Every software engineer eventually faces the same frustrating situation: code runs perfectly on a developer's laptop but crashes immediately in production or on a teammate's machine. This is called <strong>Environment Drift</strong> — the gap between two machines grows over time because each has different OS versions, library versions, environment variables, and system configurations.</p>
         <div class="callout-warning">
           <strong>Why does the same code behave differently?</strong>
@@ -235,6 +238,7 @@
       <!-- SECTION 2 — THEORY DEEP DIVE -->
       <section id="linux-kernel-theory" class="note-section content-section">
         <h2><span class="section-number">02.</span> Linux Kernel Isolation Theory: Namespaces &amp; cgroups</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Namespaces &amp; cgroups</strong> are Linux kernel features that isolate containers: <em>Namespaces</em> control what a container can <strong>see</strong> (files, PIDs, network), and <em>cgroups</em> limit how much CPU/RAM it can <strong>use</strong>.</span></div>
         <p>Containers are <strong>not virtual machines</strong>. They are not a new invention of Docker. They are a composition of two Linux kernel features that have existed since 2002 and 2007 respectively. Docker simply made these kernel features easy to use.</p>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.25rem 0;">
@@ -273,6 +277,7 @@
       <!-- SECTION 3 -->
       <section id="vms-vs-containers" class="note-section content-section">
         <h2><span class="section-number">03.</span> Virtual Machines vs. Containers — Architecture Comparison</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span>A <strong>VM</strong> virtualizes hardware and carries a full Guest OS (GBs, minutes to boot). A <strong>Container</strong> shares the host Linux kernel and packages only app + libs (MBs, milliseconds to boot).</span></div>
 
         <div class="diagram-container">
           <div class="diagram-header">
@@ -332,6 +337,7 @@
       <!-- SECTION 5 -->
       <section id="docker-lifecycle" class="note-section content-section">
         <h2><span class="section-number">05.</span> The 4 Core Docker Pillars</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Dockerfile</strong> = recipe, <strong>Image</strong> = read-only snapshot built from the recipe, <strong>Container</strong> = running instance of an image, <strong>Registry</strong> (Docker Hub / Azure ACR) = cloud store for images.</span></div>
         <div class="diagram-container">
           <div class="diagram-header">
             <span class="diagram-title">&#8635; The Container Build-Ship-Run Lifecycle</span>
@@ -364,6 +370,7 @@
       <!-- SECTION 6 — NEW THEORY -->
       <section id="image-layer-theory" class="note-section content-section">
         <h2><span class="section-number">06.</span> Image Layers &amp; the Union File System — Why Images Are Efficient</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Docker Image Layers</strong> are cached read-only steps created by each line in your Dockerfile. Put rarely changing steps (like <code>pip install</code>) <em>before</em> <code>COPY . .</code> so rebuilds stay fast!</span></div>
         <p>A Docker Image is not a single monolithic blob. It is a <strong>stack of read-only layers</strong>, where each layer represents one instruction in the Dockerfile. This is managed by a <strong>Union File System</strong> (OverlayFS on modern Linux systems), which merges multiple directory trees into a single cohesive view.</p>
 
         <div class="hierarchy-tree">Layer 0 (Base): FROM python:3.11-slim     → ~45 MB (Python runtime + Debian slim)
@@ -395,6 +402,8 @@ When you run this image:
       <!-- SECTION 7 -->
       <section id="dissecting-dockerfile" class="note-section content-section">
         <h2><span class="section-number">07.</span> Dissecting a Real Dockerfile — Line by Line</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span>A <strong>Dockerfile</strong> is a plain text blueprint using instructions like <code>FROM</code>, <code>WORKDIR</code>, <code>COPY</code>, <code>RUN</code>, <code>EXPOSE</code>, and <code>CMD</code> to build your reproducible app image.</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m4d_docker_build.jpg" alt="Complete Dockerfile in VS Code showing FROM node:22-alpine, WORKDIR, COPY, RUN, EXPOSE, CMD" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Complete Dockerfile example in VS Code (same pattern you&rsquo;ll use for FastAPI)</span><a href="https://youtu.be/M1erI5a2wxQ?t=13920" target="_blank" rel="noopener" class="ts-link">&#9654; 03:52:00</a></figcaption></figure>
         <pre class="code-block" style="background: #0d1117; color: #e6edf3; border-radius: 10px; padding: 1.5rem; overflow-x: auto; font-size: 0.85rem; line-height: 1.7;"><code><span style="color: #8b949e;"># 1. Base Image — the foundation everything builds on</span>
 <span style="color: #79c0ff;">FROM</span> <span style="color: #a5d6ff;">python:3.11-slim</span>
 
@@ -438,6 +447,7 @@ When you run this image:
       <!-- SECTION 8 -->
       <section id="port-forwarding" class="note-section content-section">
         <h2><span class="section-number">08.</span> Port Forwarding Explained — Host ↔ Container Networking</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Port Forwarding (<code>-p HOST:CONTAINER</code>)</strong> connects a port on your laptop or cloud host (e.g., <code>8080</code>) to the port your server listens on inside the container (e.g., <code>80</code> or <code>8000</code>).</span></div>
         <p>By default, every container lives inside its own private <code>net</code> namespace — completely isolated from both the host network and other containers. If your web app listens on port 8000 <em>inside</em> the container, nothing outside can reach it without an explicit bridge.</p>
 
         <div class="hierarchy-tree">User Browser: http://localhost:80
@@ -499,8 +509,8 @@ docker stats               # live resource usage</code></pre>
         </div>
 
         <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1.25rem; flex-wrap: wrap; gap: 1rem;">
-          <a href="azure-lecture-8-vnet.html" class="btn-secondary" style="text-decoration: none !important;">&#8592; Previous: Module 08 (VNet &amp; Networking)</a>
-          <a href="azure-lecture-4.html" class="btn-primary" style="text-decoration: none !important;">Next: Module 04 (Container Instances) &#8594;</a>
+          <a href="azure-lecture-8-vnet.html" class="btn-secondary" style="text-decoration: none !important;">&#8592; Previous: Module 3: VNet &amp; Networking</a>
+          <a href="azure-lecture-4.html" class="btn-primary" style="text-decoration: none !important;">Next: Module 5: Container Instances (ACI) &#8594;</a>
         </div>
       </section>
 
@@ -525,13 +535,13 @@ docker stats               # live resource usage</code></pre>
           <div class="footer-col">
             <h4 class="footer-heading">Microsoft Azure Modules</h4>
             <ul class="footer-links">
-              <li><a href="azure-lecture-1.html">Module 01: Cloud &amp; Azure Basics</a></li>
-              <li><a href="azure-lecture-2.html">Module 02: Virtual Machines</a></li>
-              <li><a href="azure-lecture-3.html">Module 03: Docker Basics</a></li>
-              <li><a href="azure-lecture-4.html">Module 04: Container Instances (ACI)</a></li>
-              <li><a href="azure-lecture-5.html">Module 05: Container Apps (ACA)</a></li>
-              <li><a href="azure-lecture-6.html">Module 06: Blob Storage</a></li>
-              <li><a href="azure-lecture-7.html">Module 07: IAM &amp; RBAC</a></li>
+              <li><a href="azure-lecture-1.html">Module 1: Cloud &amp; Azure Basics</a></li>
+              <li><a href="azure-lecture-2.html">Module 2: Virtual Machines</a></li>
+              <li><a href="azure-lecture-3.html">Module 4: Docker Basics</a></li>
+              <li><a href="azure-lecture-4.html">Module 5: Container Instances (ACI)</a></li>
+              <li><a href="azure-lecture-5.html">Module 6: Container Apps (ACA)</a></li>
+              <li><a href="azure-lecture-6.html">Module 7: Blob Storage</a></li>
+              <li><a href="azure-lecture-7.html">Module 8: IAM &amp; RBAC</a></li>
             </ul>
           </div>
           <div class="footer-col">

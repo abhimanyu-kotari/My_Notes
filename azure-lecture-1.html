@@ -182,7 +182,7 @@
           <span style="color: var(--text-primary);">Module 1</span>
         </div>
         <div class="lecture-badge-row">
-          <span class="card-badge badge-active">Module 01</span>
+          <span class="card-badge badge-active">Module 1</span>
           <span class="tag">Azure Basics</span>
           <span class="tag">Virtualization</span>
           <span class="tag">IaaS PaaS SaaS</span>
@@ -226,6 +226,8 @@
       <!-- SECTION 1 -->
       <section id="virtualization" class="note-section content-section">
         <h2><span class="section-number">01.</span> What is Virtualization? (The Core Mental Model)</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Virtualization</strong> is a technology that uses software (a <em>hypervisor</em>) to split one physical computer into multiple isolated virtual computers (VMs), each running its own OS using shared RAM, CPU, and storage.</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m1_virt.jpg" alt="Host OS and Hypervisor diagram running multiple virtual machines" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Host OS + Hypervisor splitting one physical laptop into isolated VMs</span><a href="https://youtu.be/M1erI5a2wxQ?t=450" target="_blank" rel="noopener" class="ts-link">&#9654; 00:07:30</a></figcaption></figure>
         
         <h3>The Software Engineer's Real-World Problem:</h3>
         <p>
@@ -335,6 +337,8 @@
       <!-- SECTION 2 -->
       <section id="what-is-cloud" class="note-section content-section">
         <h2><span class="section-number">02.</span> What is Cloud Computing?</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Cloud Computing</strong> is the on-demand delivery of servers, storage, databases, networking, and AI services over the internet with pay-as-you-go pricing instead of buying physical hardware.</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m1_cloud_compute.jpg" alt="Cloud computing benefits icons showing 24/7 availability, security, scalability, and speed" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Core cloud benefits: 24/7 availability, security, scalability &amp; pay-per-use</span><a href="https://youtu.be/M1erI5a2wxQ?t=930" target="_blank" rel="noopener" class="ts-link">&#9654; 00:15:30</a></figcaption></figure>
         <p>
           <strong>Cloud computing</strong> is the on-demand delivery of computing services—including servers, storage, databases, networking, software, and analytics—over the internet ("the cloud") with pay-as-you-go pricing.
         </p>
@@ -419,6 +423,8 @@
       <!-- SECTION 3 -->
       <section id="service-models" class="note-section content-section">
         <h2><span class="section-number">03.</span> The Shared Responsibility Pyramid (IaaS vs PaaS vs SaaS)</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>IaaS / PaaS / SaaS</strong> define how much you manage vs. your cloud provider: <strong>IaaS</strong> = you manage OS &amp; apps (e.g., Azure VM), <strong>PaaS</strong> = you manage only code &amp; data (e.g., Container Apps), <strong>SaaS</strong> = ready-to-use software (e.g., Gmail/ChatGPT).</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m1_iaas_paas.jpg" alt="PaaS ice cream parlor analogy slide" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> PaaS analogy (Ice Cream Parlor): Azure manages infrastructure, you bring your app</span><a href="https://youtu.be/M1erI5a2wxQ?t=1200" target="_blank" rel="noopener" class="ts-link">&#9654; 00:20:00</a></figcaption></figure>
         <p>
           Cloud computing is divided into three primary service models. With each step up the pyramid, Microsoft manages more of the underlying complexity, allowing developers to focus purely on business logic.
         </p>
@@ -554,6 +560,7 @@
       <!-- SECTION 4 -->
       <section id="capex-vs-opex" class="note-section content-section">
         <h2><span class="section-number">04.</span> CapEx vs. OpEx Economics</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>CapEx (Capital Expenditure)</strong> means paying a large upfront cost to buy hardware; <strong>OpEx (Operational Expenditure)</strong> means paying only monthly/hourly for what you actually use &mdash; the core cloud billing model.</span></div>
         <p>Why are CFOs and enterprise executives moving workloads to the cloud? It comes down to corporate financial accounting:</p>
 
         <div style="overflow-x: auto; margin: 1.5rem 0;">
@@ -652,6 +659,10 @@
       <!-- SECTION 6 -->
       <section id="hierarchy" class="note-section content-section">
         <h2><span class="section-number">06.</span> The 4-Level Azure Hierarchy</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Azure Resource Hierarchy</strong> is the folder structure used to organize resources and apply permissions/billing: <strong>Management Group &rarr; Subscription &rarr; Resource Group &rarr; Resource</strong>.</span></div>
+        <div class="workflow-strip"><span class="wf-step">Management Group</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Subscription</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Resource Group</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Resource (VM / Blob / ACA)</span></div>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Azure Regions &amp; Availability Zones</strong> are Microsoft&rsquo;s physical datacenters worldwide. A <em>Region</em> is a geographic area (e.g., Central India); an <em>Availability Zone</em> is an independent building inside that region with separate power and cooling.</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m1_azure_intro.jpg" alt="Microsoft Azure overview slide listing 200+ cloud services across AI, ML, Compute, and Storage" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> What is Azure? Started with VMs/Storage/Networking, now 200+ services including AI &amp; ML</span><a href="https://youtu.be/M1erI5a2wxQ?t=1770" target="_blank" rel="noopener" class="ts-link">&#9654; 00:29:30</a></figcaption></figure>
         <p>To keep millions of cloud assets organized, secure, and auditable, Azure enforces a strict 4-level nesting tree:</p>
 
         <div class="diagram-container">
@@ -691,6 +702,7 @@
       <!-- SECTION 7 -->
       <section id="free-tier" class="note-section content-section">
         <h2><span class="section-number">07.</span> Setting Up Your Azure Free Tier Account</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Azure Free Tier</strong> gives new accounts free starter credits (with a built-in spending limit so you aren&rsquo;t charged automatically when credits expire unless you manually upgrade to Pay-As-You-Go).</span></div>
         <p>Microsoft offers a generous free tier program for students and developers:</p>
         <ol>
           <li>Navigate to <a href="https://azure.microsoft.com/free" target="_blank" rel="noopener">azure.microsoft.com/free</a>.</li>
@@ -754,7 +766,7 @@
             ← Azure Hub
           </a>
           <a href="azure-lecture-2.html" class="btn-primary" style="text-decoration: none !important;">
-            Next: Module 02 (Virtual Machines) →
+            Next: Module 2 (Virtual Machines) →
           </a>
         </div>
       </section>
@@ -779,13 +791,13 @@
           <div class="footer-col">
             <h4 class="footer-heading">Microsoft Azure Modules</h4>
             <ul class="footer-links">
-              <li><a href="azure-lecture-1.html">Module 01: Cloud &amp; Azure Basics</a></li>
-              <li><a href="azure-lecture-2.html">Module 02: Virtual Machines</a></li>
-              <li><a href="azure-lecture-3.html">Module 03: Docker Basics</a></li>
-              <li><a href="azure-lecture-4.html">Module 04: Container Instances (ACI)</a></li>
-              <li><a href="azure-lecture-5.html">Module 05: Container Apps (ACA)</a></li>
-              <li><a href="azure-lecture-6.html">Module 06: Blob Storage</a></li>
-              <li><a href="azure-lecture-7.html">Module 07: IAM &amp; RBAC</a></li>
+              <li><a href="azure-lecture-1.html">Module 1: Cloud &amp; Azure Basics</a></li>
+              <li><a href="azure-lecture-2.html">Module 2: Virtual Machines</a></li>
+              <li><a href="azure-lecture-3.html">Module 4: Docker Basics</a></li>
+              <li><a href="azure-lecture-4.html">Module 5: Container Instances (ACI)</a></li>
+              <li><a href="azure-lecture-5.html">Module 6: Container Apps (ACA)</a></li>
+              <li><a href="azure-lecture-6.html">Module 7: Blob Storage</a></li>
+              <li><a href="azure-lecture-7.html">Module 8: IAM &amp; RBAC</a></li>
             </ul>
           </div>
           <div class="footer-col">

@@ -152,7 +152,7 @@
       <div class="sidebar-header">
         <div class="sidebar-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-          Module 6 Contents
+          Module 7 Contents
         </div>
         <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -181,10 +181,10 @@
           <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> &rsaquo;
           <a href="month-8.html" style="color: inherit; text-decoration: none;">Month 8</a> &rsaquo;
           <a href="azure.html" style="color: inherit; text-decoration: none;">Microsoft Azure</a> &rsaquo;
-          <span style="color: var(--text-primary);">Module 6</span>
+          <span style="color: var(--text-primary);">Module 7</span>
         </div>
         <div class="lecture-badge-row">
-          <span class="card-badge badge-active">Module 06</span>
+          <span class="card-badge badge-active">Module 7</span>
           <span class="tag">Blob Storage</span>
           <span class="tag">Object Storage</span>
           <span class="tag">Access Tiers</span>
@@ -218,6 +218,9 @@
 
       <section id="what-is-blob" class="note-section content-section">
         <h2><span class="section-number">01.</span> What is Azure Blob Storage?</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Azure Blob Storage</strong> (Binary Large OBject) is scalable cloud object storage for unstructured files like datasets, PDFs for RAG, images, logs, and trained ML models (<code>.pkl</code>, <code>.pt</code>, <code>.onnx</code>).</span></div>
+        <div class="workflow-strip"><span class="wf-step">Storage Account (unique name)</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Container (like a bucket)</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Blob (file / model / PDF)</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m7b_storage_create.jpg" alt="Azure Create a storage account Basics tab showing Performance and GRS redundancy" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Create Storage Account &mdash; choosing Performance &amp; Redundancy (LRS/GRS)</span><a href="https://youtu.be/M1erI5a2wxQ?t=17340" target="_blank" rel="noopener" class="ts-link">&#9654; 04:49:00</a></figcaption></figure>
         <p><strong>Azure Blob Storage</strong> is Microsoft's massively scalable object storage service for the cloud. The word "BLOB" stands for <strong>B</strong>inary <strong>L</strong>arge <strong>OB</strong>ject. It stores any type of digital file — images, videos, audio, PDFs, ML training datasets, server logs — in native binary format without requiring disk formatting or partitioning.</p>
         <p>Unlike a traditional file system where you navigate folders and files, Blob Storage uses a flat namespace. Every blob has a unique URL:</p>
         <div class="hierarchy-tree">https://&lt;storage-account-name&gt;.blob.core.windows.net/&lt;container&gt;/&lt;blob-name&gt;
@@ -230,6 +233,7 @@ https://mycompanystorage.blob.core.windows.net/user-uploads/profile-photo-1049.j
 
       <section id="storage-types-theory" class="note-section content-section">
         <h2><span class="section-number">02.</span> Object Storage vs. Block Storage vs. File Storage</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Object (Blob)</strong> = HTTP files/models; <strong>Block (Managed Disk)</strong> = raw OS hard drive for VMs; <strong>File (Azure Files)</strong> = shared SMB network folder mounted by multiple machines.</span></div>
         <div style="overflow-x: auto; margin: 1.25rem 0;">
           <table class="notes-table" style="width:100%; border-collapse:collapse; font-size: 0.88rem;">
             <thead><tr style="background: var(--bg-card);">
@@ -281,6 +285,7 @@ https://mycompanystorage.blob.core.windows.net/user-uploads/profile-photo-1049.j
 
       <section id="blob-types" class="note-section content-section">
         <h2><span class="section-number">04.</span> Three Types of Blobs — Choosing the Right Storage Primitive</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Block Blobs</strong> store standard files/models/videos; <strong>Append Blobs</strong> are optimized for appending log lines; <strong>Page Blobs</strong> support random read/write (VM disks).</span></div>
         <div style="overflow-x: auto; margin: 1rem 0;">
           <table class="notes-table" style="width:100%; border-collapse:collapse;">
             <thead><tr style="background: var(--bg-card);">
@@ -300,6 +305,8 @@ https://mycompanystorage.blob.core.windows.net/user-uploads/profile-photo-1049.j
 
       <section id="access-tiers" class="note-section content-section">
         <h2><span class="section-number">05.</span> Access Tiers &amp; Rehydration — Matching Cost to Data Temperature</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Access Tiers</strong> trade storage price for retrieval speed: <strong>Hot</strong> (frequent), <strong>Cool</strong> (30+ days), <strong>Cold</strong> (90+ days), <strong>Archive</strong> (cheapest, offline &mdash; requires hours of <em>rehydration</em>).</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m7b_tiers.jpg" alt="Storage account creation Tags tab showing ENV tag" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Tagging a Storage Account during creation for cost tracking</span><a href="https://youtu.be/M1erI5a2wxQ?t=18360" target="_blank" rel="noopener" class="ts-link">&#9654; 05:06:00</a></figcaption></figure>
         <p>Data has a "temperature" — how frequently it is accessed over its lifetime. Azure offers four access tiers to balance storage costs against access fees based on data temperature.</p>
         <div style="overflow-x: auto; margin: 1.25rem 0;">
           <table class="notes-table" style="width:100%; border-collapse:collapse; font-size: 0.88rem;">
@@ -326,6 +333,8 @@ https://mycompanystorage.blob.core.windows.net/user-uploads/profile-photo-1049.j
 
       <section id="redundancy" class="note-section content-section">
         <h2><span class="section-number">06.</span> Redundancy Theory — Durability at Different Failure Scopes</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Redundancy</strong> controls how many copies Azure keeps: <strong>LRS</strong> (1 datacenter), <strong>ZRS</strong> (3 zones), <strong>GRS</strong> (2 regions), <strong>GZRS</strong> (3 zones + secondary region).</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m7b_sas.jpg" alt="Blob Object Replication definition slide" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Blob Object Replication: automatically syncing blobs across Storage Accounts</span><a href="https://youtu.be/M1erI5a2wxQ?t=18900" target="_blank" rel="noopener" class="ts-link">&#9654; 05:15:00</a></figcaption></figure>
         <p>Azure automatically maintains multiple copies of every blob. The redundancy strategy you choose determines <em>where</em> those copies are stored and therefore what failure scenarios they protect against.</p>
 
         <div class="hierarchy-tree">Failure Scope Hierarchy (smallest to largest):
@@ -358,6 +367,8 @@ https://mycompanystorage.blob.core.windows.net/user-uploads/profile-photo-1049.j
 
       <section id="security" class="note-section content-section">
         <h2><span class="section-number">07.</span> Security: Access Keys, SAS Tokens &amp; Entra ID</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Access Keys</strong> = master password (avoid in apps!), <strong>SAS Token</strong> = time-limited signed URL for specific files, <strong>Entra ID + Managed Identity</strong> = recommended keyless production auth.</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m7b_container.jpg" alt="Storage account Configuration blade showing secure transfer and SAS expiry settings" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Configuration blade: secure transfer, anonymous access, key access &amp; SAS expiry</span><a href="https://youtu.be/M1erI5a2wxQ?t=17640" target="_blank" rel="noopener" class="ts-link">&#9654; 04:54:00</a></figcaption></figure>
         <div style="overflow-x: auto; margin: 1rem 0;">
           <table class="notes-table" style="width:100%; border-collapse:collapse; font-size: 0.88rem;">
             <thead><tr style="background: var(--bg-card);">
@@ -437,6 +448,7 @@ Public endpoint: https://myportfolio2026.z13.web.core.windows.net/
 
       <section id="cli-cheatsheet" class="note-section content-section">
         <h2><span class="section-number">10.</span> Essential CLI Cheatsheet</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Lifecycle Management</strong> automates moving old blobs from Hot &rarr; Cool &rarr; Archive or deleting stale logs automatically to cut monthly storage bills.</span></div>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1.25rem 0;">
           <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 1rem;">
             <h4 style="color: #38bdf8; margin-top: 0;">Create Account &amp; Container</h4>
@@ -466,8 +478,8 @@ az storage blob generate-sas   --account-name mystorageak2026   --container-name
           </ul>
         </div>
         <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1.25rem; flex-wrap: wrap; gap: 1rem;">
-          <a href="azure-lecture-5.html" class="btn-secondary" style="text-decoration: none !important;">&#8592; Previous: Module 05 (ACA)</a>
-          <a href="azure-lecture-7.html" class="btn-primary" style="text-decoration: none !important;">Next: Module 07 (IAM &amp; RBAC) &#8594;</a>
+          <a href="azure-lecture-5.html" class="btn-secondary" style="text-decoration: none !important;">&#8592; Previous: Module 6 (ACA)</a>
+          <a href="azure-lecture-7.html" class="btn-primary" style="text-decoration: none !important;">Next: Module 8: Entra ID &amp; RBAC &#8594;</a>
         </div>
       </section>
 
@@ -492,13 +504,13 @@ az storage blob generate-sas   --account-name mystorageak2026   --container-name
           <div class="footer-col">
             <h4 class="footer-heading">Microsoft Azure Modules</h4>
             <ul class="footer-links">
-              <li><a href="azure-lecture-1.html">Module 01: Cloud &amp; Azure Basics</a></li>
-              <li><a href="azure-lecture-2.html">Module 02: Virtual Machines</a></li>
-              <li><a href="azure-lecture-3.html">Module 03: Docker Basics</a></li>
-              <li><a href="azure-lecture-4.html">Module 04: Container Instances (ACI)</a></li>
-              <li><a href="azure-lecture-5.html">Module 05: Container Apps (ACA)</a></li>
-              <li><a href="azure-lecture-6.html">Module 06: Blob Storage</a></li>
-              <li><a href="azure-lecture-7.html">Module 07: IAM &amp; RBAC</a></li>
+              <li><a href="azure-lecture-1.html">Module 1: Cloud &amp; Azure Basics</a></li>
+              <li><a href="azure-lecture-2.html">Module 2: Virtual Machines</a></li>
+              <li><a href="azure-lecture-3.html">Module 4: Docker Basics</a></li>
+              <li><a href="azure-lecture-4.html">Module 5: Container Instances (ACI)</a></li>
+              <li><a href="azure-lecture-5.html">Module 6: Container Apps (ACA)</a></li>
+              <li><a href="azure-lecture-6.html">Module 7: Blob Storage</a></li>
+              <li><a href="azure-lecture-7.html">Module 8: IAM &amp; RBAC</a></li>
             </ul>
           </div>
           <div class="footer-col">

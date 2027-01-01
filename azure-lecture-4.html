@@ -152,7 +152,7 @@
       <div class="sidebar-header">
         <div class="sidebar-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-          Module 4 Contents
+          Module 5 Contents
         </div>
         <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -178,10 +178,10 @@
           <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> &rsaquo;
           <a href="month-8.html" style="color: inherit; text-decoration: none;">Month 8</a> &rsaquo;
           <a href="azure.html" style="color: inherit; text-decoration: none;">Microsoft Azure</a> &rsaquo;
-          <span style="color: var(--text-primary);">Module 4</span>
+          <span style="color: var(--text-primary);">Module 5</span>
         </div>
         <div class="lecture-badge-row">
-          <span class="card-badge badge-active">Module 04</span>
+          <span class="card-badge badge-active">Module 5</span>
           <span class="tag">ACI</span>
           <span class="tag">Serverless</span>
           <span class="tag">Container Groups</span>
@@ -214,6 +214,9 @@
 
       <section id="what-is-aci" class="note-section content-section">
         <h2><span class="section-number">01.</span> What is Azure Container Instances (ACI)?</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Azure Container Instances (ACI)</strong> is Azure&rsquo;s simplest serverless container service &mdash; pass a Docker image, CPU, and RAM, and Azure runs it in seconds without provisioning VMs or Kubernetes.</span></div>
+        <div class="workflow-strip"><span class="wf-step">Docker Image</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Select Region &amp; vCPU/RAM</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Set Networking / Port</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Container Live (Per-Second Billing)</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m5a_aci_basics.jpg" alt="Azure Create container instance Basics tab showing region, SKU, and image source" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Create Container Instance &mdash; Basics tab (image source &amp; region)</span><a href="https://youtu.be/M1erI5a2wxQ?t=15885" target="_blank" rel="noopener" class="ts-link">&#9654; 04:24:45</a></figcaption></figure>
         <p><strong>Azure Container Instances (ACI)</strong> is Microsoft Azure's pure serverless container runtime. It is the fastest way to run a container in the cloud — you provide a Docker image, specify CPU and RAM requirements, and Azure runs the container within seconds, with zero infrastructure management on your part.</p>
         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.25rem 0;">
           <div style="background: rgba(239,68,68,0.08); border: 1px solid rgba(239,68,68,0.3); border-radius: 10px; padding: 1.25rem;">
@@ -243,6 +246,7 @@
 
       <section id="serverless-theory" class="note-section content-section">
         <h2><span class="section-number">02.</span> Serverless Execution Theory — What "Serverless" Actually Means</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Serverless</strong> means you do <em>not</em> manage, patch, or keep idle servers running &mdash; the cloud provider automatically handles infrastructure and bills you only while your code executes.</span></div>
         <p><strong>Serverless does not mean "no servers exist."</strong> Servers absolutely exist — you simply do not <em>own, manage, patch, or provision</em> them. Microsoft's Azure infrastructure manages a large pool of bare-metal servers. When you request an ACI container, Azure's control plane allocates resources from this shared pool on-demand, runs your container, and returns the resources to the pool when you're done.</p>
 
         <div class="callout-tip">
@@ -268,6 +272,8 @@
 
       <section id="decision-matrix" class="note-section content-section">
         <h2><span class="section-number">03.</span> ACI vs. ACA vs. AKS — Choosing the Right Container Service</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Decision rule:</strong> <strong>ACI</strong> = one-off scripts &amp; batch jobs, <strong>ACA</strong> = FastAPI web APIs &amp; microservices (scale-to-zero + HTTPS), <strong>AKS</strong> = large multi-team enterprise Kubernetes clusters.</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m5a_aci_running.jpg" alt="Azure Container Instances summary slide highlighting best use cases" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> ACI overview: simple, short-lived, zero-infrastructure containers</span><a href="https://youtu.be/M1erI5a2wxQ?t=16095" target="_blank" rel="noopener" class="ts-link">&#9654; 04:28:15</a></figcaption></figure>
         <div style="overflow-x: auto; margin: 1rem 0;">
           <table class="notes-table" style="width:100%; border-collapse:collapse; font-size: 0.88rem;">
             <thead><tr style="background: var(--bg-card);">
@@ -289,6 +295,7 @@
 
       <section id="container-groups" class="note-section content-section">
         <h2><span class="section-number">04.</span> Container Groups — ACI's Fundamental Resource Unit</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span>A <strong>Container Group</strong> is a collection of containers scheduled on the same host machine that share the same IP, lifecycle, ports, and local storage volumes (like a Kubernetes Pod).</span></div>
         <p>In ACI, the top-level deployable unit is a <strong>Container Group</strong> — a collection of one or more containers that are co-scheduled on the same physical host machine. This concept is directly analogous to a <strong>Pod</strong> in Kubernetes.</p>
 
         <div class="hierarchy-tree">Container Group: "web-and-sidecar"
@@ -312,6 +319,7 @@ Shared Resources within the group:
 
       <section id="restart-policies" class="note-section content-section">
         <h2><span class="section-number">05.</span> Restart Policies — Matching Container Lifecycle to Your Workload</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span>A <strong>Restart Policy</strong> tells Azure what to do when a container exits: <code>Always</code> (web APIs), <code>OnFailure</code> (retryable ML jobs), or <code>Never</code> (run-once scripts).</span></div>
         <div style="overflow-x: auto; margin: 1rem 0;">
           <table class="notes-table" style="width:100%; border-collapse:collapse;">
             <thead><tr style="background: var(--bg-card);">
@@ -381,8 +389,8 @@ az container delete --resource-group RG-ContainerDemo --name my-first-aci --yes<
           </ul>
         </div>
         <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1.25rem; flex-wrap: wrap; gap: 1rem;">
-          <a href="azure-lecture-3.html" class="btn-secondary" style="text-decoration: none !important;">&#8592; Previous: Module 03 (Docker)</a>
-          <a href="azure-lecture-5.html" class="btn-primary" style="text-decoration: none !important;">Next: Module 05 (Container Apps) &#8594;</a>
+          <a href="azure-lecture-3.html" class="btn-secondary" style="text-decoration: none !important;">&#8592; Previous: Module 4 (Docker)</a>
+          <a href="azure-lecture-5.html" class="btn-primary" style="text-decoration: none !important;">Next: Module 6: Container Apps (ACA) &#8594;</a>
         </div>
       </section>
 
@@ -407,13 +415,13 @@ az container delete --resource-group RG-ContainerDemo --name my-first-aci --yes<
           <div class="footer-col">
             <h4 class="footer-heading">Microsoft Azure Modules</h4>
             <ul class="footer-links">
-              <li><a href="azure-lecture-1.html">Module 01: Cloud &amp; Azure Basics</a></li>
-              <li><a href="azure-lecture-2.html">Module 02: Virtual Machines</a></li>
-              <li><a href="azure-lecture-3.html">Module 03: Docker Basics</a></li>
-              <li><a href="azure-lecture-4.html">Module 04: Container Instances (ACI)</a></li>
-              <li><a href="azure-lecture-5.html">Module 05: Container Apps (ACA)</a></li>
-              <li><a href="azure-lecture-6.html">Module 06: Blob Storage</a></li>
-              <li><a href="azure-lecture-7.html">Module 07: IAM &amp; RBAC</a></li>
+              <li><a href="azure-lecture-1.html">Module 1: Cloud &amp; Azure Basics</a></li>
+              <li><a href="azure-lecture-2.html">Module 2: Virtual Machines</a></li>
+              <li><a href="azure-lecture-3.html">Module 4: Docker Basics</a></li>
+              <li><a href="azure-lecture-4.html">Module 5: Container Instances (ACI)</a></li>
+              <li><a href="azure-lecture-5.html">Module 6: Container Apps (ACA)</a></li>
+              <li><a href="azure-lecture-6.html">Module 7: Blob Storage</a></li>
+              <li><a href="azure-lecture-7.html">Module 8: IAM &amp; RBAC</a></li>
             </ul>
           </div>
           <div class="footer-col">

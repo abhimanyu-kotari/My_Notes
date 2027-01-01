@@ -145,7 +145,7 @@
           <span style="color: var(--text-primary);">Module 2</span>
         </div>
         <div class="lecture-badge-row">
-          <span class="card-badge badge-active">Module 02 Hands-On</span>
+          <span class="card-badge badge-active">Module 2 Hands-On</span>
           <span class="tag">Linux Ubuntu VM</span>
           <span class="tag">Windows Server 2022</span>
           <span class="tag">Apache &amp; IIS Web Servers</span>
@@ -180,6 +180,8 @@
       <!-- STEP 1 -->
       <section id="step-use-case" class="note-section content-section">
         <h2><span class="section-number">01.</span> Laptop vs. Server &amp; Lab Overview</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span>A <strong>Virtual Machine (VM)</strong> is an on-demand software server hosted in Microsoft&rsquo;s datacenter with dedicated vCPU, RAM, and disk, accessible 24/7 over SSH (Linux) or RDP (Windows).</span></div>
+        <div class="workflow-strip"><span class="wf-step">Create VM Basics</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Configure Cloud-Init / Ports</span><span class="wf-arrow">&rarr;</span><span class="wf-step">SSH or RDP In</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Open Port 80 (NSG)</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Deallocate / Delete</span></div>
         
         <h3>Personal Computer vs. Production Server:</h3>
         <p>What is the fundamental difference between your personal laptop and a production cloud server?</p>
@@ -224,6 +226,8 @@
       <!-- STEP 3 -->
       <section id="step-config-vm" class="note-section content-section">
         <h2><span class="section-number">03.</span> Linux VM: Basics Tab Configuration</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span>The <strong>Basics Tab</strong> defines your VM&rsquo;s Resource Group, Region, OS image (e.g., Ubuntu 24.04), hardware size (vCPU/RAM), and login authentication (SSH key recommended).</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m2_vm_create.jpg" alt="Azure portal Create a virtual machine Basics tab" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Create a VM &mdash; Basics tab: architecture, size, and SSH authentication</span><a href="https://youtu.be/M1erI5a2wxQ?t=3510" target="_blank" rel="noopener" class="ts-link">&#9654; 00:58:30</a></figcaption></figure>
         <p>The instructor configures the exact parameters below on the <strong>Basics</strong> tab:</p>
 
         <div style="overflow-x: auto; margin: 1rem 0;">
@@ -294,6 +298,8 @@
       <!-- STEP 4 -->
       <section id="step-cloud-init" class="note-section content-section">
         <h2><span class="section-number">04.</span> Linux VM: Cloud-Init Apache Script</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Cloud-Init (Custom Data)</strong> is a startup script that runs automatically the first time a Linux VM boots, letting you install packages like Apache or Docker without typing commands manually.</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m2_vm_networking.jpg" alt="Azure VM Advanced tab showing Cloud-Init custom data script installing Apache" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Advanced tab &mdash; Custom Data / Cloud-Init script to auto-install Apache2</span><a href="https://youtu.be/M1erI5a2wxQ?t=3750" target="_blank" rel="noopener" class="ts-link">&#9654; 01:02:30</a></figcaption></figure>
         <p>Rather than manually SSHing into the VM after boot to type install commands, the instructor automates the entire web server provisioning using <strong>Custom data (cloud-init)</strong>:</p>
 
         <ol style="margin-left: 1.25rem; font-size: 0.95rem; line-height: 1.8;">
@@ -400,6 +406,8 @@ echo "&lt;h1&gt;Welcome to Apache Web Server on Azure&lt;/h1&gt;" &gt; /var/www/
       <!-- STEP 8 -->
       <section id="step-verify-apache" class="note-section content-section">
         <h2><span class="section-number">08.</span> Linux VM: Verify Apache (status / curl)</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Verification via curl/browser</strong> confirms your web server process is actually listening on port 80 inside the VM before you debug firewall rules.</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m2_vm_apache.jpg" alt="Browser showing Welcome to Apache Web Server on Azure VM" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Live verification: Apache serving traffic on the Azure VM&rsquo;s Public IP</span><a href="https://youtu.be/M1erI5a2wxQ?t=4560" target="_blank" rel="noopener" class="ts-link">&#9654; 01:16:00</a></figcaption></figure>
         <p>Run these commands inside your virtual machine terminal to verify that the automated cloud-init setup succeeded:</p>
 
         <div class="code-block" style="margin: 1rem 0;">
@@ -425,6 +433,7 @@ curl http://localhost</code></pre>
       <!-- STEP 9 -->
       <section id="step-nsg-timeout" class="note-section content-section">
         <h2><span class="section-number">09.</span> Port 80 Browser Timeout Trap &amp; NSG Fix</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Network Security Group (NSG)</strong> is Azure&rsquo;s virtual firewall attached to a VM&rsquo;s network card or subnet. By default, HTTP Port <code>80</code> is blocked until you add an Inbound Allow rule.</span></div>
 
         <h3>The Real-World Problem:</h3>
         <p>Copy the <strong>Public IP address</strong> of your VM (e.g., <code>20.198.x.x</code>), paste it into your computer's browser tab, and press Enter. The tab spins indefinitely and eventually crashes with <strong><code>ERR_CONNECTION_TIMED_OUT</code></strong>!</p>
@@ -447,6 +456,8 @@ curl http://localhost</code></pre>
       <!-- STEP 10 -->
       <section id="step-windows-setup" class="note-section content-section">
         <h2><span class="section-number">10.</span> Windows VM: Windows Server 2022 Setup</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Windows Server VM</strong> is a cloud VM running Windows Server with a full desktop GUI, managed through <strong>RDP (Port 3389)</strong> instead of SSH.</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m2_win_vm.jpg" alt="Azure Resource Manager All resources view showing VM and Network Watcher" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Portal view &mdash; All resources created inside your VM resource group</span><a href="https://youtu.be/M1erI5a2wxQ?t=5280" target="_blank" rel="noopener" class="ts-link">&#9654; 01:28:00</a></figcaption></figure>
         <p>Next, the instructor demonstrates spinning up a <strong>Windows Virtual Machine</strong> to compare administrative workflows with Linux:</p>
 
         <div style="overflow-x: auto; margin: 1rem 0;">
@@ -502,6 +513,7 @@ curl http://localhost</code></pre>
       <!-- STEP 11 -->
       <section id="step-windows-rdp" class="note-section content-section">
         <h2><span class="section-number">11.</span> Windows VM: Connecting via RDP (Port 3389)</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>RDP (Remote Desktop Protocol)</strong> lets you control a remote Windows server&rsquo;s graphical desktop over TCP port <code>3389</code>.</span></div>
         <p>Once <code>my-windows-server</code> reaches the <strong>Running</strong> state:</p>
 
         <ol style="margin-left: 1.25rem; font-size: 0.95rem; line-height: 1.8;">
@@ -523,6 +535,8 @@ curl http://localhost</code></pre>
       <!-- STEP 12 -->
       <section id="step-windows-iis" class="note-section content-section">
         <h2><span class="section-number">12.</span> Windows VM: Installing IIS Web Server</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>IIS (Internet Information Services)</strong> is Microsoft&rsquo;s built-in web server for Windows Server (the Windows equivalent of Apache or Nginx on Linux).</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m2_vm_nsg.jpg" alt="Azure VM Monitoring tab showing Boot diagnostics and alerts" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Monitoring tab &mdash; Boot diagnostics and health alert settings</span><a href="https://youtu.be/M1erI5a2wxQ?t=5760" target="_blank" rel="noopener" class="ts-link">&#9654; 01:36:00</a></figcaption></figure>
         <p>Inside the Windows remote desktop, the instructor installs Microsoft's native web server: <strong>Internet Information Services (IIS)</strong>.</p>
 
         <h3>Installing via PowerShell (Automated 1-Liner):</h3>
@@ -632,6 +646,7 @@ ssh -i .\my-web-server_key.pem azureuser@&lt;VM_PUBLIC_IP&gt;</code></pre>
       <!-- STEP 15 -->
       <section id="step-cost-trap" class="note-section content-section">
         <h2><span class="section-number">15.</span> The Cost Trap: Stopped vs. Deallocated</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Stopped vs. Deallocated:</strong> <em>Stopped</em> shuts down the OS only (Microsoft still holds hardware and <strong>bills you</strong>); <em>Stopped (Deallocated)</em> releases the hardware and <strong>stops compute billing</strong>.</span></div>
 
         <div class="callout-danger">
           <strong>The Biggest Azure Billing Pitfall:</strong>
@@ -729,8 +744,8 @@ ssh -i .\my-web-server_key.pem azureuser@&lt;VM_PUBLIC_IP&gt;</code></pre>
           </ul>
         </div>
         <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1.25rem; flex-wrap: wrap; gap: 1rem;">
-          <a href="azure-lecture-1.html" class="btn-secondary" style="text-decoration: none !important;">&#8592; Previous: Module 01 (Cloud Basics)</a>
-          <a href="azure-lecture-8-vnet.html" class="btn-primary" style="text-decoration: none !important;">Next: Module 08 (VNet &amp; Networking) &#8594;</a>
+          <a href="azure-lecture-1.html" class="btn-secondary" style="text-decoration: none !important;">&#8592; Previous: Module 1 (Cloud Basics)</a>
+          <a href="azure-lecture-8-vnet.html" class="btn-primary" style="text-decoration: none !important;">Next: Module 3: VNet &amp; Networking &#8594;</a>
         </div>
       </section>
 
@@ -754,13 +769,13 @@ ssh -i .\my-web-server_key.pem azureuser@&lt;VM_PUBLIC_IP&gt;</code></pre>
           <div class="footer-col">
             <h4 class="footer-heading">Microsoft Azure Modules</h4>
             <ul class="footer-links">
-              <li><a href="azure-lecture-1.html">Module 01: Cloud &amp; Azure Basics</a></li>
-              <li><a href="azure-lecture-2.html">Module 02: Virtual Machines</a></li>
-              <li><a href="azure-lecture-3.html">Module 03: Docker Basics</a></li>
-              <li><a href="azure-lecture-4.html">Module 04: Container Instances (ACI)</a></li>
-              <li><a href="azure-lecture-5.html">Module 05: Container Apps (ACA)</a></li>
-              <li><a href="azure-lecture-6.html">Module 06: Blob Storage</a></li>
-              <li><a href="azure-lecture-7.html">Module 07: IAM &amp; RBAC</a></li>
+              <li><a href="azure-lecture-1.html">Module 1: Cloud &amp; Azure Basics</a></li>
+              <li><a href="azure-lecture-2.html">Module 2: Virtual Machines</a></li>
+              <li><a href="azure-lecture-3.html">Module 4: Docker Basics</a></li>
+              <li><a href="azure-lecture-4.html">Module 5: Container Instances (ACI)</a></li>
+              <li><a href="azure-lecture-5.html">Module 6: Container Apps (ACA)</a></li>
+              <li><a href="azure-lecture-6.html">Module 7: Blob Storage</a></li>
+              <li><a href="azure-lecture-7.html">Module 8: IAM &amp; RBAC</a></li>
             </ul>
           </div>
           <div class="footer-col">

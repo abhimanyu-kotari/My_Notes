@@ -145,9 +145,9 @@
     </div>
 
     <div class="stats-strip">
-      <span class="stat-badge"><span>&#9729;&#65039;</span> 9 Video Modules</span>
-      <span class="stat-badge"><span>&#128247;</span> 12 Real YT Screenshots</span>
-      <span class="stat-badge"><span>&#127919;</span> Filtered for AI Engineering</span>
+      <span class="stat-badge"><span>&#9729;&#65039;</span> 9 Video Modules (1&ndash;9)</span>
+      <span class="stat-badge"><span>&#128247;</span> Real YT Screenshots &amp; Workflows</span>
+      <span class="stat-badge"><span>&#128218;</span> Topic Definitions Included</span>
       <span class="stat-badge"><span>&#128737;&#65039;</span> Zero-Bill Teardown Protocol</span>
     </div>
   </header>
@@ -155,173 +155,8 @@
   <!-- Main Modules Grid -->
   <main class="main-container">
 
-    <!-- FULL VIDEO PRIORITY MAP (8h 20m -> ~3.5-4h AI ENGINEER FOCUS) -->
-    <section id="video-map" style="margin-bottom: 2.75rem;">
-      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem; margin-bottom: 0.85rem;">
-        <div>
-          <h2 style="margin: 0; border: none; font-size: 1.35rem;">Full YouTube Video Map: What to Watch vs. Skip</h2>
-          <p style="margin: 0.2rem 0 0; font-size: 0.9rem; color: var(--text-secondary);">MPrashant's full video is <strong>8h 20m</strong>. For Month 8 (AI Engineer + FastAPI Deployment), watch only the <strong>MUST WATCH</strong> sections (~3.5&ndash;4 hrs total) and skip DevOps/data-engineering topics until later.</p>
-        </div>
-        <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-          <span class="prio-badge prio-must">Must Watch</span>
-          <span class="prio-badge prio-skim">Skim Concept</span>
-          <span class="prio-badge prio-opt">Optional</span>
-          <span class="prio-badge prio-skip">Skip Now</span>
-        </div>
-      </div>
-
-      <div class="table-scroll-wrap">
-        <table class="video-map-table">
-          <thead>
-            <tr>
-              <th>Timestamp</th>
-              <th>Video Section</th>
-              <th>Month 8 Priority</th>
-              <th>How Much You Need (AI Engineer)</th>
-              <th>Notes Page</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=0" target="_blank" rel="noopener" class="ts-link">&#9654; 00:00:00 &ndash; 00:51:42</a></td>
-              <td><strong>Intro, Virtualization, Cloud, IaaS/PaaS/SaaS, Free Account</strong></td>
-              <td><span class="prio-badge prio-must">Must Watch</span></td>
-              <td>Full basics + create free account &amp; understand spending limit</td>
-              <td><a href="azure-lecture-1.html">Module 01</a></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=3103" target="_blank" rel="noopener" class="ts-link">&#9654; 00:51:43 &ndash; 01:44:39</a></td>
-              <td><strong>Azure Virtual Machines (VM)</strong></td>
-              <td><span class="prio-badge prio-must">Must Watch</span></td>
-              <td>Linux VM, SSH, Port 80 NSG rule, Stopped vs Deallocated</td>
-              <td><a href="azure-lecture-2.html">Module 02</a></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=6279" target="_blank" rel="noopener" class="ts-link">&#9654; 01:44:39 &ndash; 02:29:44</a></td>
-              <td>VMSS &amp; Load Balancer</td>
-              <td><span class="prio-badge prio-skim">Skim (10m)</span></td>
-              <td>Know <em>why</em> load balancers &amp; auto-scaling exist; skip lab clicks</td>
-              <td><span style="color: var(--text-muted);">Concept only</span></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=8984" target="_blank" rel="noopener" class="ts-link">&#9654; 02:29:44 &ndash; 03:10:24</a></td>
-              <td><strong>Azure Virtual Network (VNet) &amp; NSGs</strong></td>
-              <td><span class="prio-badge prio-must">Must Watch</span></td>
-              <td>CIDR, subnets, Private vs Public IP, NSG firewall, Private Endpoints</td>
-              <td><a href="azure-lecture-8-vnet.html">Module 08</a></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=11424" target="_blank" rel="noopener" class="ts-link">&#9654; 03:10:24 &ndash; 03:36:13</a></td>
-              <td>Bastion Host &amp; Azure DNS Zone</td>
-              <td><span class="prio-badge prio-skim">Skim</span></td>
-              <td>Know Bastion = browser SSH without public IP; DNS maps names &rarr; IPs</td>
-              <td><a href="azure-lecture-8-vnet.html#bastion-dns">Module 08</a></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=12973" target="_blank" rel="noopener" class="ts-link">&#9654; 03:36:13 &ndash; 03:47:55</a></td>
-              <td>Azure Static Web App</td>
-              <td><span class="prio-badge prio-opt">Optional</span></td>
-              <td>Useful later if adding a React/HTML frontend for your AI app</td>
-              <td><span style="color: var(--text-muted);">Later</span></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=13760" target="_blank" rel="noopener" class="ts-link">&#9654; 03:49:20 &ndash; 03:56:53</a></td>
-              <td><strong>Docker Basics (inside AKS intro)</strong></td>
-              <td><span class="prio-badge prio-must">Must Watch</span></td>
-              <td><code>Dockerfile</code>, images, containers, <code>-p</code> port mapping &mdash; needed for FastAPI</td>
-              <td><a href="azure-lecture-3.html">Module 03</a></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=13675" target="_blank" rel="noopener" class="ts-link">&#9654; 03:56:54 &ndash; 04:23:31</a></td>
-              <td>AKS (Kubernetes Clusters)</td>
-              <td><span class="prio-badge prio-skip">Skip Now</span></td>
-              <td>Overkill for Month 8 single-model API; learn later in MLOps</td>
-              <td><span style="color: var(--text-muted);">Skip</span></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=15812" target="_blank" rel="noopener" class="ts-link">&#9654; 04:23:32 &ndash; 04:29:29</a></td>
-              <td><strong>Azure Container Instances (ACI)</strong></td>
-              <td><span class="prio-badge prio-must">Must Watch</span></td>
-              <td>Quick single container &amp; batch jobs; compare vs ACA in interviews</td>
-              <td><a href="azure-lecture-4.html">Module 04</a></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=16169" target="_blank" rel="noopener" class="ts-link">&#9654; 04:29:29 &ndash; 04:38:36</a></td>
-              <td><strong>Azure Container Apps (ACA)</strong></td>
-              <td><span class="prio-badge prio-must">Must Watch</span></td>
-              <td><strong>Target host for your Month 8 FastAPI ML project</strong> (HTTPS, scale-to-0!)</td>
-              <td><a href="azure-lecture-5.html">Module 05</a></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=16716" target="_blank" rel="noopener" class="ts-link">&#9654; 04:38:36 &ndash; 04:43:40</a></td>
-              <td>Azure Front Door</td>
-              <td><span class="prio-badge prio-skip">Skip Now</span></td>
-              <td>Global multi-region CDN/WAF; not needed for Month 8</td>
-              <td><span style="color: var(--text-muted);">Skip</span></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=17020" target="_blank" rel="noopener" class="ts-link">&#9654; 04:43:40 &ndash; 05:25:07</a></td>
-              <td><strong>Azure Blob Storage</strong></td>
-              <td><span class="prio-badge prio-must">Must Watch</span></td>
-              <td>Store datasets, PDFs (RAG), and <code>.pkl/.pt</code> model artifacts + SAS tokens</td>
-              <td><a href="azure-lecture-6.html">Module 06</a></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=19507" target="_blank" rel="noopener" class="ts-link">&#9654; 05:25:07 &ndash; 05:57:26</a></td>
-              <td><strong>Entra ID &amp; RBAC (IAM)</strong></td>
-              <td><span class="prio-badge prio-must">Must Watch</span></td>
-              <td>AuthN vs AuthZ, Managed Identities (zero keys!), data-plane vs control-plane</td>
-              <td><a href="azure-lecture-7.html">Module 07</a></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=21446" target="_blank" rel="noopener" class="ts-link">&#9654; 05:57:26 &ndash; 06:22:08</a></td>
-              <td>Table Storage (NoSQL) &amp; File Share</td>
-              <td><span class="prio-badge prio-skim">Skim</span></td>
-              <td>Just know Blob (objects) vs Table (key-value) vs File (SMB mount)</td>
-              <td><span style="color: var(--text-muted);">Concept only</span></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=22928" target="_blank" rel="noopener" class="ts-link">&#9654; 06:22:08 &ndash; 06:50:47</a></td>
-              <td>Azure SQL Database</td>
-              <td><span class="prio-badge prio-opt">Optional</span></td>
-              <td>Useful later for storing user accounts/prediction logs</td>
-              <td><span style="color: var(--text-muted);">Later</span></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=24647" target="_blank" rel="noopener" class="ts-link">&#9654; 06:50:47 &ndash; 07:19:01</a></td>
-              <td>Azure Data Factory (ADF)</td>
-              <td><span class="prio-badge prio-skip">Skip Now</span></td>
-              <td>Data Engineering ETL pipelines; outside Month 8 FastAPI scope</td>
-              <td><span style="color: var(--text-muted);">Skip</span></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=26341" target="_blank" rel="noopener" class="ts-link">&#9654; 07:19:01 &ndash; 07:27:57</a></td>
-              <td><strong>Azure Tags, Billing &amp; Cost Management</strong></td>
-              <td><span class="prio-badge prio-must">Must Watch</span></td>
-              <td>Budget alerts + tags + one-command RG teardown (₹0 surprise bills!)</td>
-              <td><a href="azure-lecture-9-cost-ssl.html">Module 09</a></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=26877" target="_blank" rel="noopener" class="ts-link">&#9654; 07:27:57 &ndash; 07:54:36</a></td>
-              <td>Terraform &amp; Bicep (IaC)</td>
-              <td><span class="prio-badge prio-skip">Skip Now</span></td>
-              <td>Infrastructure-as-Code; learn after you master manual portal + CLI deploys</td>
-              <td><span style="color: var(--text-muted);">Skip</span></td>
-            </tr>
-            <tr>
-              <td><a href="https://youtu.be/M1erI5a2wxQ?t=28476" target="_blank" rel="noopener" class="ts-link">&#9654; 07:54:36 &ndash; 08:20:05</a></td>
-              <td><strong>Understand SSL/TLS (HTTPS)</strong></td>
-              <td><span class="prio-badge prio-skim">Skim (10m)</span></td>
-              <td>Why HTTPS matters + TLS handshake interview summary</td>
-              <td><a href="azure-lecture-9-cost-ssl.html#ssl-tls">Module 09</a></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
     <div style="display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
-      <h2 style="margin: 0; border: none; font-size: 1.35rem;">Azure Modules (In Video Timeline Order)</h2>
+      <h2 style="margin: 0; border: none; font-size: 1.35rem;">Azure Modules (1 &ndash; 9, Video Order)</h2>
       <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 600;">9 Modules + Interview Guide</span>
     </div>
 
@@ -339,7 +174,7 @@
           </div>
           <div class="module-header-meta">
             <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 01</span>
+              <span class="card-lecture-no">MODULE 1</span>
               <span class="timeframe-badge">⏱️ 00:04:32 - 00:51:42</span>
             </div>
             <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
@@ -406,7 +241,7 @@
           </div>
           <div class="module-header-meta">
             <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 02</span>
+              <span class="card-lecture-no">MODULE 2</span>
               <span class="timeframe-badge">⏱️ 00:51:42 - 01:44:43</span>
             </div>
             <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
@@ -474,7 +309,7 @@
           </div>
           <div class="module-header-meta">
             <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 08</span>
+              <span class="card-lecture-no">MODULE 3</span>
               <span class="timeframe-badge">&#9201;&#65039; 02:29:44 - 03:36:13</span>
               <span class="prio-badge prio-must">Must Watch</span>
             </div>
@@ -524,7 +359,7 @@
           </div>
           <div class="module-header-meta">
             <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 03</span>
+              <span class="card-lecture-no">MODULE 4</span>
               <span class="timeframe-badge">⏱️ 03:49:20 - 03:56:53</span>
             </div>
             <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
@@ -590,7 +425,7 @@
           </div>
           <div class="module-header-meta">
             <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 04</span>
+              <span class="card-lecture-no">MODULE 5</span>
               <span class="timeframe-badge">⏱️ 04:23:35 - 04:29:29</span>
             </div>
             <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
@@ -656,7 +491,7 @@
           </div>
           <div class="module-header-meta">
             <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 05</span>
+              <span class="card-lecture-no">MODULE 6</span>
               <span class="timeframe-badge">⏱️ 04:29:35 - 04:38:00</span>
             </div>
             <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
@@ -722,7 +557,7 @@
           </div>
           <div class="module-header-meta">
             <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 06</span>
+              <span class="card-lecture-no">MODULE 7</span>
               <span class="timeframe-badge">⏱️ 04:43:48 - 05:25:13</span>
             </div>
             <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
@@ -788,7 +623,7 @@
           </div>
           <div class="module-header-meta">
             <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 07</span>
+              <span class="card-lecture-no">MODULE 8</span>
               <span class="timeframe-badge">⏱️ 05:25:13 - 05:57:29</span>
             </div>
             <h3 class="card-title" style="margin: 0; font-size: 1.25rem;">
@@ -853,7 +688,7 @@
           </div>
           <div class="module-header-meta">
             <div class="module-badge-row">
-              <span class="card-lecture-no">MODULE 09</span>
+              <span class="card-lecture-no">MODULE 9</span>
               <span class="timeframe-badge">&#9201;&#65039; 07:19:01 - 08:20:05</span>
               <span class="prio-badge prio-must">Must Watch</span>
             </div>
@@ -964,8 +799,8 @@
             <ul class="footer-links">
               <li><a href="month-8.html">Month 8 Overview</a></li>
               <li><a href="azure.html">Microsoft Azure (Zero to Hero)</a></li>
-              <li><a href="azure-lecture-8-vnet.html">Module 08: VNet &amp; Private Endpoints</a></li>
-              <li><a href="azure-lecture-9-cost-ssl.html">Module 09: Cost &amp; SSL/TLS</a></li>
+              <li><a href="azure-lecture-8-vnet.html">Module 3: VNet &amp; Private Endpoints</a></li>
+              <li><a href="azure-lecture-9-cost-ssl.html">Module 9: Cost &amp; SSL/TLS</a></li>
               <li><a href="azure-ai-interviews.html">AI Interviews &amp; Confusing Parts</a></li>
               <li><a href="azure-ai-interviews.html#yt-screenshots">How to Take YT Screenshots</a></li>
             </ul>

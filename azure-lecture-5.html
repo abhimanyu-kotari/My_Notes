@@ -152,7 +152,7 @@
       <div class="sidebar-header">
         <div class="sidebar-title">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-          Module 5 Contents
+          Module 6 Contents
         </div>
         <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -179,10 +179,10 @@
           <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> &rsaquo;
           <a href="month-8.html" style="color: inherit; text-decoration: none;">Month 8</a> &rsaquo;
           <a href="azure.html" style="color: inherit; text-decoration: none;">Microsoft Azure</a> &rsaquo;
-          <span style="color: var(--text-primary);">Module 5</span>
+          <span style="color: var(--text-primary);">Module 6</span>
         </div>
         <div class="lecture-badge-row">
-          <span class="card-badge badge-active">Module 05</span>
+          <span class="card-badge badge-active">Module 6</span>
           <span class="tag">ACA</span>
           <span class="tag">KEDA</span>
           <span class="tag">Dapr</span>
@@ -216,6 +216,9 @@
 
       <section id="what-is-aca" class="note-section content-section">
         <h2><span class="section-number">01.</span> What is Azure Container Apps (ACA)?</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Azure Container Apps (ACA)</strong> is a serverless platform built on top of Kubernetes (hidden from you) designed for APIs and microservices &mdash; featuring built-in HTTPS, traffic splitting, and scale-to-zero. <strong>This is the target host for your Month 8 FastAPI ML project!</strong></span></div>
+        <div class="workflow-strip"><span class="wf-step">Build FastAPI Image</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Push to Azure ACR</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Create Container App</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Enable HTTP Ingress</span><span class="wf-arrow">&rarr;</span><span class="wf-step">Scale to 0 ($0 Idle)</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m6a_aca_create.jpg" alt="Create Container app Container tab showing registry login server and image tag" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Create Container App &mdash; picking your Docker registry, image &amp; tag</span><a href="https://youtu.be/M1erI5a2wxQ?t=16260" target="_blank" rel="noopener" class="ts-link">&#9654; 04:31:00</a></figcaption></figure>
         <p><strong>Azure Container Apps (ACA)</strong> is a fully managed serverless container platform for running microservices and containerized applications. Unlike ACI (which runs a single isolated container), ACA is designed for multi-service architectures where multiple containers need to communicate, scale independently, and share common infrastructure.</p>
 
         <div style="overflow-x: auto; margin: 1.25rem 0;">
@@ -261,6 +264,7 @@
 
       <section id="core-architecture" class="note-section content-section">
         <h2><span class="section-number">03.</span> Core Architecture Deep Dive</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span>An <strong>ACA Environment</strong> is the secure boundary holding one or more Container Apps, sharing a Log Analytics workspace, virtual network, and managed Envoy ingress.</span></div>
         <div class="hierarchy-tree">Azure Subscription
   └── Resource Group
         └── Container Apps Environment  (the shared "festival park")
@@ -301,6 +305,8 @@
 
       <section id="keda-theory" class="note-section content-section">
         <h2><span class="section-number">04.</span> KEDA Autoscaling Theory — How Event-Driven Scaling Works</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>KEDA (Kubernetes Event-Driven Autoscaling)</strong> automatically scales your container replicas up when HTTP requests or queue messages spike, and down to <strong>0 replicas</strong> when idle.</span></div>
+        <figure class="video-shot-card"><img src="assets/azure-yt/m6a_aca_scale.jpg" alt="Azure Container Apps Scale rules blade showing min and max replicas" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> ACA Scale Rules &mdash; setting min/max replicas &amp; scaling triggers</span><a href="https://youtu.be/M1erI5a2wxQ?t=16545" target="_blank" rel="noopener" class="ts-link">&#9654; 04:35:45</a></figcaption></figure>
         <p><strong>KEDA (Kubernetes Event-Driven Autoscaler)</strong> works by polling <em>external metric sources</em> (called "scalers") and feeding those metrics into the Kubernetes HPA (Horizontal Pod Autoscaler). When a metric exceeds a threshold, KEDA signals Kubernetes to add more container replicas. When the metric drops to zero, KEDA allows scaling all the way down to <strong>0 replicas</strong> — which is impossible with the default Kubernetes HPA.</p>
 
         <div class="hierarchy-tree">External Event Source (e.g., Azure Service Bus Queue)
@@ -338,6 +344,7 @@
 
       <section id="revisions-traffic" class="note-section content-section">
         <h2><span class="section-number">05.</span> Revisions &amp; Traffic Splitting — Zero-Downtime Deployments</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span>A <strong>Revision</strong> is an immutable version of your deployed container app. <strong>Traffic Splitting</strong> lets you send e.g. 90% of users to v1 and 10% to v2 (Canary rollout) with instant rollback.</span></div>
         <p>Every time you update a Container App's configuration or deploy a new Docker image tag, ACA automatically creates a new immutable <strong>Revision</strong>. A revision is a versioned snapshot of the container app configuration — it cannot be changed once created.</p>
 
         <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.5rem; margin: 1.25rem 0;">
@@ -361,6 +368,7 @@
 
       <section id="ingress-theory" class="note-section content-section">
         <h2><span class="section-number">06.</span> Ingress &amp; Envoy Proxy Theory</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Ingress</strong> is the built-in HTTPS reverse proxy (powered by Envoy) that routes external internet traffic to your container&rsquo;s target port with a free managed TLS certificate.</span></div>
         <p>All traffic into ACA flows through <strong>Envoy Proxy</strong> — a battle-tested Layer 7 proxy originally developed at Lyft and now used by Netflix, Google, and Airbnb. ACA runs Envoy as a managed ingress controller, so you get its capabilities without configuring it yourself.</p>
 
         <div style="overflow-x: auto; margin: 1rem 0;">
@@ -382,6 +390,7 @@
 
       <section id="scale-to-zero" class="note-section content-section">
         <h2><span class="section-number">07.</span> Scale-to-Zero Economics</h2>
+        <div class="topic-def-box"><span class="topic-def-label">Definition</span><span><strong>Scale-to-Zero</strong> means when no API requests arrive, Azure drops running containers to <code>0</code> so you pay <strong>$0 for idle portfolio demos</strong> (with a small 1&ndash;3s cold-start on the next request).</span></div>
         <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.5rem; margin: 1.25rem 0;">
           <div class="hierarchy-tree">Time:   00:00  02:00  04:00  06:00  08:00  10:00  12:00  18:00  23:00
 Replicas:  3      0      0      0      5     12      8      3      0
@@ -423,8 +432,8 @@ az containerapp ingress traffic set   --name my-web-app   --resource-group my-rg
           </ul>
         </div>
         <div style="margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 1.25rem; flex-wrap: wrap; gap: 1rem;">
-          <a href="azure-lecture-4.html" class="btn-secondary" style="text-decoration: none !important;">&#8592; Previous: Module 04 (ACI)</a>
-          <a href="azure-lecture-6.html" class="btn-primary" style="text-decoration: none !important;">Next: Module 06 (Blob Storage) &#8594;</a>
+          <a href="azure-lecture-4.html" class="btn-secondary" style="text-decoration: none !important;">&#8592; Previous: Module 5 (ACI)</a>
+          <a href="azure-lecture-6.html" class="btn-primary" style="text-decoration: none !important;">Next: Module 7: Blob Storage &#8594;</a>
         </div>
       </section>
 
@@ -449,13 +458,13 @@ az containerapp ingress traffic set   --name my-web-app   --resource-group my-rg
           <div class="footer-col">
             <h4 class="footer-heading">Microsoft Azure Modules</h4>
             <ul class="footer-links">
-              <li><a href="azure-lecture-1.html">Module 01: Cloud &amp; Azure Basics</a></li>
-              <li><a href="azure-lecture-2.html">Module 02: Virtual Machines</a></li>
-              <li><a href="azure-lecture-3.html">Module 03: Docker Basics</a></li>
-              <li><a href="azure-lecture-4.html">Module 04: Container Instances (ACI)</a></li>
-              <li><a href="azure-lecture-5.html">Module 05: Container Apps (ACA)</a></li>
-              <li><a href="azure-lecture-6.html">Module 06: Blob Storage</a></li>
-              <li><a href="azure-lecture-7.html">Module 07: IAM &amp; RBAC</a></li>
+              <li><a href="azure-lecture-1.html">Module 1: Cloud &amp; Azure Basics</a></li>
+              <li><a href="azure-lecture-2.html">Module 2: Virtual Machines</a></li>
+              <li><a href="azure-lecture-3.html">Module 4: Docker Basics</a></li>
+              <li><a href="azure-lecture-4.html">Module 5: Container Instances (ACI)</a></li>
+              <li><a href="azure-lecture-5.html">Module 6: Container Apps (ACA)</a></li>
+              <li><a href="azure-lecture-6.html">Module 7: Blob Storage</a></li>
+              <li><a href="azure-lecture-7.html">Module 8: IAM &amp; RBAC</a></li>
             </ul>
           </div>
           <div class="footer-col">
