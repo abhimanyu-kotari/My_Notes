@@ -311,7 +311,7 @@ ffmpeg -y -ss 00:00:00.5 -i vnet_clip.mp4 -frames:v 1 -q:v 3 m8_vnet.jpg</code><
         </div>
 
         <h3>Method 3 &mdash; Timestamp Deep Links</h3>
-        <p>Convert <code>HH:MM:SS</code> to total seconds (<code>H*3600 + M*60 + S</code>) and append <code>?t=SECONDS</code> to the URL so every screenshot in your notes jumps straight back to that exact second in YouTube (e.g. <code>02:45:00</code> &rarr; <code>https://youtu.be/M1erI5a2wxQ?t=9900</code>).</p>
+        <p>Convert <code>HH:MM:SS</code> to total seconds (<code>H*3600 + M*60 + S</code>) and append <code>?t=SECONDS</code> to the URL so every screenshot in your notes jumps straight back to that exact second in YouTube (e.g. <code>02:45:00</code> &rarr; <code>https://www.youtube.com/watch?v=M1erI5a2wxQ&amp;t=9900s</code>).</p>
       </section>
 
       <!-- PART 5: PROJECT READINESS -->
@@ -342,11 +342,5 @@ ffmpeg -y -ss 00:00:00.5 -i vnet_clip.mp4 -frames:v 1 -q:v 3 m8_vnet.jpg</code><
     </div>
   </footer>
   <script src="script.js"></script>
-
-  <!-- Left-side floating Contents button (keeps top header clean) -->
-  <button id="floatingTocBtn" class="floating-toc-btn" aria-label="Show Contents" title="Show Contents">
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="15" y2="12"></line><line x1="3" y1="18" x2="18" y2="18"></line></svg>
-    <span>Contents</span>
-  </button>
 </body>
 </html>
