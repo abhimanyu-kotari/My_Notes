@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Engineer Roadmap (2027 — 6 Months) | Tech Notes</title>
+  <meta name="description" content="2027 6-Month AI Engineer Study Hub: Production Python & FastAPI, Hybrid-RAG, LangGraph Agents, MCP Servers, Evals & LLMOps, Azure/Cloud Deployment, and 4-Round Interview Prep.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span class="nav-brand-text">Notes</span></a>
+      <div class="nav-actions">
+        <a href="index.html" class="nav-link" style="font-size: 0.9rem;">&larr; Home</a>
+        <a href="classical-ds.html" class="nav-link" style="font-size: 0.9rem;">Classical DS</a>
+        <a href="ai-roadmap.html" class="nav-btn-action"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg><span>Full PDF</span></a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding: 2.75rem 1.5rem 1.75rem;">
+    <div class="hero-badge"><a href="index.html" style="color:inherit;text-decoration:none;">Home</a> &nbsp;/&nbsp; AI Engineer (2027 Edition)</div>
+    <h1 class="hero-title" style="font-size: 2.35rem; margin-bottom: 0.45rem;">AI Engineer Roadmap &mdash; 6-Month Track</h1>
+    <p class="hero-subtitle" style="margin-bottom: 0; max-width: 780px;">
+      2&ndash;3 focused hrs/day (<strong>14&ndash;20 hrs/week</strong>). Every month ends with a <strong>real deployed system on GitHub</strong> &mdash; not just notebooks. Notes for each new month will be added as you start it!
+    </p>
+  </header>
+
+  <main class="main-container" style="padding-top: 0.5rem;">
+    <div class="clean-cards-grid cols-2">
+
+      <article class="min-card">
+        <div class="min-card-top"><div class="min-icon">01</div><span class="min-pill">14&ndash;16 hrs/wk &bull; Backend</span></div>
+        <h3 class="min-title">Production Python, FastAPI, Postgres (<code>pgvector</code>) &amp; Docker</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+          <a href="https://youtube.com/playlist?list=PLKnIA16_RmvZ41tjbKB2ZnwchfniNsMuQ" target="_blank" rel="noopener" class="min-yt-pill">&#9654; FastAPI (CampusX) &#8599;</a>
+          <a href="month-4-sql-basics.html" class="min-pill">Reuse: SQL</a>
+          <a href="month-2-git-github.html" class="min-pill">Reuse: Git</a>
+        </div>
+        <div style="font-size:0.86rem; color:var(--text-secondary);"><strong>Milestone #1:</strong> Containerized async FastAPI + Postgres (<code>pgvector</code>) API w/ Pydantic v2 &amp; <code>pytest</code>.</div>
+      </article>
+
+      <article class="min-card accent-indigo">
+        <div class="min-card-top"><div class="min-icon">02</div><span class="min-pill">14&ndash;18 hrs/wk &bull; RAG</span></div>
+        <h3 class="min-title">LLM Internals, Context Engineering &amp; Production Hybrid-RAG</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+          <a href="https://youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0" target="_blank" rel="noopener" class="min-yt-pill">&#9654; LangChain (CampusX) &#8599;</a>
+          <a href="https://youtube.com/playlist?list=PLZoTAELRMXVM8Pf4U67L4UuDRgV4TNX9D" target="_blank" rel="noopener" class="min-yt-pill">&#9654; RAG (Krish Naik) &#8599;</a>
+          <a href="month-7-rnns-lstms.html#rnn-trans" class="min-pill">Reuse: Attention</a>
+        </div>
+        <div style="font-size:0.86rem; color:var(--text-secondary);"><strong>Flagship #1:</strong> Hybrid-RAG Assistant (BM25 + Vector + reranking + inline citations) + Ollama.</div>
+      </article>
+
+      <article class="min-card accent-blue">
+        <div class="min-card-top"><div class="min-icon">03</div><span class="min-pill">14&ndash;18 hrs/wk &bull; Agents</span></div>
+        <h3 class="min-title">Autonomous AI Agents &amp; LangGraph Orchestration</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+          <a href="https://youtube.com/playlist?list=PLKnIA16_RmvYsvB8qkUQuJmJNuiCUJFPL" target="_blank" rel="noopener" class="min-yt-pill">&#9654; LangGraph (CampusX) &#8599;</a>
+        </div>
+        <div style="font-size:0.86rem; color:var(--text-secondary);"><strong>Milestone #3:</strong> Pure-Python tool loop &rarr; stateful LangGraph agent w/ memory, retries &amp; HITL approval.</div>
+      </article>
+
+      <article class="min-card accent-indigo">
+        <div class="min-card-top"><div class="min-icon">04</div><span class="min-pill">14&ndash;18 hrs/wk &bull; MCP</span></div>
+        <h3 class="min-title">MCP (Model Context Protocol) &amp; AI Coding Workflows</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+          <a href="https://youtube.com/playlist?list=PLKnIA16_Rmva_oZ9F4ayUu9qcWgF7Fyc0" target="_blank" rel="noopener" class="min-yt-pill">&#9654; MCP (CampusX) &#8599;</a>
+          <a href="https://www.youtube.com/watch?v=05aY2LRIC3s" target="_blank" rel="noopener" class="min-yt-pill">&#9654; Claude Code (12h) &#8599;</a>
+        </div>
+        <div style="font-size:0.86rem; color:var(--text-secondary);"><strong>Flagship #2:</strong> Custom MCP server (Postgres/GitHub/files) + action agent w/ sandboxing &amp; audit logs.</div>
+      </article>
+
+      <article class="min-card">
+        <div class="min-card-top"><div class="min-icon">05</div><span class="min-pill">14&ndash;16 hrs/wk &bull; LLMOps</span></div>
+        <h3 class="min-title">Evals, Observability, Guardrails &amp; Fine-Tuning Basics</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+          <a href="month-5-unsupervised-metrics.html#metrics" class="min-pill">Reuse: P/R/F1</a>
+          <a href="month-6-tuning-cv.html" class="min-pill">Reuse: Overfitting</a>
+        </div>
+        <div style="font-size:0.86rem; color:var(--text-secondary);"><strong>Milestone #5:</strong> Golden dataset + RAGAS/DeepEval in GitHub CI + LangSmith + PII guardrails + LoRA/QLoRA.</div>
+      </article>
+
+      <article class="min-card accent-green">
+        <div class="min-card-top"><div class="min-icon">06</div><span class="min-pill">12&ndash;16 hrs/wk &bull; Cloud</span></div>
+        <h3 class="min-title">Cloud Deployment, Flagship Capstone &amp; Job Hunt</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+          <a href="azure.html" class="min-pill" style="border-color:#10b981; color:#10b981;">Reuse: Azure Zero-Hero &rarr;</a>
+          <a href="https://www.youtube.com/watch?v=GkKNxyLp_V0" target="_blank" rel="noopener" class="min-yt-pill">&#9654; AWS &#8599;</a>
+          <a href="https://www.youtube.com/watch?v=N5rXROueKhw" target="_blank" rel="noopener" class="min-yt-pill">&#9654; GCP &#8599;</a>
+        </div>
+        <div style="font-size:0.86rem; color:var(--text-secondary);"><strong>Flagship #3:</strong> Live cloud-deployed AI system w/ auth, rate/spend caps, eval scorecard &amp; 2-min demo video.</div>
+      </article>
+
+    </div>
+
+    <section style="margin-top: 2.5rem;">
+      <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-color); padding-bottom:0.65rem; margin-bottom:0.85rem;">
+        <h2 style="margin:0; border:none; font-size:1.25rem;">Part 2: 4-Round Interview Prep (30 min, 3&ndash;4 days/wk)</h2>
+        <a href="ai-roadmap.html" class="prio-badge prio-must" style="text-decoration:none;">Open Full 8-Page PDF &rarr;</a>
+      </div>
+      <div class="table-scroll-wrap">
+        <table class="video-map-table">
+          <thead><tr><th>Round</th><th>What Is Tested</th><th>Shortcut to Existing Notes</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Round 1: Coding &amp; SQL</strong></td><td>Easy&ndash;Medium Python DSA (NeetCode 75) + SQL JOIN, GROUP BY/HAVING, CTEs, Window Functions</td><td><a href="month-4-sql-basics.html">SQL Basics</a> &bull; <a href="month-4-sql-advanced.html">Advanced SQL</a></td></tr>
+            <tr><td><strong>Round 2: ML / DL / LLM</strong></td><td>Precision/Recall/F1, Bias-Variance, splits, tokenization, embeddings, self-attention, temperature/top-p, RAG vs Fine-Tuning</td><td><a href="month-5-unsupervised-metrics.html#metrics">Metrics</a> &bull; <a href="month-6-tuning-cv.html">CV/Bias-Var</a> &bull; <a href="month-7-rnns-lstms.html#rnn-trans">Transformers</a></td></tr>
+            <tr><td><strong>Round 3: AI System Design</strong></td><td>Chunking trade-offs, BM25+Vector hybrid search, reranking, prompt/semantic caching, streaming (SSE), agent retries/HITL/PII, evals</td><td>Covered in Months 2&ndash;5 of PDF</td></tr>
+            <tr><td><strong>Round 4: Projects &amp; Resume</strong></td><td>Delete wrapper clones (&ldquo;Chat with PDF&rdquo;). Lead with <strong>metrics</strong> (e.g., recall 64% &rarr; 88%, cost &minus;52%). Know every line shipped.</td><td>Built across Flagships #1&ndash;#3</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div><strong>Tech Notes</strong> &mdash; 2027 AI Engineer Study Hub &bull; &copy; 2027</div>
+      <div style="display: flex; gap: 1rem; font-size: 0.88rem; flex-wrap: wrap;">
+        <a href="index.html" style="color: var(--text-secondary); text-decoration: none;">Home</a>
+        <a href="classical-ds.html" style="color: var(--text-secondary); text-decoration: none;">Classical DS Roadmap</a>
+        <a href="ai-roadmap.html" style="color: var(--text-primary); font-weight: 600; text-decoration: none;">2027 Roadmap PDF</a>
+      </div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

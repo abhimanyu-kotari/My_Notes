@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI &amp; Data Science 12-Month Roadmap (with GenAI) | Tech Notes</title>
-  <meta name="description" content="Civil Engineer to Data Scientist (with GenAI) - 12-Month In-Depth Roadmap (2026 Edition). Clean native PDF viewer and download.">
+  <title>AI Engineer Study Guide &amp; Interview Roadmap (2027 Edition) | Tech Notes</title>
+  <meta name="description" content="2027 Complete Edition 6-Month AI Engineer Study Guide & Interview Roadmap PDF viewer, weekly summary, 4-round interview prep, and consolidated video resources.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,152 +16,109 @@
       border-radius: 16px;
       padding: 1.25rem;
       box-shadow: var(--shadow-sm);
-      margin-bottom: 3rem;
+      margin-bottom: 2.25rem;
     }
     @media (max-width: 768px) {
-      .pdf-viewer-card {
-        padding: 0.75rem;
-      }
-      .pdf-viewer-card iframe {
-        height: 650px !important;
-      }
+      .pdf-viewer-card { padding: 0.75rem; }
+      .pdf-viewer-card iframe { height: 580px !important; }
     }
   </style>
 </head>
 <body>
-
-  <!-- Navigation Bar -->
   <nav class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="nav-brand">
-        <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
-        <span>Tech Notes</span>
-      </a>
-
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
       <div class="nav-actions">
-        <a href="index.html" class="nav-link" style="font-size: 0.9rem; margin-right: 0.5rem;">← Back to Home</a>
-        <a href="assets/ai-roadmap.pdf" download="Data_Scientist_with_GenAI_12Month_Roadmap_2026.pdf" class="btn-primary" style="padding: 0.45rem 0.95rem; font-size: 0.84rem; text-decoration: none !important; display: inline-flex; align-items: center; gap: 0.45rem; border-radius: 9999px;">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        <a href="index.html" class="nav-link" style="font-size: 0.9rem;">&larr; Home</a>
+        <a href="ai-engineer.html" class="nav-link" style="font-size: 0.9rem;">Study Hub</a>
+        <a href="assets/ai-engineer-roadmap-2027.pdf" download="AI_Engineer_Study_Guide_and_Interview_Roadmap_2027.pdf" class="btn-primary" style="padding: 0.45rem 0.95rem; font-size: 0.84rem; text-decoration: none !important; display: inline-flex; align-items: center; gap: 0.4rem; border-radius: 9999px;">
           Download PDF
         </a>
-        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
-          <span class="theme-toggle-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          </span>
-        </button>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
       </div>
     </div>
   </nav>
 
-  <!-- Page Header / Hero -->
-  <header class="hero" style="padding: 3rem 1.5rem 2.25rem;">
-    <div class="hero-badge">
-      <a href="index.html" style="color: inherit; text-decoration: none;">Technologies</a> &nbsp;/&nbsp; AI &amp; GenAI Career Roadmap (2026 Edition)
-    </div>
-    <h1 class="hero-title" style="font-size: 2.75rem; margin-bottom: 0.75rem;">
-      Civil Engineer to Data Scientist (with GenAI)
-    </h1>
-    <p class="hero-subtitle" style="max-width: 900px; margin-bottom: 1.5rem; font-size: 1.1rem; line-height: 1.6;">
-      A comprehensive, battle-tested 12-month blueprint tailored for career switchers, engineers, and analysts transitioning into Data Science and modern Generative AI. Covers mathematics, Python, Pandas, EDA, SQL, Machine Learning, Deep Learning, Cloud APIs, FastAPI, LangChain, RAG Systems, Agentic AI (LangGraph), Model Context Protocol (MCP), and Claude Code.
+  <header class="hero" style="padding: 2.75rem 1.5rem 2rem;">
+    <div class="hero-badge"><a href="index.html" style="color: inherit; text-decoration: none;">Home</a> &nbsp;/&nbsp; AI Engineer Roadmap (2027 Edition)</div>
+    <h1 class="hero-title" style="font-size: 2.5rem; margin-bottom: 0.65rem;">AI Engineer Study Guide &amp; Interview Roadmap</h1>
+    <p class="hero-subtitle" style="max-width: 860px; margin-bottom: 1.35rem; font-size: 1.05rem; line-height: 1.6;">
+      <strong>2027 Complete Edition:</strong> A clear 6-month job-ready execution plan (Production Python, FastAPI, <code>pgvector</code>, Hybrid-RAG, LangGraph Agents, MCP, Evals &amp; LLMOps, Cloud Deployment) plus full 4-round interview preparation.
     </p>
-
-    <!-- Quick Stats Strip -->
     <div class="roadmap-stats-strip" style="justify-content: flex-start; max-width: 980px;">
-      <div class="roadmap-stat-item">
-        <span>📅</span>
-        <span><strong>12 Months</strong> Structured Journey</span>
-      </div>
-      <div class="roadmap-stat-item">
-        <span>📄</span>
-        <span><strong>15 Pages</strong> In-Depth Document</span>
-      </div>
-      <div class="roadmap-stat-item">
-        <span>🔗</span>
-        <span><strong>100% Free</strong> Verified Video Playlists</span>
-      </div>
-      <div class="roadmap-stat-item">
-        <span>🛠️</span>
-        <span><strong>8 Flagship</strong> Portfolio Projects</span>
-      </div>
-      <div class="roadmap-stat-item">
-        <span>🚀</span>
-        <span><strong>GenAI &amp; Agents</strong> 2026 Ready</span>
-      </div>
+      <div class="roadmap-stat-item"><span><strong>6 Months</strong> Job-Ready Plan</span></div>
+      <div class="roadmap-stat-item"><span><strong>8 Pages</strong> Complete Guide</span></div>
+      <div class="roadmap-stat-item"><span><strong>14&ndash;20 hrs/wk</strong> Commitment</span></div>
+      <div class="roadmap-stat-item"><span><strong>6 Deployed</strong> Projects</span></div>
+      <div class="roadmap-stat-item"><span><strong>4 Rounds</strong> Interview Prep</span></div>
     </div>
   </header>
 
-  <!-- Main Container -->
   <main class="main-container">
-
-    <!-- Clean Native PDF Viewer Card -->
     <section class="pdf-viewer-card">
       <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.75rem;">
         <div>
-          <h2 style="font-size: 1.35rem; margin: 0 0 0.2rem; border: none; color: var(--text-primary);">
-            Official 15-Page Blueprint (Full Document)
-          </h2>
-          <span style="font-size: 0.88rem; color: var(--text-secondary);">
-            Interactive PDF viewer with built-in zoom, page jumping, thumbnails, and search controls.
-          </span>
+          <h2 style="font-size: 1.25rem; margin: 0 0 0.2rem; border: none; color: var(--text-primary);">Official 8-Page Roadmap PDF (2027 Edition)</h2>
+          <span style="font-size: 0.86rem; color: var(--text-secondary);">Built-in zoom, page jumping &amp; search. Scroll below for the mobile-friendly quick tables.</span>
         </div>
         <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
-          <a href="assets/ai-roadmap.pdf" target="_blank" rel="noopener" class="card-action-btn-secondary" style="font-size: 0.84rem; padding: 0.45rem 0.95rem;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-            Open in New Tab
-          </a>
-          <a href="assets/ai-roadmap.pdf" download="Data_Scientist_with_GenAI_12Month_Roadmap_2026.pdf" class="btn-primary" style="padding: 0.45rem 0.95rem; font-size: 0.84rem; text-decoration: none !important; display: inline-flex; align-items: center; gap: 0.4rem;">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            Download PDF
-          </a>
+          <a href="assets/ai-engineer-roadmap-2027.pdf" target="_blank" rel="noopener" class="card-action-btn-secondary" style="font-size: 0.84rem; padding: 0.45rem 0.95rem;">Open in New Tab &#8599;</a>
+          <a href="assets/ai-engineer-roadmap-2027.pdf" download="AI_Engineer_Study_Guide_and_Interview_Roadmap_2027.pdf" class="btn-primary" style="padding: 0.45rem 0.95rem; font-size: 0.84rem; text-decoration: none !important;">Download PDF</a>
         </div>
       </div>
-
-      <iframe src="assets/ai-roadmap.pdf#toolbar=1" width="100%" height="900px" style="border: none; border-radius: 12px; display: block;" title="Civil Engineer to Data Scientist (with GenAI) 12-Month Roadmap PDF"></iframe>
+      <iframe src="assets/ai-engineer-roadmap-2027.pdf#toolbar=1" width="100%" height="860px" style="border: none; border-radius: 12px; display: block;" title="AI Engineer Study Guide and Interview Roadmap 2027 PDF"></iframe>
     </section>
 
+    <section style="margin-bottom: 2.25rem;">
+      <h2 style="margin: 0 0 0.85rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; font-size: 1.25rem;">6-Month Roadmap at a Glance</h2>
+      <div class="table-scroll-wrap">
+        <table class="video-map-table">
+          <thead><tr><th>Month</th><th>Job Focus</th><th>Milestone Project</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Month 1</strong></td><td>Production Python, FastAPI, PostgreSQL (<code>pgvector</code>) &amp; Docker</td><td>Containerized Async FastAPI + Postgres Backend</td></tr>
+            <tr><td><strong>Month 2</strong></td><td>LLM Basics, Context Engineering &amp; Production RAG</td><td>Hybrid-RAG Assistant (BM25 + Vector + Citations)</td></tr>
+            <tr><td><strong>Month 3</strong></td><td>AI Agents from Scratch &amp; LangGraph Orchestration</td><td>Stateful Agent with Memory &amp; Human Approval</td></tr>
+            <tr><td><strong>Month 4</strong></td><td>MCP (Model Context Protocol) &amp; AI Coding Workflows</td><td>Custom MCP Server + Autonomous Action Agent</td></tr>
+            <tr><td><strong>Month 5</strong></td><td>Evals, Observability, Guardrails &amp; Fine-Tuning Basics</td><td>Automated Eval Pipeline + LangSmith Dashboard</td></tr>
+            <tr><td><strong>Month 6</strong></td><td>Cloud Deployment (AWS/GCP/Azure), Capstone &amp; Hiring</td><td>Live Cloud-Deployed Flagship AI System</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section style="margin-bottom: 2.25rem;">
+      <h2 style="margin: 0 0 0.85rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.5rem; font-size: 1.25rem;">Consolidated Video Resource Index</h2>
+      <div class="table-scroll-wrap">
+        <table class="video-map-table">
+          <thead><tr><th>Topic</th><th>Course / Creator</th><th>Link / Search</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Python</strong></td><td>Python for Beginners (CodeWithHarry)</td><td><a href="https://youtube.com/playlist?list=PLu0W_91119agwh1XjRt242xlpHhPT2llg" target="_blank" rel="noopener">Open Playlist &#8599;</a></td></tr>
+            <tr><td><strong>FastAPI</strong></td><td>FastAPI for ML (CampusX)</td><td><a href="https://youtube.com/playlist?list=PLKnIA16_RmvZ41tjbKB2ZnwchfniNsMuQ" target="_blank" rel="noopener">Open Playlist &#8599;</a></td></tr>
+            <tr><td><strong>GenAI / LangChain</strong></td><td>GenAI using LangChain (CampusX)</td><td><a href="https://youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0" target="_blank" rel="noopener">Open Playlist &#8599;</a></td></tr>
+            <tr><td><strong>RAG</strong></td><td>Complete RAG Playlist (Krish Naik)</td><td><a href="https://youtube.com/playlist?list=PLZoTAELRMXVM8Pf4U67L4UuDRgV4TNX9D" target="_blank" rel="noopener">Open Playlist &#8599;</a></td></tr>
+            <tr><td><strong>Agentic AI</strong></td><td>Agentic AI using LangGraph (CampusX)</td><td><a href="https://youtube.com/playlist?list=PLKnIA16_RmvYsvB8qkUQuJmJNuiCUJFPL" target="_blank" rel="noopener">Open Playlist &#8599;</a></td></tr>
+            <tr><td><strong>MCP</strong></td><td>Model Context Protocol (CampusX)</td><td><a href="https://youtube.com/playlist?list=PLKnIA16_Rmva_oZ9F4ayUu9qcWgF7Fyc0" target="_blank" rel="noopener">Open Playlist &#8599;</a></td></tr>
+            <tr><td><strong>AI Coding</strong></td><td>Claude Code 12h (Mayank Aggarwal)</td><td><a href="https://www.youtube.com/watch?v=05aY2LRIC3s" target="_blank" rel="noopener">Watch Video &#8599;</a></td></tr>
+            <tr><td><strong>Cloud (AWS / GCP / Azure)</strong></td><td>Zero to Hero (Abhishek Veeramalla)</td><td><a href="https://www.youtube.com/watch?v=GkKNxyLp_V0" target="_blank" rel="noopener">AWS &#8599;</a> &bull; <a href="https://www.youtube.com/watch?v=N5rXROueKhw" target="_blank" rel="noopener">GCP &#8599;</a> &bull; <a href="https://www.youtube.com/watch?v=10jm7Waan8M" target="_blank" rel="noopener">Azure &#8599;</a> (<a href="azure.html">Notes</a>)</td></tr>
+            <tr><td><strong>SQL / Git / Linux</strong></td><td>Free Crash Courses (CodeWithHarry)</td><td>Search &ldquo;SQL 4h&rdquo;, &ldquo;Git &amp; GitHub&rdquo;, &ldquo;Linux 2.5h&rdquo;, &ldquo;All AI Concepts Animated&rdquo;</td></tr>
+            <tr><td><strong>Evals / LLMOps</strong></td><td>RAGAS, DeepEval &amp; LangSmith</td><td>Search &ldquo;RAGAS evaluation tutorial&rdquo;, &ldquo;DeepEval Python&rdquo;, &ldquo;LangSmith tracing&rdquo;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.86rem; color:var(--text-secondary); margin-top:0.85rem;">Looking for the old 2026 Classical Data Scientist 15-page PDF? <a href="assets/ai-roadmap.pdf" target="_blank" rel="noopener">Open archived 2026 PDF &#8599;</a> &bull; <a href="classical-ds.html">Browse Classical DS Notes &rarr;</a></p>
+    </section>
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="footer-container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <div class="footer-logo">
-            <span class="logo-box">AK</span>
-            <span class="logo-text">Tech Notes</span>
-          </div>
-          <p class="footer-tagline">
-            Exhaustive, practical, and beginner-friendly reference guides for Python, Data Science, Machine Learning, and Generative AI.
-          </p>
-        </div>
-        <div class="footer-nav">
-          <div class="footer-col">
-            <h4 class="footer-heading">Technologies</h4>
-            <ul class="footer-links">
-              <li><a href="python.html">Python Core</a></li>
-              <li><a href="statistics.html">Statistics</a></li>
-              <li><a href="probability.html">Probability</a></li>
-              <li><a href="excel.html">Microsoft Excel</a></li>
-              <li><a href="deep-learning.html">Deep Learning</a></li>
-              <li><a href="ai-roadmap.html">AI &amp; GenAI Roadmap</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
-            <h4 class="footer-heading">Roadmap</h4>
-            <ul class="footer-links">
-              <li><a href="assets/ai-roadmap.pdf" download>Download Original PDF</a></li>
-              <li><a href="assets/ai-roadmap.pdf" target="_blank">Open PDF in Fullscreen</a></li>
-              <li><a href="index.html">Back to All Technologies</a></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 Abhimanyu Kotari. Built with precision for aspiring Data Scientists and AI Engineers.</p>
+  <footer>
+    <div class="footer-content" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+      <div><strong>Tech Notes</strong> &mdash; 2027 AI Engineer Roadmap &bull; &copy; 2027</div>
+      <div style="display: flex; gap: 1rem; font-size: 0.88rem; flex-wrap: wrap;">
+        <a href="index.html" style="color: var(--text-secondary); text-decoration: none;">Home</a>
+        <a href="ai-engineer.html" style="color: var(--text-secondary); text-decoration: none;">AI Engineer Hub</a>
+        <a href="classical-ds.html" style="color: var(--text-secondary); text-decoration: none;">Classical DS Archive</a>
       </div>
     </div>
   </footer>
-
   <script src="script.js"></script>
 </body>
 </html>
