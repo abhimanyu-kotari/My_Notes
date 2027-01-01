@@ -19,10 +19,6 @@
       </a>
       <div class="nav-actions">
         <a href="azure.html" class="nav-link" style="font-size: 0.9rem; margin-right: 0.25rem;">&larr; Azure Hub</a>
-        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Navigation">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
-          <span class="sidebar-btn-text">Contents</span>
-        </button>
         <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
           <span class="theme-toggle-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
@@ -74,6 +70,7 @@
           <span class="topic-def-label">Simple Definition</span>
           <span><strong>Azure Container Apps (ACA)</strong> is Azure&rsquo;s <strong>best serverless platform for hosting FastAPI &amp; AI APIs</strong>. You deploy your Docker container and Azure automatically gives you a free <strong>HTTPS URL</strong>, auto-scaling, zero-downtime versions (Revisions), and <strong>scale-to-zero ($0 when idle!)</strong> &mdash; with zero Kubernetes headaches.</span>
         </div>
+        <div class="lab-overview-grid"><div class="lab-info-card"><div class="lab-info-label">Simple Analogy</div><p>ACA is like a <strong>managed food truck park</strong>: you just bring your truck (Docker container); Azure handles HTTPS, parking, traffic routing, and shuts down trucks when no customers show up.</p></div><div class="lab-info-card lic-purple"><div class="lab-info-label">Why AI Engineers Need It</div><p><strong>Primary Month 8 deployment target!</strong> Best place to host your FastAPI classification/LLM API publicly with free HTTPS and <strong>$0 idle cost</strong> on portfolio demos.</p></div><div class="lab-info-card lic-green"><div class="lab-info-label">In This Lab (~Cost: &#8377;0 Free Credits)</div><ul><li>Create Container App from image</li><li>Enable public HTTP Ingress &amp; port</li><li>Set <strong>Min replicas = 0</strong> (save credits)</li><li>Check Revisions &amp; live Console</li></ul></div></div>
       </section>
 
       <section id="aca-lab" class="note-section">
@@ -134,5 +131,11 @@ az group delete --name rg-aca-demo --yes --no-wait</code></pre></div>
     </div>
   </footer>
   <script src="script.js"></script>
+
+  <!-- Left-side floating Contents button (keeps top header clean) -->
+  <button id="floatingTocBtn" class="floating-toc-btn" aria-label="Show Contents" title="Show Contents">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="15" y2="12"></line><line x1="3" y1="18" x2="18" y2="18"></line></svg>
+    <span>Contents</span>
+  </button>
 </body>
 </html>

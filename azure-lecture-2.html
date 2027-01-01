@@ -19,10 +19,6 @@
       </a>
       <div class="nav-actions">
         <a href="azure.html" class="nav-link" style="font-size: 0.9rem; margin-right: 0.25rem;">&larr; Azure Hub</a>
-        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Navigation">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
-          <span class="sidebar-btn-text">Contents</span>
-        </button>
         <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
           <span class="theme-toggle-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
@@ -75,6 +71,7 @@
           <span class="topic-def-label">Simple Definition</span>
           <span>An <strong>Azure Virtual Machine (VM)</strong> is just a <strong>rented computer running 24/7 in Microsoft&rsquo;s datacenter</strong>. Instead of running code on your laptop (which sleeps when you close the lid), you rent CPU, RAM, and storage in the cloud and connect to it remotely over the internet &mdash; using <strong>SSH</strong> (for Linux) or <strong>RDP</strong> (for Windows).</span>
         </div>
+        <div class="lab-overview-grid"><div class="lab-info-card"><div class="lab-info-label">Simple Analogy</div><p>Think of a VM like <strong>renting a PC in a hotel</strong>: it stays powered on 24/7 with fast internet, and you control it through a remote screen (RDP) or terminal (SSH).</p></div><div class="lab-info-card lic-purple"><div class="lab-info-label">Why AI Engineers Need It</div><p>Used for GPU model training, hosting custom Docker/FastAPI servers when you need full OS control, or running background scraping &amp; evaluation jobs.</p></div><div class="lab-info-card lic-green"><div class="lab-info-label">In This Lab (~Cost: &#8377;0 Free Credits)</div><ul><li>Launch an Ubuntu Linux VM (<code>B-series</code>)</li><li>Auto-install Apache with Cloud-Init</li><li>Fix Port 80 timeout in NSG &amp; verify live</li><li>Compare Windows Server + RDP setup</li><li>Delete Resource Group cleanly</li></ul></div></div>
         <div class="lab-quick-jump">
           <a href="#linux-lab" class="lab-pill-link">Lab A: Linux VM Flowchart &darr;</a>
           <a href="#win-lab" class="lab-pill-link">Lab B: Windows VM &amp; RDP &darr;</a>
@@ -168,5 +165,11 @@ echo '&lt;h1&gt;Welcome to Apache Web Server on Azure VM!&lt;/h1&gt;' | sudo tee
     </div>
   </footer>
   <script src="script.js"></script>
+
+  <!-- Left-side floating Contents button (keeps top header clean) -->
+  <button id="floatingTocBtn" class="floating-toc-btn" aria-label="Show Contents" title="Show Contents">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="15" y2="12"></line><line x1="3" y1="18" x2="18" y2="18"></line></svg>
+    <span>Contents</span>
+  </button>
 </body>
 </html>

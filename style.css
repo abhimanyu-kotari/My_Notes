@@ -3961,3 +3961,76 @@ body {
 [data-theme="light"] .lab-pill-link:hover {
   color: #0369a1;
 }
+
+/* Crisp 3-card Lab Context Grid inside "What is <Topic>?" */
+.lab-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 0.9rem 0 1.25rem;
+}
+
+@media (max-width: 760px) {
+  .lab-overview-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.lab-info-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-top: 3px solid #0078d4;
+  border-radius: 10px;
+  padding: 0.95rem 1rem;
+}
+
+.lab-info-card.lic-purple { border-top-color: #8b5cf6; }
+.lab-info-card.lic-green { border-top-color: #10b981; }
+
+.lab-info-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 0.35rem;
+}
+
+.lab-info-card p,
+.lab-info-card ul {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.lab-info-card ul {
+  padding-left: 1.05rem;
+}
+
+.lab-info-card strong {
+  color: var(--text-primary);
+}
+
+/* Left-side docked floating Contents button (clean, off navbar) */
+.floating-toc-btn {
+  bottom: 1.35rem;
+  left: 1.25rem;
+  padding: 0.56rem 1rem;
+  font-size: 0.84rem;
+  border-radius: 9999px;
+}
+
+@media (max-width: 560px) {
+  .floating-toc-btn {
+    bottom: 0.95rem;
+    left: 0.85rem;
+    padding: 0.5rem 0.88rem;
+    font-size: 0.8rem;
+  }
+  .topic-def-box {
+    flex-direction: column;
+    gap: 0.42rem;
+  }
+}

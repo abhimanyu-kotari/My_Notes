@@ -128,10 +128,6 @@
 
       <div class="nav-actions">
         <a href="azure.html" class="nav-link" style="font-size: 0.9rem; margin-right: 0.5rem;">← Azure Hub</a>
-        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Table of Contents">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
-          <span class="sidebar-btn-text">Hide Contents</span>
-        </button>
         <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
           <span class="theme-toggle-icon">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
@@ -223,6 +219,7 @@
           <span class="topic-def-label">Simple Definition</span>
           <span><strong>Docker</strong> wraps your code, Python/Node runtime, and installed libraries inside one portable box (a <em>container</em>) so it runs the exact same way on your laptop and on Azure.</span>
         </div>
+        <div class="lab-overview-grid"><div class="lab-info-card"><div class="lab-info-label">Simple Analogy</div><p>A Docker container is like a <strong>sealed shipping container</strong>: whether you load it onto a truck (laptop), ship (Azure), or train (teammate&rsquo;s PC), everything inside stays identical.</p></div><div class="lab-info-card lic-purple"><div class="lab-info-label">Why AI Engineers Need It</div><p>In Month 8 Week 4, you wrap your FastAPI ML model inside a Docker image so Azure Container Apps can run it reliably with zero <em>&ldquo;missing library&rdquo;</em> crashes.</p></div><div class="lab-info-card lic-green"><div class="lab-info-label">In This Lab (~Cost: &#8377;0 Free Credits)</div><ul><li>Inspect app folder structure</li><li>Write a clean <code>Dockerfile</code></li><li>Build image &amp; check size</li><li>Run &amp; prepare to push to ACR</li></ul></div></div>
         <div class="lab-flowchart">
 <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 1</span><h3 class="flow-step-title">Start with Your Working App Folder</h3></div><div class="flow-portal-path">VS Code &rarr; Project folder</div><ul class="flow-step-actions"><li>Make sure your app runs locally first (e.g., <code>main.py</code> + <code>requirements.txt</code> for FastAPI).</li></ul><figure class="video-shot-card"><img src="assets/azure-yt/m4d_docker_intro.jpg" alt="VS Code showing project files before Dockerizing" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Sample app folder before creating a Dockerfile</span><a href="https://youtu.be/M1erI5a2wxQ?t=13815" target="_blank" rel="noopener" class="ts-link">&#9654; 03:50:15</a></figcaption></figure></div>
 <div class="flow-arrow">&darr;</div>
@@ -584,5 +581,11 @@ docker stats               # live resource usage</code></pre>
   </footer>
 
   <script src="script.js"></script>
+
+  <!-- Left-side floating Contents button (keeps top header clean) -->
+  <button id="floatingTocBtn" class="floating-toc-btn" aria-label="Show Contents" title="Show Contents">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="15" y2="12"></line><line x1="3" y1="18" x2="18" y2="18"></line></svg>
+    <span>Contents</span>
+  </button>
 </body>
 </html>
