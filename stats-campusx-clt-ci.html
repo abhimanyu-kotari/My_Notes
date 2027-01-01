@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 4: Central Limit Theorem, Confidence Intervals &amp; Code Lab | Statistics</title>
+  <meta name="description" content="CampusX Sessions 43, 44 & 46 notes: Central Limit Theorem, Confidence Intervals, Z vs t-distribution, Hypothesis Testing worked examples, Python code, and real video screenshots.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
+        <span>Tech Notes</span>
+      </a>
+      <div class="nav-actions">
+        <a href="statistics.html" class="nav-link" style="font-size: 0.9rem;">&larr; Statistics</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Module 4 Contents</div>
+        <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-group-label">CampusX Sessions 43&ndash;46</li>
+        <li><a href="#clt" class="sidebar-link active">1. Central Limit Theorem (CLT)</a></li>
+        <li><a href="#ci" class="sidebar-link">2. Confidence Intervals (Z vs t)</a></li>
+        <li><a href="#ht" class="sidebar-link">3. Worked Z-Test &amp; t-Test</a></li>
+        <li><a href="#code" class="sidebar-link">4. Python Code Lab</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <header class="tutorial-hero">
+        <div class="breadcrumb" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> /
+          <a href="month-1.html" style="color: inherit; text-decoration: none;">Month 1</a> /
+          <a href="statistics.html" style="color: inherit; text-decoration: none;">Statistics</a> /
+          <span style="color: #50e6ff;">Module 4</span>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; margin-bottom:0.85rem;">
+          <span class="tag">MODULE 4</span>
+          <a href="https://youtu.be/-WmJDYBor7c" target="_blank" rel="noopener" class="ts-link">&#9654; CLT Session 43 &#8599;</a>
+          <a href="https://youtu.be/X52HK2qkiIE" target="_blank" rel="noopener" class="ts-link">&#9654; CI Session 44 &#8599;</a>
+        </div>
+        <h1 class="tutorial-main-title" style="margin:0 0 0.65rem;">Central Limit Theorem, Confidence Intervals &amp; Code Lab</h1>
+        <p style="margin:0; color:var(--text-secondary); line-height:1.6;">The bridge from descriptive stats to A/B testing, model evaluation intervals, and statistical inference &mdash; straight from CampusX&rsquo;s whiteboard and Kaggle notebook.</p>
+      </header>
+
+      <section id="clt" class="note-section">
+        <h2>1. Central Limit Theorem (CLT)</h2>
+        <div class="topic-def-box">
+          <span class="topic-def-label">Simple Definition</span>
+          <span>Even if your original data is <strong>weirdly skewed</strong>, when you repeatedly draw random samples of size $n \ge 30$ and plot their <strong>sample means $\bar{x}$</strong>, that curve forms a <strong>Normal Distribution</strong> with mean $\mu$ and standard error: $$SE = \frac{\sigma}{\sqrt{n}}$$</span>
+        </div>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card">
+            <img src="assets/campusx-m1/s_clt_02_code.jpg" alt="CampusX CLT whiteboard diagram with mean and sigma over root n" loading="lazy">
+            <figcaption class="video-shot-cap">
+              <span><strong>CLT Concept:</strong> Sampling distribution turns Normal with spread $\sigma/\sqrt{n}$</span>
+              <a href="https://youtu.be/-WmJDYBor7c?t=3900" target="_blank" rel="noopener" class="ts-link">&#9654; 01:05:00</a>
+            </figcaption>
+          </figure>
+          <figure class="video-shot-card">
+            <img src="assets/campusx-m1/s_clt_03.jpg" alt="CampusX Kaggle notebook coding CLT lower_limit and upper_limit" loading="lazy">
+            <figcaption class="video-shot-cap">
+              <span><strong>CampusX Notebook:</strong> Coding CLT bounds in Python</span>
+              <a href="https://youtu.be/-WmJDYBor7c?t=5400" target="_blank" rel="noopener" class="ts-link">&#9654; 01:30:00</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="ci" class="note-section">
+        <h2>2. Confidence Intervals (Z-Interval vs. t-Interval)</h2>
+        <div class="topic-def-box">
+          <span class="topic-def-label">Formulas</span>
+          <span><strong>Population $\sigma$ known (Z):</strong> $\bar{x} \pm z_{\alpha/2} \cdot \dfrac{\sigma}{\sqrt{n}}$ &nbsp;|&nbsp; <strong>$\sigma$ unknown (t, most real datasets!):</strong> $\bar{x} \pm t_{\alpha/2,\,n-1} \cdot \dfrac{s}{\sqrt{n}}$</span>
+        </div>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card">
+            <img src="assets/campusx-m1/s_ci_01.jpg" alt="CampusX Confidence Interval example 28 plus minus 14" loading="lazy">
+            <figcaption class="video-shot-cap">
+              <span><strong>CI Example:</strong> Point estimate $28 \pm 14 \rightarrow [15, 42]$ at 95% confidence</span>
+              <a href="https://youtu.be/X52HK2qkiIE?t=2100" target="_blank" rel="noopener" class="ts-link">&#9654; 00:35:00</a>
+            </figcaption>
+          </figure>
+          <figure class="video-shot-card">
+            <img src="assets/campusx-m1/s_ci_02_code.jpg" alt="CampusX Z vs Student's t-distribution fat tails comparison" loading="lazy">
+            <figcaption class="video-shot-cap">
+              <span><strong>Z vs Student&rsquo;s t:</strong> Use $t$ when population $\sigma$ is unknown</span>
+              <a href="https://youtu.be/X52HK2qkiIE?t=5700" target="_blank" rel="noopener" class="ts-link">&#9654; 01:35:00</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="ht" class="note-section">
+        <h2>3. Worked Hypothesis Testing Frames (Z-Test &amp; t-Test)</h2>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card">
+            <img src="assets/campusx-m1/s_ht_01_pval.jpg" alt="CampusX one-sample Z-test worked problem" loading="lazy">
+            <figcaption class="video-shot-cap">
+              <span><strong>Z-Test Example:</strong> $H_0: \mu = 50$ vs $H_a: \mu &gt; 50$</span>
+              <a href="https://youtu.be/xHTMjxx14sU?t=1920" target="_blank" rel="noopener" class="ts-link">&#9654; 00:32:00</a>
+            </figcaption>
+          </figure>
+          <figure class="video-shot-card">
+            <img src="assets/campusx-m1/s_ht_02_ttest.jpg" alt="CampusX one-sample t-test with p-value decision" loading="lazy">
+            <figcaption class="video-shot-cap">
+              <span><strong>t-Test Example:</strong> $df = n - 1$, comparing p-value vs $\alpha$</span>
+              <a href="https://youtu.be/xHTMjxx14sU?t=5100" target="_blank" rel="noopener" class="ts-link">&#9654; 01:25:00</a>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card">
+            <img src="assets/campusx-m1/s_norm_01.jpg" alt="CampusX 2D density plots overview" loading="lazy">
+            <figcaption class="video-shot-cap">
+              <span><strong>Normal Session 41:</strong> PMF &rarr; PDF &rarr; 2D density</span>
+              <a href="https://youtu.be/ADqYqSdtyW8?t=1920" target="_blank" rel="noopener" class="ts-link">&#9654; 00:32:00</a>
+            </figcaption>
+          </figure>
+          <figure class="video-shot-card">
+            <img src="assets/campusx-m1/s_norm_02.jpg" alt="CampusX Normal Distribution probability problem" loading="lazy">
+            <figcaption class="video-shot-cap">
+              <span><strong>Normal Session 41:</strong> Area between $\mu \pm k\sigma$</span>
+              <a href="https://youtu.be/ADqYqSdtyW8?t=4680" target="_blank" rel="noopener" class="ts-link">&#9654; 01:18:00</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="code" class="note-section">
+        <h2>4. Python Code Lab: Simulate CLT, Compute 95% CI &amp; Run t-Test</h2>
+        <div class="code-wrapper">
+          <div class="code-header"><span>python (numpy + scipy.stats)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code>import numpy as np
+from scipy import stats
+
+rng = np.random.default_rng(42)
+
+# 1. CLT Simulation: start with VERY skewed exponential data
+pop = rng.exponential(scale=10.0, size=50_000)
+sample_means = [rng.choice(pop, size=40, replace=False).mean() for _ in range(1000)]
+print(f"Pop mean: {pop.mean():.2f} | Mean of sample means: {np.mean(sample_means):.2f}")
+print(f"Theoretical SE: {pop.std()/np.sqrt(40):.2f} | Observed SE: {np.std(sample_means):.2f}")
+
+# 2. 95% Confidence Interval (unknown sigma -> Student's t-interval)
+sample = np.array([49.7, 50.2, 48.9, 51.1, 49.4, 50.5, 49.0, 50.1])
+ci_low, ci_high = stats.t.interval(
+    confidence=0.95,
+    df=len(sample) - 1,
+    loc=sample.mean(),
+    scale=stats.sem(sample)
+)
+print(f"95% CI: [{ci_low:.2f}, {ci_high:.2f}]")
+
+# 3. One-sample t-test (H0: true mean == 50)
+t_stat, p_val = stats.ttest_1samp(sample, popmean=50.0)
+print(f"t = {t_stat:.3f}, p-value = {p_val:.4f} ->", "Reject H0" if p_val &lt; 0.05 else "Fail to reject H0")</code></pre>
+        </div>
+      </section>
+
+      <div class="tutorial-bottom-nav" style="margin-top:2rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="stats-lecture-3.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Module 3: Normal Dist</a>
+        <a href="stats-lecture-4.html" class="btn-primary" style="text-decoration:none !important;">Module 5: Hypothesis Testing &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <button id="floatingTocBtn" class="floating-toc-btn" aria-label="Show Contents" title="Show Contents">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="15" y2="12"></line><line x1="3" y1="18" x2="18" y2="18"></line></svg>
+    <span>Contents</span>
+  </button>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Statistics Module 4</span><a href="statistics.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Statistics Hub</a></div></footer>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const go = () => { if (typeof renderMathInElement === "function") { renderMathInElement(document.body, { delimiters: [{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], throwOnError:false }); } else { setTimeout(go, 80); } };
+      go();
+    });
+  </script>
+</body>
+</html>

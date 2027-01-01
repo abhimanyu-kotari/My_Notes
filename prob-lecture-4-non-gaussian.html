@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Module 4: Non-Gaussian Distributions &amp; Transformations | Probability</title>
+  <meta name="description" content="CampusX Session 42 notes: Bernoulli, Binomial, Poisson, Pareto (Power Law), Kurtosis, Log-Normal, Log Transform, and Box-Cox Transform with formulas, solved examples, Python code, and screenshots.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
+        <span>Tech Notes</span>
+      </a>
+      <div class="nav-actions">
+        <a href="probability.html" class="nav-link" style="font-size: 0.9rem;">&larr; Probability</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Module 4 Contents</div>
+        <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <ul class="sidebar-nav">
+        <li class="sidebar-group-label">CampusX Session 42</li>
+        <li><a href="#cheat" class="sidebar-link active">1. Cheat Sheet: Which Dist?</a></li>
+        <li><a href="#binomial" class="sidebar-link">2. Bernoulli, Binomial &amp; Poisson</a></li>
+        <li><a href="#kurtosis" class="sidebar-link">3. Kurtosis (Tail Risk)</a></li>
+        <li><a href="#pareto" class="sidebar-link">4. Pareto &amp; Power Law (80/20)</a></li>
+        <li><a href="#transforms" class="sidebar-link">5. Log &amp; Box-Cox Transforms</a></li>
+        <li><a href="#code" class="sidebar-link">6. Python Code Lab</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <header class="tutorial-hero">
+        <div class="breadcrumb" style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+          <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> /
+          <a href="month-1.html" style="color: inherit; text-decoration: none;">Month 1</a> /
+          <a href="probability.html" style="color: inherit; text-decoration: none;">Probability</a> /
+          <span style="color: #50e6ff;">Module 4</span>
+        </div>
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center; margin-bottom:0.85rem;">
+          <span class="tag">MODULE 4</span>
+          <a href="https://youtu.be/U6QCc_3zgUk" target="_blank" rel="noopener" class="ts-link">&#9654; CampusX Session 42 (2h 16m) &#8599;</a>
+        </div>
+        <h1 class="tutorial-main-title" style="margin:0 0 0.65rem;">Non-Gaussian Distributions &amp; Transformations</h1>
+        <p style="margin:0; color:var(--text-secondary); line-height:1.6;">Real-world data (incomes, clicks, viral views, defects) is rarely a perfect bell curve! Learn the key non-normal distributions and how to fix skewed data for ML models.</p>
+      </header>
+
+      <section id="cheat" class="note-section">
+        <h2>1. Beginner Cheat Sheet: Which Distribution Fits My Data?</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Distribution</th><th>Real-World Example</th><th>Formula</th><th>Mean / Variance</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Bernoulli</strong></td><td>1 coin toss / user churns (0 or 1)</td><td>$P(X=x) = p^x(1-p)^{1-x}$</td><td>$p$ / $p(1-p)$</td></tr>
+              <tr><td><strong>Binomial</strong></td><td>$k$ successes in $n$ trials (e.g., 3 clicks out of 10 ads)</td><td>$\binom{n}{k} p^k (1-p)^{n-k}$</td><td>$np$ / $np(1-p)$</td></tr>
+              <tr><td><strong>Poisson</strong></td><td>Rare events per hour (support tickets, bugs)</td><td>$\frac{\lambda^k e^{-\lambda}}{k!}$</td><td>$\lambda$ / $\lambda$</td></tr>
+              <tr><td><strong>Pareto / Power Law</strong></td><td>Wealth (80/20), city population, YouTube views</td><td>$f(x) \propto x^{-\alpha}$</td><td>Heavy right tail</td></tr>
+              <tr><td><strong>Log-Normal</strong></td><td>Salaries, house prices ($\ln(X)$ is Normal!)</td><td>Skewed right, $X &gt; 0$</td><td>Apply $\ln(X)$!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="binomial" class="note-section">
+        <h2>2. Binomial Distribution Worked Example</h2>
+        <div class="topic-def-box">
+          <span class="topic-def-label">Solved Example</span>
+          <span>Suppose 3 friends each have probability $p = 0.5$ of liking a movie. What is $P(\text{exactly } 2 \text{ like it})$?<br>
+          $n = 3, k = 2, p = 0.5 \implies P(X=2) = \binom{3}{2}(0.5)^2(0.5)^1 = 3 \times 0.25 \times 0.5 = \mathbf{0.375\ (3/8)}$.</span>
+        </div>
+        <figure class="video-shot-card">
+          <img src="assets/campusx-m1/s_clt_01.jpg" alt="CampusX whiteboard showing Binomial probability tree and formula" loading="lazy">
+          <figcaption class="video-shot-cap">
+            <span><strong>CampusX Frame:</strong> Binomial probability tree &amp; formula $P(X=x) = {}^nC_x p^x(1-p)^{n-x}$</span>
+            <a href="https://youtu.be/-WmJDYBor7c?t=1680" target="_blank" rel="noopener" class="ts-link">&#9654; 00:28:00</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="kurtosis" class="note-section">
+        <h2>3. Kurtosis &mdash; Measuring Tail Risk (Outliers!)</h2>
+        <div class="topic-def-box">
+          <span class="topic-def-label">Simple Definition</span>
+          <span><strong>Kurtosis</strong> measures how heavy the <em>tails</em> (extreme outliers) are compared to a Normal distribution (excess kurtosis = 0). <strong>Leptokurtic (&gt;0):</strong> fat tails, frequent extreme events (stock crashes!). <strong>Mesokurtic (=0):</strong> Normal. <strong>Platykurtic (&lt;0):</strong> light tails.</span>
+        </div>
+        <figure class="video-shot-card">
+          <img src="assets/campusx-m1/p4_01_bernoulli.jpg" alt="CampusX notes comparing Leptokurtic, Mesokurtic, and Platykurtic curves" loading="lazy">
+          <figcaption class="video-shot-cap">
+            <span><strong>CampusX Frame:</strong> Excess Kurtosis &mdash; Leptokurtic vs Mesokurtic vs Platykurtic</span>
+            <a href="https://youtu.be/U6QCc_3zgUk?t=1200" target="_blank" rel="noopener" class="ts-link">&#9654; 00:20:00</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="pareto" class="note-section">
+        <h2>4. Pareto Distribution &amp; Power Law (The 80/20 Rule)</h2>
+        <div class="topic-def-box">
+          <span class="topic-def-label">Data Science Insight</span>
+          <span>A small fraction of inputs often creates most outcomes (e.g., <strong>20% of customers generate 80% of revenue</strong>). Standard Linear Regression struggles on raw Pareto/heavy-tailed features until you transform them!</span>
+        </div>
+        <figure class="video-shot-card">
+          <img src="assets/campusx-m1/p4_03_code.jpg" alt="CampusX notes defining Pareto Distribution and Power Law" loading="lazy">
+          <figcaption class="video-shot-cap">
+            <span><strong>CampusX Frame:</strong> Pareto Distribution &amp; Power Law ($y \propto x^{-\alpha}$)</span>
+            <a href="https://youtu.be/U6QCc_3zgUk?t=3900" target="_blank" rel="noopener" class="ts-link">&#9654; 01:05:00</a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="transforms" class="note-section">
+        <h2>5. Fixing Skewed Data: Log Transform &amp; Box-Cox Transform</h2>
+        <div class="topic-def-box">
+          <span class="topic-def-label">Why ML Needs This</span>
+          <span>Linear Regression, Logistic Regression, and Neural Nets train much better on <strong>symmetric / Normal-like features</strong>. Use <strong>Log Transform</strong> ($\ln(x)$ or `np.log1p(x)`) for right-skewed positive numbers, or <strong>Box-Cox</strong> to auto-pick the best power $\lambda$!</span>
+        </div>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card">
+            <img src="assets/campusx-m1/p4_04_pareto.jpg" alt="CampusX whiteboard explaining Log Transform on skewed data" loading="lazy">
+            <figcaption class="video-shot-cap">
+              <span><strong>Log Transform:</strong> Compressing long right tails</span>
+              <a href="https://youtu.be/U6QCc_3zgUk?t=5760" target="_blank" rel="noopener" class="ts-link">&#9654; 01:36:00</a>
+            </figcaption>
+          </figure>
+          <figure class="video-shot-card">
+            <img src="assets/campusx-m1/p4_05_lognorm.jpg" alt="CampusX Box-Cox Transform formula slide" loading="lazy">
+            <figcaption class="video-shot-cap">
+              <span><strong>Box-Cox Formula:</strong> Auto-tuning $\lambda \in [-5, 5]$</span>
+              <a href="https://youtu.be/U6QCc_3zgUk?t=7080" target="_blank" rel="noopener" class="ts-link">&#9654; 01:58:00</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="code" class="note-section">
+        <h2>6. Python Code Lab: Binomial, Poisson, Log &amp; Box-Cox</h2>
+        <div class="code-wrapper">
+          <div class="code-header"><span>python (scipy + numpy)</span><button class="copy-btn" onclick="copyCode(this)">Copy</button></div>
+          <pre><code>import numpy as np
+from scipy import stats
+
+# 1. Binomial: P(exactly 2 of 3 friends like the movie, p=0.5)
+print("Binomial P(X=2):", round(stats.binom.pmf(k=2, n=3, p=0.5), 4))  # 0.375
+
+# 2. Poisson: Avg 4 support tickets/hr -> P(exactly 6 tickets next hour)
+print("Poisson P(X=6):", round(stats.poisson.pmf(k=6, mu=4), 4))
+
+# 3. Fix right-skewed income data using Log & Box-Cox
+incomes = np.array([25, 30, 32, 35, 40, 42, 48, 55, 180, 450], dtype=float)
+log_incomes = np.log1p(incomes)                       # Safe even if value == 0
+boxcox_incomes, best_lambda = stats.boxcox(incomes)   # Strictly positive only (&gt;0)
+
+print(f"Skew before: {stats.skew(incomes):.2f}")
+print(f"Skew after log1p: {stats.skew(log_incomes):.2f}")
+print(f"Skew after Box-Cox (lambda={best_lambda:.2f}): {stats.skew(boxcox_incomes):.2f}")</code></pre>
+        </div>
+      </section>
+
+      <div class="tutorial-bottom-nav" style="margin-top:2rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="prob-lecture-3-distributions.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Module 3: PMF, PDF &amp; CDF</a>
+        <a href="statistics.html" class="btn-primary" style="text-decoration:none !important;">Back to Statistics &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <button id="floatingTocBtn" class="floating-toc-btn" aria-label="Show Contents" title="Show Contents">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="15" y2="12"></line><line x1="3" y1="18" x2="18" y2="18"></line></svg>
+    <span>Contents</span>
+  </button>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Probability Module 4</span><a href="probability.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Probability Hub</a></div></footer>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const go = () => { if (typeof renderMathInElement === "function") { renderMathInElement(document.body, { delimiters: [{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], throwOnError:false }); } else { setTimeout(go, 80); } };
+      go();
+    });
+  </script>
+</body>
+</html>

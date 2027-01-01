@@ -3,26 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Month 1: Data &amp; Quantitative Foundations | Tech Notes</title>
-  <meta name="description" content="Month 1 curriculum: Python Core, Statistics, Probability Theory, and Microsoft Excel financial modeling.">
+  <title>Month 1: Math, Statistics &amp; Python Foundations | Tech Notes</title>
+  <meta name="description" content="Month 1 foundations: Python (11 modules), Statistics (CampusX playlist), Probability (4 clean modules), and Microsoft Excel Manual.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-
 </head>
 <body>
-
-  <!-- Navigation Bar -->
   <nav class="navbar">
     <div class="nav-container">
       <a href="index.html" class="nav-brand">
         <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
         <span class="nav-brand-text">Notes</span>
       </a>
-
       <div class="nav-actions">
-        <a href="index.html" class="nav-link" style="font-size: 0.9rem; margin-right: 0.5rem;">← Back to Home</a>
+        <a href="index.html" class="nav-link" style="font-size: 0.9rem;">&larr; Home</a>
         <a href="ai-roadmap.html" class="nav-btn-action"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg><span>AI Roadmap</span></a>
         <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
           <span class="theme-toggle-icon">
@@ -33,243 +29,127 @@
     </div>
   </nav>
 
-  <!-- Page Header / Hero -->
-  <header class="hero" style="padding: 3rem 1.5rem 2.25rem;">
+  <header class="hero" style="padding: 2.75rem 1.5rem 1.75rem;">
     <div class="hero-badge">
-      <a href="index.html" style="color: inherit; text-decoration: none;">Technologies</a> &nbsp;/&nbsp; Month 1 Foundations
+      <a href="index.html" style="color: inherit; text-decoration: none;">Home</a> &nbsp;/&nbsp; Month 1
     </div>
-    <h1 class="hero-title" style="font-size: 2.75rem; margin-bottom: 0.75rem;">
-      Month 1: Data &amp; Quantitative Foundations
-    </h1>
-    <p class="hero-subtitle" style="max-width: 900px; margin-bottom: 1.5rem; font-size: 1.05rem; line-height: 1.6;">
-      The quantitative, programming, and spreadsheet modeling toolkit every aspiring data scientist depends on. Master foundational Python syntax, descriptive and inferential statistics, probability theory for machine learning, and dynamic Microsoft Excel financial modeling.
+    <h1 class="hero-title" style="font-size: 2.4rem; margin-bottom: 0.45rem;">Month 1: Math, Statistics &amp; Python</h1>
+    <p class="hero-subtitle" style="margin-bottom: 1rem; max-width: 720px;">
+      Pick a subject card below. 10&ndash;12 hrs/week &bull; Separate hubs for <strong>Python</strong>, <strong>Statistics</strong>, <strong>Probability</strong>, and <strong>Excel</strong>.
     </p>
-
-    <!-- Quick Stats Strip -->
-    <div class="roadmap-stats-strip" style="justify-content: flex-start; max-width: 980px;">
-      <div class="roadmap-stat-item">
-        <span>📚</span>
-        <span><strong>4 Foundation</strong> Subjects</span>
-      </div>
-      <div class="roadmap-stat-item">
-        <span>📝</span>
-        <span><strong>16 Total</strong> Lecture Modules</span>
-      </div>
-      <div class="roadmap-stat-item">
-        <span>⚙️</span>
-        <span><strong>Python &amp; Math</strong> Core Toolkit</span>
-      </div>
-      <div class="roadmap-stat-item">
-        <span>📊</span>
-        <span><strong>Excel Modeling</strong> &amp; Analytics</span>
-      </div>
+    <div style="display:flex; gap:0.65rem; flex-wrap:wrap; justify-content:center;">
+      <a href="https://youtube.com/playlist?list=PLEkC1_DzbPc6ZVtYo5HKzwK0nIvDAJAlC" target="_blank" rel="noopener" class="card-action-btn-secondary" style="font-size: 0.82rem; padding: 0.4rem 0.85rem;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="#ef4444" style="flex-shrink:0;"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+        CampusX Stats &amp; Prob Playlist &#8599;
+      </a>
     </div>
   </header>
 
-  <!-- Main Container -->
   <main class="main-container">
-    
-    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.75rem;">
-      <div>
-        <h2 style="margin: 0; border: none; font-size: 1.45rem;">Foundation Subjects</h2>
-        <p style="margin: 0.25rem 0 0; font-size: 0.92rem; color: var(--text-secondary);">Select a subject below to explore detailed lecture notes and practice exercises.</p>
-      </div>
-      <span style="font-size: 0.88rem; color: var(--text-muted); font-weight: 600;">Month 1 &bull; 4 Subjects Available</span>
+    <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-color); padding-bottom:0.65rem; margin-bottom:1.25rem;">
+      <h2 style="margin:0; border:none; font-size:1.25rem;">Month 1 Subjects</h2>
+      <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">4 Subjects</span>
     </div>
 
-    <!-- Foundation Technologies Grid (DevCollab-Style Modern Cards) -->
-    <div class="tech-select-grid">
+    <div class="tech-select-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); max-width: 960px; margin: 0 auto;">
 
-      <!-- THE PYTHON CARD -->
-      <div class="tech-select-card" id="python-card" title="Click to view Python Modules">
+      <!-- PYTHON -->
+      <a href="python.html" class="tech-select-card" id="python-card">
         <div class="card-banner-wrapper">
           <img src="assets/card-banner-python.jpg" alt="Python Programming" class="card-banner-img">
-          <span class="card-banner-badge-left">Programming</span>
-          <span class="card-banner-badge-right">
-            <span class="badge-dot-green"></span> Available
-          </span>
+          <span class="card-banner-badge-left">Python</span>
+          <span class="card-banner-badge-right"><span class="badge-dot-green"></span> 11 Modules</span>
         </div>
-        <div class="card-body-content">
-          <h3 class="card-heading">
-            <a href="python.html" style="color: inherit; text-decoration: none;">Python Programming</a>
-          </h3>
-          <p class="card-summary">
-            Complete core Python programming: variables, memory references, immutable vs mutable types, loops, lists, dictionaries, functions, and hands-on coding exercises.
-          </p>
-          <div class="card-focus-bar">
-            <span class="card-focus-label">Curriculum</span>
-            <span class="card-focus-val">9 Core Lecture Modules</span>
-          </div>
-          <div class="card-tags-row">
-            <span class="card-tag-pill">Python 3.11</span>
-            <span class="card-tag-pill">Memory Model</span>
-            <span class="card-tag-pill">OOP</span>
-            <span class="card-tag-pill">Data Structures</span>
-          </div>
-          <div class="card-bottom-row">
-            <span class="card-meta-text">9 Core Modules</span>
-            <div style="display: flex; gap: 0.5rem; align-items: center;">
-              <a href="https://drive.google.com/file/d/1G_8EKTg8ixMaJbHk98rJt_Eu7yh6E_bX/view?usp=sharing" target="_blank" rel="noopener" class="card-action-btn-secondary">
-                Colab &nearr;
-              </a>
-              <a href="python.html" class="card-action-btn">
-                View Modules &rarr;
-              </a>
-            </div>
+        <div class="card-body-content" style="gap:0.65rem;">
+          <h3 class="card-heading" style="margin:0;">Python Foundations</h3>
+          <div class="card-bottom-row" style="margin-top:auto;">
+            <span class="card-meta-text">Core + Errors + Projects</span>
+            <span class="card-action-btn">Open &rarr;</span>
           </div>
         </div>
-      </div>
+      </a>
 
-      <!-- THE STATISTICS CARD -->
-      <a href="statistics.html" class="tech-select-card" id="stats-card" title="Click to view Statistics Modules">
+      <!-- STATISTICS -->
+      <a href="statistics.html" class="tech-select-card" id="stats-card">
         <div class="card-banner-wrapper">
           <img src="assets/card-banner-stats.jpg" alt="Statistics for Data Science" class="card-banner-img">
-          <span class="card-banner-badge-left">Mathematics &amp; AI</span>
-          <span class="card-banner-badge-right">
-            <span class="badge-dot-green"></span> 6 Modules
-          </span>
+          <span class="card-banner-badge-left">Statistics</span>
+          <span class="card-banner-badge-right"><span class="badge-dot-green"></span> 7 Modules</span>
         </div>
-        <div class="card-body-content">
-          <h3 class="card-heading">Descriptive &amp; Inferential Statistics</h3>
-          <p class="card-summary">
-            Complete statistical foundation for AI &amp; Data Science: central tendency, dispersion, normal distributions, hypothesis testing (t-test, ANOVA), statistical foundations of ML algorithms, and FAANG interview prep.
-          </p>
-          <div class="card-focus-bar">
-            <span class="card-focus-label">Curriculum</span>
-            <span class="card-focus-val">6 Comprehensive Modules &bull; 5.5h Video</span>
-          </div>
-          <div class="card-tags-row">
-            <span class="card-tag-pill">Normal Dist</span>
-            <span class="card-tag-pill">Hypothesis Test</span>
-            <span class="card-tag-pill">ML &amp; AI Applied</span>
-            <span class="card-tag-pill">Interview Prep</span>
-          </div>
-          <div class="card-bottom-row">
-            <span class="card-meta-text">6 Modules &bull; Video Masterclass</span>
-            <span class="card-action-btn">
-              View Modules &rarr;
-            </span>
+        <div class="card-body-content" style="gap:0.65rem;">
+          <h3 class="card-heading" style="margin:0;">Statistics for Data Science</h3>
+          <div class="card-bottom-row" style="margin-top:auto;">
+            <span class="card-meta-text">CampusX Playlist + Code</span>
+            <span class="card-action-btn">Open &rarr;</span>
           </div>
         </div>
       </a>
 
-      <!-- THE PROBABILITY CARD -->
-      <a href="probability.html" class="tech-select-card" id="prob-card" title="Click to view Probability Modules">
+      <!-- PROBABILITY -->
+      <a href="probability.html" class="tech-select-card" id="prob-card">
         <div class="card-banner-wrapper">
-          <img src="assets/card-banner-prob.jpg" alt="Probability Theory for ML" class="card-banner-img">
-          <span class="card-banner-badge-left">ML Mathematics</span>
-          <span class="card-banner-badge-right">
-            <span class="badge-dot-green"></span> Available
-          </span>
+          <img src="assets/card-banner-prob.jpg" alt="Probability for Machine Learning" class="card-banner-img">
+          <span class="card-banner-badge-left">Probability</span>
+          <span class="card-banner-badge-right"><span class="badge-dot-green"></span> 4 Modules</span>
         </div>
-        <div class="card-body-content">
-          <h3 class="card-heading">Probability Theory for ML</h3>
-          <p class="card-summary">
-            Probability foundations for machine learning: sample spaces, random variables, probability mass/density functions, joint and conditional probability, and Bayes' Theorem.
-          </p>
-          <div class="card-focus-bar">
-            <span class="card-focus-label">Curriculum</span>
-            <span class="card-focus-val">2 Core Lecture Modules</span>
-          </div>
-          <div class="card-tags-row">
-            <span class="card-tag-pill">Bayes Theorem</span>
-            <span class="card-tag-pill">Random Variables</span>
-            <span class="card-tag-pill">Conditional Prob</span>
-            <span class="card-tag-pill">ML Priors</span>
-          </div>
-          <div class="card-bottom-row">
-            <span class="card-meta-text">2 Lecture Modules</span>
-            <span class="card-action-btn">
-              View Modules &rarr;
-            </span>
+        <div class="card-body-content" style="gap:0.65rem;">
+          <h3 class="card-heading" style="margin:0;">Probability for ML &amp; DS</h3>
+          <div class="card-bottom-row" style="margin-top:auto;">
+            <span class="card-meta-text">Formulas + Code + Frames</span>
+            <span class="card-action-btn">Open &rarr;</span>
           </div>
         </div>
       </a>
 
-      <!-- THE EXCEL CARD -->
-      <div class="tech-select-card" id="excel-card" title="Microsoft Excel Manual">
+      <!-- EXCEL (UNCHANGED MANUAL) -->
+      <a href="excel.html" class="tech-select-card" id="excel-card">
         <div class="card-banner-wrapper">
           <img src="assets/card-banner-excel.jpg" alt="Microsoft Excel Manual" class="card-banner-img">
-          <span class="card-banner-badge-left">Official Manual</span>
-          <span class="card-banner-badge-right">
-            <span class="badge-dot-green"></span> PDF
-          </span>
+          <span class="card-banner-badge-left">Excel</span>
+          <span class="card-banner-badge-right"><span class="badge-dot-green"></span> PDF</span>
         </div>
-        <div class="card-body-content">
-          <h3 class="card-heading">
-            <a href="excel.html" style="color: inherit; text-decoration: none;">Microsoft Excel Manual</a>
-          </h3>
-          <p class="card-summary">
-            Official Microsoft Excel operational manual: cell mechanics, formatting styles, pivot tables, conditional formatting, text splitting, multi-level sorting, filtering, formulas, sums, and subtotals.
-          </p>
-          <div class="card-focus-bar">
-            <span class="card-focus-label">Document</span>
-            <span class="card-focus-val">44-Page Reference Manual (PDF)</span>
-          </div>
-          <div class="card-tags-row">
-            <span class="card-tag-pill">Cells &amp; Formatting</span>
-            <span class="card-tag-pill">Pivot Tables</span>
-            <span class="card-tag-pill">Sorting &amp; Filters</span>
-            <span class="card-tag-pill">Formulas &amp; Subtotals</span>
-          </div>
-          <div class="card-bottom-row">
-            <span class="card-meta-text">44-Page PDF Manual</span>
-            <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-              <a href="assets/excel-manual.pdf" target="_blank" rel="noopener" class="card-action-btn-secondary" title="Open Excel Manual PDF in a new browser tab">
-                Open in New Tab &nearr;
-              </a>
-              <a href="excel.html" class="card-action-btn">
-                Read Manual &rarr;
-              </a>
-            </div>
+        <div class="card-body-content" style="gap:0.65rem;">
+          <h3 class="card-heading" style="margin:0;">Microsoft Excel Manual</h3>
+          <div class="card-bottom-row" style="margin-top:auto;">
+            <span class="card-meta-text">44-Page Official Manual</span>
+            <span class="card-action-btn">Open &rarr;</span>
           </div>
         </div>
-      </div>
+      </a>
 
     </div>
-
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
     <div class="footer-container">
       <div class="footer-top">
         <div class="footer-brand">
-          <div class="footer-logo">
-            <span class="logo-box">AK</span>
-            <span class="logo-text">Tech Notes</span>
-          </div>
-          <p class="footer-tagline">
-            Exhaustive, practical, and beginner-friendly reference guides for Python, Data Science, Machine Learning, and Generative AI.
-          </p>
+          <div class="footer-logo"><span class="logo-box">AK</span><span class="logo-text">Tech Notes</span></div>
+          <p class="footer-tagline">Clean, practical study guides for Python, Statistics, Probability, Excel, and AI Engineering.</p>
         </div>
         <div class="footer-nav">
           <div class="footer-col">
-            <h4 class="footer-heading">Month 1 Subjects</h4>
+            <h4 class="footer-heading">Month 1</h4>
             <ul class="footer-links">
-              <li><a href="python.html">Python Core</a></li>
+              <li><a href="python.html">Python Foundations</a></li>
               <li><a href="statistics.html">Statistics</a></li>
               <li><a href="probability.html">Probability</a></li>
-              <li><a href="excel.html">Microsoft Excel Manual</a></li>
+              <li><a href="excel.html">Excel Manual</a></li>
             </ul>
           </div>
           <div class="footer-col">
-            <h4 class="footer-heading">Explore Other Areas</h4>
+            <h4 class="footer-heading">Site</h4>
             <ul class="footer-links">
-              <li><a href="deep-learning.html">Deep Learning</a></li>
-              <li><a href="month-8.html">Month 8 (Cloud)</a></li>
-              <li><a href="ai-roadmap.html" class="nav-btn-action"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg><span>AI Roadmap</span></a></li>
-              <li><a href="index.html">Main Dashboard</a></li>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="month-8.html">Month 8</a></li>
+              <li><a href="ai-roadmap.html">AI Roadmap</a></li>
             </ul>
           </div>
         </div>
       </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 Abhimanyu Kotari. Built with precision for aspiring Data Scientists and AI Engineers.</p>
-      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Abhimanyu Kotari. Tech Notes.</p></div>
     </div>
   </footer>
-
   <script src="script.js"></script>
 </body>
 </html>
