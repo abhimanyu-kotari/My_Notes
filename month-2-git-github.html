@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Git, GitHub, Commits, Branches, PRs & Jupyter Workflow | Month 2</title>
+  <title>Git &amp; GitHub Complete Notes (All 23 Chapters) | Month 2 | Month 2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,17 +12,10 @@
 <body>
   <nav class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="nav-brand">
-        <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
-        <span>Tech Notes</span>
-      </a>
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
       <div class="nav-actions">
         <a href="month-2.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 2</a>
-        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
-          <span class="theme-toggle-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          </span>
-        </button>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
       </div>
     </div>
   </nav>
@@ -30,155 +23,189 @@
   <div class="docs-layout">
     <aside class="sidebar" id="sidebarNav">
       <div class="sidebar-header">
-        <div class="sidebar-title">Week 3 • Git/GitHub Contents</div>
+        <div class="sidebar-title">Week 3 • Git &amp; GitHub</div>
       </div>
       <ul class="sidebar-nav">
-        <li><a href="#what-git" class="sidebar-link">1. Git vs GitHub & Basics</a></li>
-        <li><a href="#commit-types" class="sidebar-link">2. Types of Commits</a></li>
-        <li><a href="#branches" class="sidebar-link">3. Branches, Merge & Rebase</a></li>
-        <li><a href="#prs" class="sidebar-link">4. GitHub Remote & PRs</a></li>
-        <li><a href="#jupyter" class="sidebar-link">5. Jupyter & Colab Workflow</a></li>
+        <li><a href="#git-chapters" class="sidebar-link">1. Full 23-Chapter Map</a></li>
+        <li><a href="#git-internals" class="sidebar-link">2. VCS &amp; .git Internals</a></li>
+        <li><a href="#git-cmds" class="sidebar-link">3. Setup, Commands &amp; Commits</a></li>
+        <li><a href="#git-ignore" class="sidebar-link">4. .gitignore &amp; .gitkeep</a></li>
+        <li><a href="#git-branch" class="sidebar-link">5. Branch, Conflict, Stash, Tag</a></li>
+        <li><a href="#git-team" class="sidebar-link">6. Remotes, PRs &amp; Jupyter</a></li>
       </ul>
     </aside>
 
     <main class="docs-content">
       <div class="lecture-header">
         <div class="lecture-badge-row">
-          <span class="card-badge badge-active">Week 3 • Git/GitHub</span>
-          <a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=335s" target="_blank" rel="noopener" class="ts-link">&#9654; Git & GitHub Course (2h 31m) &#8599;</a>
+          <span class="card-badge badge-active">Week 3 • Git/GitHub (Complete)</span>
+          <a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=335s" target="_blank" rel="noopener" class="ts-link">&#9654; Git &amp; GitHub Course (2h 31m)</a>
         </div>
-        <h1 class="lecture-main-title">Git, GitHub, Commits, Branches, PRs & Jupyter Workflow</h1>
-        <p class="lecture-lead"><strong>What are Git &amp; GitHub?</strong> Git tracks every change to your code locally like game checkpoints; GitHub hosts your repositories online for backup, Pull Requests, and your portfolio.<br><strong>Why do we use it?</strong> Every AI &amp; software engineering team collaborates via commits, branches, and PRs.</p>
+        <h1 class="lecture-main-title">Git &amp; GitHub Complete Notes (All 23 Chapters)</h1>
+        <p class="lecture-lead">Complete step-by-step notes covering <strong>every single chapter</strong>: Centralized vs Distributed VCS, <code>.git</code> internals, diffs, Conventional Commits, <code>.gitignore/.gitkeep</code>, branching, <strong>merge conflict resolution</strong>, <code>stash</code>, <strong>tags</strong>, <code>merge vs rebase</code>, GitHub PR team workflow, VS Code/Desktop &amp; Jupyter/Colab!</p>
       </div>
 
       <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month2/git_05_cmds.jpg" alt="Terminal running git init and git status" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Hands-on terminal: git init &amp; checking untracked files with git status</span><a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=1680s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:28:00</a></figcaption></figure>
 
 
-      <section id="what-git" class="note-section content-section">
-        <h2><span class="section-number">01.</span> Why Git &amp; GitHub? (Git vs. GitHub)</h2>
-        <div class="concept-box">
-          <div class="concept-title">Real-Life Analogy: Video Game Save Checkpoints</div>
-          <p>Without Git, you end up with <code>model_final.py</code>, <code>model_final_v2.py</code>, <code>model_ACTUALLY_FINAL.py</code>! <strong>Git</strong> creates named checkpoints (<em>commits</em>) on your own laptop so you can experiment freely and rewind anytime. <strong>GitHub</strong> is the cloud website that stores your Git repos online for backup, collaboration, and your portfolio!</p>
+      <section id="git-chapters" class="note-section content-section">
+        <h2><span class="section-number">01.</span> Full Course Chapter Map (23 Chapters &mdash; 2h 31m)</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Chapter</th><th>What You Learn</th><th>Timestamp</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Git Intro &amp; VCS</strong></td><td>What is Git, Centralized vs Distributed VCS, Git vs GitHub</td><td><a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=335s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:05:35</a></td></tr>
+              <tr><td><strong>Install &amp; Internals</strong></td><td>Installing Git, <code>.git</code> folder, staging/index, commits, HEAD</td><td><a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=822s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:13:42</a></td></tr>
+              <tr><td><strong>Core Commands</strong></td><td><code>init</code>, <code>add</code>, <code>commit</code>, <code>status</code>, <code>log</code>, single-user flow</td><td><a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=1397s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:23:17</a></td></tr>
+              <tr><td><strong>.gitignore &amp; .gitkeep</strong></td><td>Ignore secrets/data/venvs, track empty folders</td><td><a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=2786s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:46:26</a></td></tr>
+              <tr><td><strong>Branching &amp; Merge</strong></td><td><code>branch</code>, <code>switch</code>, <code>checkout</code>, <code>merge</code>, conflicts</td><td><a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=3358s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:55:58</a></td></tr>
+              <tr><td><strong>Stash, Tags &amp; Rebase</strong></td><td><code>git stash</code>, version tags, Merge vs Rebase</td><td><a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=4733s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:18:53</a></td></tr>
+              <tr><td><strong>GitHub &amp; Team PRs</strong></td><td>Remote, push, pull, clone, GitHub Desktop, VS Code, Pull Requests</td><td><a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=5918s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:38:38</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.9rem; color:var(--text-secondary);">Free Companion Resources: <a href="https://www.codewithharry.com/notes#handbooks" target="_blank" rel="noopener">Git Handbook &#8599;</a> &bull; <a href="https://www.codewithharry.com/notes#cheatsheets" target="_blank" rel="noopener">Git Cheatsheet &#8599;</a></p>
+      </section>
+
+      <section id="git-internals" class="note-section content-section">
+        <h2><span class="section-number">02.</span> VCS Basics, Git vs GitHub &amp; How Git Works Internally</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Concept</th><th>Centralized VCS (SVN)</th><th>Distributed VCS (Git)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>History location</strong></td><td>Only on 1 central server</td><td>Full history copied on <strong>every laptop</strong></td></tr>
+              <tr><td><strong>Work offline?</strong></td><td>No &mdash; server required</td><td><strong>Yes!</strong> Commit, branch, view log offline</td></tr>
+              <tr><td><strong>If server crashes</strong></td><td>Risk losing history</td><td>Every teammate has a full backup</td></tr>
+            </tbody>
+          </table>
         </div>
         <div class="workflow-strip">
-          <span class="wf-step">Working Folder (edit files)</span><span class="wf-arrow">&rarr;</span>
-          <span class="wf-step"><code>git add</code> (Staging Area)</span><span class="wf-arrow">&rarr;</span>
-          <span class="wf-step"><code>git commit</code> (Local Save)</span><span class="wf-arrow">&rarr;</span>
-          <span class="wf-step"><code>git push</code> (GitHub Cloud)</span>
+          <span class="wf-step">Working Directory</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step"><code>git add</code> (Staging / Index)</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step"><code>git commit</code> (Local <code>.git</code> Repo)</span><span class="wf-arrow">&rarr;</span>
+          <span class="wf-step"><code>git push</code> (GitHub Remote)</span>
         </div>
-        <div class="code-wrapper"><div class="code-header"><span class="code-lang">bash / git</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># One-time setup (tell Git who you are)</span>
+        <div class="concept-box">
+          <div class="concept-title">Inside the Hidden <code>.git/</code> Folder</div>
+          <p>When you run <code>git init</code>, Git creates a hidden <code>.git/</code> folder holding every snapshot (commit) identified by a unique SHA-1 hash, plus a pointer called <strong><code>HEAD</code></strong> pointing to your current branch/commit. Delete <code>.git/</code> and your project loses all version history (your normal files stay safe).</p>
+        </div>
+      </section>
+
+      <section id="git-cmds" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Setup, Daily Commands &amp; History Inspection</h2>
+        <div style="margin: 1.25rem 0; padding: 1.05rem 1.2rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 3A &mdash; One-Time Global Setup &amp; Verify Install</h3> <a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=822s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:13:42</a></div><p style="margin:0 0 0.75rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.58;">Run once on any new laptop so every commit records your name and email properly.</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">bash / git</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>git <span class="num">--version</span>
 git config <span class="num">--global</span> user.name &quot;Your Name&quot;
 git config <span class="num">--global</span> user.email &quot;you@example.com&quot;
+git config <span class="num">--list</span></code></pre></div><div class="output-box"><div class="output-label">Example Output / Result</div><pre><code>git version 2.47.0
+user.name=Your Name
+user.email=you@example.com</code></pre></div></div>
 
-<span class="com"># Daily 4-command workflow</span>
-git init
+        <div style="margin: 1.25rem 0; padding: 1.05rem 1.2rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 3B &mdash; Core Single-User Workflow &amp; Viewing Diffs</h3> <a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=1397s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:23:17</a></div><p style="margin:0 0 0.75rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.58;">Always check <code>git status</code> and <code>git diff</code> before committing so you never accidentally push junk files or API keys!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">bash / git</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>git init
 git status
-git add .
+git diff                      # See exact line changes before staging
+git add file.py               # Stage 1 file (or `git add .` for all)
 git commit <span class="num">-m</span> &quot;feat: add initial sales EDA notebook&quot;
-git log <span class="num">--oneline</span> <span class="num">-n</span> 5</code></pre></div>
-        
-      </section>
+git log <span class="num">--oneline</span> <span class="num">--graph</span> <span class="num">-n</span> 5</code></pre></div><div class="output-box"><div class="output-label">Example Output / Result</div><pre><code>a1b2c3d (HEAD -&gt; main) feat: add initial sales EDA notebook</code></pre></div></div>
 
-      <section id="commit-types" class="note-section content-section">
-        <h2><span class="section-number">02.</span> Types of Commits (Conventional Commits Standard)</h2>
-        <p>Professional teams prefix every commit message with a <strong>type</strong> so anyone reading <code>git log</code> knows immediately what changed:</p>
         <div class="table-scroll-wrap">
           <table class="video-map-table">
-            <thead><tr><th>Commit Type</th><th>When to Use</th><th>Good Example Message</th></tr></thead>
+            <thead><tr><th>Conventional Commit Type</th><th>When to Use</th><th>Example</th></tr></thead>
             <tbody>
-              <tr><td><code>feat:</code></td><td>New feature, notebook, or model</td><td><code>feat: add churn prediction notebook</code></td></tr>
-              <tr><td><code>fix:</code></td><td>Bug fix</td><td><code>fix: handle missing salary NaN values</code></td></tr>
-              <tr><td><code>docs:</code></td><td>README, comments, or notes</td><td><code>docs: add project insights to README</code></td></tr>
-              <tr><td><code>refactor:</code></td><td>Restructure code (no behavior change)</td><td><code>refactor: split cleaning into helper function</code></td></tr>
-              <tr><td><code>style:</code></td><td>Formatting, whitespace, lint fixes</td><td><code>style: format python scripts with black</code></td></tr>
-              <tr><td><code>perf:</code></td><td>Speed / memory improvement</td><td><code>perf: replace Python loop with NumPy vector op</code></td></tr>
-              <tr><td><code>test:</code></td><td>Adding or fixing tests</td><td><code>test: add unit tests for csv cleaner</code></td></tr>
-              <tr><td><code>chore:</code></td><td>Config, <code>.gitignore</code>, dependencies</td><td><code>chore: update requirements.txt</code></td></tr>
+              <tr><td><code>feat:</code></td><td>New feature / notebook / model</td><td><code>feat: add churn prediction pipeline</code></td></tr>
+              <tr><td><code>fix:</code></td><td>Bug fix</td><td><code>fix: handle NaN salaries in cleaner</code></td></tr>
+              <tr><td><code>docs:</code></td><td>README, notes, comments</td><td><code>docs: document dashboard KPIs</code></td></tr>
+              <tr><td><code>refactor:</code></td><td>Cleanup with same behavior</td><td><code>refactor: split EDA helper functions</code></td></tr>
+              <tr><td><code>perf:</code></td><td>Speed / memory gain</td><td><code>perf: vectorize loop with NumPy</code></td></tr>
+              <tr><td><code>chore:</code></td><td>Config, <code>.gitignore</code>, deps</td><td><code>chore: add requirements.txt</code></td></tr>
             </tbody>
           </table>
         </div>
-        <div class="concept-box">
-          <div class="concept-title">Never Commit These! (<code>.gitignore</code> + <code>.gitkeep</code>)</div>
-          <p>Put <code>.venv/</code>, <code>__pycache__/</code>, <code>.env</code> (API keys!), huge raw CSVs (<code>data/raw/*.csv</code>), and <code>.ipynb_checkpoints/</code> inside <strong><code>.gitignore</code></strong>. To keep an empty folder tracked in Git, drop an empty <code>.gitkeep</code> file inside it.</p>
-        </div>
       </section>
 
-      <section id="branches" class="note-section content-section">
-        <h2><span class="section-number">03.</span> Branches, Merging, Conflicts, Stash &amp; Rebase</h2>
-        <div class="concept-box">
-          <div class="concept-title">Real-Life Analogy: Parallel Draft Copies</div>
-          <p>Keep <code>main</code> always working! Create a new <strong>branch</strong> (e.g., <code>feat/eda-charts</code>) to test new code safely. If it works &rarr; merge it back into <code>main</code>. If it breaks &rarr; <code>main</code> is completely untouched!</p>
-        </div>
-        <div class="code-wrapper"><div class="code-header"><span class="code-lang">bash / git</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Create and switch to a new feature branch</span>
-git switch <span class="num">-c</span> feat/sales-analysis
+      <section id="git-ignore" class="note-section content-section">
+        <h2><span class="section-number">04.</span> <code>.gitignore</code> &amp; <code>.gitkeep</code></h2>
+        <div style="margin: 1.25rem 0; padding: 1.05rem 1.2rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 4A &mdash; Starter Data Science <code>.gitignore</code></h3> <a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=2786s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:46:26</a></div><p style="margin:0 0 0.75rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.58;">Git ignores empty folders by default &mdash; drop an empty <code>.gitkeep</code> file inside <code>data/</code> or <code>models/</code> if you want the empty folder committed. Put secrets, virtualenvs, and huge CSVs in <code>.gitignore</code>!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">bash / .gitignore</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Create empty placeholder to track an empty folder</span>
+touch data/.gitkeep
 
-<span class="com"># Make changes, stage, and commit on the branch</span>
+<span class="com"># Put these lines inside .gitignore:</span>
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.env
+*.csv
+models/*.joblib</code></pre></div><div class="output-box"><div class="output-label">Example Output / Result</div><pre><code>Untracked secret .env and huge CSVs are now invisible to git status!</code></pre></div></div>
+      </section>
+
+      <section id="git-branch" class="note-section content-section">
+        <h2><span class="section-number">05.</span> Branching, Merging, Conflicts, Stash, Tags &amp; Rebase</h2>
+        <div style="margin: 1.25rem 0; padding: 1.05rem 1.2rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 5A &mdash; Create, Switch, Merge &amp; Delete Branches</h3> <a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=3358s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:55:58</a></div><p style="margin:0 0 0.75rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.58;">Keep <code>main</code> always working. Build new features in an isolated branch, test, then merge back into <code>main</code>.</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">bash / git</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>git branch                    # List branches
+git switch <span class="num">-c</span> feat/charts     # Create + switch (modern alternative to checkout <span class="num">-b</span>)
 git add .
-git commit <span class="num">-m</span> &quot;feat: add groupby revenue insights&quot;
-
-<span class="com"># Switch back to main and merge your branch</span>
+git commit <span class="num">-m</span> &quot;feat: add matplotlib revenue trend&quot;
 git switch main
-git merge feat/sales-analysis
+git merge feat/charts
+git branch <span class="num">-d</span> feat/charts     # Clean up after merge</code></pre></div><div class="output-box"><div class="output-label">Example Output / Result</div><pre><code>Fast-forward / Merge made cleanly into main.</code></pre></div></div>
 
-<span class="com"># Handy everyday extras</span>
-git stash          # Temporarily shelve unfinished edits
-git stash pop      # Bring them back later
-git branch <span class="num">-d</span> feat/sales-analysis   # Delete merged branch</code></pre></div>
+        <div style="margin: 1.25rem 0; padding: 1.05rem 1.2rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 5B &mdash; Resolving Merge Conflicts (Don&rsquo;t Panic!)</h3> <a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=4417s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:13:37</a></div><p style="margin:0 0 0.75rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.58;">A conflict happens only when two branches edit the <strong>exact same lines</strong>. Git marks the spot clearly in your file: delete the markers, keep the version you want, then <code>git add</code> + <code>git commit</code>.</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">conflict resolution</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># What Git puts inside your conflicted file:</span>
+&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+learning_rate = 0.01
+=======
+learning_rate = 0.001
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feat/tuning
+
+<span class="com"># Fix: edit to keep `learning_rate = 0.001` (remove &lt;&lt;&lt; === &gt;&gt;&gt; lines), then:</span>
+git add train.py
+git commit <span class="num">-m</span> &quot;fix: resolve learning_rate merge conflict&quot;</code></pre></div><div class="output-box"><div class="output-label">Example Output / Result</div><pre><code>Conflict resolved and merge commit recorded cleanly!</code></pre></div></div>
+
+        <div style="margin: 1.25rem 0; padding: 1.05rem 1.2rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 5C &mdash; <code>git stash</code> &amp; Git Tags (Version Releases)</h3> <a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=4733s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:18:53</a></div><p style="margin:0 0 0.75rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.58;"><strong>Stash</strong> temporarily hides messy half-finished edits so you can switch branches cleanly. <strong>Tags</strong> stamp permanent release milestones like <code>v1.0.0</code> on a commit.</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">bash / git</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Stash unfinished work, switch branch, then restore it</span>
+git stash
+git stash list
+git stash pop                 # Restores + removes from stash (use `apply` to keep copy)
+
+<span class="com"># Stamp a version release tag</span>
+git tag <span class="num">-a</span> v1.0.0 <span class="num">-m</span> &quot;First working churn model&quot;
+git tag
+git push origin v1.0.0        # (or <span class="num">--tags</span> for all tags)</code></pre></div><div class="output-box"><div class="output-label">Example Output / Result</div><pre><code>Saved working directory and index state WIP on main
+v1.0.0</code></pre></div></div>
+
         <div class="table-scroll-wrap">
           <table class="video-map-table">
-            <thead><tr><th>Merge vs. Rebase</th><th>How It Works</th><th>Best Rule for Beginners</th></tr></thead>
+            <thead><tr><th>Merge vs. Rebase</th><th>How It Works</th><th>Golden Rule</th></tr></thead>
             <tbody>
-              <tr><td><strong><code>git merge</code></strong></td><td>Combines two branches &amp; preserves full history</td><td><strong>Safe default</strong> &mdash; never rewrites history</td></tr>
-              <tr><td><strong><code>git rebase</code></strong></td><td>Replays your commits cleanly on top of latest <code>main</code></td><td>Only use on your <em>own</em> unpushed branches</td></tr>
+              <tr><td><strong><code>git merge</code></strong></td><td>Joins two branches, preserves exact history with a merge commit</td><td><strong>Safe default</strong> for shared branches</td></tr>
+              <tr><td><strong><code>git rebase main</code></strong></td><td>Replays your branch commits linearly on top of latest <code>main</code></td><td>Only use on your <em>own unpushed</em> branch!</td></tr>
             </tbody>
           </table>
         </div>
-        
       </section>
 
-      <section id="prs" class="note-section content-section">
-        <h2><span class="section-number">04.</span> GitHub Remote &amp; Pull Requests (PR Workflow)</h2>
-        <div class="workflow-strip">
-          <span class="wf-step">Create Branch</span><span class="wf-arrow">&rarr;</span>
-          <span class="wf-step">Commit Changes</span><span class="wf-arrow">&rarr;</span>
-          <span class="wf-step"><code>git push -u origin ...</code></span><span class="wf-arrow">&rarr;</span>
-          <span class="wf-step">Open Pull Request</span><span class="wf-arrow">&rarr;</span>
-          <span class="wf-step">Review &amp; Merge</span>
-        </div>
-        <div class="code-wrapper"><div class="code-header"><span class="code-lang">bash / git</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Connect local folder to GitHub repo</span>
-git remote add origin https://github.com/&lt;username&gt;/&lt;repo&gt;.git
+      <section id="git-team" class="note-section content-section">
+        <h2><span class="section-number">06.</span> GitHub Remotes, Pull Requests &amp; Team Workflow</h2>
+        <div style="margin: 1.25rem 0; padding: 1.05rem 1.2rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 6A &mdash; Push, Pull, Fetch, Clone &amp; Pull Requests</h3> <a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=5918s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:38:38</a></div><p style="margin:0 0 0.75rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.58;"><strong><code>git fetch</code></strong> downloads teammates&rsquo; updates safely without touching your files. <strong><code>git pull</code></strong> = <code>fetch + merge</code>. In teams, you push a feature branch &rarr; open a <strong>Pull Request (PR)</strong> on GitHub &rarr; teammates review &amp; approve &rarr; Merge into <code>main</code>!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">bash / git</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>git remote add origin https://github.com/&lt;user&gt;/&lt;repo&gt;.git
 git push <span class="num">-u</span> origin main
+git push <span class="num">-u</span> origin feat/charts    # Then click &quot;Compare &amp; pull request&quot; on GitHub!
 
-<span class="com"># Push a feature branch to open a Pull Request (PR) on GitHub</span>
-git push <span class="num">-u</span> origin feat/sales-analysis
-
-<span class="com"># Get latest teammates&#x27; changes from GitHub</span>
-git pull origin main
-git clone https://github.com/&lt;username&gt;/&lt;repo&gt;.git</code></pre></div>
-        
-      </section>
-
-      <section id="jupyter" class="note-section content-section">
-        <h2><span class="section-number">05.</span> Jupyter Notebook &amp; Google Colab Git Workflow</h2>
+git fetch origin                  # Check remote updates safely
+git pull origin main              # Download + merge latest main
+git clone https://github.com/&lt;user&gt;/&lt;repo&gt;.git</code></pre></div><div class="output-box"><div class="output-label">Example Output / Result</div><pre><code>To https://github.com/&lt;user&gt;/&lt;repo&gt;.git
+ * [new branch] feat/charts -&gt; feat/charts</code></pre></div></div>
         <div class="concept-box">
-          <div class="concept-title">Why Jupyter Notebooks Cause Nasty Git Conflicts</div>
-          <p><code>.ipynb</code> files are giant JSON blobs containing <strong>execution counts + embedded base64 images + outputs</strong>. Running one cell changes 200 lines of JSON &mdash; making Git diffs unreadable!</p>
+          <div class="concept-title">GUI Tools &amp; Jupyter / Colab Workflow</div>
+          <p>&bull; <strong>VS Code Source Control &amp; GitHub Desktop:</strong> Visual side-by-side diffs, 1-click staging, conflict resolver (<a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=6737s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:52:17</a> &bull; <a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=7670s" target="_blank" rel="noopener" class="ts-link">&#9654; 02:07:50</a>).<br>
+             &bull; <strong>Google Colab &rarr; GitHub:</strong> Use <em>File &rarr; Save a copy in GitHub</em> with a Conventional Commit message.<br>
+             &bull; <strong>Avoid ugly <code>.ipynb</code> diffs:</strong> Keep reusable cleaning/ML code inside <code>src/*.py</code> and keep notebooks focused on charts &amp; storytelling!</p>
         </div>
-        <ul>
-          <li><strong>Best Practice #1 (Clear outputs before committing for code-heavy diffs):</strong> In Jupyter/VS Code click <em>Clear All Outputs</em>, OR use <code>nbstripout</code> (skip clearing if recruiters should view charts directly on GitHub!).</li>
-          <li><strong>Best Practice #2 (Google Colab &rarr; GitHub):</strong> Click <strong>File &rarr; Save a copy in GitHub</strong>, pick your repo + branch, and write a clean Conventional Commit message (e.g., <code>feat: complete EDA notebook</code>).</li>
-          <li><strong>Best Practice #3 (Reusable code belongs in <code>.py</code>!):</strong> Keep experiments/charts in <code>notebooks/eda.ipynb</code>, and move reusable cleaning functions into <code>src/clean.py</code> so diffs stay tiny and clean!</li>
-        </ul>
       </section>
+
 
       <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
-        <a href="month-2-pandas.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 2: Pandas</a>
+        <a href="month-2-pandas.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 2: Pandas (Complete)</a>
         <a href="month-2-project.html" class="btn-primary" style="text-decoration:none !important;">Week 4: Real Dataset Project &rarr;</a>
       </div>
     </main>
   </div>
 
-  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 2: Week 3 • Git/GitHub</span><a href="month-2.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 2</a></div></footer>
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 2: Week 3 • Git &amp; GitHub (All 23 Chapters)</span><a href="month-2.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 2</a></div></footer>
   <script src="script.js"></script>
 </body>
 </html>
