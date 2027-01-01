@@ -44,6 +44,8 @@
         <p class="lecture-lead"><strong>What is Week 2 about?</strong> Three classic, completely different ways machines classify data: <em>distance</em> (KNN), <em>if-else rules</em> (Decision Trees), and <em>probability</em> (Naive Bayes).<br><strong>Month 5 Scope:</strong> Core foundations only. SVM, Random Forests, Boosting &amp; XGBoost wait for Month 6!</p>
       </div>
 
+      <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month5/ml-05-knn.jpg" alt="CampusX KNN scaling intuition whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Why scaling features onto the same scale is mandatory for distance-based KNN</span><a href="https://www.youtube.com/watch?v=abnL_GUGub4&amp;t=900s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:15:00</a></figcaption></figure>
+
 
       <section id="video-map" class="note-section content-section">
         <h2><span class="section-number">01.</span> Exact CampusX Videos to Watch (Week 2 Subset)</h2>
@@ -67,7 +69,7 @@
           <p><strong>No training phase!</strong> KNN simply memorizes the training data (lazy / instance-based learning). When a new point arrives, it measures <strong>Euclidean distance</strong> to every point, grabs the <strong>K closest neighbors</strong>, and takes a majority vote.<br>
           <strong>#1 Beginner Trap:</strong> If <code>Salary</code> is <code>50,000&ndash;100,000</code> and <code>Age</code> is <code>20&ndash;60</code>, Salary completely dominates the distance! Always run <code>StandardScaler</code> before KNN!</p>
         </div>
-        <figure class="video-shot-card"><img src="assets/month5/ml-05-knn.jpg" alt="CampusX KNN scaling intuition whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Why scaling features onto the same scale is mandatory for distance-based KNN</span><a href="https://www.youtube.com/watch?v=abnL_GUGub4&amp;t=900s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:15:00</a></figcaption></figure>
+        
         <p><strong>Choosing K:</strong> Too small (<code>K=1</code>) &rarr; memorizes noise (<strong>overfitting</strong>). Too huge &rarr; ignores local pattern (<strong>underfitting</strong>). Always pick an <strong>odd K</strong> (e.g., 3, 5, 7) for binary classification to avoid ties!</p>
       </section>
 
@@ -81,7 +83,7 @@
           &bull; <strong>Information Gain:</strong> <code>Parent Impurity &minus; Weighted Child Impurity</code> (tree picks the split with highest gain!).<br>
           <em>Bonus:</em> Trees <strong>do NOT need feature scaling</strong>, and they easily overfit unless you cap <code>max_depth</code>!</p>
         </div>
-        <figure class="video-shot-card"><img src="assets/month5/ml-06-dt.jpg" alt="CampusX Decision Tree explanation" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Decision Tree splitting intuition from CampusX Day 97</span><a href="https://www.youtube.com/watch?v=IZnno-dKgVQ&amp;t=2280s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:38:00</a></figcaption></figure>
+        
       </section>
 
       <section id="naive-bayes" class="note-section content-section">
@@ -91,7 +93,7 @@
           <p><code>P(Class | Features) &prop; P(Class) &times; &Pi; P(feature<sub>i</sub> | Class)</code><br>
           Why &ldquo;Naive&rdquo;? It pretends all features are <strong>independent</strong> (e.g., words &ldquo;free&rdquo; and &ldquo;money&rdquo; appear independently in spam). Even though that&rsquo;s slightly untrue, it is <strong>blazing fast</strong> and crushes text/spam classification!</p>
         </div>
-        <figure class="video-shot-card"><img src="assets/month5/ml-07-nb.jpg" alt="CampusX Naive Bayes cricket example whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Applying Bayes' theorem step-by-step on a play/no-play table</span><a href="https://www.youtube.com/watch?v=ZR1_QtLk_4U&amp;t=420s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:07:00</a></figcaption></figure>
+        
         <div class="table-scroll-wrap">
           <table class="video-map-table">
             <thead><tr><th>Variant</th><th>Data Type</th><th>Classic Use Case</th></tr></thead>
@@ -140,7 +142,6 @@ models = {
 Decision Tree   -&gt; Test Accuracy: 0.947
 Naive Bayes     -&gt; Test Accuracy: 0.974</code></pre></div>
       </section>
-
 
       <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
         <a href="month-5-linear-logistic.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 1: Linear &amp; Logistic</a>

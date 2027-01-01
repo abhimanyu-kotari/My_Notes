@@ -49,6 +49,8 @@
         <p class="lecture-lead"><strong>What is Feature Engineering?</strong> Transforming raw columns into clean, properly scaled, encoded, outlier-safe features so ML algorithms learn effectively.<br><strong>Why use Pipelines?</strong> Wrapping transforms inside <code>ColumnTransformer</code> + <code>Pipeline</code> eliminates data leakage and makes deployment easy!</p>
       </div>
 
+      <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month3/fe_02_pipe.jpg" alt="Jupyter notebook showing manual transforms without pipeline" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Why manual pickle files break &mdash; motivating sklearn Pipelines!</span><a href="https://www.youtube.com/watch?v=xOccYkgRV4Q&amp;t=1080s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:18:00</a></figcaption></figure>
+
 
       <section id="roadmap" class="note-section content-section">
         <h2><span class="section-number">01.</span> Complete 23-Video Feature Engineering Roadmap</h2>
@@ -68,10 +70,6 @@
               <tr><td><strong>6. Outliers &amp; New Features</strong></td><td>Z-score, IQR capping, Winsorization, Splitting/Construction</td><td><a href="https://www.youtube.com/watch?v=OnPE-Z8jtqM&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; Z-score</a> <a href="https://www.youtube.com/watch?v=Ccv1-W5ilak&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; IQR</a> <a href="https://www.youtube.com/watch?v=ma-h30PoFms&amp;t=0s" target="_blank" rel="noopener" class="ts-link">&#9654; Construction</a></td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="video-shot-grid">
-          <figure class="video-shot-card"><img src="assets/month3/fe_02_pipe.jpg" alt="Jupyter notebook showing manual transforms without pipeline" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Why manual pickle files break &mdash; motivating sklearn Pipelines!</span><a href="https://www.youtube.com/watch?v=xOccYkgRV4Q&amp;t=1080s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:18:00</a></figcaption></figure>
-          <figure class="video-shot-card"><img src="assets/month3/fe_03_iqr.jpg" alt="Day 43 IQR outlier detection Jupyter notebook" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Day 43: IQR outlier detection using describe() &amp; boxplot</span><a href="https://www.youtube.com/watch?v=Ccv1-W5ilak&amp;t=450s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:07:30</a></figcaption></figure>
         </div>
       </section>
 
@@ -127,7 +125,6 @@ preprocessor = <span class="func">ColumnTransformer</span>([
 
 <span class="com"># df[&quot;fare_capped&quot;] = cap_outliers_iqr(df[&quot;fare&quot;])</span></code></pre></div>
       </section>
-
 
       <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
         <a href="month-3-eda.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 2: EDA Process</a>

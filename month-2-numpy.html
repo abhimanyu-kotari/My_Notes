@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NumPy: Theory, Arrays, Vectorization & Broadcasting | Month 2</title>
+  <title>NumPy: Theory, Arrays, Vectorization &amp; Broadcasting | Month 2</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -12,17 +12,10 @@
 <body>
   <nav class="navbar">
     <div class="nav-container">
-      <a href="index.html" class="nav-brand">
-        <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
-        <span>Tech Notes</span>
-      </a>
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
       <div class="nav-actions">
         <a href="month-2.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 2</a>
-        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
-          <span class="theme-toggle-icon">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-          </span>
-        </button>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
       </div>
     </div>
   </nav>
@@ -34,11 +27,11 @@
       </div>
       <ul class="sidebar-nav">
         <li><a href="#why-numpy" class="sidebar-link">1. Why NumPy Is Needed</a></li>
-        <li><a href="#create" class="sidebar-link">2. Creating Arrays</a></li>
-        <li><a href="#attrs" class="sidebar-link">3. Attributes & astype</a></li>
-        <li><a href="#ops" class="sidebar-link">4. Vector Ops & Dot Product</a></li>
+        <li><a href="#create" class="sidebar-link">2. Creating Arrays (2A–2C)</a></li>
+        <li><a href="#attrs" class="sidebar-link">3. Attributes &amp; astype</a></li>
+        <li><a href="#ops" class="sidebar-link">4. Vector Ops &amp; Dot Product</a></li>
         <li><a href="#broadcasting" class="sidebar-link">5. Broadcasting Rules</a></li>
-        <li><a href="#slicing" class="sidebar-link">6. Indexing & Masking</a></li>
+        <li><a href="#slicing" class="sidebar-link">6. Indexing &amp; Masking</a></li>
       </ul>
     </aside>
 
@@ -48,193 +41,201 @@
           <span class="card-badge badge-active">Week 1 • NumPy</span>
           <a href="https://www.youtube.com/watch?v=XF6DCrNTzug&amp;t=424s" target="_blank" rel="noopener" class="ts-link">&#9654; CampusX Session 13 (2h 01m) &#8599;</a>
         </div>
-        <h1 class="lecture-main-title">NumPy: Theory, Arrays, Vectorization & Broadcasting</h1>
-        <p class="lecture-lead"><strong>What is NumPy?</strong> Python&rsquo;s foundational math engine storing homogeneous numbers in compact C memory for ultra-fast arrays, vectorization, broadcasting, and matrix math.<br><strong>Why do we use it?</strong> Plain Python loops are 50&times; slower on millions of numbers &mdash; Pandas, Scikit-Learn, and PyTorch are all built on NumPy!</p>
+        <h1 class="lecture-main-title">NumPy: Theory, Arrays, Vectorization &amp; Broadcasting</h1>
+        <p class="lecture-lead"><strong>What is NumPy?</strong> Python&rsquo;s foundational math engine storing homogeneous numbers in compact C memory for ultra-fast arrays, vectorization, and matrix math.<br><strong>Why do we use it?</strong> Plain Python loops are 50&times; slower on millions of numbers &mdash; Pandas, Scikit-Learn, and PyTorch are all built on NumPy!</p>
       </div>
+
+      <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month2/np_01_theory.jpg" alt="CampusX Session 13 NumPy theory notes" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> NumPy vs Python Sequences &mdash; why fixed-size homogeneous arrays matter</span><a href="https://www.youtube.com/watch?v=XF6DCrNTzug&amp;t=630s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:10:30</a></figcaption></figure>
 
 
       <section id="why-numpy" class="note-section content-section">
         <h2><span class="section-number">01.</span> Why NumPy Is Needed &amp; What Problem It Solves</h2>
         <div class="concept-box">
-          <div class="concept-title">Real-Life Analogy: Moving Boxes Individually vs. A Forklift</div>
-          <p>A normal Python <strong>list</strong> is like carrying 1,000,000 bricks <em>one by one</em> in a <code>for</code> loop. Because a Python list can mix integers, strings, and objects, Python has to check the type of <strong>every single item</strong> on every step &mdash; super flexible, but <strong>slow and memory-heavy</strong>.</p>
-          <p>A <strong>NumPy array (<code>ndarray</code>)</strong> packs numbers of the <strong>exact same data type</strong> tightly together in continuous C memory &mdash; like loading all bricks onto one pallet and moving them with a forklift in one shot (<strong>vectorization</strong> = 50&times; faster!).</p>
+          <div class="concept-title">Real-Life Analogy: Moving Bricks One by One vs. A Forklift</div>
+          <p>A normal Python <strong>list</strong> can hold mixed types (<code>[1, "hi", True]</code>), so Python has to inspect every element&rsquo;s type one by one inside a loop &mdash; flexible, but <strong>slow and memory-heavy</strong>.</p>
+          <p>A <strong>NumPy array (<code>ndarray</code>)</strong> stores numbers of the <strong>exact same type</strong> side-by-side in continuous C memory. One command transforms millions of numbers in one shot (<strong>vectorization</strong> = 10&times;&ndash;100&times; faster!).</p>
         </div>
-
         <div class="table-scroll-wrap">
           <table class="video-map-table">
             <thead><tr><th>Feature</th><th>Python List</th><th>NumPy Array (<code>ndarray</code>)</th></tr></thead>
             <tbody>
-              <tr><td><strong>Data Types</strong></td><td>Can mix types (<code>[1, "a", True]</code>)</td><td>Homogeneous &mdash; <strong>all same type</strong> (e.g., all <code>float64</code>)</td></tr>
-              <tr><td><strong>Speed</strong></td><td>Slow Python loops</td><td><strong>~10&times;&ndash;100&times; faster</strong> (runs compiled C under the hood)</td></tr>
-              <tr><td><strong>Memory</strong></td><td>Stores extra pointer objects per item</td><td>Compact fixed-size contiguous RAM block</td></tr>
-              <tr><td><strong>Math Syntax</strong></td><td><code>[x * 2 for x in lst]</code></td><td><code>arr * 2</code> (clean vectorized math!)</td></tr>
-              <tr><td><strong>Used By</strong></td><td>General Python scripts</td><td><strong>Pandas, Scikit-Learn, PyTorch, TensorFlow, OpenCV</strong></td></tr>
+              <tr><td><strong>Data Types</strong></td><td>Mixed types allowed</td><td><strong>All same type</strong> (e.g., all <code>int64</code> or <code>float32</code>)</td></tr>
+              <tr><td><strong>Speed</strong></td><td>Slow Python loops</td><td><strong>~10&times;&ndash;100&times; faster</strong> (compiled C under the hood)</td></tr>
+              <tr><td><strong>Math Syntax</strong></td><td><code>[x * 2 for x in lst]</code></td><td><code>arr * 2</code> (clean &amp; readable)</td></tr>
+              <tr><td><strong>Used By</strong></td><td>General scripts</td><td><strong>Pandas, Scikit-Learn, PyTorch, TensorFlow</strong></td></tr>
             </tbody>
           </table>
         </div>
-        <figure class="video-shot-card"><img src="assets/month2/np_01_theory.jpg" alt="CampusX Session 13 NumPy theory notes" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> NumPy vs Python Sequences &mdash; why fixed-size homogeneous arrays matter</span><a href="https://www.youtube.com/watch?v=XF6DCrNTzug&amp;t=630s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:10:30</a></figcaption></figure>
       </section>
 
       <section id="create" class="note-section content-section">
-        <h2><span class="section-number">02.</span> Creating NumPy Arrays (All Essential Ways)</h2>
-        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+        <h2><span class="section-number">02.</span> Creating NumPy Arrays (Step by Step)</h2>
+        <div style="margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><h3 style="margin: 0 0 0.5rem; font-size: 1.05rem;">Step 2A &mdash; From Python Lists (1D Vector, 2D Matrix &amp; 3D Tensor)</h3><p style="margin: 0 0 0.85rem; color: var(--text-secondary); font-size: 0.94rem;">Pass a plain Python list to <code>np.array()</code>. One pair of brackets creates a <strong>1D vector</strong> (a row of numbers), nested brackets create a <strong>2D matrix</strong> (rows &times; columns, like a spreadsheet), and triple brackets create a <strong>3D tensor</strong> (stack of matrices, like an RGB image). Add <code>dtype=float</code> whenever you want decimals.</p><div class="code-wrapper" style="margin: 0.5rem 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
 
-<span class="com"># 1. From Python lists (1D vector, 2D matrix, 3D tensor)</span>
-a1 = np.<span class="func">array</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>])
-a2 = np.<span class="func">array</span>([[<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>], [<span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>]])
-af = np.<span class="func">array</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>], dtype=<span class="func">float</span>)   <span class="com"># Force data type</span>
+a1 = np.<span class="func">array</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>])                           <span class="com"># 1D vector</span>
+a2 = np.<span class="func">array</span>([[<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>], [<span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>]])                 <span class="com"># 2D matrix (2x3)</span>
+a3 = np.<span class="func">array</span>([[[<span class="num">1</span>, <span class="num">2</span>], [<span class="num">3</span>, <span class="num">4</span>]], [[<span class="num">5</span>, <span class="num">6</span>], [<span class="num">7</span>, <span class="num">8</span>]]])   <span class="com"># 3D tensor (2x2x2)</span>
+af = np.<span class="func">array</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>], dtype=<span class="func">float</span>)                 <span class="com"># Force float type</span>
 
-<span class="com"># 2. Ranges &amp; reshaping (super common for dummy datasets / matrices)</span>
-seq = np.<span class="func">arange</span>(<span class="num">1</span>, <span class="num">13</span>)                  <span class="com"># 1..12</span>
-mat = seq.<span class="func">reshape</span>(<span class="num">3</span>, <span class="num">4</span>)                 <span class="com"># 3 rows x 4 cols</span>
+<span class="func">print</span>(<span class="str">&quot;1D vector:&quot;</span>, a1)
+<span class="func">print</span>(<span class="str">&quot;2D matrix:\n&quot;</span>, a2)
+<span class="func">print</span>(<span class="str">&quot;3D tensor shape:&quot;</span>, a3.shape)
+<span class="func">print</span>(<span class="str">&quot;Float array:&quot;</span>, af)</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>1D vector: [1 2 3 4]
+2D matrix:
+ [[1 2 3]
+ [4 5 6]]
+3D tensor shape: (2, 2, 2)
+Float array: [1. 2. 3.]</code></pre></div></div>
 
-<span class="com"># 3. Quick constant &amp; random arrays (ML weight initialization!)</span>
-zeros = np.<span class="func">zeros</span>((<span class="num">2</span>, <span class="num">3</span>))
-ones  = np.<span class="func">ones</span>((<span class="num">2</span>, <span class="num">3</span>))
-eye   = np.<span class="func">identity</span>(<span class="num">3</span>)                  <span class="com"># 3x3 identity matrix</span>
-lin   = np.<span class="func">linspace</span>(-<span class="num">10</span>, <span class="num">10</span>, <span class="num">5</span>)         <span class="com"># 5 evenly spaced points</span>
-rand  = np.random.<span class="func">random</span>((<span class="num">2</span>, <span class="num">2</span>))        <span class="com"># Uniform [0, 1)</span>
+        <div style="margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><h3 style="margin: 0 0 0.5rem; font-size: 1.05rem;">Step 2B &mdash; Ranges &amp; Reshaping (<code>arange</code> + <code>reshape</code>)</h3><p style="margin: 0 0 0.85rem; color: var(--text-secondary); font-size: 0.94rem;"><code>np.arange(start, stop)</code> works just like Python&rsquo;s <code>range()</code> &mdash; it generates evenly spaced integers (stopping <em>before</em> <code>stop</code>). Chaining <code>.reshape(rows, cols)</code> folds that flat list into a matrix as long as <code>rows &times; cols</code> equals the total count of items.</p><div class="code-wrapper" style="margin: 0.5rem 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>seq = np.<span class="func">arange</span>(<span class="num">1</span>, <span class="num">13</span>)         <span class="com"># 1 to 12 (12 numbers)</span>
+mat = seq.<span class="func">reshape</span>(<span class="num">3</span>, <span class="num">4</span>)        <span class="com"># Fold into 3 rows x 4 columns</span>
 
-<span class="func">print</span>(<span class="str">&quot;1D:&quot;</span>, a1)
-<span class="func">print</span>(<span class="str">&quot;2D reshaped:\n&quot;</span>, mat)
-<span class="func">print</span>(<span class="str">&quot;linspace:&quot;</span>, lin)</code></pre></div>
-        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0;padding:0;background:transparent;color:inherit;font-family:var(--font-mono);font-size:0.84rem;white-space:pre-wrap;">1D: [1 2 3 4]
-2D reshaped:
+<span class="func">print</span>(<span class="str">&quot;Flat sequence:&quot;</span>, seq)
+<span class="func">print</span>(<span class="str">&quot;Reshaped (3x4):\n&quot;</span>, mat)</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>Flat sequence: [ 1  2  3  4  5  6  7  8  9 10 11 12]
+Reshaped (3x4):
  [[ 1  2  3  4]
-  [ 5  6  7  8]
-  [ 9 10 11 12]]
-linspace: [-10.  -5.   0.   5.  10.]</pre></div>
-        <div class="video-shot-grid">
-          <figure class="video-shot-card"><img src="assets/month2/np_02_create.jpg" alt="Creating NumPy arrays with np.array()" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Creating 1D arrays with np.array()</span><a href="https://www.youtube.com/watch?v=XF6DCrNTzug&amp;t=1110s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:18:30</a></figcaption></figure>
-          <figure class="video-shot-card"><img src="assets/month2/np_03_arange.jpg" alt="np.arange and reshape demo" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Using np.arange() and .reshape()</span><a href="https://www.youtube.com/watch?v=XF6DCrNTzug&amp;t=1500s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:25:00</a></figcaption></figure>
-        </div>
+ [ 5  6  7  8]
+ [ 9 10 11 12]]</code></pre></div></div>
+
+        <div style="margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><h3 style="margin: 0 0 0.5rem; font-size: 1.05rem;">Step 2C &mdash; Built-In Generators (<code>zeros</code>, <code>ones</code>, <code>identity</code>, <code>linspace</code>, <code>random</code>)</h3><p style="margin: 0 0 0.85rem; color: var(--text-secondary); font-size: 0.94rem;">When you want to pre-fill matrices quickly (for ML weights, bias vectors, or smooth plot x-axes), use NumPy&rsquo;s built-in generators instead of typing numbers manually. Note: <code>linspace(a, b, n)</code> creates <code>n</code> <em>evenly spaced points including both ends</em>.</p><div class="code-wrapper" style="margin: 0.5rem 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>zeros = np.<span class="func">zeros</span>((<span class="num">2</span>, <span class="num">3</span>))
+ones  = np.<span class="func">ones</span>((<span class="num">2</span>, <span class="num">3</span>))
+eye   = np.<span class="func">identity</span>(<span class="num">3</span>)                  <span class="com"># 3x3 diagonal 1s</span>
+lin   = np.<span class="func">linspace</span>(-<span class="num">10</span>, <span class="num">10</span>, <span class="num">5</span>)         <span class="com"># 5 points from -10 to 10</span>
+rand  = np.<span class="func">round</span>(np.random.<span class="func">random</span>((<span class="num">2</span>, <span class="num">2</span>)), <span class="num">2</span>)  <span class="com"># Uniform [0, 1)</span>
+
+<span class="func">print</span>(<span class="str">&quot;zeros:\n&quot;</span>, zeros)
+<span class="func">print</span>(<span class="str">&quot;ones:\n&quot;</span>, ones)
+<span class="func">print</span>(<span class="str">&quot;identity:\n&quot;</span>, eye)
+<span class="func">print</span>(<span class="str">&quot;linspace:&quot;</span>, lin)
+<span class="func">print</span>(<span class="str">&quot;random:\n&quot;</span>, rand)</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>zeros:
+ [[0. 0. 0.]
+ [0. 0. 0.]]
+ones:
+ [[1. 1. 1.]
+ [1. 1. 1.]]
+identity:
+ [[1. 0. 0.]
+ [0. 1. 0.]
+ [0. 0. 1.]]
+linspace: [-10.  -5.   0.   5.  10.]
+random:
+ [[0.37 0.95]
+ [0.73 0.6 ]]</code></pre></div></div>
       </section>
 
       <section id="attrs" class="note-section content-section">
-        <h2><span class="section-number">03.</span> Array Attributes &amp; Changing Data Types (<code>astype</code>)</h2>
-        <p>Before feeding an array to a model, always inspect its <strong>dimensions, shape, and dtype</strong>:</p>
-        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>arr = np.<span class="func">arange</span>(<span class="num">12</span>).<span class="func">reshape</span>(<span class="num">3</span>, <span class="num">4</span>)
+        <h2><span class="section-number">03.</span> Inspecting Shapes &amp; Changing Data Types (<code>astype</code>)</h2>
+        <div style="margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><h3 style="margin: 0 0 0.5rem; font-size: 1.05rem;">Step 3A &mdash; Check Array Shape &amp; Dimensions</h3><p style="margin: 0 0 0.85rem; color: var(--text-secondary); font-size: 0.94rem;">Before passing data into any ML model, inspect these 4 attributes. Most shape mismatch errors happen because <code>(12,)</code> (1D) is different from <code>(12, 1)</code> (2D column).</p><div class="code-wrapper" style="margin: 0.5rem 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>arr = np.<span class="func">arange</span>(<span class="num">12</span>).<span class="func">reshape</span>(<span class="num">3</span>, <span class="num">4</span>)
 
-<span class="func">print</span>(<span class="str">&quot;ndim (axes):&quot;</span>, arr.ndim)         <span class="com"># 2 (rows, cols)</span>
-<span class="func">print</span>(<span class="str">&quot;shape:&quot;</span>, arr.shape)              <span class="com"># (3, 4)</span>
-<span class="func">print</span>(<span class="str">&quot;size (total items):&quot;</span>, arr.size)  <span class="com"># 12</span>
-<span class="func">print</span>(<span class="str">&quot;dtype:&quot;</span>, arr.dtype)              <span class="com"># int64 (or int32 on Windows)</span>
-<span class="func">print</span>(<span class="str">&quot;itemsize (bytes):&quot;</span>, arr.itemsize)
-
-<span class="com"># Downcast to save 50% RAM in large ML datasets</span>
-small = arr.<span class="func">astype</span>(np.float32)
-<span class="func">print</span>(<span class="str">&quot;new dtype:&quot;</span>, small.dtype, <span class="str">&quot;| bytes per item:&quot;</span>, small.itemsize)</code></pre></div>
-        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0;padding:0;background:transparent;color:inherit;font-family:var(--font-mono);font-size:0.84rem;white-space:pre-wrap;">ndim (axes): 2
-shape: (3, 4)
+<span class="func">print</span>(<span class="str">&quot;ndim (axes):&quot;</span>, arr.ndim)
+<span class="func">print</span>(<span class="str">&quot;shape (rows, cols):&quot;</span>, arr.shape)
+<span class="func">print</span>(<span class="str">&quot;size (total items):&quot;</span>, arr.size)
+<span class="func">print</span>(<span class="str">&quot;dtype:&quot;</span>, arr.dtype)
+<span class="func">print</span>(<span class="str">&quot;bytes per item:&quot;</span>, arr.itemsize)</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>ndim (axes): 2
+shape (rows, cols): (3, 4)
 size (total items): 12
 dtype: int64
-itemsize (bytes): 8
-new dtype: float32 | bytes per item: 4</pre></div>
-        <figure class="video-shot-card"><img src="assets/month2/np_04_attrs.jpg" alt="NumPy ndim and shape attributes demo" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Checking .ndim, .shape, and .size on multi-dimensional arrays</span><a href="https://www.youtube.com/watch?v=XF6DCrNTzug&amp;t=2370s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:39:30</a></figcaption></figure>
+bytes per item: 8</code></pre></div></div>
+
+        <div style="margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><h3 style="margin: 0 0 0.5rem; font-size: 1.05rem;">Step 3B &mdash; Convert Data Type to Save Memory (<code>astype</code>)</h3><p style="margin: 0 0 0.85rem; color: var(--text-secondary); font-size: 0.94rem;">By default numbers use 64-bit (8 bytes each). Converting to <code>np.float32</code> cuts RAM usage in <strong>half</strong> &mdash; essential for big datasets and GPUs!</p><div class="code-wrapper" style="margin: 0.5rem 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>small = arr.<span class="func">astype</span>(np.float32)
+
+<span class="func">print</span>(<span class="str">&quot;Before:&quot;</span>, arr.dtype, arr.itemsize, <span class="str">&quot;bytes/item&quot;</span>)
+<span class="func">print</span>(<span class="str">&quot;After :&quot;</span>, small.dtype, small.itemsize, <span class="str">&quot;bytes/item&quot;</span>)</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>Before: int64 8 bytes/item
+After : float32 4 bytes/item</code></pre></div></div>
       </section>
 
       <section id="ops" class="note-section content-section">
-        <h2><span class="section-number">04.</span> Vectorized Operations, Math Functions &amp; Dot Product</h2>
-        <div class="concept-box">
-          <div class="concept-title">What Is Vectorization?</div>
-          <p><strong>Vectorization</strong> means applying math to an <em>entire array at once</em> (<code>prices * 1.18</code>) without writing a Python <code>for</code> loop. Cleaner to read, way fewer bugs, and runs at C speed!</p>
-        </div>
-        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>x = np.<span class="func">array</span>([<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>])
+        <h2><span class="section-number">04.</span> Vectorized Math, Aggregations &amp; Dot Product</h2>
+        <div style="margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><h3 style="margin: 0 0 0.5rem; font-size: 1.05rem;">Step 4A &mdash; Scalar, Element-Wise &amp; Comparison Ops</h3><p style="margin: 0 0 0.85rem; color: var(--text-secondary); font-size: 0.94rem;"><strong>Vectorization</strong> applies math to every element automatically without a <code>for</code> loop. Comparisons like <code>x &gt; 25</code> return a True/False mask you can use to filter data later.</p><div class="code-wrapper" style="margin: 0.5rem 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>x = np.<span class="func">array</span>([<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>])
 y = np.<span class="func">array</span>([<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>])
 
-<span class="com"># Scalar &amp; Vector operations (element-by-element)</span>
-<span class="func">print</span>(<span class="str">&quot;x + 5:&quot;</span>, x + <span class="num">5</span>)
-<span class="func">print</span>(<span class="str">&quot;x * y:&quot;</span>, x * y)
-<span class="func">print</span>(<span class="str">&quot;x &gt; 25:&quot;</span>, x &gt; <span class="num">25</span>)                 <span class="com"># Boolean mask!</span>
+<span class="func">print</span>(<span class="str">&quot;x + 5 :&quot;</span>, x + <span class="num">5</span>)
+<span class="func">print</span>(<span class="str">&quot;x * y :&quot;</span>, x * y)
+<span class="func">print</span>(<span class="str">&quot;x &gt; 25:&quot;</span>, x &gt; <span class="num">25</span>)</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>x + 5 : [15 25 35 45]
+x * y : [ 10  40  90 160]
+x &gt; 25: [False False  True  True]</code></pre></div></div>
 
-<span class="com"># Stats &amp; Aggregation (axis=0 -&gt; down columns, axis=1 -&gt; across rows)</span>
-m = np.<span class="func">arange</span>(<span class="num">1</span>, <span class="num">7</span>).<span class="func">reshape</span>(<span class="num">2</span>, <span class="num">3</span>)
-<span class="func">print</span>(<span class="str">&quot;Sum all:&quot;</span>, np.<span class="func">sum</span>(m), <span class="str">&quot;| Col sums (axis=0):&quot;</span>, m.<span class="func">sum</span>(axis=<span class="num">0</span>))
-<span class="func">print</span>(<span class="str">&quot;Mean:&quot;</span>, np.<span class="func">mean</span>(m), <span class="str">&quot;| Std:&quot;</span>, <span class="func">round</span>(np.<span class="func">std</span>(m), <span class="num">3</span>))
+        <div style="margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><h3 style="margin: 0 0 0.5rem; font-size: 1.05rem;">Step 4B &mdash; Aggregations &amp; Understanding <code>axis=0</code> vs <code>axis=1</code></h3><p style="margin: 0 0 0.85rem; color: var(--text-secondary); font-size: 0.94rem;">Beginners always mix up <code>axis</code>! Remember: <strong><code>axis=0</code> collapses DOWN each column</strong> (one answer per column). <strong><code>axis=1</code> collapses ACROSS each row</strong> (one answer per row).</p><div class="code-wrapper" style="margin: 0.5rem 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>m = np.<span class="func">arange</span>(<span class="num">1</span>, <span class="num">7</span>).<span class="func">reshape</span>(<span class="num">2</span>, <span class="num">3</span>)
+<span class="func">print</span>(<span class="str">&quot;Matrix m:\n&quot;</span>, m)
+<span class="func">print</span>(<span class="str">&quot;Total sum:&quot;</span>, np.<span class="func">sum</span>(m))
+<span class="func">print</span>(<span class="str">&quot;Column sums (axis=0):&quot;</span>, m.<span class="func">sum</span>(axis=<span class="num">0</span>))
+<span class="func">print</span>(<span class="str">&quot;Row sums    (axis=1):&quot;</span>, m.<span class="func">sum</span>(axis=<span class="num">1</span>))
+<span class="func">print</span>(<span class="str">&quot;Mean:&quot;</span>, np.<span class="func">mean</span>(m), <span class="str">&quot;| Std:&quot;</span>, <span class="func">round</span>(<span class="func">float</span>(np.<span class="func">std</span>(m)), <span class="num">3</span>))</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>Matrix m:
+ [[1 2 3]
+ [4 5 6]]
+Total sum: 21
+Column sums (axis=0): [5 7 9]
+Row sums    (axis=1): [ 6 15]
+Mean: 3.5 | Std: 1.708</code></pre></div></div>
 
-<span class="com"># Matrix Dot Product (the heart of Linear Regression &amp; Neural Nets!)</span>
-A = np.<span class="func">arange</span>(<span class="num">6</span>).<span class="func">reshape</span>(<span class="num">2</span>, <span class="num">3</span>)
-B = np.<span class="func">arange</span>(<span class="num">6</span>).<span class="func">reshape</span>(<span class="num">3</span>, <span class="num">2</span>)
-<span class="func">print</span>(<span class="str">&quot;Dot product (2x3 @ 3x2 -&gt; 2x2):\n&quot;</span>, np.<span class="func">dot</span>(A, B))  <span class="com"># Same as A @ B</span>
+        <div style="margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><h3 style="margin: 0 0 0.5rem; font-size: 1.05rem;">Step 4C &mdash; Matrix Dot Product (<code>@</code> / <code>np.dot</code>)</h3><p style="margin: 0 0 0.85rem; color: var(--text-secondary); font-size: 0.94rem;">Normal <code>A * B</code> multiplies matching positions. The <strong>dot product (<code>A @ B</code>)</strong> multiplies rows by columns &mdash; it is the math behind Linear Regression and every Neural Network layer! Shapes must satisfy <code>(m &times; k) @ (k &times; n) &rarr; (m &times; n)</code>.</p><div class="code-wrapper" style="margin: 0.5rem 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>A = np.<span class="func">arange</span>(<span class="num">6</span>).<span class="func">reshape</span>(<span class="num">2</span>, <span class="num">3</span>)   <span class="com"># Shape (2, 3)</span>
+B = np.<span class="func">arange</span>(<span class="num">6</span>).<span class="func">reshape</span>(<span class="num">3</span>, <span class="num">2</span>)   <span class="com"># Shape (3, 2)</span>
 
-<span class="com"># Log / Exp / Round (used in Logistic Regression &amp; Sigmoid!)</span>
-<span class="func">print</span>(<span class="str">&quot;log:&quot;</span>, np.<span class="func">round</span>(np.<span class="func">log</span>([<span class="num">1</span>, <span class="num">2.718</span>, <span class="num">10</span>]), <span class="num">2</span>))
-<span class="func">print</span>(<span class="str">&quot;round/floor/ceil:&quot;</span>, np.<span class="func">round</span>(<span class="num">2.6</span>), np.<span class="func">floor</span>(<span class="num">2.6</span>), np.<span class="func">ceil</span>(<span class="num">2.1</span>))</code></pre></div>
-        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0;padding:0;background:transparent;color:inherit;font-family:var(--font-mono);font-size:0.84rem;white-space:pre-wrap;">x + 5: [15 25 35 45]
-x * y: [ 10  40  90 160]
-x > 25: [False False  True  True]
-Sum all: 21 | Col sums (axis=0): [5 7 9]
-Mean: 3.5 | Std: 1.708
-Dot product (2x3 @ 3x2 -> 2x2):
+<span class="func">print</span>(<span class="str">&quot;Dot product (2x2):\n&quot;</span>, A @ B)</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>Dot product (2x2):
  [[10 13]
-  [28 40]]
-log: [0.   1.   2.3 ]
-round/floor/ceil: 3.0 2.0 3.0</pre></div>
-        <div class="video-shot-grid">
-          <figure class="video-shot-card"><img src="assets/month2/np_05_ops.jpg" alt="NumPy vector operations demo" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Scalar, relational &amp; vector operations</span><a href="https://www.youtube.com/watch?v=XF6DCrNTzug&amp;t=3420s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:57:00</a></figcaption></figure>
-          <figure class="video-shot-card"><img src="assets/month2/np_06_dot.jpg" alt="NumPy dot product demo" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Matrix multiplication using np.dot()</span><a href="https://www.youtube.com/watch?v=XF6DCrNTzug&amp;t=3990s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:06:30</a></figcaption></figure>
-        </div>
+ [28 40]]</code></pre></div></div>
+
+        <div style="margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><h3 style="margin: 0 0 0.5rem; font-size: 1.05rem;">Step 4D &mdash; Log, Exp &amp; Rounding Functions</h3><p style="margin: 0 0 0.85rem; color: var(--text-secondary); font-size: 0.94rem;">Used constantly in ML for log-transforms (fixing skewed features), Sigmoid/Softmax activations (<code>np.exp</code>), and cleaning decimals.</p><div class="code-wrapper" style="margin: 0.5rem 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="func">print</span>(<span class="str">&quot;log([1, e, 10]):&quot;</span>, np.<span class="func">round</span>(np.<span class="func">log</span>([<span class="num">1</span>, np.e, <span class="num">10</span>]), <span class="num">2</span>))
+<span class="func">print</span>(<span class="str">&quot;round(2.6):&quot;</span>, np.<span class="func">round</span>(<span class="num">2.6</span>), <span class="str">&quot;| floor(2.6):&quot;</span>, np.<span class="func">floor</span>(<span class="num">2.6</span>), <span class="str">&quot;| ceil(2.1):&quot;</span>, np.<span class="func">ceil</span>(<span class="num">2.1</span>))</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>log([1, e, 10]): [0.  1.  2.3]
+round(2.6): 3.0 | floor(2.6): 2.0 | ceil(2.1): 3.0</code></pre></div></div>
       </section>
 
       <section id="broadcasting" class="note-section content-section">
-        <h2><span class="section-number">05.</span> Broadcasting (How Different Shapes Work Together!)</h2>
+        <h2><span class="section-number">05.</span> Broadcasting (Doing Math on Different Shapes)</h2>
         <div class="concept-box">
-          <div class="concept-title">The 2 Broadcasting Rules (Super Simple!)</div>
-          <p><strong>Broadcasting</strong> lets NumPy do math between arrays of <em>different shapes</em> by stretching the smaller one virtually (zero extra RAM!). Compare shapes from <strong>right to left</strong>:</p>
-          <p>1. If dimensions match &rarr; OK. &nbsp;2. If one dimension is <code>1</code> &rarr; stretch it to match the other! &nbsp;Otherwise &rarr; <code>ValueError</code>.</p>
+          <div class="concept-title">The 2 Simple Broadcasting Rules</div>
+          <p>Compare shapes from <strong>right to left</strong>: (1) If dimensions match &rarr; OK. (2) If one dimension is <code>1</code> &rarr; NumPy <strong>virtually stretches</strong> it to match (zero extra RAM!). Otherwise &rarr; <code>ValueError</code>.</p>
         </div>
-        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Example: Subtract each column&#x27;s mean from a 3x3 dataset (Feature Centering!)</span>
-data = np.<span class="func">array</span>([[<span class="num">10</span>, <span class="num">200</span>, <span class="num">1</span>],
+        <div style="margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><h3 style="margin: 0 0 0.5rem; font-size: 1.05rem;">Step 5A &mdash; Center Every Column by Subtracting Its Mean</h3><p style="margin: 0 0 0.85rem; color: var(--text-secondary); font-size: 0.94rem;">Here <code>data</code> is <code>(3, 3)</code> and <code>col_means</code> is <code>(3,)</code>. NumPy stretches <code>col_means</code> across all 3 rows automatically &mdash; the exact idea behind <code>StandardScaler</code>!</p><div class="code-wrapper" style="margin: 0.5rem 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>data = np.<span class="func">array</span>([[<span class="num">10</span>, <span class="num">200</span>, <span class="num">1</span>],
                  [<span class="num">20</span>, <span class="num">300</span>, <span class="num">2</span>],
-                 [<span class="num">30</span>, <span class="num">400</span>, <span class="num">3</span>]])      <span class="com"># Shape: (3, 3)</span>
-col_means = data.<span class="func">mean</span>(axis=<span class="num">0</span>)        <span class="com"># Shape: (3,) -&gt; stretched to (3, 3)!</span>
+                 [<span class="num">30</span>, <span class="num">400</span>, <span class="num">3</span>]])
+col_means = data.<span class="func">mean</span>(axis=<span class="num">0</span>)
 centered = data - col_means
-<span class="func">print</span>(<span class="str">&quot;col_means shape:&quot;</span>, col_means.shape)
-<span class="func">print</span>(<span class="str">&quot;Centered:\n&quot;</span>, centered)
 
-<span class="com"># Shape (3, 1) + (1, 3) -&gt; stretches BOTH to (3, 3)!</span>
-<span class="func">print</span>(<span class="str">&quot;Grid sum:\n&quot;</span>, np.<span class="func">array</span>([[<span class="num">1</span>],[<span class="num">2</span>],[<span class="num">3</span>]]) + np.<span class="func">array</span>([[<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>]]))</code></pre></div>
-        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0;padding:0;background:transparent;color:inherit;font-family:var(--font-mono);font-size:0.84rem;white-space:pre-wrap;">col_means shape: (3,)
-Centered:
- [[-10. -100.   -1.]
-  [  0.    0.    0.]
-  [ 10.  100.    1.]]
-Grid sum:
+<span class="func">print</span>(<span class="str">&quot;col_means:&quot;</span>, col_means)
+<span class="func">print</span>(<span class="str">&quot;centered:\n&quot;</span>, centered)</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>col_means: [ 20. 300.   2.]
+centered:
+ [[ -10. -100.   -1.]
+ [   0.    0.    0.]
+ [  10.  100.    1.]]</code></pre></div></div>
+
+        <div style="margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><h3 style="margin: 0 0 0.5rem; font-size: 1.05rem;">Step 5B &mdash; Stretching Both Arrays: <code>(3, 1) + (1, 3)</code></h3><p style="margin: 0 0 0.85rem; color: var(--text-secondary); font-size: 0.94rem;">A column vector <code>(3, 1)</code> added to a row vector <code>(1, 3)</code> stretches both to produce a full <code>(3, 3)</code> addition grid.</p><div class="code-wrapper" style="margin: 0.5rem 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>col = np.<span class="func">array</span>([[<span class="num">1</span>], [<span class="num">2</span>], [<span class="num">3</span>]])     <span class="com"># (3, 1)</span>
+row = np.<span class="func">array</span>([[<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>]])      <span class="com"># (1, 3)</span>
+
+<span class="func">print</span>(<span class="str">&quot;Grid sum (3x3):\n&quot;</span>, col + row)</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>Grid sum (3x3):
  [[11 21 31]
-  [12 22 32]
-  [13 23 33]]</pre></div>
+ [12 22 32]
+ [13 23 33]]</code></pre></div></div>
       </section>
 
       <section id="slicing" class="note-section content-section">
         <h2><span class="section-number">06.</span> Indexing, Slicing &amp; Boolean Masking</h2>
-        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>mat = np.<span class="func">arange</span>(<span class="num">12</span>).<span class="func">reshape</span>(<span class="num">3</span>, <span class="num">4</span>)
-<span class="com"># [[ 0  1  2  3]</span>
-<span class="com">#  [ 4  5  6  7]</span>
-<span class="com">#  [ 8  9 10 11]]</span>
-
-<span class="func">print</span>(<span class="str">&quot;Single item [row=1, col=2]:&quot;</span>, mat[<span class="num">1</span>, <span class="num">2</span>])        <span class="com"># 6</span>
-<span class="func">print</span>(<span class="str">&quot;First 2 rows, last 2 cols:\n&quot;</span>, mat[:<span class="num">2</span>, <span class="num">2</span>:])
-<span class="func">print</span>(<span class="str">&quot;Every 2nd column:\n&quot;</span>, mat[:, ::<span class="num">2</span>])
-
-<span class="com"># Boolean masking (filtering without loops — super useful in ML!)</span>
-<span class="func">print</span>(<span class="str">&quot;Values &gt; 6:&quot;</span>, mat[mat &gt; <span class="num">6</span>])
-
-<span class="com"># Sigmoid activation in 1 line of NumPy!</span>
-<span class="kw">def</span> <span class="func">sigmoid</span>(z):
-    <span class="kw">return</span> <span class="num">1</span> / (<span class="num">1</span> + np.<span class="func">exp</span>(-z))
-<span class="func">print</span>(<span class="str">&quot;sigmoid(0):&quot;</span>, <span class="func">sigmoid</span>(<span class="num">0</span>), <span class="str">&quot;| sigmoid(2):&quot;</span>, <span class="func">round</span>(<span class="func">float</span>(<span class="func">sigmoid</span>(<span class="num">2</span>)), <span class="num">4</span>))</code></pre></div>
-        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0;padding:0;background:transparent;color:inherit;font-family:var(--font-mono);font-size:0.84rem;white-space:pre-wrap;">Single item [row=1, col=2]: 6
-First 2 rows, last 2 cols:
+        <div style="margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><h3 style="margin: 0 0 0.5rem; font-size: 1.05rem;">Step 6A &mdash; Pick Elements &amp; Slice 2D Sub-Matrices</h3><p style="margin: 0 0 0.85rem; color: var(--text-secondary); font-size: 0.94rem;">Use <code>mat[row, col]</code> with 0-based indexing. Colon syntax <code>start:stop:step</code> grabs slices along rows and columns separately.</p><div class="code-wrapper" style="margin: 0.5rem 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>mat = np.<span class="func">arange</span>(<span class="num">12</span>).<span class="func">reshape</span>(<span class="num">3</span>, <span class="num">4</span>)
+<span class="func">print</span>(<span class="str">&quot;Full mat:\n&quot;</span>, mat)
+<span class="func">print</span>(<span class="str">&quot;Single item [1, 2]:&quot;</span>, mat[<span class="num">1</span>, <span class="num">2</span>])
+<span class="func">print</span>(<span class="str">&quot;Top 2 rows, last 2 cols:\n&quot;</span>, mat[:<span class="num">2</span>, <span class="num">2</span>:])
+<span class="func">print</span>(<span class="str">&quot;Every 2nd column:\n&quot;</span>, mat[:, ::<span class="num">2</span>])</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>Full mat:
+ [[ 0  1  2  3]
+ [ 4  5  6  7]
+ [ 8  9 10 11]]
+Single item [1, 2]: 6
+Top 2 rows, last 2 cols:
  [[2 3]
-  [6 7]]
+ [6 7]]
 Every 2nd column:
  [[ 0  2]
-  [ 4  6]
-  [ 8 10]]
-Values > 6: [ 7  8  9 10 11]
-sigmoid(0): 0.5 | sigmoid(2): 0.8808</pre></div>
-        <figure class="video-shot-card"><img src="assets/month2/np_07_slice.jpg" alt="NumPy 2D and 3D indexing and slicing" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Indexing &amp; slicing 2D/3D arrays in Colab</span><a href="https://www.youtube.com/watch?v=XF6DCrNTzug&amp;t=4680s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:18:00</a></figcaption></figure>
+ [ 4  6]
+ [ 8 10]]</code></pre></div></div>
+
+        <div style="margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><h3 style="margin: 0 0 0.5rem; font-size: 1.05rem;">Step 6B &mdash; Boolean Masking (Filter Without Loops)</h3><p style="margin: 0 0 0.85rem; color: var(--text-secondary); font-size: 0.94rem;">Pass a condition inside square brackets to instantly pull out only matching values.</p><div class="code-wrapper" style="margin: 0.5rem 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="func">print</span>(<span class="str">&quot;Values &gt; 6:&quot;</span>, mat[mat &gt; <span class="num">6</span>])
+<span class="func">print</span>(<span class="str">&quot;Even values:&quot;</span>, mat[mat % <span class="num">2</span> == <span class="num">0</span>])</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>Values &gt; 6: [ 7  8  9 10 11]
+Even values: [ 0  2  4  6  8 10]</code></pre></div></div>
+
+        <div style="margin: 1.5rem 0; padding: 1.1rem 1.25rem; border: 1px solid var(--border-color); border-radius: 12px; background: var(--bg-card);"><h3 style="margin: 0 0 0.5rem; font-size: 1.05rem;">Step 6C &mdash; Real ML Example: Sigmoid in 1 Line</h3><p style="margin: 0 0 0.85rem; color: var(--text-secondary); font-size: 0.94rem;">Logistic Regression and Neural Networks convert any score <code>z</code> into a probability between <code>0</code> and <code>1</code> using the Sigmoid function.</p><div class="code-wrapper" style="margin: 0.5rem 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">def</span> <span class="func">sigmoid</span>(z):
+    <span class="kw">return</span> <span class="num">1</span> / (<span class="num">1</span> + np.<span class="func">exp</span>(-z))
+
+scores = np.<span class="func">array</span>([-<span class="num">3</span>, <span class="num">0</span>, <span class="num">2</span>])
+<span class="func">print</span>(<span class="str">&quot;Probabilities:&quot;</span>, np.<span class="func">round</span>(<span class="func">sigmoid</span>(scores), <span class="num">4</span>))</code></pre></div><div class="output-box"><div class="output-label">Output</div><pre><code>Probabilities: [0.0474 0.5    0.8808]</code></pre></div></div>
       </section>
 
 

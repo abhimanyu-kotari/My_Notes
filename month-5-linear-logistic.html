@@ -43,6 +43,8 @@
         <p class="lecture-lead"><strong>What is Week 1 about?</strong> The two workhorse models of Machine Learning and the exact optimization engine (Gradient Descent) that trains them.<br><strong>Month 5 Scope:</strong> Core math + intuition + clean <code>sklearn</code> code. Regularization (Ridge/Lasso/ElasticNet) is saved for Month 6!</p>
       </div>
 
+      <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month5/ml-01-linreg.jpg" alt="CampusX Simple Linear Regression CGPA vs Package" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Simple Linear Regression: fitting the best-fit line through CGPA vs Package points</span><a href="https://www.youtube.com/watch?v=UZPfbG0jNec&amp;t=600s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:10:00</a></figcaption></figure>
+
 
       <section id="video-map" class="note-section content-section">
         <h2><span class="section-number">01.</span> Exact CampusX Videos to Watch (Week 1 Subset)</h2>
@@ -69,7 +71,7 @@
           <strong>Equation:</strong> <code>y&#770; = w&middot;x + b</code> (multiple features: <code>y&#770; = w<sub>1</sub>x<sub>1</sub> + w<sub>2</sub>x<sub>2</sub> + &hellip; + b</code>).<br>
           <strong>How does it learn?</strong> It picks the slope <code>w</code> and intercept <code>b</code> that minimize the <strong>MSE Cost Function</strong> &mdash; the average squared vertical distance between real dots and the line: <code>J(w, b) = (1/n) &Sigma;(y<sub>i</sub> &minus; y&#770;<sub>i</sub>)&sup2;</code>.</p>
         </div>
-        <figure class="video-shot-card"><img src="assets/month5/ml-01-linreg.jpg" alt="CampusX Simple Linear Regression CGPA vs Package" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Simple Linear Regression: fitting the best-fit line through CGPA vs Package points</span><a href="https://www.youtube.com/watch?v=UZPfbG0jNec&amp;t=600s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:10:00</a></figcaption></figure>
+        
         <div class="code-wrapper"><div class="code-header"><span class="code-lang">python (linear regression)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
 <span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LinearRegression
 <span class="kw">from</span> sklearn.metrics <span class="kw">import</span> mean_squared_error, r2_score
@@ -100,7 +102,7 @@ RMSE: 0.14 | R2: 0.992</code></pre></div>
           &bull; <strong>&eta; (learning rate) too big:</strong> You overshoot and bounce forever (loss explodes!).<br>
           &bull; <strong>&eta; too small:</strong> Training takes forever.</p>
         </div>
-        <figure class="video-shot-card"><img src="assets/month5/ml-02-gd.jpg" alt="CampusX Gradient Descent slope update rule" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Whiteboard derivation: b_new = b_old - eta * slope walking down the loss parabola</span><a href="https://www.youtube.com/watch?v=ORyfPJypKuU&amp;t=1500s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:25:00</a></figcaption></figure>
+        
         <div class="table-scroll-wrap">
           <table class="video-map-table">
             <thead><tr><th>Variant</th><th>Rows per Weight Update</th><th>Pros / Cons</th></tr></thead>
@@ -121,10 +123,6 @@ RMSE: 0.14 | R2: 0.992</code></pre></div>
           <code>&sigma;(z) = 1 / (1 + e<sup>&minus;z</sup>)</code> &rarr; always outputs a probability between <strong>0 and 1</strong> (default cutoff: <code>&ge; 0.5 &rarr; Class 1</code>).<br>
           <strong>Loss Function (Binary Cross-Entropy / Log Loss):</strong> <code>&minus;[y&middot;log(p) + (1&minus;y)&middot;log(1&minus;p)]</code> &mdash; heavily punishes confident wrong predictions!</p>
         </div>
-        <div class="video-shot-grid">
-          <figure class="video-shot-card"><img src="assets/month5/ml-03-sigmoid.jpg" alt="CampusX Logistic Regression decision boundary" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Linear decision boundary separating positive vs negative classes (CGPA vs IQ)</span><a href="https://www.youtube.com/watch?v=ehO0-6i9qD4&amp;t=900s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:15:00</a></figcaption></figure>
-          <figure class="video-shot-card"><img src="assets/month5/ml-04-logloss.jpg" alt="CampusX Maximum Likelihood estimation" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Comparing Model 1 vs Model 2 probabilities via Maximum Likelihood (Log Loss)</span><a href="https://www.youtube.com/watch?v=6bXOo0sxY5c&amp;t=900s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:15:00</a></figcaption></figure>
-        </div>
         <div class="code-wrapper"><div class="code-header"><span class="code-lang">python (logistic regression)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
 <span class="kw">from</span> sklearn.datasets <span class="kw">import</span> make_classification
 <span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
@@ -144,7 +142,6 @@ preds = clf.<span class="func">predict</span>(X_test)[:<span class="num">3</span
 Predictions:   [1 0 1]
 Accuracy:      0.883</code></pre></div>
       </section>
-
 
       <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
         <a href="month-5.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Month 5 Hub</a>

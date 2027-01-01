@@ -51,6 +51,8 @@
         <p class="lecture-lead"><strong>What are Git &amp; GitHub?</strong> Git tracks every change to your code locally like game checkpoints; GitHub hosts your repositories online for backup, Pull Requests, and your portfolio.<br><strong>Why do we use it?</strong> Every AI &amp; software engineering team collaborates via commits, branches, and PRs.</p>
       </div>
 
+      <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month2/git_05_cmds.jpg" alt="Terminal running git init and git status" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Hands-on terminal: git init &amp; checking untracked files with git status</span><a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=1680s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:28:00</a></figcaption></figure>
+
 
       <section id="what-git" class="note-section content-section">
         <h2><span class="section-number">01.</span> Why Git &amp; GitHub? (Git vs. GitHub)</h2>
@@ -74,7 +76,7 @@ git status
 git add .
 git commit <span class="num">-m</span> &quot;feat: add initial sales EDA notebook&quot;
 git log <span class="num">--oneline</span> <span class="num">-n</span> 5</code></pre></div>
-        <figure class="video-shot-card"><img src="assets/month2/git_05_cmds.jpg" alt="Terminal running git init and git status" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Hands-on terminal: git init &amp; checking untracked files with git status</span><a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=1680s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:28:00</a></figcaption></figure>
+        
       </section>
 
       <section id="commit-types" class="note-section content-section">
@@ -131,7 +133,7 @@ git branch <span class="num">-d</span> feat/sales-analysis   # Delete merged bra
             </tbody>
           </table>
         </div>
-        <figure class="video-shot-card"><img src="assets/month2/git_06_branch.jpg" alt="Git branching and merge diagram" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Visualizing Git branches, parallel work &amp; merging back to main</span><a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=3660s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:01:00</a></figcaption></figure>
+        
       </section>
 
       <section id="prs" class="note-section content-section">
@@ -153,7 +155,7 @@ git push <span class="num">-u</span> origin feat/sales-analysis
 <span class="com"># Get latest teammates&#x27; changes from GitHub</span>
 git pull origin main
 git clone https://github.com/&lt;username&gt;/&lt;repo&gt;.git</code></pre></div>
-        <figure class="video-shot-card"><img src="assets/month2/git_08_pr.jpg" alt="GitHub Pull Request collaboration demo" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Multi-user GitHub Pull Request &amp; collaboration workflow</span><a href="https://www.youtube.com/watch?v=AB3J8ufDYHQ&amp;t=8340s" target="_blank" rel="noopener" class="ts-link">&#9654; 02:19:00</a></figcaption></figure>
+        
       </section>
 
       <section id="jupyter" class="note-section content-section">
@@ -168,7 +170,6 @@ git clone https://github.com/&lt;username&gt;/&lt;repo&gt;.git</code></pre></div
           <li><strong>Best Practice #3 (Reusable code belongs in <code>.py</code>!):</strong> Keep experiments/charts in <code>notebooks/eda.ipynb</code>, and move reusable cleaning functions into <code>src/clean.py</code> so diffs stay tiny and clean!</li>
         </ul>
       </section>
-
 
       <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
         <a href="month-2-pandas.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 2: Pandas</a>

@@ -44,6 +44,8 @@
         <p class="lecture-lead"><strong>What is Power BI?</strong> Microsoft&rsquo;s business intelligence tool for turning raw SQL/CSV tables into live, clickable executive dashboards.<br><strong>Why do we use it?</strong> Non-technical managers don&rsquo;t read Jupyter notebooks &mdash; they open a dashboard with KPIs, filters, and trends to make decisions!</p>
       </div>
 
+      <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month4/pbi-02-interface.jpg" alt="Power BI Section 1 introduction whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Overview: Prepare &rarr; Model &rarr; Visuals (Data Analyst vs BI Developer)</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=1800s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:30:00</a></figcaption></figure>
+
 
       <section id="pbi-map" class="note-section content-section">
         <h2><span class="section-number">01.</span> Power BI Workflow &amp; Video Timestamps (5h 16m)</h2>
@@ -85,12 +87,8 @@
             </tbody>
           </table>
         </div>
-        <div class="video-shot-grid">
-          <figure class="video-shot-card"><img src="assets/month4/pbi-02-interface.jpg" alt="Power BI Section 1 introduction whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Overview: Prepare &rarr; Model &rarr; Visuals (Data Analyst vs BI Developer)</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=1800s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:30:00</a></figcaption></figure>
-          <figure class="video-shot-card"><img src="assets/month4/pbi-03-connect.jpg" alt="Power BI Import vs DirectQuery slide" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Choosing between Import mode (fast) and DirectQuery (live SQL)</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=3300s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:55:00</a></figcaption></figure>
-        </div>
         <p><strong>Power Query Editor</strong> is Power BI&rsquo;s built-in ETL kitchen: every click (trim whitespace, fix types, split columns, replace nulls, add Custom Column) is recorded in the <strong>Applied Steps</strong> pane so refreshing next month repeats every cleanup automatically!</p>
-        <figure class="video-shot-card"><img src="assets/month4/pbi-04-pquery1.jpg" alt="Power Query Editor custom column dialog" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Power Query Editor: Building a Custom Column with recorded Applied Steps</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=5100s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:25:00</a></figcaption></figure>
+        
       </section>
 
       <section id="modeling" class="note-section content-section">
@@ -99,7 +97,7 @@
           <div class="concept-title">Star Schema = Fast, Bug-Free Dashboards</div>
           <p>Put <strong>numbers &amp; events</strong> in one central <strong>Fact Table</strong> (<code>Fact_Sales</code>: SaleID, Date, ProductID, CustomerID, Quantity, Sales) and put <strong>descriptions</strong> in surrounding <strong>Dimension Tables</strong> (<code>Dim_Date</code>, <code>Dim_Customers</code>, <code>Dim_Products</code>). Connect them with <strong>1-to-Many (1 : *)</strong> relationships &mdash; never smash everything into one giant flat spreadsheet!</p>
         </div>
-        <figure class="video-shot-card"><img src="assets/month4/pbi-06-model.jpg" alt="Power BI Star Schema Dim and Fact tables" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Real model in video: Dim_Customers, Dim_Date & Fact_Sales powering a grouped Matrix</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=8700s" target="_blank" rel="noopener" class="ts-link">&#9654; 02:25:00</a></figcaption></figure>
+        
       </section>
 
       <section id="dax" class="note-section content-section">
@@ -142,19 +140,11 @@ ProductName =
     Dim_Products<span class="cls">[ProductName]</span>,
     Dim_Products<span class="cls">[ProductID]</span>, Fact_Sales<span class="cls">[ProductID]</span>
 )</code></pre></div>
-        <figure class="video-shot-card"><img src="assets/month4/pbi-07-dax1.jpg" alt="DAX LOOKUPVALUE in Power BI Table View" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Video demo: Writing LOOKUPVALUE() calculated column in Table View</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=10500s" target="_blank" rel="noopener" class="ts-link">&#9654; 02:55:00</a></figcaption></figure>
+        
       </section>
 
       <section id="visuals-publish" class="note-section content-section">
         <h2><span class="section-number">05.</span> Interactive Visuals, Bookmarks, Publish &amp; RLS</h2>
-        <div class="video-shot-grid">
-          <figure class="video-shot-card"><img src="assets/month4/pbi-09-visuals.jpg" alt="Power BI KPI card, treemap and map visuals" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Combining KPI card (41.99K), DISTINCTCOUNT measure, bar, treemap & map</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=14100s" target="_blank" rel="noopener" class="ts-link">&#9654; 03:55:00</a></figcaption></figure>
-          <figure class="video-shot-card"><img src="assets/month4/pbi-10-dash1.jpg" alt="Power BI dashboard with Selection and Bookmarks panes" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Making dashboards interactive with Bookmarks & Selection pane toggles</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=15900s" target="_blank" rel="noopener" class="ts-link">&#9654; 04:25:00</a></figcaption></figure>
-        </div>
-        <div class="video-shot-grid">
-          <figure class="video-shot-card"><img src="assets/month4/pbi-11-dash2.jpg" alt="Publishing pbix to Power BI Service" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> One-click Publish dialog to share dashboards via Power BI Service</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=17400s" target="_blank" rel="noopener" class="ts-link">&#9654; 04:50:00</a></figcaption></figure>
-          <figure class="video-shot-card"><img src="assets/month4/pbi-12-publish.jpg" alt="Power BI Manage Security Roles RLS" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Row-Level Security (RLS): Restricting data so South managers only see South rows</span><a href="https://www.youtube.com/watch?v=Te8ROybkRnQ&amp;t=18500s" target="_blank" rel="noopener" class="ts-link">&#9654; 05:08:20</a></figcaption></figure>
-        </div>
         <div class="concept-box">
           <div class="concept-title">5-Rule Dashboard Design Checklist</div>
           <ul style="margin:0.3rem 0 0; padding-left:1.25rem;">
@@ -166,7 +156,6 @@ ProductName =
           </ul>
         </div>
       </section>
-
 
       <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
         <a href="month-4-sql-advanced.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 2: Advanced SQL</a>

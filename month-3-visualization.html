@@ -50,6 +50,8 @@
         <p class="lecture-lead"><strong>What is this topic?</strong> Turning tables of numbers into clear charts using <strong>Matplotlib</strong> (full control) and <strong>Seaborn</strong> (1-line statistical plots).<br><strong>Why do we use it?</strong> Our eyes spot trends, clusters, skew, and outliers in 2 seconds on a chart that take 20 minutes to find in raw rows.</p>
       </div>
 
+      <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month3/mpl_01_line.jpg" alt="Matplotlib multi-line styled chart" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Styled multi-line plot with labels &amp; colors</span><a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=1740s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:29:00</a></figcaption></figure>
+
 
       <section id="plot-picker" class="note-section content-section">
         <h2><span class="section-number">01.</span> Chart Picker Cheat Sheet (Which Plot Should I Use?)</h2>
@@ -97,11 +99,7 @@ axes[<span class="num">1</span>].<span class="func">set_title</span>(<span class
 
 plt.<span class="func">tight_layout</span>()
 plt.<span class="func">show</span>()</code></pre></div>
-        <div class="video-shot-grid">
-          <figure class="video-shot-card"><img src="assets/month3/mpl_01_line.jpg" alt="Matplotlib multi-line styled chart" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Styled multi-line plot with labels &amp; colors</span><a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=1740s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:29:00</a></figcaption></figure>
-          <figure class="video-shot-card"><img src="assets/month3/mpl_02_scatter.jpg" alt="Matplotlib scatter plot demo" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Scatter plot comparing two numeric features</span><a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=3330s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:55:30</a></figcaption></figure>
-        </div>
-        <figure class="video-shot-card"><img src="assets/month3/mpl_03_bar.jpg" alt="Matplotlib bar chart demo" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Categorical bar chart in Colab</span><a href="https://www.youtube.com/watch?v=XaKn_cKFlSY&amp;t=4080s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:08:00</a></figcaption></figure>
+        
       </section>
 
       <section id="seaborn-1" class="note-section content-section">
@@ -121,11 +119,7 @@ sns.<span class="func">relplot</span>(
     col=<span class="str">&quot;sex&quot;</span>, kind=<span class="str">&quot;scatter&quot;</span>
 )
 plt.<span class="func">show</span>()</code></pre></div>
-        <div class="video-shot-grid">
-          <figure class="video-shot-card"><img src="assets/month3/sns_01_map.jpg" alt="Seaborn main plot classification map" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Seaborn classification: Relational, Distribution, Categorical, Multiplots</span><a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=870s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:14:30</a></figcaption></figure>
-          <figure class="video-shot-card"><img src="assets/month3/sns_02_rel.jpg" alt="Seaborn scatterplot hue style demo" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Adding hue &amp; style dimensions in scatterplot</span><a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=1920s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:32:00</a></figcaption></figure>
-        </div>
-        <figure class="video-shot-card"><img src="assets/month3/sns_03_facet.jpg" alt="Seaborn facet plot split by column" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Faceting with col= splits charts automatically by category</span><a href="https://www.youtube.com/watch?v=DWVLRhnuGqI&amp;t=2910s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:48:30</a></figcaption></figure>
+        
       </section>
 
       <section id="seaborn-2" class="note-section content-section">
@@ -141,12 +135,7 @@ plt.<span class="func">show</span>()
 corr = tips.<span class="func">select_dtypes</span>(<span class="str">&quot;number&quot;</span>).<span class="func">corr</span>()
 sns.<span class="func">heatmap</span>(corr, annot=<span class="bool">True</span>, cmap=<span class="str">&quot;coolwarm&quot;</span>, fmt=<span class="str">&quot;.2f&quot;</span>)
 plt.<span class="func">show</span>()</code></pre></div>
-        <div class="video-shot-grid">
-          <figure class="video-shot-card"><img src="assets/month3/sns_04_box.jpg" alt="Boxplot IQR and outliers diagram" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Boxplot &mdash; IQR, median &amp; outlier whiskers</span><a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=1140s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:19:00</a></figcaption></figure>
-          <figure class="video-shot-card"><img src="assets/month3/sns_05_violin.jpg" alt="Seaborn violinplot demo" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Violinplot = Boxplot + KDE distribution shape</span><a href="https://www.youtube.com/watch?v=kLWeKeqc9Ms&amp;t=1470s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:24:30</a></figcaption></figure>
-        </div>
       </section>
-
 
       <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
         <a href="month-3.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Month 3 Hub</a>

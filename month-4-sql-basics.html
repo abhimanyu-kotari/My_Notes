@@ -45,6 +45,8 @@
         <p class="lecture-lead"><strong>What is SQL?</strong> The universal language for asking questions to relational databases like MySQL and PostgreSQL.<br><strong>Why do we use it?</strong> Almost every Data Analyst, Data Scientist, and AI Engineer interview starts with SQL &mdash; real company data lives in databases, not tidy CSVs!</p>
       </div>
 
+      <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month4/sql-01-db-theory.jpg" alt="Use-cases for files vs databases slide" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> When plain files are enough vs when you need a real DBMS</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=3600s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:00:00</a></figcaption></figure>
+
 
       <section id="video-map" class="note-section content-section">
         <h2><span class="section-number">01.</span> CampusX SQL Video Chapters (5h 42m)</h2>
@@ -74,10 +76,6 @@
           <div class="concept-title">Why do companies use SQL databases instead of Excel / CSV?</div>
           <p>Excel works great for a few thousand rows. Try storing <strong>50 million bank transactions</strong> with 1,000 users editing at the same time &mdash; Excel crashes! A <strong>Relational Database (DBMS)</strong> like MySQL or PostgreSQL keeps data in linked tables with <strong>rules, speed (indexes), security, and zero duplicate chaos</strong>. <strong>SQL</strong> (Structured Query Language) is the language you use to talk to it.</p>
         </div>
-        <div class="video-shot-grid">
-          <figure class="video-shot-card"><img src="assets/month4/sql-01-db-theory.jpg" alt="Use-cases for files vs databases slide" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> When plain files are enough vs when you need a real DBMS</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=3600s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:00:00</a></figcaption></figure>
-          <figure class="video-shot-card"><img src="assets/month4/sql-02-keys.jpg" alt="Whiteboard of database keys" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> All 7 Database Keys: Super, Candidate, Primary, Alternate, Foreign, Composite, Surrogate</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=5400s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:30:00</a></figcaption></figure>
-        </div>
         <div class="table-scroll-wrap">
           <table class="video-map-table">
             <thead><tr><th>Key Type</th><th>Simple Meaning</th><th>Example (<code>users</code> table)</th></tr></thead>
@@ -91,10 +89,6 @@
               <tr><td><strong>Surrogate Key</strong></td><td>A fake auto-number ID created just to be the PK</td><td><code>id INT AUTO_INCREMENT</code></td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="video-shot-grid">
-          <figure class="video-shot-card"><img src="assets/month4/sql-03-commands.jpg" alt="SQL Data Types reference screen" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Picking the right column data type (INT, VARCHAR, DECIMAL, DATE) prevents bugs</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=6840s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:54:00</a></figcaption></figure>
-          <figure class="video-shot-card"><img src="assets/month4/sql-04-er-diagram.jpg" alt="ER Diagram for food delivery app" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> ER Diagram blueprint linking Customer, Restaurants, Food & Orders tables</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=7560s" target="_blank" rel="noopener" class="ts-link">&#9654; 02:06:00</a></figcaption></figure>
         </div>
       </section>
 
@@ -136,10 +130,6 @@
 <span class="com">-- TRUNCATE empties the whole table fast (resets auto-increment)</span>
 <span class="com">-- DROP destroys both rows AND the table itself!</span>
 <span class="kw">DELETE</span> <span class="kw">FROM</span> employees <span class="kw">WHERE</span> emp_id = <span class="num">3</span>;</code></pre></div>
-        <div class="video-shot-grid">
-          <figure class="video-shot-card"><img src="assets/month4/sql-05-ddl.jpg" alt="phpMyAdmin DDL query editor" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Running DDL commands like TRUNCATE TABLE inside phpMyAdmin</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=9000s" target="_blank" rel="noopener" class="ts-link">&#9654; 02:30:00</a></figcaption></figure>
-          <figure class="video-shot-card"><img src="assets/month4/sql-06-dml.jpg" alt="phpMyAdmin UPDATE query" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Writing a DML UPDATE statement (never forget the WHERE clause!)</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=13200s" target="_blank" rel="noopener" class="ts-link">&#9654; 03:40:00</a></figcaption></figure>
-        </div>
       </section>
 
       <section id="select-order" class="note-section content-section">
@@ -200,10 +190,6 @@
 | Nitish Tiwari      |           3 |        292.78 |
 | Rajkumar Hirani    |           5 |        278.41 |
 +--------------------+-------------+---------------+</code></pre></div>
-        <div class="video-shot-grid">
-          <figure class="video-shot-card"><img src="assets/month4/sql-07-groupby.jpg" alt="phpMyAdmin GROUP BY query results" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> CampusX demo: GROUP BY director ORDER BY avg_profit DESC LIMIT 5</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=15600s" target="_blank" rel="noopener" class="ts-link">&#9654; 04:20:00</a></figcaption></figure>
-          <figure class="video-shot-card"><img src="assets/month4/sql-08-case.jpg" alt="phpMyAdmin CASE WHEN statement" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> CampusX demo: Tagging movies as SUPER HIT using CASE WHEN</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=17100s" target="_blank" rel="noopener" class="ts-link">&#9654; 04:45:00</a></figcaption></figure>
-        </div>
       </section>
 
       <section id="joins" class="note-section content-section">
@@ -245,9 +231,8 @@
 |         102 | Aarav Sharma |     4200.00 |
 |         103 | Neha Kulkarni|        0.00 |  &lt;-- Kept by LEFT JOIN!
 +-------------+--------------+-------------+</code></pre></div>
-        <figure class="video-shot-card"><img src="assets/month4/sql-09-joins.jpg" alt="SQL Joins Venn diagram whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Venn diagram: INNER, LEFT OUTER, RIGHT OUTER & FULL OUTER JOIN</span><a href="https://www.youtube.com/watch?v=nopIGY1zJE0&amp;t=18000s" target="_blank" rel="noopener" class="ts-link">&#9654; 05:00:00</a></figcaption></figure>
+        
       </section>
-
 
       <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
         <a href="month-4.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Month 4 Hub</a>

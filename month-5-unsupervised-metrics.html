@@ -43,6 +43,8 @@
         <p class="lecture-lead"><strong>What is Week 3 about?</strong> Learning from <em>unlabeled</em> data (K-Means clustering &amp; PCA compression) plus honestly measuring whether your Regression or Classification model is actually good.<br><strong>Month 5 Scope:</strong> Core metrics only &mdash; ROC-AUC, SMOTE, hierarchical/DBSCAN &amp; Optuna wait for Month 6!</p>
       </div>
 
+      <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month5/ml-08-kmeans.jpg" alt="CampusX K-Means clustering whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Step-by-step K-Means clustering with K=3 centroids</span><a href="https://www.youtube.com/watch?v=5shTLzwAdEc&amp;t=720s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:12:00</a></figcaption></figure>
+
 
       <section id="video-map" class="note-section content-section">
         <h2><span class="section-number">01.</span> Exact CampusX Videos to Watch (Week 3 Subset)</h2>
@@ -70,7 +72,7 @@
           3. Move each centroid to the average of its assigned points.<br>
           <strong>How to pick K?</strong> Plot <strong>Inertia (WCSS)</strong> for K = 1..10 and pick the <strong>Elbow</strong> where dropping slows sharply! <em>Always scale features first!</em></p>
         </div>
-        <figure class="video-shot-card"><img src="assets/month5/ml-08-kmeans.jpg" alt="CampusX K-Means clustering whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Step-by-step K-Means clustering with K=3 centroids</span><a href="https://www.youtube.com/watch?v=5shTLzwAdEc&amp;t=720s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:12:00</a></figcaption></figure>
+        
         <div class="code-wrapper"><div class="code-header"><span class="code-lang">python (kmeans + elbow)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> sklearn.cluster <span class="kw">import</span> KMeans
 <span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
 <span class="kw">import</span> numpy <span class="kw">as</span> np
@@ -95,7 +97,7 @@ Cluster labels: [0 0 0 1 1 1]</code></pre></div>
           <div class="concept-title">Squishing 30 Columns Down to 2D Without Losing the Story</div>
           <p>PCA finds brand-new perpendicular axes (<strong>Principal Components</strong>) pointing in the directions of <strong>maximum variance (spread)</strong>. Keeping the top 2&ndash;3 components lets you visualize high-dimensional data or speed up ML models. <strong>Mandatory:</strong> run <code>StandardScaler</code> before PCA so big-unit columns don&rsquo;t dominate!</p>
         </div>
-        <figure class="video-shot-card"><img src="assets/month5/ml-09-pca.jpg" alt="CampusX PCA geometric intuition" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Why reducing dimensions (d -> d') preserves the main data variance</span><a href="https://www.youtube.com/watch?v=iRbsBi5W0-c&amp;t=900s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:15:00</a></figcaption></figure>
+        
         <div class="code-wrapper"><div class="code-header"><span class="code-lang">python (pca)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> sklearn.decomposition <span class="kw">import</span> PCA
 <span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
 <span class="kw">from</span> sklearn.datasets <span class="kw">import</span> load_iris
@@ -126,13 +128,8 @@ X_2d = pca.<span class="func">fit_transform</span>(X_scaled)         <span class
             </tbody>
           </table>
         </div>
-        <div class="video-shot-grid">
-          <figure class="video-shot-card"><img src="assets/month5/ml-10-regmetrics.jpg" alt="CampusX R2 Score formula whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> R2 = 1 - SSR/SSM: comparing your regression line against just guessing the mean</span><a href="https://www.youtube.com/watch?v=Ti7c-Hz7GSM&amp;t=1200s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:20:00</a></figcaption></figure>
-          <figure class="video-shot-card"><img src="assets/month5/ml-11-confmat.jpg" alt="CampusX why accuracy lies whiteboard" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Why 90% accuracy fails on 90/10 imbalanced classes -> use Confusion Matrix!</span><a href="https://www.youtube.com/watch?v=c09drtuCS3c&amp;t=900s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:15:00</a></figcaption></figure>
-        </div>
-        <figure class="video-shot-card"><img src="assets/month5/ml-12-precrec.jpg" alt="CampusX sklearn confusion matrix precision recall f1" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Computing confusion_matrix, precision_score, recall_score & f1_score in Python</span><a href="https://www.youtube.com/watch?v=iK-kdhJ-7yI&amp;t=1200s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:20:00</a></figcaption></figure>
+        
       </section>
-
 
       <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
         <a href="month-5-classifiers.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 2: Classifiers</a>

@@ -49,6 +49,8 @@
         <p class="lecture-lead"><strong>What is EDA?</strong> A detective investigation of your dataset <em>before</em> training any ML model: checking types, missing values, distributions, outliers, and relationships.<br><strong>Why do we use it?</strong> Most bad ML models fail because beginners skipped EDA!</p>
       </div>
 
+      <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month3/eda_01_steps.jpg" alt="CampusX EDA process whiteboard notes" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Data Analysis Process: Ask &rarr; Wrangle &rarr; EDA &rarr; Conclude</span><a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=1440s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:24:00</a></figcaption></figure>
+
 
       <section id="eda-steps" class="note-section content-section">
         <h2><span class="section-number">01.</span> The 5-Step EDA Process (Session 29 &mdash; Titanic Walkthrough)</h2>
@@ -71,7 +73,7 @@
             </tbody>
           </table>
         </div>
-        <figure class="video-shot-card"><img src="assets/month3/eda_01_steps.jpg" alt="CampusX EDA process whiteboard notes" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Data Analysis Process: Ask &rarr; Wrangle &rarr; EDA &rarr; Conclude</span><a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=1440s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:24:00</a></figcaption></figure>
+        
       </section>
 
       <section id="univariate" class="note-section content-section">
@@ -89,10 +91,6 @@ df = sns.<span class="func">load_dataset</span>(<span class="str">&quot;titanic&
 
 <span class="com"># Categorical column audit</span>
 <span class="func">print</span>(<span class="str">&quot;\nSurvived %:\n&quot;</span>, (df[<span class="str">&quot;survived&quot;</span>].<span class="func">value_counts</span>(normalize=<span class="bool">True</span>) * <span class="num">100</span>).<span class="func">round</span>(<span class="num">1</span>))</code></pre></div>
-        <div class="video-shot-grid">
-          <figure class="video-shot-card"><img src="assets/month3/eda_02_age.jpg" alt="Titanic Age KDE distribution" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Univariate KDE on Age (near-normal with small kid bump)</span><a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=2400s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:40:00</a></figcaption></figure>
-          <figure class="video-shot-card"><img src="assets/month3/eda_03_fare.jpg" alt="Titanic Fare skewed distribution" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Fare is heavily right-skewed (skew ~4.79) &mdash; ticket outliers!</span><a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=2940s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:49:00</a></figcaption></figure>
-        </div>
       </section>
 
       <section id="bivariate" class="note-section content-section">
@@ -103,9 +101,8 @@ df = sns.<span class="func">load_dataset</span>(<span class="str">&quot;titanic&
 
 <span class="com"># Numerical vs Categorical -&gt; compare mean / median / boxplot</span>
 <span class="func">print</span>(<span class="str">&quot;\nAvg Age by Survival:\n&quot;</span>, df.<span class="func">groupby</span>(<span class="str">&quot;survived&quot;</span>)[<span class="str">&quot;age&quot;</span>].<span class="func">agg</span>([<span class="str">&quot;count&quot;</span>, <span class="str">&quot;mean&quot;</span>, <span class="str">&quot;median&quot;</span>]).<span class="func">round</span>(<span class="num">1</span>))</code></pre></div>
-        <figure class="video-shot-card"><img src="assets/month3/eda_04_biv.jpg" alt="Pandas crosstab Survived vs Pclass percentages" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Bivariate crosstab showing 1st class survived way more than 3rd class</span><a href="https://www.youtube.com/watch?v=PPEHpg2RixQ&amp;t=4920s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:22:00</a></figcaption></figure>
+        
       </section>
-
 
       <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
         <a href="month-3-visualization.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 1: Visualization</a>
