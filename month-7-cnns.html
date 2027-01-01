@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CNNs: Convolution, Padding, Pooling &amp; Transfer Learning | Month 7 | Month 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
+      <div class="nav-actions">
+        <a href="month-7.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 7</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 2 • CNNs</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#cnn-why" class="sidebar-link">1. Why ANNs Fail on Images</a></li>
+        <li><a href="#cnn-conv" class="sidebar-link">2. Conv, Padding &amp; Pooling</a></li>
+        <li><a href="#cnn-tl" class="sidebar-link">3. Augmentation &amp; Transfer</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 2 • CNNs (Vision)</span>
+          <a href="https://www.youtube.com/watch?v=cgJx3GvQ5y8" target="_blank" rel="noopener" class="ts-link">&#9654; CampusX #40–54</a>
+        </div>
+        <h1 class="lecture-main-title">CNNs: Convolution, Padding, Strides, Pooling &amp; Transfer Learning</h1>
+        <p class="lecture-lead"><strong>What is Week 2 about?</strong> How computers actually &ldquo;see&rdquo; edges, textures, and objects using sliding filters (<strong>live NumPy edge detector!</strong>), exact output-size math, Data Augmentation, and ImageNet <strong>Transfer Learning</strong>!</p>
+      </div>
+
+      <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month7/m7-02-cnn-top.jpg" alt="CampusX D37 2D Convolution Operation" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> 6x6 image * 3x3 horizontal edge detector filter = 4x4 feature map</span><a href="https://www.youtube.com/watch?v=cgJx3GvQ5y8&amp;t=720s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:12:00</a></figcaption></figure>
+
+
+      <section id="cnn-why" class="note-section content-section">
+        <h2><span class="section-number">01.</span> Why Regular ANNs Fail on Images (#40, #46)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Two Fatal Flaws of Flattening Images</div>
+          <p><strong>1. Parameter Explosion:</strong> A single tiny <code>224 &times; 224 &times; 3</code> color image has <strong>150,528 pixels</strong>! Connecting it to just 1,000 neurons = <strong>150 MILLION weights in Layer 1 alone!</strong><br>
+          <strong>2. Lost Spatial Neighbors:</strong> Flattening destroys which pixels sit next to each other (eyes, ears, edges).<br>
+          <strong>CNN Solution:</strong> Small shared <strong>filters (kernels like <code>3&times;3</code>)</strong> slide across the image! Early layers learn <em>edges</em> &rarr; middle layers learn <em>eyes/wheels/textures</em> &rarr; deep layers recognize <em>whole cats/cars!</em></p>
+        </div>
+      </section>
+
+      <section id="cnn-conv" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Convolution, Padding, Strides &amp; Pooling (#42&ndash;45)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Exact Output Size Formula (Memorize This for Interviews!)</div>
+          <p><strong><code>Output Size = &lfloor;(n + 2p &minus; f) / s&rfloor; + 1</code></strong><br>
+          &bull; <code>n</code> = input size (e.g., <code>6</code>) &bull; <code>f</code> = filter size (e.g., <code>3</code>) &bull; <code>p</code> = padding &bull; <code>s</code> = stride (step jump).<br>
+          &bull; <strong><code>padding="valid"</code>:</strong> <code>p = 0</code> &mdash; image <em>shrinks</em> every layer, border pixels used less!<br>
+          &bull; <strong><code>padding="same"</code>:</strong> adds zero-border so output keeps the <em>same</em> height &amp; width (when <code>stride=1</code>)!<br>
+          &bull; <strong>MaxPooling (<code>2&times;2</code>):</strong> Keeps the strongest signal in each patch &mdash; cuts width &amp; height in <strong>half</strong> (4&times; fewer pixels!) and adds slight shift invariance!</p>
+        </div>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 2A &mdash; Real 2D Convolution in NumPy (Horizontal Edge Detector!)</h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><a href="https://www.youtube.com/watch?v=cgJx3GvQ5y8" target="_blank" rel="noopener" class="ts-link">&#9654; #42 Conv</a> <a href="https://www.youtube.com/watch?v=btWE6SsdDZA" target="_blank" rel="noopener" class="ts-link">&#9654; #43 Pad/Stride</a> <a href="https://www.youtube.com/watch?v=DwmGefkowCU" target="_blank" rel="noopener" class="ts-link">&#9654; #44 Pooling</a></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">Recreates the exact <strong>6&times;6 image &lowast; 3&times;3 filter &rarr; 4&times;4 feature map</strong> shown in the video frame above! Watch how the filter outputs <strong><code>0</code></strong> on flat regions and spikes to <strong><code>765</code></strong> right along the horizontal boundary between black (<code>0</code>) and white (<code>255</code>)!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="com"># 6x6 grayscale image: top half black (0), bottom half white (255)</span>
+img = np.<span class="func">vstack</span>([np.<span class="func">zeros</span>((<span class="num">3</span>, <span class="num">6</span>)), np.<span class="func">full</span>((<span class="num">3</span>, <span class="num">6</span>), <span class="num">255</span>)])
+kernel = np.<span class="func">array</span>([[-<span class="num">1</span>, -<span class="num">1</span>, -<span class="num">1</span>],
+                   [ <span class="num">0</span>,  <span class="num">0</span>,  <span class="num">0</span>],
+                   [ <span class="num">1</span>,  <span class="num">1</span>,  <span class="num">1</span>]])          <span class="com"># Horizontal edge detector!</span>
+
+<span class="com"># Valid convolution (p=0, s=1 -&gt; output shape = 6 - 3 + 1 = 4x4)</span>
+out = np.<span class="func">zeros</span>((<span class="num">4</span>, <span class="num">4</span>), dtype=<span class="func">int</span>)
+<span class="kw">for</span> r <span class="kw">in</span> <span class="func">range</span>(<span class="num">4</span>):
+    <span class="kw">for</span> c <span class="kw">in</span> <span class="func">range</span>(<span class="num">4</span>):
+        out[r, c] = np.<span class="func">sum</span>(img[r:r+<span class="num">3</span>, c:c+<span class="num">3</span>] * kernel)
+
+<span class="func">print</span>(<span class="str">&quot;Feature map (4x4):\n&quot;</span>, out)
+<span class="func">print</span>(<span class="str">&quot;Note: Big 765 values light up right at the horizontal edge!&quot;</span>)</code></pre></div><div class="output-box"><div class="output-label">Output (Live Executed)</div><pre><code>Feature map (4x4):
+ [[  0   0   0   0]
+ [765 765 765 765]
+ [765 765 765 765]
+ [  0   0   0   0]]
+Note: Big 765 values light up right at the horizontal edge!</code></pre></div></div>
+      </section>
+
+      <section id="cnn-tl" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Data Augmentation &amp; Transfer Learning (#50&ndash;53)</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Technique</th><th>What It Does</th><th>Important Rule</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Data Augmentation (#50)</strong></td><td>Randomly flips, rotates, zooms &amp; shifts images every epoch so your CNN stops memorizing!</td><td><strong>Apply ONLY to Training data</strong> (never validation/test!)</td></tr>
+              <tr><td><strong>Feature Extraction (#53)</strong></td><td>Load pretrained <strong>ImageNet</strong> base (e.g., <code>VGG16</code>, <code>ResNet50</code>, <code>MobileNetV2</code>), <strong>freeze its weights</strong>, train only a tiny new classification head!</td><td>Best for <strong>small datasets</strong> (&lt;2,000 images) &amp; fast CPUs!</td></tr>
+              <tr><td><strong>Fine-Tuning (#53)</strong></td><td>Unfreeze the <strong>top few conv layers</strong> and retrain gently with a tiny learning rate (<code>1e-5</code>)</td><td>Best when your images differ from ImageNet (e.g., X-rays!)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-secondary);">Links: <a href="https://www.youtube.com/watch?v=ewsvsJQOuTI" target="_blank" rel="noopener" class="ts-link">&#9654; #45 LeNet-5</a> <a href="https://www.youtube.com/watch?v=sM2C-SsREgM" target="_blank" rel="noopener" class="ts-link">&#9654; #50 Augmentation</a> <a href="https://www.youtube.com/watch?v=0MVXteg7TB4" target="_blank" rel="noopener" class="ts-link">&#9654; #51 ImageNet</a> <a href="https://www.youtube.com/watch?v=WJysB1RK2vM" target="_blank" rel="noopener" class="ts-link">&#9654; #52 Feature Maps</a> <a href="https://www.youtube.com/watch?v=WWcgHjuKVqA" target="_blank" rel="noopener" class="ts-link">&#9654; #53 Transfer Learning</a></p>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-7-nn-foundations.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 1: NN Foundations</a>
+        <a href="month-7-rnns-lstms.html" class="btn-primary" style="text-decoration:none !important;">Week 3: RNNs, LSTMs &amp; Transformers &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 7: Week 2 • CNNs</span><a href="month-7.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 7</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

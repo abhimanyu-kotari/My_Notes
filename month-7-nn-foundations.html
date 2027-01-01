@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NN Foundations: Perceptron, Backprop, Activations &amp; Adam | Month 7 | Month 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
+      <div class="nav-actions">
+        <a href="month-7.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 7</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 1 • NN Foundations</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#nn-map" class="sidebar-link">1. Perceptron -&gt; MLP</a></li>
+        <li><a href="#nn-act-loss" class="sidebar-link">2. Activations &amp; Loss</a></li>
+        <li><a href="#nn-prop" class="sidebar-link">3. Forward/Backprop (Live)</a></li>
+        <li><a href="#nn-tricks" class="sidebar-link">4. Init, BN, Dropout &amp; Adam</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 1 • NN Foundations</span>
+          <a href="https://www.youtube.com/watch?v=6M1wWQmcUjQ" target="_blank" rel="noopener" class="ts-link">&#9654; CampusX #4–39</a>
+        </div>
+        <h1 class="lecture-main-title">Perceptron, Activations, Backpropagation &amp; Optimizers</h1>
+        <p class="lecture-lead"><strong>What is Week 1 about?</strong> Understanding neural networks from first principles &mdash; how a Perceptron grows into an MLP, why ReLU/He/BatchNorm defeat Vanishing Gradients, how Chain Rule backprop works (<strong>live NumPy XOR net!</strong>), and why <strong>Adam</strong> is the default optimizer!</p>
+      </div>
+
+      <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month7/m7-01-bp-top.jpg" alt="CampusX D14 Backpropagation diagram" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Forward pass &amp; MSE loss setup for step-by-step Backpropagation</span><a href="https://www.youtube.com/watch?v=6M1wWQmcUjQ&amp;t=900s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:15:00</a></figcaption></figure>
+
+
+      <section id="nn-map" class="note-section content-section">
+        <h2><span class="section-number">01.</span> Perceptron &rarr; MLP (Why One Neuron Isn&rsquo;t Enough)</h2>
+        <div class="concept-box">
+          <div class="concept-title">First Principles: What Is a Neuron Doing?</div>
+          <p>A <strong>Perceptron</strong> (#4) computes a weighted sum plus bias: <code>z = w&middot;x + b</code>, then fires <code>1</code> or <code>0</code>. Geometrically, it draws <strong>one straight line</strong>!<br>
+          <strong>Why it failed (#7):</strong> It CANNOT solve non-linear patterns like <strong>XOR</strong> (no single straight line separates diagonal corners!). Stacking neurons into hidden layers creates an <strong>MLP (Multi-Layer Perceptron)</strong> (#8&ndash;9) with <em>non-linear</em> activation functions that bend space to learn ANY shape!</p>
+        </div>
+        <p style="font-size:0.9rem; color:var(--text-secondary);">Deep dive into early videos already in your repo: <a href="dl-video-1.html">Video 1</a> &bull; <a href="dl-video-2.html">Video 2</a> &bull; <a href="dl-video-3.html">Video 3</a> &bull; <a href="dl-video-4.html">Video 4</a> &bull; <a href="dl-video-5.html">Video 5</a></p>
+      </section>
+
+      <section id="nn-act-loss" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Activation Functions &amp; Loss Functions (Pick the Right One!)</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Activation</th><th>Formula &amp; Output Range</th><th>Where to Use</th><th>Main Trap</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Sigmoid</strong></td><td><code>1 / (1 + e<sup>&minus;z</sup>)</code> &rarr; <code>(0, 1)</code></td><td><strong>Binary output layer</strong></td><td><strong>Vanishing gradient!</strong> (max slope = 0.25!)</td></tr>
+              <tr><td><strong>Tanh</strong></td><td><code>(e<sup>z</sup>&minus;e<sup>&minus;z</sup>)/(e<sup>z</sup>+e<sup>&minus;z</sup>)</code> &rarr; <code>(&minus;1, 1)</code></td><td>Zero-centered (RNN/LSTM)</td><td>Still vanishes at extremes</td></tr>
+              <tr><td><strong>ReLU</strong></td><td><code>max(0, z)</code> &rarr; <code>[0, &infin;)</code></td><td><strong>Default for hidden layers!</strong></td><td><em>Dying ReLU</em> (negative z stays 0 forever!)</td></tr>
+              <tr><td><strong>LeakyReLU</strong></td><td><code>max(0.01z, z)</code></td><td>Fixes Dying ReLU</td><td>Tiny extra slope param</td></tr>
+              <tr><td><strong>Softmax</strong></td><td><code>e<sup>z<sub>i</sub></sup> / &Sigma;e<sup>z<sub>j</sub></sup></code> (sums to 1)</td><td><strong>Multi-class output layer</strong></td><td>Outputs probabilities summing to 100%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Task</th><th>Output Layer Activation</th><th>Loss Function (Keras)</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Regression</strong> (house price)</td><td>Linear (none)</td><td><code>mse</code> / <code>mae</code> / <code>huber</code></td></tr>
+              <tr><td><strong>Binary Classification</strong> (0 or 1)</td><td><code>sigmoid</code> (1 neuron)</td><td><code>binary_crossentropy</code></td></tr>
+              <tr><td><strong>Multi-class (one-hot <code>y</code>)</strong></td><td><code>softmax</code> (<code>C</code> neurons)</td><td><code>categorical_crossentropy</code></td></tr>
+              <tr><td><strong>Multi-class (integer <code>0,1,2</code>)</strong></td><td><code>softmax</code> (<code>C</code> neurons)</td><td><code>sparse_categorical_crossentropy</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-secondary);">Links: <a href="https://www.youtube.com/watch?v=gb5nm_3jBIo" target="_blank" rel="noopener" class="ts-link">&#9654; #14 Loss Functions</a> <a href="https://www.youtube.com/watch?v=7LcUkgzx3AY" target="_blank" rel="noopener" class="ts-link">&#9654; #27 Activations</a> <a href="https://www.youtube.com/watch?v=2OwWs7Hzr9g" target="_blank" rel="noopener" class="ts-link">&#9654; #28 ReLU Variants</a></p>
+      </section>
+
+      <section id="nn-prop" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Forward &amp; Backward Propagation (Chain Rule = Blame Game!)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Zero-Magic Intuition for Backprop (#15&ndash;17)</div>
+          <p><strong>1. Forward Prop:</strong> Input flows left &rarr; right through layers to produce prediction <code>y&#770;</code>, then Loss measures how wrong it is.<br>
+          <strong>2. Backward Prop:</strong> Loss flows <strong>right &rarr; left</strong> using the calculus <strong>Chain Rule</strong> to answer one question for every weight: <em>&ldquo;If I nudge weight <code>w</code> up slightly, does the Loss go up or down, and by how much?&rdquo;</em><br>
+          <strong>3. Vanishing Gradient (#18):</strong> In deep networks with Sigmoid (derivative &le; 0.25), multiplying <code>0.25 &times; 0.25 &times; &hellip; &times; 0.25</code> ten times = <code>0.00000095</code> &mdash; early layers stop learning completely! Fix: <strong>ReLU + He Init + BatchNorm + Residual connections!</strong></p>
+        </div>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 3A &mdash; Train a 2-Layer Neural Network From Scratch in NumPy (Live!)</h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><a href="https://www.youtube.com/watch?v=6M1wWQmcUjQ" target="_blank" rel="noopener" class="ts-link">&#9654; #15 Backprop</a> <a href="https://www.youtube.com/watch?v=ma6hWrU-LaI" target="_blank" rel="noopener" class="ts-link">&#9654; #16 How</a></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">Watch a tiny neural net solve the <strong>impossible-for-Perceptron XOR problem</strong> using nothing but Forward Prop + Backprop (Chain Rule) + Gradient Descent!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+np.random.<span class="func">seed</span>(<span class="num">42</span>)
+X = np.<span class="func">array</span>([[<span class="num">0</span>,<span class="num">0</span>], [<span class="num">0</span>,<span class="num">1</span>], [<span class="num">1</span>,<span class="num">0</span>], [<span class="num">1</span>,<span class="num">1</span>]], dtype=<span class="func">float</span>)
+y = np.<span class="func">array</span>([[<span class="num">0</span>], [<span class="num">1</span>], [<span class="num">1</span>], [<span class="num">0</span>]], dtype=<span class="func">float</span>)        <span class="com"># XOR!</span>
+
+<span class="kw">def</span> <span class="func">sig</span>(z): <span class="kw">return</span> <span class="num">1</span> / (<span class="num">1</span> + np.<span class="func">exp</span>(-z))
+
+W1 = np.random.<span class="func">randn</span>(<span class="num">2</span>, <span class="num">4</span>) * <span class="num">1.5</span>; b1 = np.<span class="func">zeros</span>((<span class="num">1</span>, <span class="num">4</span>))
+W2 = np.random.<span class="func">randn</span>(<span class="num">4</span>, <span class="num">1</span>) * <span class="num">1.5</span>; b2 = np.<span class="func">zeros</span>((<span class="num">1</span>, <span class="num">1</span>))
+lr = <span class="num">0.8</span>
+
+<span class="kw">for</span> epoch <span class="kw">in</span> <span class="func">range</span>(<span class="num">2001</span>):
+    <span class="com"># Forward pass</span>
+    a1 = <span class="func">sig</span>(X @ W1 + b1)
+    y_hat = <span class="func">sig</span>(a1 @ W2 + b2)
+    loss = np.<span class="func">mean</span>((y - y_hat) ** <span class="num">2</span>)
+
+    <span class="com"># Backward pass (Chain Rule!)</span>
+    d_out = (y_hat - y) * y_hat * (<span class="num">1</span> - y_hat)
+    dW2 = a1.T @ d_out; db2 = d_out.<span class="func">sum</span>(axis=<span class="num">0</span>, keepdims=<span class="bool">True</span>)
+    d_hid = (d_out @ W2.T) * a1 * (<span class="num">1</span> - a1)
+    dW1 = X.T @ d_hid; db1 = d_hid.<span class="func">sum</span>(axis=<span class="num">0</span>, keepdims=<span class="bool">True</span>)
+
+    <span class="com"># Gradient Descent update</span>
+    W2 -= lr * dW2; b2 -= lr * db2
+    W1 -= lr * dW1; b1 -= lr * db1
+    <span class="kw">if</span> epoch <span class="kw">in</span> (<span class="num">0</span>, <span class="num">500</span>, <span class="num">2000</span>):
+        <span class="func">print</span>(<span class="str">f&quot;Epoch {epoch:4d} -&gt; MSE Loss: {loss:.4f}&quot;</span>)
+
+<span class="func">print</span>(<span class="str">&quot;Final XOR predictions:&quot;</span>, np.<span class="func">round</span>(y_hat.<span class="func">ravel</span>(), <span class="num">3</span>), <span class="str">&quot;| Target: [0 1 1 0]&quot;</span>)</code></pre></div><div class="output-box"><div class="output-label">Output (Live Executed)</div><pre><code>Epoch    0 -&gt; MSE Loss: 0.3317
+Epoch  500 -&gt; MSE Loss: 0.0159
+Epoch 2000 -&gt; MSE Loss: 0.0011
+Final XOR predictions: [0.017 0.968 0.967 0.043] | Target: [0 1 1 0]</code></pre></div></div>
+      </section>
+
+      <section id="nn-tricks" class="note-section content-section">
+        <h2><span class="section-number">04.</span> Training Stability, Regularization &amp; Optimizers (#20&ndash;39)</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Concept</th><th>Why It Matters</th><th>Video</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Feature Scaling (#23)</strong></td><td>Unscaled inputs stretch the loss bowl into narrow valleys &rarr; zig-zagging slow training! Always scale!</td><td><a href="https://www.youtube.com/watch?v=mzRO0cVppQ0" target="_blank" rel="noopener" class="ts-link">&#9654; #23 Scaling</a></td></tr>
+              <tr><td><strong>Weight Init (#29&ndash;30)</strong></td><td><strong>Never init all weights to 0!</strong> (All neurons stay identical = symmetry problem.) Use <strong>Xavier/Glorot</strong> for Sigmoid/Tanh, <strong>He</strong> for ReLU!</td><td><a href="https://www.youtube.com/watch?v=nwVOSgcrbQI" target="_blank" rel="noopener" class="ts-link">&#9654; #30 Xavier/He</a></td></tr>
+              <tr><td><strong>Batch Normalization (#31)</strong></td><td>Normalizes each layer&rsquo;s activations per mini-batch &rarr; faster, stabler training &amp; higher learning rates!</td><td><a href="https://www.youtube.com/watch?v=2AscwXePInA" target="_blank" rel="noopener" class="ts-link">&#9654; #31 BatchNorm</a></td></tr>
+              <tr><td><strong>Dropout (#24&ndash;25)</strong></td><td>Randomly disables e.g. 30% of neurons during training (<em>OFF during test!</em>) &mdash; acts like a cheap ensemble!</td><td><a href="https://www.youtube.com/watch?v=gyTlcHVeBjM" target="_blank" rel="noopener" class="ts-link">&#9654; #24 Dropout</a></td></tr>
+              <tr><td><strong>Early Stopping &amp; L2 (#22, #26)</strong></td><td>Stop training once <code>val_loss</code> rises for <code>patience</code> epochs; L2 penalizes huge weights.</td><td><a href="https://www.youtube.com/watch?v=Ygvskt5HadI" target="_blank" rel="noopener" class="ts-link">&#9654; #22 EarlyStop</a> <a href="https://www.youtube.com/watch?v=4xRonrhtkzc" target="_blank" rel="noopener" class="ts-link">&#9654; #26 L2</a></td></tr>
+              <tr><td><strong>Optimizers (#32&ndash;38)</strong></td><td><strong>Momentum</strong> smooths zigzagging with velocity; <strong>RMSProp</strong> adapts step size per weight; <strong><code>Adam</code> = Momentum + RMSProp (go-to default!)</strong></td><td><a href="https://www.youtube.com/watch?v=vVS4csXRlcQ" target="_blank" rel="noopener" class="ts-link">&#9654; #34 Momentum</a> <a href="https://www.youtube.com/watch?v=p0wSmKslWi0" target="_blank" rel="noopener" class="ts-link">&#9654; #37 RMSProp</a> <a href="https://www.youtube.com/watch?v=N5AynalXD9g" target="_blank" rel="noopener" class="ts-link">&#9654; #38 Adam</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-7.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Month 7 Hub</a>
+        <a href="month-7-cnns.html" class="btn-primary" style="text-decoration:none !important;">Week 2: CNNs &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 7: Week 1 • NN Foundations</span><a href="month-7.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 7</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

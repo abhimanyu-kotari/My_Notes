@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RNNs, LSTMs, GRUs &amp; Bridge to Transformers | Month 7 | Month 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
+      <div class="nav-actions">
+        <a href="month-7.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 7</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 3 • Sequences</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#rnn-why" class="sidebar-link">1. Why RNNs + Live Cell</a></li>
+        <li><a href="#rnn-lstm" class="sidebar-link">2. BPTT, LSTM &amp; GRU</a></li>
+        <li><a href="#rnn-trans" class="sidebar-link">3. Bridge to Transformers</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 3 • RNNs &amp; LSTMs</span>
+          <a href="https://www.youtube.com/watch?v=z7IPBg6MyrU" target="_blank" rel="noopener" class="ts-link">&#9654; CampusX #55–84</a>
+        </div>
+        <h1 class="lecture-main-title">RNNs, LSTMs, GRUs &amp; Bridge to Transformers</h1>
+        <p class="lecture-lead"><strong>What is Week 3 about?</strong> Processing sequential data (text, audio, stock prices) &mdash; live NumPy RNN cell, why BPTT vanishes, how <strong>LSTM&rsquo;s 3 gates &amp; GRU&rsquo;s 2 gates</strong> fix memory, and why <strong>Self-Attention &amp; Transformers</strong> power modern LLMs!</p>
+      </div>
+
+      <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month7/m7-03-lstm-top.jpg" alt="CampusX D54 LSTM Core Idea diagram" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Why vanilla RNNs forget early context (1000 words back) &mdash; motivating LSTM cell state</span><a href="https://www.youtube.com/watch?v=z7IPBg6MyrU&amp;t=900s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:15:00</a></figcaption></figure>
+
+
+      <section id="rnn-why" class="note-section content-section">
+        <h2><span class="section-number">01.</span> Why RNNs Exist &amp; the 4 Sequence Types (#55&ndash;58)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Reading Word-by-Word With Memory</div>
+          <p>Feed-forward ANNs expect <strong>fixed-size inputs</strong> and treat words independently (<em>&ldquo;dog bit man&rdquo;</em> looks identical to <em>&ldquo;man bit dog&rdquo;</em>!).<br>
+          An <strong>RNN</strong> reads one token <code>x<sub>t</sub></code> at a time while passing a hidden state <strong><code>h<sub>t</sub> = tanh(W<sub>h</sub> h<sub>t&minus;1</sub> + W<sub>x</sub> x<sub>t</sub> + b)</code></strong> forward as &ldquo;memory&rdquo; &mdash; using the <strong>exact same weights</strong> at every time step!</p>
+        </div>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>RNN Architecture</th><th>Input &rarr; Output</th><th>Real Example</th></tr></thead>
+            <tbody>
+              <tr><td><strong>One-to-Many</strong></td><td>1 input &rarr; sequence</td><td>Image Captioning</td></tr>
+              <tr><td><strong>Many-to-One</strong></td><td>Sequence &rarr; 1 label</td><td><strong>Sentiment Analysis</strong> (movie review &rarr; 👍/👎)</td></tr>
+              <tr><td><strong>Many-to-Many (same len)</strong></td><td>Token &rarr; token</td><td>Named Entity Recognition (NER), POS tagging</td></tr>
+              <tr><td><strong>Many-to-Many (Seq2Seq)</strong></td><td>Variable &rarr; variable</td><td>Machine Translation (English &rarr; Hindi)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 1A &mdash; Step Through One RNN Cell in NumPy (Live!)</h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><a href="https://www.youtube.com/watch?v=BjWqCcbusMM" target="_blank" rel="noopener" class="ts-link">&#9654; #56 RNN Forward</a></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">See how the hidden state <code>h</code> updates token-by-token as the same weights process a 3-step sequence!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+np.random.<span class="func">seed</span>(<span class="num">0</span>)
+Wx = np.random.<span class="func">randn</span>(<span class="num">2</span>, <span class="num">3</span>) * <span class="num">0.5</span>   <span class="com"># input_dim=2 -&gt; hidden=3</span>
+Wh = np.random.<span class="func">randn</span>(<span class="num">3</span>, <span class="num">3</span>) * <span class="num">0.5</span>   <span class="com"># hidden=3    -&gt; hidden=3</span>
+b  = np.<span class="func">zeros</span>(<span class="num">3</span>)
+
+tokens = [np.<span class="func">array</span>([<span class="num">1.0</span>, <span class="num">0.0</span>]), np.<span class="func">array</span>([<span class="num">0.0</span>, <span class="num">1.0</span>]), np.<span class="func">array</span>([<span class="num">0.5</span>, <span class="num">0.5</span>])]
+h = np.<span class="func">zeros</span>(<span class="num">3</span>)
+<span class="kw">for</span> t, x_t <span class="kw">in</span> <span class="func">enumerate</span>(tokens, <span class="num">1</span>):
+    h = np.<span class="func">tanh</span>(x_t @ Wx + h @ Wh + b)
+    <span class="func">print</span>(<span class="str">f&quot;Step t={t} | x={x_t.tolist()} -&gt; hidden h={np.round(h, 3).tolist()}&quot;</span>)</code></pre></div><div class="output-box"><div class="output-label">Output (Live Executed)</div><pre><code>Step t=1 | x=[1.0, 0.0] -&gt; hidden h=[0.707, 0.197, 0.454]
+Step t=2 | x=[0.0, 1.0] -&gt; hidden h=[0.932, 0.727, -0.274]
+Step t=3 | x=[0.5, 0.5] -&gt; hidden h=[0.903, 0.487, 0.397]</code></pre></div></div>
+      </section>
+
+      <section id="rnn-lstm" class="note-section content-section">
+        <h2><span class="section-number">02.</span> BPTT, Vanishing Gradient, LSTM &amp; GRU (#59&ndash;66)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Why Vanilla RNN Forgets &amp; How LSTM Saves Long-Term Memory!</div>
+          <p><strong>Problem (#60):</strong> Training an RNN via <strong>Backprop Through Time (BPTT)</strong> multiplies the same matrix across 50&ndash;100 words &rarr; gradients <strong>vanish to 0</strong>, so vanilla RNN remembers the last 3 words and forgets the start of the sentence!<br>
+          <strong>LSTM (#61&ndash;62)</strong> adds a protected <strong>Cell State (<code>C<sub>t</sub></code>)</strong> running straight through like an <em>express conveyor belt</em>, controlled by <strong>3 Sigmoid gates (0 = block, 1 = let through):</strong><br>
+          &bull; <strong>Forget Gate:</strong> What old info should we drop? (e.g., new subject started!)<br>
+          &bull; <strong>Input Gate:</strong> What new info is worth saving right now?<br>
+          &bull; <strong>Output Gate:</strong> What part of memory should we expose as <code>h<sub>t</sub></code>?<br>
+          <strong>GRU (#64):</strong> Merges Cell + Hidden state and uses just <strong>2 gates (Reset &amp; Update)</strong> &mdash; faster, fewer params, often matches LSTM!<br>
+          <strong>Stacked &amp; BiLSTM (#65&ndash;66):</strong> Stack multiple layers for depth; <strong>Bidirectional</strong> reads left-to-right <em>and</em> right-to-left (awesome when full sentence is available!).</p>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-secondary);">Links: <a href="https://www.youtube.com/watch?v=OvCz1acvt-k" target="_blank" rel="noopener" class="ts-link">&#9654; #59 BPTT</a> <a href="https://www.youtube.com/watch?v=AWHSZzp96kM" target="_blank" rel="noopener" class="ts-link">&#9654; #60 RNN Problems</a> <a href="https://www.youtube.com/watch?v=Akv3poqqwI4" target="_blank" rel="noopener" class="ts-link">&#9654; #62 LSTM How</a> <a href="https://www.youtube.com/watch?v=QQfZAoNGQmE" target="_blank" rel="noopener" class="ts-link">&#9654; #64 GRU</a> <a href="https://www.youtube.com/watch?v=k2NSm3MNdYg" target="_blank" rel="noopener" class="ts-link">&#9654; #66 BiLSTM</a></p>
+      </section>
+
+      <section id="rnn-trans" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Bridge to LLMs: Seq2Seq &rarr; Attention &rarr; Transformers (#67&ndash;84)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Why Transformers Replaced RNNs/LSTMs (The Door to Month 9+ GenAI!)</div>
+          <p><strong>1. Seq2Seq Bottleneck (#68):</strong> Squeezing a 100-word sentence into <em>one fixed vector</em> loses detail.<br>
+          <strong>2. Attention (#69&ndash;70):</strong> Lets the decoder peek back at <em>every</em> encoder word and weight the relevant ones dynamically.<br>
+          <strong>3. Transformers (#71&ndash;84):</strong> Throw away recurrence completely! <strong>Self-Attention</strong> (<code>softmax(QK<sup>T</sup> / &radic;d<sub>k</sub>) V</code>) lets every word talk to every other word <strong>in parallel on GPUs!</strong> Add <strong>Multi-Head Attention</strong> (#77), <strong>Positional Encoding</strong> (#78, since parallel reads lose word order!), <strong>LayerNorm</strong> (#79), and <strong>Masked Self-Attention</strong> (#81, so GPT can&rsquo;t peek at future words!) &mdash; and you literally have ChatGPT / Gemini!</p>
+        </div>
+        <p style="font-size:0.88rem; color:var(--text-secondary);">Watch next: <a href="https://www.youtube.com/watch?v=8fX3rOjTloc" target="_blank" rel="noopener" class="ts-link">&#9654; #67 LLM History</a> <a href="https://www.youtube.com/watch?v=rj5V6q6-XUM" target="_blank" rel="noopener" class="ts-link">&#9654; #69 Attention</a> <a href="https://www.youtube.com/watch?v=BjRVS2wTtcA" target="_blank" rel="noopener" class="ts-link">&#9654; #71 Transformers</a> <a href="https://www.youtube.com/watch?v=bX2QwpjsmuA" target="_blank" rel="noopener" class="ts-link">&#9654; #77 Multi-Head</a> <a href="https://www.youtube.com/watch?v=GeoQBNNqIbM" target="_blank" rel="noopener" class="ts-link">&#9654; #78 PosEnc</a> <a href="https://www.youtube.com/watch?v=Vs87qcdm8l0" target="_blank" rel="noopener" class="ts-link">&#9654; #80 Encoder</a> <a href="https://www.youtube.com/watch?v=DI2_hrAulYo" target="_blank" rel="noopener" class="ts-link">&#9654; #83 Decoder</a></p>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-7-cnns.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 2: CNNs</a>
+        <a href="month-7-project.html" class="btn-primary" style="text-decoration:none !important;">Week 4: Portfolio Project #4 &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 7: Week 3 • RNNs, LSTMs &amp; Transformers</span><a href="month-7.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 7</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

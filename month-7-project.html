@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CNN Image Classifier Project (Portfolio Piece #4) | Month 7 | Month 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
+      <div class="nav-actions">
+        <a href="month-7.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 7</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 4 • CNN Project</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#p7-flow" class="sidebar-link">1. 8-Step Flowchart</a></li>
+        <li><a href="#p7-keras" class="sidebar-link">2. Keras + MobileNetV2</a></li>
+        <li><a href="#p7-torch" class="sidebar-link">3. PyTorch CNN Equivalent</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 4 • Portfolio #4</span>
+          <span class="prio-badge prio-must">Step-by-Step Guide</span>
+        </div>
+        <h1 class="lecture-main-title">CNN Image Classifier Project (Portfolio Piece #4)</h1>
+        <p class="lecture-lead"><strong>What is this milestone?</strong> Your fourth GitHub portfolio piece &mdash; train and evaluate a real <strong>Cats vs Dogs (or MNIST) CNN classifier</strong> with Data Augmentation, EarlyStopping, and Transfer Learning (<code>MobileNetV2</code>) in Keras (plus PyTorch equivalent)!</p>
+      </div>
+
+      
+
+
+      <section id="p7-flow" class="note-section content-section">
+        <h2><span class="section-number">01.</span> 8-Step CNN Image Classifier Flowchart (Portfolio Piece #4)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Month 7 Milestone Requirement</div>
+          <p>Build an <strong>image classifier using a CNN</strong> (e.g., <strong>Cats vs Dogs</strong> or <strong>MNIST Digits</strong>), train &amp; evaluate it honestly (accuracy + loss curves + confusion matrix + sample misclassifications), and push to GitHub as <strong>Portfolio Piece #4</strong>!</p>
+        </div>
+        <div class="lab-flowchart">
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 1</span><h3 class="flow-step-title">Pick Dataset &amp; Enable Free GPU (Colab / Kaggle)</h3></div><ul class="flow-step-actions"><li><strong>Fast starter:</strong> Cats vs Dogs (Kaggle) or <code>tf.keras.datasets.cifar10</code> / <code>mnist</code>.</li><li>In Google Colab: <strong>Runtime &rarr; Change runtime type &rarr; T4 GPU</strong>!</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 2</span><h3 class="flow-step-title">Organize Train / Val / Test Folders &amp; Rescale</h3></div><ul class="flow-step-actions"><li>Normalize pixels <code>0..255 &rarr; 0..1</code> (<code>Rescaling(1./255)</code>) and resize to uniform shape (e.g., <code>160&times;160</code>).</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 3</span><h3 class="flow-step-title">Add Data Augmentation (Train Only!)</h3></div><ul class="flow-step-actions"><li><code>RandomFlip("horizontal")</code>, <code>RandomRotation(0.1)</code>, <code>RandomZoom(0.1)</code> &mdash; stops memorization!</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 4</span><h3 class="flow-step-title">Build Baseline Custom CNN First</h3></div><ul class="flow-step-actions"><li>3 blocks of <code>Conv2D &rarr; MaxPooling2D</code>, then <code>GlobalAveragePooling2D</code> / <code>Flatten &rarr; Dense &rarr; Dropout(0.5) &rarr; Output</code>.</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 5</span><h3 class="flow-step-title">Train With <code>Adam</code> + <code>EarlyStopping</code></h3></div><ul class="flow-step-actions"><li>Plot <strong>train vs val loss</strong> &amp; <strong>train vs val accuracy</strong> every epoch &mdash; spot overfitting immediately when curves split!</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 6</span><h3 class="flow-step-title">Upgrade With Transfer Learning (<code>MobileNetV2</code>!)</h3></div><ul class="flow-step-actions"><li>Freeze pretrained ImageNet weights, swap classification head &mdash; usually jumps accuracy from ~80% &rarr; <strong>96%+!</strong></li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 7</span><h3 class="flow-step-title">Evaluate &amp; Inspect Wrong Predictions</h3></div><ul class="flow-step-actions"><li>Plot Confusion Matrix + display 9 wrong test images with predicted probabilities (huge recruiter impressor!).</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 8</span><h3 class="flow-step-title">Save Model &amp; Push Clean GitHub Repo</h3></div><ul class="flow-step-actions"><li>Save <code>best_model.keras</code> (or <code>model.pt</code>), commit charts into <code>images/</code>, write crisp <code>README.md</code>!</li></ul></div>
+        </div>
+      </section>
+
+      <section id="p7-keras" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Starter CNN + Transfer Learning Code (Keras / TensorFlow)</h2>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Cats vs Dogs CNN (Baseline + MobileNetV2 Transfer Learning)</h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">Run this directly in <strong>Google Colab with T4 GPU</strong>. Reference video: <a href="https://www.youtube.com/watch?v=0K4J_PTgysc" target="_blank" rel="noopener" class="ts-link">&#9654; #49 Cat vs Dog Project</a> <a href="https://www.youtube.com/watch?v=WWcgHjuKVqA" target="_blank" rel="noopener" class="ts-link">&#9654; #53 Transfer Learning</a></p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Run in Colab (GPU):  pip install tensorflow</span>
+<span class="kw">import</span> tensorflow <span class="kw">as</span> tf
+<span class="kw">from</span> tensorflow.keras <span class="kw">import</span> layers, models
+
+<span class="com"># 1. Load images from train/cats, train/dogs folders</span>
+IMG_SIZE = (<span class="num">160</span>, <span class="num">160</span>)
+train_ds = tf.keras.utils.<span class="func">image_dataset_from_directory</span>(<span class="str">&quot;data/train&quot;</span>, image_size=IMG_SIZE, batch_size=<span class="num">32</span>)
+val_ds   = tf.keras.utils.<span class="func">image_dataset_from_directory</span>(<span class="str">&quot;data/val&quot;</span>,   image_size=IMG_SIZE, batch_size=<span class="num">32</span>)
+
+<span class="com"># 2. Data Augmentation (active ONLY during model.fit training!)</span>
+augment = models.<span class="func">Sequential</span>([
+    layers.<span class="func">RandomFlip</span>(<span class="str">&quot;horizontal&quot;</span>),
+    layers.<span class="func">RandomRotation</span>(<span class="num">0.1</span>),
+    layers.<span class="func">RandomZoom</span>(<span class="num">0.1</span>),
+])
+
+<span class="com"># 3. Transfer Learning with MobileNetV2 (frozen ImageNet backbone!)</span>
+base = tf.keras.applications.<span class="func">MobileNetV2</span>(input_shape=(*IMG_SIZE, <span class="num">3</span>), include_top=<span class="bool">False</span>, weights=<span class="str">&quot;imagenet&quot;</span>)
+base.trainable = <span class="bool">False</span>
+
+inputs = tf.keras.<span class="func">Input</span>(shape=(*IMG_SIZE, <span class="num">3</span>))
+x = <span class="func">augment</span>(inputs)
+x = tf.keras.applications.mobilenet_v2.<span class="func">preprocess_input</span>(x)
+x = <span class="func">base</span>(x, training=<span class="bool">False</span>)
+x = layers.<span class="func">GlobalAveragePooling2D</span>()(x)
+x = layers.<span class="func">Dropout</span>(<span class="num">0.3</span>)(x)
+outputs = layers.<span class="func">Dense</span>(<span class="num">1</span>, activation=<span class="str">&quot;sigmoid&quot;</span>)(x)
+
+model = tf.keras.<span class="func">Model</span>(inputs, outputs)
+model.<span class="func">compile</span>(optimizer=<span class="str">&quot;adam&quot;</span>, loss=<span class="str">&quot;binary_crossentropy&quot;</span>, metrics=[<span class="str">&quot;accuracy&quot;</span>])
+
+cb = [tf.keras.callbacks.<span class="func">EarlyStopping</span>(patience=<span class="num">3</span>, restore_best_weights=<span class="bool">True</span>)]
+history = model.<span class="func">fit</span>(train_ds, validation_data=val_ds, epochs=<span class="num">10</span>, callbacks=cb)
+model.<span class="func">save</span>(<span class="str">&quot;models/cats_vs_dogs.keras&quot;</span>)</code></pre></div><div class="output-box"><div class="output-label">Install Note</div><pre><code>TensorFlow is not preinstalled locally. Run this in Google Colab (free T4 GPU) or install: pip install tensorflow</code></pre></div></div>
+      </section>
+
+      <section id="p7-torch" class="note-section content-section">
+        <h2><span class="section-number">03.</span> PyTorch Equivalent CNN Block (Roadmap Bonus!)</h2>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Same CNN Architecture Written in PyTorch</h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">PyTorch is the #1 research &amp; LLM framework &mdash; notice how clean and Pythonic <code>nn.Module</code> is! Shape flows explicitly inside <code>forward()</code>.</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Install:  pip install torch torchvision</span>
+<span class="kw">import</span> torch.nn <span class="kw">as</span> nn
+
+<span class="kw">class</span> <span class="func">SimpleCNN</span>(nn.Module):
+    <span class="kw">def</span> <span class="func">__init__</span>(self):
+        <span class="func">super</span>().<span class="func">__init__</span>()
+        self.features = nn.<span class="func">Sequential</span>(
+            nn.<span class="func">Conv2d</span>(<span class="num">3</span>, <span class="num">32</span>, kernel_size=<span class="num">3</span>, padding=<span class="num">1</span>), nn.<span class="func">ReLU</span>(), nn.<span class="func">MaxPool2d</span>(<span class="num">2</span>),
+            nn.<span class="func">Conv2d</span>(<span class="num">32</span>, <span class="num">64</span>, kernel_size=<span class="num">3</span>, padding=<span class="num">1</span>), nn.<span class="func">ReLU</span>(), nn.<span class="func">MaxPool2d</span>(<span class="num">2</span>),
+            nn.<span class="func">AdaptiveAvgPool2d</span>((<span class="num">1</span>, <span class="num">1</span>)),
+        )
+        self.classifier = nn.<span class="func">Sequential</span>(nn.<span class="func">Flatten</span>(), nn.<span class="func">Dropout</span>(<span class="num">0.3</span>), nn.<span class="func">Linear</span>(<span class="num">64</span>, <span class="num">1</span>))
+
+    <span class="kw">def</span> <span class="func">forward</span>(self, x):
+        <span class="kw">return</span> self.<span class="func">classifier</span>(self.<span class="func">features</span>(x))</code></pre></div><div class="output-box"><div class="output-label">Install Note</div><pre><code>PyTorch is not preinstalled locally. Run in Google Colab or install: pip install torch torchvision</code></pre></div></div>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-7-rnns-lstms.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 3: RNNs, LSTMs &amp; Transformers</a>
+        <a href="month-7.html" class="btn-primary" style="text-decoration:none !important;">Back to Month 7 &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 7: Week 4 • Portfolio Project #4</span><a href="month-7.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 7</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
