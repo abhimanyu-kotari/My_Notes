@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Production ML Repo Guide (XGBoost, CV, Config, Tests) | Month 6 | Month 6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
+      <div class="nav-actions">
+        <a href="month-6.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 6</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 4 • Prod ML Project</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#w4-flow" class="sidebar-link">1. 8-Step Flowchart</a></li>
+        <li><a href="#w4-tree" class="sidebar-link">2. Repo Layout &amp; config.yaml</a></li>
+        <li><a href="#w4-tests" class="sidebar-link">3. pytest Sanity Tests</a></li>
+        <li><a href="#w4-readme" class="sidebar-link">4. README Comparison</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 4 • Production Repo</span>
+          <span class="prio-badge prio-must">Step-by-Step Guide</span>
+        </div>
+        <h1 class="lecture-main-title">Production ML Repo Guide (Rebuild Month 5 Properly!)</h1>
+        <p class="lecture-lead"><strong>What is Week 4 about?</strong> Turning a messy Jupyter notebook into a <strong>clean, config-driven, tested ML repository</strong> with XGBoost &amp; Stratified CV &mdash; ready to serve with FastAPI + Docker in Month 8!</p>
+      </div>
+
+      
+
+
+      <section id="w4-flow" class="note-section content-section">
+        <h2><span class="section-number">01.</span> 8-Step Production ML Project Flowchart</h2>
+        <div class="concept-box">
+          <div class="concept-title">Month 6 Milestone: Rebuild Your Month 5 Project Properly!</div>
+          <p>Take your Month 5 Churn / House Price notebook and refactor it into a <strong>clean, tested, reproducible Git repo</strong> with proper Feature Engineering, <strong>XGBoost</strong>, <strong>5-Fold Stratified CV</strong>, <code>config.yaml</code>, and <code>pytest</code> unit tests &mdash; ready to wrap in FastAPI + Docker in Month 8!</p>
+        </div>
+        <div class="lab-flowchart">
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 1</span><h3 class="flow-step-title">Create Production Folder Layout &amp; Feature Branch</h3></div><ul class="flow-step-actions"><li><code>git switch -c feat/prod-refactor</code> &mdash; keep Month 5&rsquo;s baseline working on <code>main</code>!</li><li>Add <code>src/</code>, <code>configs/</code>, <code>tests/</code>, <code>models/</code>, <code>data/</code>, <code>notebooks/</code>, <code>.gitignore</code>, <code>requirements.txt</code>.</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 2</span><h3 class="flow-step-title">Move Magic Numbers Into <code>configs/config.yaml</code></h3></div><ul class="flow-step-actions"><li>Put paths, <code>random_state</code>, <code>test_size</code>, <code>cv_folds</code>, and model hyperparameters in YAML &mdash; zero hardcoded numbers inside Python!</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 3</span><h3 class="flow-step-title">Put Preprocessing Inside <code>src/pipeline.py</code></h3></div><ul class="flow-step-actions"><li>Export a clean <code>build_preprocessor(num_cols, cat_cols)</code> function using <code>ColumnTransformer</code> (Median + RobustScaler + OneHotEncoder).</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 4</span><h3 class="flow-step-title">Cross-Validate Logistic vs Random Forest vs XGBoost</h3></div><ul class="flow-step-actions"><li>Use <strong>StratifiedKFold (5 folds)</strong> + <code>ROC-AUC</code> &amp; <code>F1</code>; log mean &plusmn; std for every candidate!</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 5</span><h3 class="flow-step-title">Tune Winner With <code>RandomizedSearchCV</code> or Optuna</h3></div><ul class="flow-step-actions"><li>Tune inside CV only; evaluate your <strong>untouched holdout test set ONCE</strong> at the end!</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 6</span><h3 class="flow-step-title">Save Pipeline + JSON Metrics Card</h3></div><ul class="flow-step-actions"><li>Save <code>models/best_pipeline.joblib</code> AND <code>models/metrics.json</code> (model name, CV mean/std, holdout ROC-AUC, threshold).</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 7</span><h3 class="flow-step-title">Write Fast Sanity Tests in <code>tests/test_pipeline.py</code></h3></div><ul class="flow-step-actions"><li>Verify: output has no <code>NaN</code>, probabilities stay in <code>[0, 1]</code>, pipeline accepts 1 row (for FastAPI!) and handles unseen categories!</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 8</span><h3 class="flow-step-title">Run <code>pytest</code>, Update <code>README.md</code> &amp; Open PR</h3></div><ul class="flow-step-actions"><li>Commit cleanly with Conventional Commits, open a Pull Request, review your own diff, and merge to <code>main</code>!</li></ul></div>
+        </div>
+      </section>
+
+      <section id="w4-tree" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Clean ML Repository Layout &amp; <code>config.yaml</code></h2>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Recommended Industry Folder Structure</h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">Every ML engineer immediately recognizes this layout. Exploration stays inside <code>notebooks/</code>; production code lives cleanly in <code>src/</code>!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">tree</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>churn-ml-prod/
+├── configs/
+│   └── config.yaml         # All paths, seed, CV folds, hyperparams
+├── data/
+│   └── .gitkeep            # Raw CSVs ignored via .gitignore!
+├── models/
+│   └── metrics.json        # Tracked experiment results (ignore huge .joblib or use LFS)
+├── notebooks/
+│   └── 01_eda.ipynb        # Exploration &amp; charts only
+├── src/
+│   ├── pipeline.py         # ColumnTransformer + feature builder
+│   └── train.py            # CV comparison, tuning, save artifacts
+├── tests/
+│   └── test_pipeline.py    # pytest sanity checks
+├── .gitignore
+├── requirements.txt
+└── README.md</code></pre></div></div>
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">configs/config.yaml</h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">Change <code>n_splits</code>, <code>target_col</code>, or tuning space without editing Python logic!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">yaml</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>data_path: data/telco_churn.csv
+target_col: Churn
+test_size: 0.2
+random_state: 42
+cv_folds: 5
+primary_metric: roc_auc
+model_out: models/best_pipeline.joblib
+metrics_out: models/metrics.json</code></pre></div></div>
+      </section>
+
+      <section id="w4-tests" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Sanity Tests With <code>pytest</code> (<code>tests/test_pipeline.py</code>)</h2>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">3 Tests Every ML Repo Should Have</h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">Run with <code>pytest -v</code> before every commit. Catches broken schemas, unseen categories, and <code>NaN</code> crashes <em>before</em> deployment!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python (pytest)</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> joblib
+
+<span class="kw">def</span> <span class="func">test_single_row_and_unseen_category</span>():
+    pipe = joblib.<span class="func">load</span>(<span class="str">&quot;models/best_pipeline.joblib&quot;</span>)
+    sample = pd.<span class="func">DataFrame</span>([{
+        <span class="str">&quot;tenure&quot;</span>: <span class="num">12</span>,
+        <span class="str">&quot;MonthlyCharges&quot;</span>: <span class="num">75.5</span>,
+        <span class="str">&quot;Contract&quot;</span>: <span class="str">&quot;BRAND_NEW_CATEGORY&quot;</span>,  <span class="com"># Tests handle_unknown=&quot;ignore&quot;!</span>
+    }])
+    prob = pipe.<span class="func">predict_proba</span>(sample)[:, <span class="num">1</span>]
+    assert prob.shape == (<span class="num">1</span>,)
+    assert <span class="kw">not</span> np.<span class="func">isnan</span>(prob).<span class="func">any</span>()
+    assert <span class="num">0.0</span> &lt;= <span class="func">float</span>(prob[<span class="num">0</span>]) &lt;= <span class="num">1.0</span></code></pre></div></div>
+      </section>
+
+      <section id="w4-readme" class="note-section content-section">
+        <h2><span class="section-number">04.</span> Upgrade Comparison Table (For Your <code>README.md</code>)</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Iteration</th><th>Features &amp; Model</th><th>5-Fold CV ROC-AUC</th><th>Holdout F1</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Month 5 Baseline</strong></td><td>Basic OHE + Logistic Regression</td><td><em>fill your score</em></td><td><em>fill your score</em></td></tr>
+              <tr><td><strong>Month 6 v1</strong></td><td>FE + RobustScaler + Random Forest</td><td><em>mean &plusmn; std</em></td><td><em>fill your score</em></td></tr>
+              <tr><td><strong>Month 6 Final</strong></td><td>Selected features + Tuned <strong>XGBoost</strong></td><td><strong><em>best mean &plusmn; std</em></strong></td><td><strong><em>best F1</em></strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-6-tuning-cv.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 3: CV, ROC-AUC &amp; Tuning</a>
+        <a href="month-6.html" class="btn-primary" style="text-decoration:none !important;">Back to Month 6 &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 6: Week 4 • Production ML Repo</span><a href="month-6.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 6</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feature Engineering Deep Dive &amp; Feature Selection | Month 6 | Month 6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
+      <div class="nav-actions">
+        <a href="month-6.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 6</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 1 • FE &amp; Selection</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#w1-map" class="sidebar-link">1. Video Map (#23–46)</a></li>
+        <li><a href="#w1-leak" class="sidebar-link">2. Leakage &amp; Key Traps</a></li>
+        <li><a href="#w1-transform" class="sidebar-link">3. Transforms &amp; Imputation</a></li>
+        <li><a href="#w1-selection" class="sidebar-link">4. Feature Selection (3 Ways)</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 1 • FE &amp; Selection</span>
+          <a href="https://www.youtube.com/watch?v=5TVj6iEBR4I" target="_blank" rel="noopener" class="ts-link">&#9654; CampusX Days #23–46</a>
+        </div>
+        <h1 class="lecture-main-title">Feature Engineering Deep Dive &amp; Feature Selection</h1>
+        <p class="lecture-lead"><strong>What is Week 1 about?</strong> Turning messy real-world columns into leakage-free, informative features &mdash; and dropping noisy junk columns using <strong>Filter, Wrapper &amp; Embedded</strong> feature selection!</p>
+      </div>
+
+      <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month6/m6-01-fe-top.jpg" alt="CampusX Day 28 ColumnTransformer setup" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Motivation for ColumnTransformer &amp; Pipelines (warning: avoid calling fit_transform on X_test!)</span><a href="https://www.youtube.com/watch?v=5TVj6iEBR4I&amp;t=480s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:08:00</a></figcaption></figure>
+
+
+      <section id="w1-map" class="note-section content-section">
+        <h2><span class="section-number">01.</span> Complete Video Map (CampusX Days #23&ndash;46 + Selection)</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Topic Group</th><th>Exact Theory Covered</th><th>CampusX Videos</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Scaling</strong></td><td>Standardization vs MinMax vs MaxAbs vs RobustScaler</td><td><a href="https://www.youtube.com/watch?v=1Yw9sC0PNwY" target="_blank" rel="noopener" class="ts-link">&#9654; #24 Std</a> <a href="https://www.youtube.com/watch?v=eBrGyuA2MIg" target="_blank" rel="noopener" class="ts-link">&#9654; #25 MinMax/Robust</a></td></tr>
+              <tr><td><strong>Encoding &amp; Pipelines</strong></td><td>Ordinal, Label (<code>y</code> only!), One-Hot, <code>ColumnTransformer</code>, <code>Pipeline</code></td><td><a href="https://www.youtube.com/watch?v=w2GglmYHfmM" target="_blank" rel="noopener" class="ts-link">&#9654; #26 Ordinal</a> <a href="https://www.youtube.com/watch?v=U5oCv3JKWKA" target="_blank" rel="noopener" class="ts-link">&#9654; #27 OHE</a> <a href="https://www.youtube.com/watch?v=5TVj6iEBR4I" target="_blank" rel="noopener" class="ts-link">&#9654; #28 ColTrans</a> <a href="https://www.youtube.com/watch?v=xOccYkgRV4Q" target="_blank" rel="noopener" class="ts-link">&#9654; #29 Pipe</a></td></tr>
+              <tr><td><strong>Transforms &amp; Binning</strong></td><td>Log, Reciprocal, Sqrt, Box-Cox, Yeo-Johnson, Discretization</td><td><a href="https://www.youtube.com/watch?v=cTjj3LE8E90" target="_blank" rel="noopener" class="ts-link">&#9654; #30 Func</a> <a href="https://www.youtube.com/watch?v=lV_Z4HbNAx0" target="_blank" rel="noopener" class="ts-link">&#9654; #31 Power</a> <a href="https://www.youtube.com/watch?v=kKWsJGKcMvo" target="_blank" rel="noopener" class="ts-link">&#9654; #32 Binning</a></td></tr>
+              <tr><td><strong>Mixed &amp; Date/Time</strong></td><td>Splitting mixed text+num columns, extracting day/month/weekday</td><td><a href="https://www.youtube.com/watch?v=9xiX-I5_LQY" target="_blank" rel="noopener" class="ts-link">&#9654; #33 Mixed</a> <a href="https://www.youtube.com/watch?v=J73mvgG9fFs" target="_blank" rel="noopener" class="ts-link">&#9654; #34 Date</a></td></tr>
+              <tr><td><strong>Missing Data</strong></td><td>CCA, SimpleImputer, Missing Indicator, Random Sample, KNN, MICE</td><td><a href="https://www.youtube.com/watch?v=aUnNWZorGmk" target="_blank" rel="noopener" class="ts-link">&#9654; #35 CCA</a> <a href="https://www.youtube.com/watch?v=mCL2xLBDw8M" target="_blank" rel="noopener" class="ts-link">&#9654; #36 Num</a> <a href="https://www.youtube.com/watch?v=Ratcir3p03w" target="_blank" rel="noopener" class="ts-link">&#9654; #38 Ind</a> <a href="https://www.youtube.com/watch?v=-fK-xEev2I8" target="_blank" rel="noopener" class="ts-link">&#9654; #39 KNN</a> <a href="https://www.youtube.com/watch?v=a38ehxv3kyk" target="_blank" rel="noopener" class="ts-link">&#9654; #40 MICE</a></td></tr>
+              <tr><td><strong>Outliers &amp; Creation</strong></td><td>Z-score, IQR, Winsorization, Construction, Curse of Dimensionality</td><td><a href="https://www.youtube.com/watch?v=OnPE-Z8jtqM" target="_blank" rel="noopener" class="ts-link">&#9654; #42 Z</a> <a href="https://www.youtube.com/watch?v=Ccv1-W5ilak" target="_blank" rel="noopener" class="ts-link">&#9654; #43 IQR</a> <a href="https://www.youtube.com/watch?v=bcXA4CqRXvM" target="_blank" rel="noopener" class="ts-link">&#9654; #44 Win</a> <a href="https://www.youtube.com/watch?v=ma-h30PoFms" target="_blank" rel="noopener" class="ts-link">&#9654; #45 Build</a> <a href="https://www.youtube.com/watch?v=ToGuhynu-No" target="_blank" rel="noopener" class="ts-link">&#9654; #46 Curse</a></td></tr>
+              <tr><td><strong>Feature Selection</strong></td><td>Filter, Wrapper (<code>RFE</code>), Embedded (Lasso L1, Tree Importance)</td><td><a href="https://www.youtube.com/watch?v=FN4aZPIAfI4" target="_blank" rel="noopener" class="ts-link">&#9654; #68 Lasso</a> <a href="https://www.youtube.com/watch?v=R47JAob1xBY" target="_blank" rel="noopener" class="ts-link">&#9654; #114 Imp</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="w1-leak" class="note-section content-section">
+        <h2><span class="section-number">02.</span> #1 Most Important Theory: Data Leakage &amp; Transform Rules</h2>
+        <div class="concept-box">
+          <div class="concept-title">Why Even Smart Beginners Accidentally Cheat (Look at the Video Frame Above!)</div>
+          <p>Look closely at the screenshot at the top of this page &mdash; calling <code>si.fit_transform(X_test)</code> is a <strong>classic Data Leakage bug!</strong> Why? Your model is supposed to act like it has <em>never seen</em> test data in the real world. If you compute the mean/median/scaler on <code>X_test</code> (or on the whole dataset before splitting), future test information leaks into training &rarr; your local score looks amazing, then production fails!<br>
+          <strong>Golden Rule:</strong> Always run <strong><code>fit_transform(X_train)</code></strong>, and <strong><code>transform(X_test)</code> ONLY</strong> &mdash; or wrap everything inside a scikit-learn <code>Pipeline</code> so it&rsquo;s impossible to mess up!</p>
+        </div>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Confusing Pair</th><th>Exact Difference &amp; When to Pick Which</th></tr></thead>
+            <tbody>
+              <tr><td><strong><code>StandardScaler</code> vs <code>MinMaxScaler</code> vs <code>RobustScaler</code></strong></td><td><strong>Standard</strong> (mean 0, std 1): default for Linear/Logistic/KNN/SVM/PCA. <strong>MinMax</strong> (<code>[0,1]</code>): images/CNNs, <em>crushed by outliers!</em> <strong>Robust</strong> (median &amp; IQR): <strong>use when outliers exist!</strong> Tree models don&rsquo;t need scaling!</td></tr>
+              <tr><td><strong><code>Box-Cox</code> vs <code>Yeo-Johnson</code></strong></td><td>Both fix skewed features to look bell-curved (great for Linear models). <strong>Box-Cox</strong> requires <em>strictly positive</em> values (<code>&gt; 0</code>). <strong>Yeo-Johnson</strong> works on <em>zeros AND negative numbers</em> (safer default!).</td></tr>
+              <tr><td><strong><code>OneHotEncoder</code> Dummy Trap</strong></td><td>If a column has <code>[Red, Green, Blue]</code>, knowing <code>Red=0, Green=0</code> tells you <code>Blue=1</code> (perfect multicollinearity!). Pass <code>drop="first"</code> for Linear/Logistic models; keep all cols for Trees.</td></tr>
+              <tr><td><strong><code>KNNImputer</code> vs <code>MICE (IterativeImputer)</code></strong></td><td><code>SimpleImputer</code> ignores other columns. <strong>KNNImputer</strong> averages the <code>k</code> most similar rows. <strong>MICE</strong> predicts each missing column using regression on the <em>other</em> columns iteratively &mdash; best when features are strongly correlated!</td></tr>
+              <tr><td><strong><code>MissingIndicator</code></strong></td><td>Sometimes the <em>fact that a value is missing</em> is itself a signal (e.g., rich customers hide income!). Add <code>add_indicator=True</code> on <code>SimpleImputer</code>!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="w1-transform" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Power Transforms, Missing Data &amp; Outliers (Live Code)</h2>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 3A &mdash; Fix Skewness With <code>PowerTransformer(method='yeo-johnson')</code> &amp; <code>log1p</code></h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><a href="https://www.youtube.com/watch?v=lV_Z4HbNAx0" target="_blank" rel="noopener" class="ts-link">&#9654; #31 Power</a></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>Why fix skewness?</strong> Linear Regression, Logistic Regression, and Neural Nets assume features behave reasonably symmetrically. Extreme right-skew (like salaries or house prices) pulls the line wildly toward huge values. <code>np.log1p(x)</code> handles zeros safely (<code>log(1 + x)</code>); <code>Yeo-Johnson</code> handles even negative values automatically!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> PowerTransformer
+
+skewed = pd.<span class="func">DataFrame</span>({<span class="str">&quot;fare&quot;</span>: [<span class="num">0.0</span>, <span class="num">7.25</span>, <span class="num">8.05</span>, <span class="num">13.0</span>, <span class="num">26.0</span>, <span class="num">52.0</span>, <span class="num">263.0</span>, <span class="num">512.33</span>]})
+pt = <span class="func">PowerTransformer</span>(method=<span class="str">&quot;yeo-johnson&quot;</span>)
+transformed = pt.<span class="func">fit_transform</span>(skewed).<span class="func">ravel</span>()
+
+<span class="func">print</span>(<span class="str">&quot;Original skew   :&quot;</span>, <span class="func">round</span>(<span class="func">float</span>(skewed[<span class="str">&quot;fare&quot;</span>].<span class="func">skew</span>()), <span class="num">2</span>))
+<span class="func">print</span>(<span class="str">&quot;log1p skew      :&quot;</span>, <span class="func">round</span>(<span class="func">float</span>(np.<span class="func">log1p</span>(skewed[<span class="str">&quot;fare&quot;</span>]).<span class="func">skew</span>()), <span class="num">2</span>))
+<span class="func">print</span>(<span class="str">&quot;Yeo-Johnson skew:&quot;</span>, <span class="func">round</span>(<span class="func">float</span>(pd.<span class="func">Series</span>(transformed).<span class="func">skew</span>()), <span class="num">2</span>))</code></pre></div><div class="output-box"><div class="output-label">Output (Live Executed)</div><pre><code>Original skew   : 1.92
+log1p skew      : 0.05
+Yeo-Johnson skew: 0.01</code></pre></div></div>
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 3B &mdash; Smart Imputation: <code>SimpleImputer(add_indicator=True)</code> &amp; <code>KNNImputer</code></h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><a href="https://www.youtube.com/watch?v=-fK-xEev2I8" target="_blank" rel="noopener" class="ts-link">&#9654; #39 KNN</a></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">When <code>Age</code> is missing, naive median fill gives everyone the exact same age. <strong><code>KNNImputer</code></strong> looks at similar rows (e.g., same fare/class) to fill a realistic estimate. Always fit on training rows only!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> sklearn.impute <span class="kw">import</span> SimpleImputer, KNNImputer
+
+X_train = np.<span class="func">array</span>([[<span class="num">1</span>, <span class="num">22</span>, <span class="num">7.25</span>], [<span class="num">1</span>, np.nan, <span class="num">7.50</span>], [<span class="num">2</span>, <span class="num">48</span>, <span class="num">71.28</span>], [<span class="num">2</span>, <span class="num">50</span>, <span class="num">75.00</span>]])
+X_test  = np.<span class="func">array</span>([[<span class="num">1</span>, np.nan, <span class="num">7.40</span>]])
+
+si = <span class="func">SimpleImputer</span>(strategy=<span class="str">&quot;median&quot;</span>, add_indicator=<span class="bool">True</span>)
+<span class="func">print</span>(<span class="str">&quot;SimpleImputer + MissingFlag (train):\n&quot;</span>, si.<span class="func">fit_transform</span>(X_train))
+
+knn = <span class="func">KNNImputer</span>(n_neighbors=<span class="num">2</span>)
+knn.<span class="func">fit</span>(X_train)
+<span class="func">print</span>(<span class="str">&quot;KNNImputer (test, notice ~22?):\n&quot;</span>, np.<span class="func">round</span>(knn.<span class="func">transform</span>(X_test), <span class="num">2</span>))</code></pre></div><div class="output-box"><div class="output-label">Output (Live Executed)</div><pre><code>SimpleImputer + MissingFlag (train):
+ [[ 1.   22.    7.25  0.  ]
+ [ 1.   48.    7.5   1.  ]
+ [ 2.   48.   71.28  0.  ]
+ [ 2.   50.   75.    0.  ]]
+KNNImputer (test, notice ~22?):
+ [[ 1.  35.   7.4]]</code></pre></div></div>
+      </section>
+
+      <section id="w1-selection" class="note-section content-section">
+        <h2><span class="section-number">04.</span> Feature Selection (All 3 Families Explained!)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Why Fewer Good Features Beat 500 Noisy Columns (Curse of Dimensionality #46)</div>
+          <p>Extra junk features cause <strong>slower training, harder debugging, worse overfitting, and distance breakdown in KNN/K-Means</strong>. Every feature selection technique falls into one of <strong>3 families</strong>:</p>
+          <ul style="margin:0.35rem 0 0; padding-left:1.25rem;">
+            <li><strong>1. Filter Methods (fast, model-agnostic):</strong> Score each feature alone &mdash; <code>VarianceThreshold</code> (drop constant cols!), high correlation (&gt;0.90 drop duplicate signal!), <code>mutual_info_classif</code>, <code>chi2</code> / ANOVA <code>f_classif</code> via <code>SelectKBest</code>.</li>
+            <li><strong>2. Wrapper Methods (slower, tests real model!):</strong> <strong><code>RFE</code></strong> (Recursive Feature Elimination) trains a model, drops the weakest feature, repeats until <code>k</code> remain!</li>
+            <li><strong>3. Embedded Methods (built into training!):</strong> <strong>Lasso (L1)</strong> shrinks useless weights to <em>exact zero</em>! <strong>Tree / Random Forest <code>feature_importances_</code></strong> scores how much each feature reduced Gini/Entropy impurity!</li>
+          </ul>
+        </div>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 4A &mdash; Compare Filter (<code>SelectKBest</code>), Wrapper (<code>RFE</code>) &amp; Embedded (Tree Importance)</h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><a href="https://www.youtube.com/watch?v=R47JAob1xBY" target="_blank" rel="noopener" class="ts-link">&#9654; #114 Imp</a></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">Notice how different families can rank features slightly differently &mdash; always verify your selected subset with <strong>cross-validation</strong> (Week 3) before throwing columns away!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> sklearn.datasets <span class="kw">import</span> load_breast_cancer
+<span class="kw">from</span> sklearn.feature_selection <span class="kw">import</span> VarianceThreshold, SelectKBest, mutual_info_classif, RFE
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+
+data = <span class="func">load_breast_cancer</span>()
+X, y = data.data[:, :<span class="num">8</span>], data.target
+names = data.feature_names[:<span class="num">8</span>]
+
+<span class="com"># 1. Filter: top 4 by Mutual Information (catches non-linear links too!)</span>
+kbest = <span class="func">SelectKBest</span>(mutual_info_classif, k=<span class="num">4</span>).<span class="func">fit</span>(X, y)
+<span class="func">print</span>(<span class="str">&quot;Filter (Mutual Info) top 4:&quot;</span>, [<span class="func">str</span>(n) <span class="kw">for</span> n <span class="kw">in</span> names[kbest.<span class="func">get_support</span>()]])
+
+<span class="com"># 2. Wrapper: RFE using scaled Logistic Regression</span>
+X_sc = <span class="func">StandardScaler</span>().<span class="func">fit_transform</span>(X)
+rfe = <span class="func">RFE</span>(<span class="func">LogisticRegression</span>(max_iter=<span class="num">1000</span>), n_features_to_select=<span class="num">4</span>).<span class="func">fit</span>(X_sc, y)
+<span class="func">print</span>(<span class="str">&quot;Wrapper (RFE) top 4       :&quot;</span>, [<span class="func">str</span>(n) <span class="kw">for</span> n <span class="kw">in</span> names[rfe.support_]])
+
+<span class="com"># 3. Embedded: Random Forest impurity importance</span>
+rf = <span class="func">RandomForestClassifier</span>(n_estimators=<span class="num">100</span>, random_state=<span class="num">42</span>).<span class="func">fit</span>(X, y)
+top4_idx = np.<span class="func">argsort</span>(rf.feature_importances_)[-<span class="num">4</span>:][::-<span class="num">1</span>]
+<span class="func">print</span>(<span class="str">&quot;Embedded (RF) top 4       :&quot;</span>, [<span class="func">str</span>(names[i]) <span class="kw">for</span> i <span class="kw">in</span> top4_idx])</code></pre></div><div class="output-box"><div class="output-label">Output (Live Executed)</div><pre><code>Filter (Mutual Info) top 4: [&#x27;mean radius&#x27;, &#x27;mean perimeter&#x27;, &#x27;mean concavity&#x27;, &#x27;mean concave points&#x27;]
+Wrapper (RFE) top 4       : [&#x27;mean radius&#x27;, &#x27;mean texture&#x27;, &#x27;mean area&#x27;, &#x27;mean concave points&#x27;]
+Embedded (RF) top 4       : [&#x27;mean concave points&#x27;, &#x27;mean perimeter&#x27;, &#x27;mean area&#x27;, &#x27;mean radius&#x27;]</code></pre></div></div>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-6.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Month 6 Hub</a>
+        <a href="month-6-ensembles.html" class="btn-primary" style="text-decoration:none !important;">Week 2: Ensembles &amp; XGBoost &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 6: Week 1 • Feature Engineering &amp; Selection</span><a href="month-6.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 6</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

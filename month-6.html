@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Month 6: Advanced ML, Feature Engineering &amp; Model Evaluation | Tech Notes</title>
+  <meta name="description" content="Month 6 Advanced ML from CampusX 100 Days of ML: Feature Engineering & Selection, Random Forest, Gradient Boosting, XGBoost, Stacking, Cross-Validation, ROC-AUC, SMOTE, Optuna, and Production ML Repo Structure.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span class="nav-brand-text">Notes</span></a>
+      <div class="nav-actions">
+        <a href="index.html" class="nav-link" style="font-size: 0.9rem;">&larr; Home</a>
+        <a href="ai-roadmap.html" class="nav-btn-action"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"></polygon><line x1="8" y1="2" x2="8" y2="18"></line><line x1="16" y1="6" x2="16" y2="22"></line></svg><span>AI Roadmap</span></a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero" style="padding: 2.75rem 1.5rem 1.75rem;">
+    <div class="hero-badge"><a href="index.html" style="color:inherit;text-decoration:none;">Home</a> &nbsp;/&nbsp; Month 6</div>
+    <h1 class="hero-title" style="font-size: 2.35rem; margin-bottom: 0.45rem;">Month 6: Advanced ML, Feature Eng &amp; Evaluation</h1>
+    <p class="hero-subtitle" style="margin-bottom: 0; max-width: 760px;">
+      Go from a notebook model to production-ready ML. <strong>10&ndash;12 hrs/week</strong> &bull; Full theory, analogies, traps &amp; live-executed <code>sklearn</code> outputs across every remaining CampusX 100 Days of ML module!
+    </p>
+  </header>
+
+  <main class="main-container" style="padding-top: 0.5rem;">
+    <div class="clean-cards-grid cols-2">
+
+      <article class="min-card">
+        <div class="min-card-top"><div class="min-icon">01</div><span class="min-pill">Week 1 &bull; FE &amp; Selection</span></div>
+        <h3 class="min-title"><a href="month-6-fe-selection.html">Feature Engineering (Deep Dive) &amp; Feature Selection</a></h3>
+        <a href="https://www.youtube.com/watch?v=5TVj6iEBR4I" target="_blank" rel="noopener" class="min-yt-pill">&#9654; CampusX Days #23&ndash;46 + Selection &#8599;</a>
+        <div class="min-footer"><a href="month-6-fe-selection.html" class="btn-primary min-open-btn">Open Notes &rarr;</a></div>
+      </article>
+
+      <article class="min-card accent-indigo">
+        <div class="min-card-top"><div class="min-icon">02</div><span class="min-pill">Week 2 &bull; Ensembles</span></div>
+        <h3 class="min-title"><a href="month-6-ensembles.html">Random Forest, Boosting, XGBoost, Stacking &amp; Ridge/SVM</a></h3>
+        <a href="https://www.youtube.com/watch?v=C6aDw4y8qJ0" target="_blank" rel="noopener" class="min-yt-pill">&#9654; CampusX Days #63&ndash;69, #92&ndash;96, #101&ndash;127 &#8599;</a>
+        <div class="min-footer"><a href="month-6-ensembles.html" class="btn-primary min-open-btn">Open Notes &rarr;</a></div>
+      </article>
+
+      <article class="min-card accent-blue">
+        <div class="min-card-top"><div class="min-icon">03</div><span class="min-pill">Week 3 &bull; CV &amp; Tuning</span></div>
+        <h3 class="min-title"><a href="month-6-tuning-cv.html">Cross-Validation, ROC-AUC, SMOTE &amp; Hyperparameter Tuning</a></h3>
+        <a href="https://www.youtube.com/watch?v=gdW6hj9IXaA" target="_blank" rel="noopener" class="min-yt-pill">&#9654; CampusX Days #62, #78, #112, #133&ndash;134 &#8599;</a>
+        <div class="min-footer"><a href="month-6-tuning-cv.html" class="btn-primary min-open-btn">Open Notes &rarr;</a></div>
+      </article>
+
+      <article class="min-card accent-green">
+        <div class="min-card-top"><div class="min-icon">04</div><span class="min-pill">Week 4 &bull; Prod Project</span></div>
+        <h3 class="min-title"><a href="month-6-project.html">Production ML Repo (Rebuild M5 w/ XGBoost, CV &amp; Tests)</a></h3>
+        <span class="min-pill" style="align-self:flex-start;">Clean Git Layout &bull; config.yaml &bull; pytest</span>
+        <div class="min-footer"><a href="month-6-project.html" class="btn-primary min-open-btn">Open Project Guide &rarr;</a></div>
+      </article>
+
+    </div>
+
+    <section style="margin-top: 2.5rem;">
+      <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-color); padding-bottom:0.65rem; margin-bottom:0.85rem;">
+        <h2 style="margin:0; border:none; font-size:1.25rem;">Month 6 Weekly Plan (10&ndash;12 hrs / week)</h2>
+        <span class="prio-badge prio-must">4 Weeks</span>
+      </div>
+      <div class="table-scroll-wrap">
+        <table class="video-map-table">
+          <thead><tr><th>Week</th><th>Focus</th><th>CampusX Videos + Docs</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Week 1</strong></td><td>Feature Engineering deep dive + Feature Selection (Filter / Wrapper / Embedded)</td><td>#23&ndash;46, #67&ndash;68, #114</td></tr>
+            <tr><td><strong>Week 2</strong></td><td>Ensembles: Voting, Bagging, Random Forest, AdaBoost, GB, XGBoost, Stacking (+ Ridge/Lasso/SVM/DBSCAN bridges)</td><td>#63&ndash;69, #92&ndash;96, #101&ndash;127, #131&ndash;132</td></tr>
+            <tr><td><strong>Week 3</strong></td><td>Bias-Variance, Stratified CV, ROC/PR-AUC, SMOTE, Grid/Random Search, Optuna</td><td>#62, #78, #98, #111&ndash;112, #118, #133&ndash;134</td></tr>
+            <tr><td><strong>Week 4</strong></td><td>Rebuild Month 5 project with FE + XGBoost + CV + <code>config.yaml</code> + <code>pytest</code> + GitHub</td><td>Clean production repo ready for Month 8 FastAPI!</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:0.75rem;">
+        Resources: <a href="https://youtube.com/playlist?list=PLKnIA16_Rmvbr7zKYQuBfsVkjoLcJgxHH" target="_blank" rel="noopener">CampusX 100 Days of ML Playlist &#8599;</a> &bull;
+        <a href="https://xgboost.readthedocs.io/en/stable/tutorials/index.html" target="_blank" rel="noopener">Official XGBoost Tutorials &#8599;</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo"><span class="logo-box">AK</span><span class="logo-text">Tech Notes</span></div>
+          <p class="footer-tagline">Practical notes for Advanced ML, Ensembles, XGBoost &amp; Production Engineering.</p>
+        </div>
+        <div class="footer-nav">
+          <div class="footer-col">
+            <h4 class="footer-heading">Month 6</h4>
+            <ul class="footer-links" style="list-style:none; padding:0; margin:0;">
+              <li><a href="month-6-fe-selection.html">FE &amp; Feature Selection</a></li>
+              <li><a href="month-6-ensembles.html">Ensembles &amp; XGBoost</a></li>
+              <li><a href="month-6-tuning-cv.html">CV, ROC-AUC &amp; Tuning</a></li>
+              <li><a href="month-6-project.html">Production ML Repo</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4 class="footer-heading">Site</h4>
+            <ul class="footer-links" style="list-style:none; padding:0; margin:0;">
+              <li><a href="index.html">Home</a></li>
+              <li><a href="month-1.html">Month 1</a></li>
+              <li><a href="month-2.html">Month 2</a></li>
+              <li><a href="month-3.html">Month 3</a></li>
+              <li><a href="month-4.html">Month 4</a></li>
+              <li><a href="month-5.html">Month 5</a></li>
+              <li><a href="month-8.html">Month 8</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2026 Abhimanyu Kotari. Tech Notes.</p></div>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>

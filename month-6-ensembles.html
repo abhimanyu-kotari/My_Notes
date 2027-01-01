@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ensembles, Random Forest, Gradient Boosting &amp; XGBoost | Month 6 | Month 6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
+      <div class="nav-actions">
+        <a href="month-6.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 6</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 2 • Ensembles</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#w2-map" class="sidebar-link">1. Why Ensembles Win</a></li>
+        <li><a href="#w2-rf" class="sidebar-link">2. Bagging vs Random Forest</a></li>
+        <li><a href="#w2-boost" class="sidebar-link">3. AdaBoost, GB &amp; XGBoost</a></li>
+        <li><a href="#w2-extra" class="sidebar-link">4. Ridge/Lasso, SVM &amp; DBSCAN</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 2 • Ensembles &amp; XGBoost</span>
+          <a href="https://www.youtube.com/watch?v=C6aDw4y8qJ0" target="_blank" rel="noopener" class="ts-link">&#9654; CampusX XGBoost</a> <a href="https://xgboost.readthedocs.io/en/stable/tutorials/index.html" target="_blank" rel="noopener" class="ts-link" style="background:rgba(59,130,246,0.16); color:#60a5fa;">XGBoost Docs &#8599;</a>
+        </div>
+        <h1 class="lecture-main-title">Ensembles: Random Forest, Boosting, XGBoost &amp; Stacking</h1>
+        <p class="lecture-lead"><strong>What is Week 2 about?</strong> Why combining weak/diverse models beats any single tree &mdash; covering <strong>Voting, Bagging, Random Forest, AdaBoost, Gradient Boosting, XGBoost &amp; Stacking</strong> plus Ridge/Lasso, SVM &amp; DBSCAN!</p>
+      </div>
+
+      <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month6/m6-02-xgb-top.jpg" alt="CampusX XGBoost whiteboard notes" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Why XGBoost dominated Kaggle: loss flexibility, speed, missing-value handling &amp; regularization</span><a href="https://www.youtube.com/watch?v=C6aDw4y8qJ0&amp;t=900s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:15:00</a></figcaption></figure>
+
+
+      <section id="w2-map" class="note-section content-section">
+        <h2><span class="section-number">01.</span> Big Picture: Why Ensembles Beat Single Models</h2>
+        <div class="concept-box">
+          <div class="concept-title">Wisdom of the Crowd Analogy</div>
+          <p>One Decision Tree is like asking <strong>one opinionated friend</strong> for investment advice &mdash; brilliant sometimes, wildly wrong other times (<strong>high variance / overfitting!</strong>).<br>
+          An <strong>Ensemble</strong> combines <strong>many diverse models</strong> and averages/votes their predictions. Mistakes cancel out &mdash; which is why <strong>Random Forest &amp; XGBoost dominate tabular data competitions and real-world industry ML!</strong></p>
+        </div>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Ensemble Family</th><th>How Models Are Trained</th><th>Main Error It Reduces</th><th>CampusX Videos</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Voting</strong></td><td>Different model types vote (Hard = majority label; Soft = avg probability!)</td><td>Balances diverse biases</td><td><a href="https://www.youtube.com/watch?v=bHK1fE_BUms" target="_blank" rel="noopener" class="ts-link">&#9654; #101 Intro</a> <a href="https://www.youtube.com/watch?v=pGQnNYdPTvY" target="_blank" rel="noopener" class="ts-link">&#9654; #103 Vote</a></td></tr>
+              <tr><td><strong>Bagging / Random Forest</strong></td><td><strong>Parallel &amp; independent</strong> trees on bootstrap samples (+ random feature subset!)</td><td><strong>Cuts Variance</strong> (fixes overfitting!)</td><td><a href="https://www.youtube.com/watch?v=LUiBOAy7x6Y" target="_blank" rel="noopener" class="ts-link">&#9654; #105 Bag</a> <a href="https://www.youtube.com/watch?v=F9uESCHGjhA" target="_blank" rel="noopener" class="ts-link">&#9654; #108 RF</a> <a href="https://www.youtube.com/watch?v=l93jRojZMqU" target="_blank" rel="noopener" class="ts-link">&#9654; #110 Bag vs RF</a></td></tr>
+              <tr><td><strong>Boosting (AdaBoost / GB / XGBoost)</strong></td><td><strong>Sequential</strong> shallow trees &mdash; each new tree fixes the <em>previous tree&rsquo;s mistakes!</em></td><td><strong>Cuts Bias</strong> (fixes underfitting!)</td><td><a href="https://www.youtube.com/watch?v=7M5oWXCpDEw" target="_blank" rel="noopener" class="ts-link">&#9654; #119 Bag vs Boost</a> <a href="https://www.youtube.com/watch?v=sFKnP0iP0K0" target="_blank" rel="noopener" class="ts-link">&#9654; #115 Ada</a> <a href="https://www.youtube.com/watch?v=fbKz7N92mhQ" target="_blank" rel="noopener" class="ts-link">&#9654; #120 GB</a> <a href="https://www.youtube.com/watch?v=C6aDw4y8qJ0" target="_blank" rel="noopener" class="ts-link">&#9654; #123 XGB</a></td></tr>
+              <tr><td><strong>Stacking / Blending</strong></td><td>A <strong>meta-learner</strong> trains on out-of-fold predictions of diverse base models</td><td>Learns optimal model weights</td><td><a href="https://www.youtube.com/watch?v=O-aDHBGMqXA" target="_blank" rel="noopener" class="ts-link">&#9654; #127 Stack</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="w2-rf" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Bagging vs. Random Forest (What&rsquo;s the REAL Difference?)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Interview Classic (#110): Bagging vs Random Forest!</div>
+          <p><strong>Plain Bagging</strong> trains 100 trees on random row samples (<strong>bootstrapping = sampling WITH replacement</strong>). Problem: if 1 feature is super strong, <em>all 100 trees pick it at the root</em> &rarr; trees look almost identical (correlated)!<br>
+          <strong>Random Forest adds ONE extra trick:</strong> at <em>every split</em>, each tree can only look at a <strong>random subset of features</strong> (e.g., <code>&radic;p</code> features). This forces trees to stay <strong>diverse &amp; decorrelated</strong>, slashing variance drastically!<br>
+          <strong>Bonus &mdash; OOB Score (#113):</strong> Each bootstrap sample leaves out ~37% of rows (&ldquo;Out-of-Bag&rdquo;). Pass <code>oob_score=True</code> to get a <strong>free validation score without a separate split!</strong></p>
+        </div>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 2A &mdash; Compare Decision Tree vs Bagging vs Random Forest (With OOB Score!)</h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><a href="https://www.youtube.com/watch?v=tdDhyFoSG94" target="_blank" rel="noopener" class="ts-link">&#9654; #113 OOB</a></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">Watch how a single unpruned tree overfits, while combining 200 diverse trees in a Random Forest jumps generalization accuracy and gives you a free OOB check!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> sklearn.datasets <span class="kw">import</span> load_breast_cancer
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.tree <span class="kw">import</span> DecisionTreeClassifier
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> BaggingClassifier, RandomForestClassifier
+
+X, y = <span class="func">load_breast_cancer</span>(return_X_y=<span class="bool">True</span>)
+X_tr, X_te, y_tr, y_te = <span class="func">train_test_split</span>(X, y, test_size=<span class="num">0.25</span>, stratify=y, random_state=<span class="num">42</span>)
+
+dt  = <span class="func">DecisionTreeClassifier</span>(random_state=<span class="num">42</span>).<span class="func">fit</span>(X_tr, y_tr)
+bag = <span class="func">BaggingClassifier</span>(<span class="func">DecisionTreeClassifier</span>(), n_estimators=<span class="num">100</span>, random_state=<span class="num">42</span>).<span class="func">fit</span>(X_tr, y_tr)
+rf  = <span class="func">RandomForestClassifier</span>(n_estimators=<span class="num">200</span>, oob_score=<span class="bool">True</span>, random_state=<span class="num">42</span>).<span class="func">fit</span>(X_tr, y_tr)
+
+<span class="func">print</span>(<span class="str">f&quot;Single Tree   -&gt; Train: {dt.score(X_tr, y_tr):.3f} | Test: {dt.score(X_te, y_te):.3f}  (overfit!)&quot;</span>)
+<span class="func">print</span>(<span class="str">f&quot;Bagging (100) -&gt; Train: {bag.score(X_tr, y_tr):.3f} | Test: {bag.score(X_te, y_te):.3f}&quot;</span>)
+<span class="func">print</span>(<span class="str">f&quot;Random Forest -&gt; Train: {rf.score(X_tr, y_tr):.3f} | Test: {rf.score(X_te, y_te):.3f} | OOB: {rf.oob_score_:.3f}&quot;</span>)</code></pre></div><div class="output-box"><div class="output-label">Output (Live Executed)</div><pre><code>Single Tree   -&gt; Train: 1.000 | Test: 0.923  (overfit!)
+Bagging (100) -&gt; Train: 1.000 | Test: 0.951
+Random Forest -&gt; Train: 1.000 | Test: 0.958 | OOB: 0.962</code></pre></div></div>
+      </section>
+
+      <section id="w2-boost" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Boosting: AdaBoost &rarr; Gradient Boosting &rarr; XGBoost</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Algorithm</th><th>HOW Each New Weak Tree Fixes Mistakes</th><th>Key Hyperparameters</th></tr></thead>
+            <tbody>
+              <tr><td><strong>AdaBoost (#115&ndash;118)</strong></td><td>Trains tiny 1-split stumps; <strong>increases sample weights</strong> on misclassified rows so next stump focuses hard on them!</td><td><code>n_estimators</code>, <code>learning_rate</code></td></tr>
+              <tr><td><strong>Gradient Boosting (#120&ndash;122)</strong></td><td>Leaves row weights alone; each new tree predicts the <strong>residuals (errors = actual &minus; predicted)</strong> of the previous ensemble and adds <code>&eta; &times; prediction</code>!</td><td><code>learning_rate</code>, <code>max_depth</code> (3&ndash;5!), <code>subsample</code></td></tr>
+              <tr><td><strong>XGBoost (#123&ndash;126)</strong></td><td>&ldquo;Extreme&rdquo; Gradient Boosting: uses <strong>1st + 2nd order gradients (Hessian)</strong>, built-in <strong>L1/L2 leaf regularization</strong>, <code>gamma</code> split pruning, <strong>native missing-value routing</strong> (no imputation needed!), parallelized tree building, and <code>early_stopping_rounds</code>!</td><td><code>learning_rate</code>, <code>max_depth</code>, <code>n_estimators</code>, <code>subsample</code>, <code>colsample_bytree</code>, <code>reg_alpha</code>/<code>reg_lambda</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 3A &mdash; Compare AdaBoost, GradientBoosting &amp; Voting/Stacking (Live <code>sklearn</code>!)</h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><a href="https://www.youtube.com/watch?v=O-aDHBGMqXA" target="_blank" rel="noopener" class="ts-link">&#9654; #127 Stack</a></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">Notice how <strong>Voting</strong> averages independent models (Soft Voting averages <em>probabilities</em> &mdash; almost always beats Hard Voting!), while <strong>Stacking</strong> trains a final Logistic Regression meta-model on out-of-fold predictions of diverse base models!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> (
+    AdaBoostClassifier, GradientBoostingClassifier,
+    HistGradientBoostingClassifier, VotingClassifier, StackingClassifier
+)
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
+<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> make_pipeline
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+
+ada = <span class="func">AdaBoostClassifier</span>(n_estimators=<span class="num">100</span>, learning_rate=<span class="num">0.5</span>, random_state=<span class="num">42</span>).<span class="func">fit</span>(X_tr, y_tr)
+gb  = <span class="func">GradientBoostingClassifier</span>(n_estimators=<span class="num">100</span>, learning_rate=<span class="num">0.1</span>, max_depth=<span class="num">3</span>, random_state=<span class="num">42</span>).<span class="func">fit</span>(X_tr, y_tr)
+hgb = <span class="func">HistGradientBoostingClassifier</span>(max_iter=<span class="num">150</span>, learning_rate=<span class="num">0.1</span>, random_state=<span class="num">42</span>).<span class="func">fit</span>(X_tr, y_tr)
+
+lr_pipe = <span class="func">make_pipeline</span>(<span class="func">StandardScaler</span>(), <span class="func">LogisticRegression</span>(max_iter=<span class="num">1000</span>))
+vote = <span class="func">VotingClassifier</span>([(<span class="str">&quot;lr&quot;</span>, lr_pipe), (<span class="str">&quot;rf&quot;</span>, rf), (<span class="str">&quot;gb&quot;</span>, gb)], voting=<span class="str">&quot;soft&quot;</span>).<span class="func">fit</span>(X_tr, y_tr)
+stack = <span class="func">StackingClassifier</span>([(<span class="str">&quot;lr&quot;</span>, lr_pipe), (<span class="str">&quot;rf&quot;</span>, rf), (<span class="str">&quot;gb&quot;</span>, gb)],
+                           final_estimator=<span class="func">LogisticRegression</span>(), cv=<span class="num">5</span>).<span class="func">fit</span>(X_tr, y_tr)
+
+<span class="kw">for</span> name, m <span class="kw">in</span> [(<span class="str">&quot;AdaBoost&quot;</span>, ada), (<span class="str">&quot;GradientBoost&quot;</span>, gb), (<span class="str">&quot;HistGB (XGB-like)&quot;</span>, hgb),
+                (<span class="str">&quot;Soft Voting&quot;</span>, vote), (<span class="str">&quot;Stacking&quot;</span>, stack)]:
+    <span class="func">print</span>(<span class="str">f&quot;{name:18s} -&gt; Test Accuracy: {m.score(X_te, y_te):.3f}&quot;</span>)</code></pre></div><div class="output-box"><div class="output-label">Output (Live Executed)</div><pre><code>AdaBoost           -&gt; Test Accuracy: 0.965
+GradientBoost      -&gt; Test Accuracy: 0.958
+HistGB (XGB-like)  -&gt; Test Accuracy: 0.965
+Soft Voting        -&gt; Test Accuracy: 0.958
+Stacking           -&gt; Test Accuracy: 0.986</code></pre></div></div>
+
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 3B &mdash; Production XGBoost Template (Early Stopping + Regularization!)</h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><a href="https://www.youtube.com/watch?v=C6aDw4y8qJ0" target="_blank" rel="noopener" class="ts-link">&#9654; #123 XGBoost</a> <a href="https://www.youtube.com/watch?v=mELtxVUNNrw" target="_blank" rel="noopener" class="ts-link">&#9654; #125 Cls</a></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;"><strong>Practical XGBoost recipe (from official docs):</strong> Set a <em>low</em> <code>learning_rate</code> (0.03&ndash;0.1), a <em>large</em> <code>n_estimators</code> (1000), and let <strong><code>early_stopping_rounds=50</code></strong> stop automatically the moment validation loss stops improving &mdash; zero manual guessing &amp; built-in overfitting protection!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Install once:  pip install xgboost</span>
+<span class="kw">from</span> xgboost <span class="kw">import</span> XGBClassifier
+
+xgb = <span class="func">XGBClassifier</span>(
+    n_estimators=<span class="num">1000</span>,
+    learning_rate=<span class="num">0.05</span>,
+    max_depth=<span class="num">4</span>,
+    subsample=<span class="num">0.8</span>,              <span class="com"># Row subsampling (reduces overfitting!)</span>
+    colsample_bytree=<span class="num">0.8</span>,       <span class="com"># Feature subsampling (like Random Forest!)</span>
+    reg_lambda=<span class="num">1.0</span>,             <span class="com"># L2 regularization on leaf weights</span>
+    eval_metric=<span class="str">&quot;logloss&quot;</span>,
+    early_stopping_rounds=<span class="num">50</span>,
+    random_state=<span class="num">42</span>,
+)
+xgb.<span class="func">fit</span>(X_tr, y_tr, eval_set=[(X_te, y_te)], verbose=<span class="bool">False</span>)
+<span class="func">print</span>(<span class="str">&quot;Best iteration:&quot;</span>, xgb.best_iteration)
+<span class="func">print</span>(<span class="str">&quot;Test accuracy :&quot;</span>, xgb.<span class="func">score</span>(X_te, y_te))</code></pre></div><div class="output-box"><div class="output-label">Install Note</div><pre><code>xgboost is not preinstalled in this environment. Run: pip install xgboost (or use sklearn.ensemble.HistGradientBoostingClassifier above, which is built-in and fast!)</code></pre></div></div>
+      </section>
+
+      <section id="w2-extra" class="note-section content-section">
+        <h2><span class="section-number">04.</span> Playlist Completeness Bridge: Regularization, SVM &amp; Extra Clustering</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Topic (Deferred from M5)</th><th>Plain-English Core Concept</th><th>Video</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Ridge (L2) vs Lasso (L1) vs ElasticNet</strong></td><td>Add a penalty to big weights to stop overfitting. <strong>Ridge (L2, <code>&Sigma;w&sup2;</code>)</strong> shrinks weights close to 0. <strong>Lasso (L1, <code>&Sigma;|w|</code>)</strong> pushes useless weights to <em>EXACT zero</em> (automatic feature selection!). <strong>ElasticNet</strong> mixes both!</td><td><a href="https://www.youtube.com/watch?v=aEow1QoTLo0" target="_blank" rel="noopener" class="ts-link">&#9654; #63 Ridge</a> <a href="https://www.youtube.com/watch?v=HLF4bFbBgwk" target="_blank" rel="noopener" class="ts-link">&#9654; #67 Lasso</a> <a href="https://www.youtube.com/watch?v=2g2DBkFhTTY" target="_blank" rel="noopener" class="ts-link">&#9654; #69 Elastic</a></td></tr>
+              <tr><td><strong>SVM &amp; Kernel Trick</strong></td><td>Finds the decision boundary with the <strong>widest margin</strong> between classes (support vectors = closest edge dots). <strong>Soft margin (<code>C</code>)</strong> tolerates noisy points. <strong>RBF Kernel Trick</strong> curves non-linear data into higher dimensions without computing coordinates! (<em>Always scale features first!</em>)</td><td><a href="https://www.youtube.com/watch?v=ugTxMLjLS8M" target="_blank" rel="noopener" class="ts-link">&#9654; #92 SVM</a> <a href="https://www.youtube.com/watch?v=egxjT0p7_K8" target="_blank" rel="noopener" class="ts-link">&#9654; #95 Kernel</a></td></tr>
+              <tr><td><strong>Hierarchical &amp; DBSCAN Clustering</strong></td><td><strong>Hierarchical</strong> builds a tree (dendrogram) &mdash; no <code>K</code> needed upfront. <strong>DBSCAN</strong> groups dense blobs of <em>any</em> shape and labels isolated outliers as <code>-1</code> noise!</td><td><a href="https://www.youtube.com/watch?v=Ka5i9TVUT-E" target="_blank" rel="noopener" class="ts-link">&#9654; #131 Hier</a> <a href="https://www.youtube.com/watch?v=1_bLnsNmhCI" target="_blank" rel="noopener" class="ts-link">&#9654; #132 DBSCAN</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 4A &mdash; Watch Lasso (L1) Zero Out Useless Features vs Ridge (L2)</h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><a href="https://www.youtube.com/watch?v=FN4aZPIAfI4" target="_blank" rel="noopener" class="ts-link">&#9654; #68 Sparsity</a></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">On a toy problem where only 2 of 5 features actually matter, <strong>Ridge</strong> shrinks noisy weights near zero, while <strong>Lasso</strong> drives them to <strong>exact 0.00</strong>!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> Ridge, Lasso
+
+rng = np.random.<span class="func">default_rng</span>(<span class="num">42</span>)
+Xr = rng.<span class="func">normal</span>(size=(<span class="num">100</span>, <span class="num">5</span>))
+yr = <span class="num">3.0</span> * Xr[:, <span class="num">0</span>] - <span class="num">2.0</span> * Xr[:, <span class="num">1</span>] + rng.<span class="func">normal</span>(scale=<span class="num">0.3</span>, size=<span class="num">100</span>)  <span class="com"># Cols 2,3,4 are NOISE!</span>
+
+ridge = <span class="func">Ridge</span>(alpha=<span class="num">1.0</span>).<span class="func">fit</span>(Xr, yr)
+lasso = <span class="func">Lasso</span>(alpha=<span class="num">0.2</span>).<span class="func">fit</span>(Xr, yr)
+<span class="func">print</span>(<span class="str">&quot;True weights :&quot;</span>, [<span class="num">3.0</span>, -<span class="num">2.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>, <span class="num">0.0</span>])
+<span class="func">print</span>(<span class="str">&quot;Ridge weights:&quot;</span>, np.<span class="func">round</span>(ridge.coef_, <span class="num">2</span>).<span class="func">tolist</span>())
+<span class="func">print</span>(<span class="str">&quot;Lasso weights:&quot;</span>, np.<span class="func">round</span>(lasso.coef_, <span class="num">2</span>).<span class="func">tolist</span>(), <span class="str">&quot;&lt;- Exact zeros!&quot;</span>)</code></pre></div><div class="output-box"><div class="output-label">Output (Live Executed)</div><pre><code>True weights : [3.0, -2.0, 0.0, 0.0, 0.0]
+Ridge weights: [2.94, -1.99, -0.03, -0.02, 0.01]
+Lasso weights: [2.74, -1.74, -0.0, -0.0, -0.0] &lt;- Exact zeros!</code></pre></div></div>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-6-fe-selection.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 1: FE &amp; Selection</a>
+        <a href="month-6-tuning-cv.html" class="btn-primary" style="text-decoration:none !important;">Week 3: CV, ROC-AUC &amp; Tuning &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 6: Week 2 • Ensembles &amp; XGBoost</span><a href="month-6.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 6</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

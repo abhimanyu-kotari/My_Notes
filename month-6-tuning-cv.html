@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cross-Validation, ROC-AUC, SMOTE &amp; Hyperparameter Tuning | Month 6 | Month 6</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand"><div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div><span>Tech Notes</span></a>
+      <div class="nav-actions">
+        <a href="month-6.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 6</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode"><span class="theme-toggle-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 3 • CV &amp; Tuning</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#w3-bv" class="sidebar-link">1. Bias-Variance Diagnosis</a></li>
+        <li><a href="#w3-cv" class="sidebar-link">2. Stratified K-Fold CV</a></li>
+        <li><a href="#w3-roc" class="sidebar-link">3. ROC-AUC, PR-AUC &amp; SMOTE</a></li>
+        <li><a href="#w3-tuning" class="sidebar-link">4. Grid / Random / Optuna</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 3 • CV &amp; Tuning</span>
+          <a href="https://www.youtube.com/watch?v=gdW6hj9IXaA" target="_blank" rel="noopener" class="ts-link">&#9654; CampusX #78 ROC-AUC</a> <a href="https://www.youtube.com/watch?v=E2b3SKMw934" target="_blank" rel="noopener" class="ts-link">&#9654; #134 Optuna</a>
+        </div>
+        <h1 class="lecture-main-title">Cross-Validation, ROC-AUC, SMOTE &amp; Hyperparameter Tuning</h1>
+        <p class="lecture-lead"><strong>What is Week 3 about?</strong> Proving your model generalizes reliably (never trusting one lucky split or Accuracy alone!), handling imbalanced classes safely, and tuning hyperparameters systematically without overfitting!</p>
+      </div>
+
+      <figure class="video-shot-card" style="margin: 1.25rem 0 1.75rem;"><img src="assets/month6/m6-03-roc-top.jpg" alt="CampusX Confusion Matrix leading to ROC-AUC" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Confusion Matrix foundation for TPR/FPR and ROC-AUC threshold sweeping</span><a href="https://www.youtube.com/watch?v=gdW6hj9IXaA&amp;t=1200s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:20:00</a></figcaption></figure>
+
+
+      <section id="w3-bv" class="note-section content-section">
+        <h2><span class="section-number">01.</span> Bias-Variance Tradeoff &amp; Diagnosing Overfitting (#62)</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Symptom</th><th>Diagnosis</th><th>Plain-English Fixes</th></tr></thead>
+            <tbody>
+              <tr><td>Train <strong>low</strong> (65%), Test <strong>low</strong> (63%)</td><td><strong>Underfitting (High Bias)</strong> &mdash; model too simple</td><td>More features, polynomial/non-linear model (RF/XGBoost), deeper tree, reduce regularization</td></tr>
+              <tr><td>Train <strong>high</strong> (99%), Test <strong>low</strong> (72%)</td><td><strong>Overfitting (High Variance)</strong> &mdash; memorized noise!</td><td>More data, simpler model, <strong><code>max_depth</code> / Ridge / Lasso / early stopping</strong>, dropout (DL), fewer noisy features</td></tr>
+              <tr><td>Train <strong>high</strong> (92%), Test <strong>high</strong> (90%)</td><td><strong>Sweet Spot!</strong></td><td>Ship it (after checking CV variance &amp; slice errors!)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="w3-cv" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Cross-Validation (Why One Train/Test Split Lies!)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Never Judge a Model by One Lucky Split</div>
+          <p>A single 80/20 split might accidentally put easy examples in <code>X_test</code>! <strong>K-Fold CV</strong> splits data into <code>K=5</code> equal folds, trains 5 times (each fold gets a turn as validation), and reports <strong>mean &plusmn; std</strong>!<br>
+          &bull; <strong><code>StratifiedKFold</code> (default for Classification!):</strong> Keeps the exact same class ratio (e.g., 20% churn) inside <em>every</em> fold!<br>
+          &bull; <strong><code>TimeSeriesSplit</code> (mandatory for dates/stocks!):</strong> Never train on the future to predict the past!<br>
+          &bull; <strong>Leakage Rule:</strong> Put scalers, imputers &amp; SMOTE <em>inside</em> the <code>Pipeline</code> passed to <code>cross_val_score()</code>!</p>
+        </div>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 2A &mdash; Leakage-Free 5-Fold Stratified Cross-Validation</h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><a href="https://www.youtube.com/watch?v=74DU02Fyrhk" target="_blank" rel="noopener" class="ts-link">&#9654; #62 Bias-Var</a></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">Compare mean CV score <strong>and standard deviation</strong> (<code>&plusmn;</code>). Low std means stable, trustworthy performance on unseen data!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> sklearn.datasets <span class="kw">import</span> make_classification
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> StratifiedKFold, cross_val_score
+<span class="kw">from</span> sklearn.pipeline <span class="kw">import</span> Pipeline
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> StandardScaler
+<span class="kw">from</span> sklearn.linear_model <span class="kw">import</span> LogisticRegression
+<span class="kw">from</span> sklearn.ensemble <span class="kw">import</span> RandomForestClassifier
+
+X, y = <span class="func">make_classification</span>(n_samples=<span class="num">600</span>, n_features=<span class="num">12</span>, weights=[<span class="num">0.85</span>, <span class="num">0.15</span>], random_state=<span class="num">42</span>)
+cv = <span class="func">StratifiedKFold</span>(n_splits=<span class="num">5</span>, shuffle=<span class="bool">True</span>, random_state=<span class="num">42</span>)
+
+lr_pipe = <span class="func">Pipeline</span>([(<span class="str">&quot;sc&quot;</span>, <span class="func">StandardScaler</span>()), (<span class="str">&quot;clf&quot;</span>, <span class="func">LogisticRegression</span>())])
+rf_pipe = <span class="func">Pipeline</span>([(<span class="str">&quot;clf&quot;</span>, <span class="func">RandomForestClassifier</span>(n_estimators=<span class="num">150</span>, max_depth=<span class="num">6</span>, random_state=<span class="num">42</span>))])
+
+<span class="kw">for</span> name, pipe <span class="kw">in</span> [(<span class="str">&quot;Logistic&quot;</span>, lr_pipe), (<span class="str">&quot;RandomForest&quot;</span>, rf_pipe)]:
+    scores = <span class="func">cross_val_score</span>(pipe, X, y, cv=cv, scoring=<span class="str">&quot;roc_auc&quot;</span>)
+    <span class="func">print</span>(<span class="str">f&quot;{name:14s} -&gt; ROC-AUC: {scores.mean():.3f} +/- {scores.std():.3f}  | folds: {np.round(scores, 3)}&quot;</span>)</code></pre></div><div class="output-box"><div class="output-label">Output (Live Executed)</div><pre><code>Logistic       -&gt; ROC-AUC: 0.961 +/- 0.031  | folds: [0.941 0.979 0.991 0.984 0.911]
+RandomForest   -&gt; ROC-AUC: 0.960 +/- 0.035  | folds: [0.954 0.971 0.986 0.994 0.896]</code></pre></div></div>
+      </section>
+
+      <section id="w3-roc" class="note-section content-section">
+        <h2><span class="section-number">03.</span> ROC Curve, ROC-AUC vs. PR-AUC &amp; Imbalanced Data</h2>
+        <div class="concept-box">
+          <div class="concept-title">ROC-AUC Intuition (No Confusing Math!)</div>
+          <p>A classifier outputs probabilities (<code>0.0 &rarr; 1.0</code>). Sweeping the cutoff threshold from <code>1.0</code> down to <code>0.0</code> traces the <strong>ROC Curve</strong>: <strong>TPR (Recall)</strong> on Y-axis vs <strong>FPR (False Alarm Rate)</strong> on X-axis.<br>
+          &bull; <strong><code>ROC-AUC = 0.50</code>:</strong> Random coin flip! &nbsp; <strong><code>0.80+</code>:</strong> Strong! &nbsp; <strong><code>1.00</code>:</strong> Perfect ranking!<br>
+          &bull; <strong>Confusing Trap (Imbalanced Data #133):</strong> When positives are super rare (e.g., 1% fraud), ROC-AUC can look deceptively high (0.95) even when Precision is awful! Always ALSO check <strong>PR-AUC (<code>average_precision_score</code>)</strong> and F1!<br>
+          &bull; <strong>Fixing Imbalance:</strong> Start with <strong><code>class_weight="balanced"</code></strong> (free, zero leakage!). If trying <strong>SMOTE</strong> (creates synthetic minority neighbors), apply it <strong>ONLY inside the training fold</strong> via <code>imblearn.pipeline.Pipeline</code>!</p>
+        </div>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 3A &mdash; ROC-AUC vs. PR-AUC + Threshold Tuning (Live!)</h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><a href="https://www.youtube.com/watch?v=gdW6hj9IXaA" target="_blank" rel="noopener" class="ts-link">&#9654; #78 ROC-AUC</a> <a href="https://www.youtube.com/watch?v=yh2AKoJCV3k" target="_blank" rel="noopener" class="ts-link">&#9654; #133 SMOTE</a></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">Using <code>predict_proba()</code> lets you lower the decision threshold (e.g., <code>0.30</code> instead of <code>0.50</code>) to catch more churners/fraud when Recall matters most!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+<span class="kw">from</span> sklearn.metrics <span class="kw">import</span> roc_auc_score, average_precision_score, precision_score, recall_score
+
+X_tr, X_te, y_tr, y_te = <span class="func">train_test_split</span>(X, y, test_size=<span class="num">0.25</span>, stratify=y, random_state=<span class="num">42</span>)
+rf_bal = <span class="func">RandomForestClassifier</span>(n_estimators=<span class="num">150</span>, max_depth=<span class="num">6</span>, class_weight=<span class="str">&quot;balanced&quot;</span>, random_state=<span class="num">42</span>).<span class="func">fit</span>(X_tr, y_tr)
+probs = rf_bal.<span class="func">predict_proba</span>(X_te)[:, <span class="num">1</span>]
+
+<span class="func">print</span>(<span class="str">f&quot;ROC-AUC: {roc_auc_score(y_te, probs):.3f} | PR-AUC: {average_precision_score(y_te, probs):.3f}&quot;</span>)
+<span class="kw">for</span> thr <span class="kw">in</span> [<span class="num">0.50</span>, <span class="num">0.30</span>]:
+    preds = (probs &gt;= thr).<span class="func">astype</span>(<span class="func">int</span>)
+    <span class="func">print</span>(<span class="str">f&quot;Threshold {thr:.2f} -&gt; Precision: {precision_score(y_te, preds):.3f} | Recall: {recall_score(y_te, preds):.3f}&quot;</span>)</code></pre></div><div class="output-box"><div class="output-label">Output (Live Executed)</div><pre><code>ROC-AUC: 0.939 | PR-AUC: 0.877
+Threshold 0.50 -&gt; Precision: 0.900 | Recall: 0.783
+Threshold 0.30 -&gt; Precision: 0.679 | Recall: 0.826</code></pre></div></div>
+      </section>
+
+      <section id="w3-tuning" class="note-section content-section">
+        <h2><span class="section-number">04.</span> Hyperparameter Tuning: Grid vs. Random vs. Optuna</h2>
+        <div class="table-scroll-wrap">
+          <table class="video-map-table">
+            <thead><tr><th>Method</th><th>How It Searches</th><th>When to Use</th></tr></thead>
+            <tbody>
+              <tr><td><strong><code>GridSearchCV</code> (#112)</strong></td><td>Tries <em>every single</em> combination on a grid</td><td>Small parameter grid (2&ndash;3 params)</td></tr>
+              <tr><td><strong><code>RandomizedSearchCV</code> (#112)</strong></td><td>Randomly samples <code>n_iter</code> combinations</td><td><strong>Fast default</strong> for 4+ params (finds 95% best in 10% time!)</td></tr>
+              <tr><td><strong>Optuna (#134)</strong></td><td>Bayesian optimization &mdash; <em>learns from past trials</em> to test smarter spots next!</td><td>Best for XGBoost / LightGBM / Deep Learning budgets</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:0.9rem; color:var(--text-secondary);"><strong>Parameters vs Hyperparameters:</strong> <em>Parameters</em> are learned automatically by <code>.fit()</code> (weights <code>w, b</code>). <em>Hyperparameters</em> are knobs YOU choose before training (<code>max_depth</code>, <code>learning_rate</code>, <code>n_estimators</code>, <code>C</code>).</p>
+        <div style="margin:1.25rem 0; padding:1.05rem 1.2rem; border:1px solid var(--border-color); border-radius:12px; background:var(--bg-card);"><div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; margin-bottom:0.45rem;"><h3 style="margin:0; font-size:1.02rem;">Step 4A &mdash; Tune a Pipeline With <code>RandomizedSearchCV</code> (Live!)</h3><div style="display:flex; gap:0.35rem; flex-wrap:wrap;"><a href="https://www.youtube.com/watch?v=4Im0CT43QxY" target="_blank" rel="noopener" class="ts-link">&#9654; #112 Grid/Rand</a> <a href="https://www.youtube.com/watch?v=E2b3SKMw934" target="_blank" rel="noopener" class="ts-link">&#9654; #134 Optuna</a></div></div><p style="margin:0 0 0.72rem; color:var(--text-secondary); font-size:0.93rem; line-height:1.6;">Notice the double-underscore syntax <strong><code>clf__max_depth</code></strong> to target a step inside a <code>Pipeline</code>!</p><div class="code-wrapper" style="margin:0.4rem 0 0;"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> RandomizedSearchCV
+
+pipe = <span class="func">Pipeline</span>([(<span class="str">&quot;clf&quot;</span>, <span class="func">RandomForestClassifier</span>(class_weight=<span class="str">&quot;balanced&quot;</span>, random_state=<span class="num">42</span>))])
+param_dist = {
+    <span class="str">&quot;clf__n_estimators&quot;</span>: [<span class="num">50</span>, <span class="num">100</span>, <span class="num">200</span>],
+    <span class="str">&quot;clf__max_depth&quot;</span>: [<span class="num">3</span>, <span class="num">5</span>, <span class="num">8</span>, <span class="bool">None</span>],
+    <span class="str">&quot;clf__min_samples_leaf&quot;</span>: [<span class="num">1</span>, <span class="num">2</span>, <span class="num">4</span>, <span class="num">8</span>],
+}
+
+search = <span class="func">RandomizedSearchCV</span>(pipe, param_dist, n_iter=<span class="num">8</span>, scoring=<span class="str">&quot;roc_auc&quot;</span>, cv=cv, random_state=<span class="num">42</span>, n_jobs=-<span class="num">1</span>)
+search.<span class="func">fit</span>(X_tr, y_tr)
+<span class="func">print</span>(<span class="str">&quot;Best params :&quot;</span>, search.best_params_)
+<span class="func">print</span>(<span class="str">&quot;Best CV AUC :&quot;</span>, <span class="func">round</span>(search.best_score_, <span class="num">3</span>))
+<span class="func">print</span>(<span class="str">&quot;Holdout AUC :&quot;</span>, <span class="func">round</span>(<span class="func">roc_auc_score</span>(y_te, search.<span class="func">predict_proba</span>(X_te)[:, <span class="num">1</span>]), <span class="num">3</span>))</code></pre></div><div class="output-box"><div class="output-label">Output (Live Executed)</div><pre><code>Best params : {&#x27;clf__n_estimators&#x27;: 100, &#x27;clf__min_samples_leaf&#x27;: 4, &#x27;clf__max_depth&#x27;: None}
+Best CV AUC : 0.97
+Holdout AUC : 0.935</code></pre></div></div>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-6-ensembles.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 2: Ensembles &amp; XGBoost</a>
+        <a href="month-6-project.html" class="btn-primary" style="text-decoration:none !important;">Week 4: Production ML Repo &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 6: Week 3 • CV, ROC-AUC &amp; Hyperparameter Tuning</span><a href="month-6.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 6</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
