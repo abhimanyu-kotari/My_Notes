@@ -2071,22 +2071,40 @@ p code, li code, td code {
 .output-box {
   background: #0a0a0a;
   border: 1px solid #222222;
-  border-radius: 8px;
+  border-radius: 10px;
   padding: 0.85rem 1.15rem;
-  margin-top: -0.75rem;
+  margin-top: 0.85rem;
   margin-bottom: 1.25rem;
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  color: #ffffff;
+  color: #e5e7eb;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  overflow-x: auto;
+}
+
+.output-box pre {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.output-box pre code {
+  color: inherit !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
 }
 
 [data-theme="light"] .output-box {
   background: #f4f4f5;
-  border-color: #e5e5e5;
-  color: #000000;
+  border-color: #d4d4d8;
+  color: #111827;
 }
 
 .output-label {
