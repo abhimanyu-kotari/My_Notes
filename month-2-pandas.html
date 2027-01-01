@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pandas: Series, DataFrames & All Core Operations | Month 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
+        <span>Tech Notes</span>
+      </a>
+      <div class="nav-actions">
+        <a href="month-2.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 2</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 2 • Pandas Contents</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#what-pandas" class="sidebar-link">1. Series vs DataFrame</a></li>
+        <li><a href="#series" class="sidebar-link">2. Series & Core Methods</a></li>
+        <li><a href="#df-inspect" class="sidebar-link">3. Loading & Inspecting</a></li>
+        <li><a href="#filter-loc" class="sidebar-link">4. loc, iloc & Filtering</a></li>
+        <li><a href="#missing" class="sidebar-link">5. Missing Values & Dupes</a></li>
+        <li><a href="#groupby-merge" class="sidebar-link">6. GroupBy, Merge & Pivot</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 2 • Pandas</span>
+          <a href="https://www.youtube.com/watch?v=zCDVUyq8lkw&amp;t=548s" target="_blank" rel="noopener" class="ts-link">&#9654; CampusX Session 16 (2h 07m) &#8599;</a>
+        </div>
+        <h1 class="lecture-main-title">Pandas: Series, DataFrames & All Core Operations</h1>
+        <p class="lecture-lead"><strong>What is Pandas?</strong> Python&rsquo;s table-wrangling library built on NumPy &mdash; giving you <strong>Series (1D)</strong> and <strong>DataFrames (2D)</strong> to load CSVs, filter rows, handle missing values, group, merge, and analyze real data.<br><strong>Why do we use it?</strong> 80% of real Data Science work is cleaning and transforming tabular data!</p>
+      </div>
+
+
+      <section id="what-pandas" class="note-section content-section">
+        <h2><span class="section-number">01.</span> What Is Pandas? (Series vs. DataFrame)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Real-Life Analogy: Supercharged Excel Inside Python</div>
+          <p><strong>NumPy</strong> works great for pure numbers, but real datasets have <strong>column names, text, dates, missing cells, and mixed types</strong> (like a customer table). <strong>Pandas</strong> is built on top of NumPy to give you <strong>Excel-style tables that handle millions of rows cleanly in Python!</strong></p>
+          <p>&bull; <strong>Series (1D):</strong> A single column with an index (e.g., just the <code>Salary</code> column).<br>&bull; <strong>DataFrame (2D):</strong> A full table of rows &amp; columns (a dictionary of Series).</p>
+        </div>
+        <figure class="video-shot-card"><img src="assets/month2/pd_01_what.jpg" alt="CampusX Session 16 What is Pandas notes" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> What is Pandas &amp; Pandas Series intro</span><a href="https://www.youtube.com/watch?v=zCDVUyq8lkw&amp;t=690s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:11:30</a></figcaption></figure>
+      </section>
+
+      <section id="series" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Pandas Series: Creation, Attributes &amp; Core Methods</h2>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="com"># Create a Series from a list or dictionary</span>
+marks = pd.<span class="func">Series</span>([<span class="num">85</span>, <span class="num">92</span>, <span class="num">78</span>, <span class="num">92</span>, <span class="num">65</span>], index=[<span class="str">&quot;Maths&quot;</span>, <span class="str">&quot;ML&quot;</span>, <span class="str">&quot;Stats&quot;</span>, <span class="str">&quot;Python&quot;</span>, <span class="str">&quot;SQL&quot;</span>], name=<span class="str">&quot;Marks&quot;</span>)
+<span class="func">print</span>(marks)
+<span class="func">print</span>(<span class="str">&quot;size:&quot;</span>, marks.size, <span class="str">&quot;| dtype:&quot;</span>, marks.dtype, <span class="str">&quot;| unique?:&quot;</span>, marks.is_unique)
+<span class="func">print</span>(<span class="str">&quot;value_counts:\n&quot;</span>, marks.<span class="func">value_counts</span>())
+<span class="func">print</span>(<span class="str">&quot;sort_values desc:\n&quot;</span>, marks.<span class="func">sort_values</span>(ascending=<span class="bool">False</span>).<span class="func">head</span>(<span class="num">3</span>))
+
+<span class="com"># Boolean indexing on Series (filter instantly!)</span>
+<span class="func">print</span>(<span class="str">&quot;Subjects &gt;= 85:\n&quot;</span>, marks[marks &gt;= <span class="num">85</span>])</code></pre></div>
+        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0;padding:0;background:transparent;color:inherit;font-family:var(--font-mono);font-size:0.84rem;white-space:pre-wrap;">Maths     85
+ML        92
+Stats     78
+Python    92
+SQL       65
+Name: Marks, dtype: int64
+size: 5 | dtype: int64 | unique?: False
+value_counts:
+ 92    2
+85    1
+78    1
+65    1
+Subjects >= 85:
+ Maths     85
+ML        92
+Python    92</pre></div>
+        <div class="video-shot-grid">
+          <figure class="video-shot-card"><img src="assets/month2/pd_02_series.jpg" alt="Creating Pandas Series from lists" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Creating a Pandas Series from Python lists</span><a href="https://www.youtube.com/watch?v=zCDVUyq8lkw&amp;t=1080s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:18:00</a></figcaption></figure>
+          <figure class="video-shot-card"><img src="assets/month2/pd_03_attrs.jpg" alt="Pandas Series attributes demo" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Inspecting .dtype, .name, .is_unique, .index &amp; .values</span><a href="https://www.youtube.com/watch?v=zCDVUyq8lkw&amp;t=1590s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:26:30</a></figcaption></figure>
+          <figure class="video-shot-card"><img src="assets/month2/pd_04_vc.jpg" alt="Pandas value_counts method demo" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Counting frequencies with .value_counts()</span><a href="https://www.youtube.com/watch?v=zCDVUyq8lkw&amp;t=3210s" target="_blank" rel="noopener" class="ts-link">&#9654; 00:53:30</a></figcaption></figure>
+          <figure class="video-shot-card"><img src="assets/month2/pd_05_desc.jpg" alt="Pandas describe summary stats output" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Summary statistics with .describe()</span><a href="https://www.youtube.com/watch?v=zCDVUyq8lkw&amp;t=4410s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:13:30</a></figcaption></figure>
+        </div>
+        <figure class="video-shot-card"><img src="assets/month2/pd_06_bool.jpg" alt="Boolean indexing on Pandas Series" loading="lazy"><figcaption class="video-shot-cap"><span><strong>Video Frame:</strong> Filtering values using Boolean indexing</span><a href="https://www.youtube.com/watch?v=zCDVUyq8lkw&amp;t=6690s" target="_blank" rel="noopener" class="ts-link">&#9654; 01:51:30</a></figcaption></figure>
+      </section>
+
+      <section id="df-inspect" class="note-section content-section">
+        <h2><span class="section-number">03.</span> DataFrames: Loading &amp; Inspecting Data</h2>
+        <p>First 6 commands every Data Scientist runs on ANY brand-new CSV file:</p>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code>df = pd.<span class="func">DataFrame</span>({
+    <span class="str">&quot;emp_id&quot;</span>: [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>],
+    <span class="str">&quot;name&quot;</span>:   [<span class="str">&quot;Asha&quot;</span>, <span class="str">&quot;Ravi&quot;</span>, <span class="str">&quot;Meera&quot;</span>, <span class="str">&quot;Kiran&quot;</span>, <span class="str">&quot;Dev&quot;</span>, <span class="str">&quot;Neha&quot;</span>],
+    <span class="str">&quot;dept&quot;</span>:   [<span class="str">&quot;AI&quot;</span>, <span class="str">&quot;AI&quot;</span>, <span class="str">&quot;Sales&quot;</span>, <span class="str">&quot;Sales&quot;</span>, <span class="str">&quot;HR&quot;</span>, <span class="str">&quot;AI&quot;</span>],
+    <span class="str">&quot;salary&quot;</span>: [<span class="num">95000</span>, <span class="num">110000</span>, <span class="num">62000</span>, np.nan, <span class="num">54000</span>, <span class="num">105000</span>],
+    <span class="str">&quot;exp_yr&quot;</span>: [<span class="num">3</span>, <span class="num">5</span>, <span class="num">2</span>, <span class="num">4</span>, <span class="num">1</span>, <span class="num">4</span>]
+})
+
+<span class="com"># In real work: df = pd.read_csv(&quot;employees.csv&quot;)</span>
+<span class="func">print</span>(<span class="str">&quot;Shape (rows, cols):&quot;</span>, df.shape)
+<span class="func">print</span>(df.<span class="func">head</span>(<span class="num">3</span>))        <span class="com"># First 3 rows (also .tail(3), .sample(2))</span>
+<span class="func">print</span>(df.dtypes)         <span class="com"># Column data types (also df.info())</span>
+<span class="func">print</span>(df.<span class="func">describe</span>())     <span class="com"># Count, mean, std, min, quartiles, max</span>
+<span class="func">print</span>(<span class="str">&quot;Missing per col:\n&quot;</span>, df.<span class="func">isna</span>().<span class="func">sum</span>())</code></pre></div>
+        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0;padding:0;background:transparent;color:inherit;font-family:var(--font-mono);font-size:0.84rem;white-space:pre-wrap;">Shape (rows, cols): (6, 5)
+   emp_id   name   dept    salary  exp_yr
+0       1   Asha     AI   95000.0       3
+1       2   Ravi     AI  110000.0       5
+2       3  Meera  Sales   62000.0       2
+Missing per col:
+ salary    1</pre></div>
+      </section>
+
+      <section id="filter-loc" class="note-section content-section">
+        <h2><span class="section-number">04.</span> Selecting &amp; Filtering (<code>loc</code>, <code>iloc</code> &amp; Conditions)</h2>
+        <div class="concept-box">
+          <div class="concept-title">Never Confuse <code>.loc</code> vs. <code>.iloc</code>!</div>
+          <p>&bull; <strong><code>.loc[rows, cols]</code></strong> = select by <strong>LABEL / NAME</strong> (inclusive end!)<br>&bull; <strong><code>.iloc[rows, cols]</code></strong> = select by <strong>INTEGER POSITION</strong> (exclusive end, like Python slicing!)</p>
+        </div>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Selecting columns &amp; rows</span>
+<span class="func">print</span>(df.loc[<span class="num">0</span>:<span class="num">2</span>, [<span class="str">&quot;name&quot;</span>, <span class="str">&quot;salary&quot;</span>]])    <span class="com"># By label (includes row 2!)</span>
+<span class="func">print</span>(df.iloc[<span class="num">0</span>:<span class="num">2</span>, <span class="num">1</span>:<span class="num">4</span>])                  <span class="com"># By position (rows 0,1 only)</span>
+
+<span class="com"># Multi-condition filtering (MUST use &amp; for AND, | for OR, and parentheses!)</span>
+high_ai = df[(df[<span class="str">&quot;dept&quot;</span>] == <span class="str">&quot;AI&quot;</span>) &amp; (df[<span class="str">&quot;salary&quot;</span>] &gt;= <span class="num">100000</span>)]
+<span class="func">print</span>(<span class="str">&quot;High-paid AI:\n&quot;</span>, high_ai[[<span class="str">&quot;name&quot;</span>, <span class="str">&quot;salary&quot;</span>]])
+
+<span class="com"># Cleaner shortcuts: .isin() and .between()</span>
+<span class="func">print</span>(df[df[<span class="str">&quot;dept&quot;</span>].<span class="func">isin</span>([<span class="str">&quot;AI&quot;</span>, <span class="str">&quot;HR&quot;</span>])][<span class="str">&quot;name&quot;</span>].<span class="func">tolist</span>())
+<span class="func">print</span>(df[df[<span class="str">&quot;exp_yr&quot;</span>].<span class="func">between</span>(<span class="num">2</span>, <span class="num">4</span>)][<span class="str">&quot;name&quot;</span>].<span class="func">tolist</span>())</code></pre></div>
+        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0;padding:0;background:transparent;color:inherit;font-family:var(--font-mono);font-size:0.84rem;white-space:pre-wrap;">High-paid AI:
+    name    salary
+1  Ravi  110000.0
+5  Neha  105000.0
+['Asha', 'Ravi', 'Dev', 'Neha']
+['Asha', 'Meera', 'Kiran', 'Neha']</pre></div>
+      </section>
+
+      <section id="missing" class="note-section content-section">
+        <h2><span class="section-number">05.</span> Handling Missing Values &amp; Duplicates</h2>
+        <p>ML algorithms crash on <code>NaN</code>! Know when to <strong>drop</strong> vs. <strong>fill (impute)</strong>:</p>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># 1. Drop rows where salary is missing (use only if very few missing rows)</span>
+dropped = df.<span class="func">dropna</span>(subset=[<span class="str">&quot;salary&quot;</span>])
+
+<span class="com"># 2. Fill missing numeric column with median (robust against outliers!)</span>
+df[<span class="str">&quot;salary&quot;</span>] = df[<span class="str">&quot;salary&quot;</span>].<span class="func">fillna</span>(df[<span class="str">&quot;salary&quot;</span>].<span class="func">median</span>())
+
+<span class="com"># 3. For categorical columns, fill with mode: df[&quot;dept&quot;].fillna(df[&quot;dept&quot;].mode()[0])</span>
+<span class="com"># 4. Remove duplicate rows: df = df.drop_duplicates()</span>
+
+<span class="func">print</span>(<span class="str">&quot;Missing after fill:&quot;</span>, df[<span class="str">&quot;salary&quot;</span>].<span class="func">isna</span>().<span class="func">sum</span>())
+<span class="func">print</span>(<span class="str">&quot;Filled Kiran salary:&quot;</span>, df.loc[df[<span class="str">&quot;name&quot;</span>] == <span class="str">&quot;Kiran&quot;</span>, <span class="str">&quot;salary&quot;</span>].values[<span class="num">0</span>])</code></pre></div>
+        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0;padding:0;background:transparent;color:inherit;font-family:var(--font-mono);font-size:0.84rem;white-space:pre-wrap;">Missing after fill: 0
+Filled Kiran salary: 95000.0</pre></div>
+      </section>
+
+      <section id="groupby-merge" class="note-section content-section">
+        <h2><span class="section-number">06.</span> <code>groupby()</code>, <code>merge()</code>, <code>concat()</code> &amp; <code>pivot_table()</code></h2>
+        <div class="concept-box">
+          <div class="concept-title">The Split &rarr; Apply &rarr; Combine Pattern</div>
+          <p><code>df.groupby("dept")["salary"].mean()</code> splits the table into one group per department, computes the mean of each, and combines the result into one clean summary table!</p>
+        </div>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">python</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># 1. GroupBy + multiple aggregations</span>
+summary = df.<span class="func">groupby</span>(<span class="str">&quot;dept&quot;</span>).<span class="func">agg</span>(
+    headcount=(<span class="str">&quot;emp_id&quot;</span>, <span class="str">&quot;count&quot;</span>),
+    avg_salary=(<span class="str">&quot;salary&quot;</span>, <span class="str">&quot;mean&quot;</span>),
+    max_exp=(<span class="str">&quot;exp_yr&quot;</span>, <span class="str">&quot;max&quot;</span>)
+).<span class="func">sort_values</span>(<span class="str">&quot;avg_salary&quot;</span>, ascending=<span class="bool">False</span>)
+<span class="func">print</span>(summary)
+
+<span class="com"># 2. Merge (SQL-style JOIN: inner, left, right, outer)</span>
+bonuses = pd.<span class="func">DataFrame</span>({<span class="str">&quot;dept&quot;</span>: [<span class="str">&quot;AI&quot;</span>, <span class="str">&quot;Sales&quot;</span>], <span class="str">&quot;bonus_pct&quot;</span>: [<span class="num">0.15</span>, <span class="num">0.10</span>]})
+merged = pd.<span class="func">merge</span>(df, bonuses, on=<span class="str">&quot;dept&quot;</span>, how=<span class="str">&quot;left&quot;</span>)
+merged[<span class="str">&quot;bonus_pct&quot;</span>] = merged[<span class="str">&quot;bonus_pct&quot;</span>].<span class="func">fillna</span>(<span class="num">0.05</span>)
+merged[<span class="str">&quot;total_comp&quot;</span>] = merged[<span class="str">&quot;salary&quot;</span>] * (<span class="num">1</span> + merged[<span class="str">&quot;bonus_pct&quot;</span>])
+<span class="func">print</span>(<span class="str">&quot;\nWith Bonus (top 3):\n&quot;</span>, merged[[<span class="str">&quot;name&quot;</span>, <span class="str">&quot;dept&quot;</span>, <span class="str">&quot;total_comp&quot;</span>]].<span class="func">head</span>(<span class="num">3</span>))
+
+<span class="com"># 3. Add a custom label using apply() + lambda, and export clean CSV</span>
+merged[<span class="str">&quot;level&quot;</span>] = merged[<span class="str">&quot;exp_yr&quot;</span>].<span class="func">apply</span>(<span class="kw">lambda</span> y: <span class="str">&quot;Senior&quot;</span> <span class="kw">if</span> y &gt;= <span class="num">4</span> <span class="kw">else</span> <span class="str">&quot;Junior&quot;</span>)
+<span class="com"># merged.to_csv(&quot;cleaned_employees.csv&quot;, index=False)</span></code></pre></div>
+        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0;padding:0;background:transparent;color:inherit;font-family:var(--font-mono);font-size:0.84rem;white-space:pre-wrap;">       headcount  avg_salary  max_exp
+dept                                 
+AI             3    103333.3        5
+Sales          2     78500.0        4
+HR             1     54000.0        1
+
+With Bonus (top 3):
+     name   dept  total_comp
+0   Asha     AI    109250.0
+1   Ravi     AI    126500.0
+2  Meera  Sales     68200.0</pre></div>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-2-numpy.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 1: NumPy</a>
+        <a href="month-2-git-github.html" class="btn-primary" style="text-decoration:none !important;">Week 3: Git & GitHub &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 2: Week 2 • Pandas</span><a href="month-2.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 2</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>

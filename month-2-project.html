@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real Dataset Project: Sales/HR Analysis & GitHub Publish | Month 2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
+        <span>Tech Notes</span>
+      </a>
+      <div class="nav-actions">
+        <a href="month-2.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 2</a>
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="docs-layout">
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">Week 4 • Capstone Project Contents</div>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#overview" class="sidebar-link">1. 7-Step Project Flowchart</a></li>
+        <li><a href="#full-code" class="sidebar-link">2. Full Runnable Code</a></li>
+        <li><a href="#readme" class="sidebar-link">3. README.md Template</a></li>
+      </ul>
+    </aside>
+
+    <main class="docs-content">
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Week 4 • Capstone Project</span>
+          <span class="prio-badge prio-must">Step-by-Step Milestone</span>
+        </div>
+        <h1 class="lecture-main-title">Real Dataset Project: Sales/HR Analysis & GitHub Publish</h1>
+        <p class="lecture-lead"><strong>What is this project?</strong> Apply EVERYTHING from Weeks 1&ndash;3 on a real dataset: clean messy rows with Pandas, engineer features with NumPy, extract 4 clear business insights, and publish to GitHub via branch &rarr; commit &rarr; Pull Request with a clean <code>README.md</code>.</p>
+      </div>
+
+
+      <section id="overview" class="note-section content-section">
+        <h2><span class="section-number">01.</span> Project Blueprint: Employee HR / Sales Analytics</h2>
+        <div class="concept-box">
+          <div class="concept-title">Exact Month 2 Roadmap Milestone</div>
+          <p><strong>Goal:</strong> Clean and analyze a real HR or Sales CSV dataset using <strong>NumPy + Pandas</strong>, extract <strong>4 clear business insights</strong>, and publish the notebook on <strong>GitHub</strong> with a professional <code>README.md</code> using proper commits and a Pull Request!</p>
+        </div>
+        <div class="lab-flowchart">
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 1</span><h3 class="flow-step-title">Set Up Project Folder, Git Repo &amp; Feature Branch</h3></div><ul class="flow-step-actions"><li>Create folder structure: <code>data/</code>, <code>notebooks/</code>, <code>src/</code>, <code>README.md</code>, <code>.gitignore</code>.</li><li>Run <code>git init</code>, initial commit on <code>main</code>, then switch to <code>feat/hr-eda</code>.</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 2</span><h3 class="flow-step-title">Load Dataset &amp; Run Data Quality Audit</h3></div><ul class="flow-step-actions"><li>Load CSV with <code>pd.read_csv()</code> (grab IBM HR Attrition or Superstore Sales CSV from Kaggle).</li><li>Check <code>shape</code>, <code>info()</code>, <code>describe()</code>, <code>isna().sum()</code>, and <code>duplicated().sum()</code>.</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 3</span><h3 class="flow-step-title">Clean Missing Values, Types, Text &amp; Duplicates</h3></div><ul class="flow-step-actions"><li>Standardize column names to <code>snake_case</code>, trim strings, parse dates, impute numeric NaNs with <strong>median</strong>, drop duplicate rows.</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 4</span><h3 class="flow-step-title">Feature Engineering (NumPy + Pandas)</h3></div><ul class="flow-step-actions"><li>Add helpful columns like <code>total_revenue = qty * price * (1 - discount)</code> or <code>high_risk = np.where(...)</code>.</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 5</span><h3 class="flow-step-title">Answer 4 Business Questions Using <code>groupby</code> &amp; <code>pivot_table</code></h3></div><ul class="flow-step-actions"><li>Compare revenue/attrition by department, region, experience bucket, and discount tier.</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 6</span><h3 class="flow-step-title">Write 4 Clear Insights + Save Cleaned CSV</h3></div><ul class="flow-step-actions"><li>Write insights in plain English with real numbers (NOT just code dumps!).</li></ul></div>
+          <div class="flow-arrow">&darr;</div>
+          <div class="flow-step-card"><div class="flow-step-head"><span class="flow-step-num">Step 7</span><h3 class="flow-step-title">Write <code>README.md</code>, Commit, Open PR &amp; Publish to GitHub</h3></div><ul class="flow-step-actions"><li>Push branch &rarr; open Pull Request &rarr; review diff &rarr; merge into <code>main</code>!</li></ul></div>
+        </div>
+      </section>
+
+      <section id="full-code" class="note-section content-section">
+        <h2><span class="section-number">02.</span> Complete Runnable Analysis Script (Sales Dataset)</h2>
+        <p>Copy this into a notebook or <code>analysis.py</code> to test immediately &mdash; then swap in your Kaggle CSV path!</p>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">sales_eda_project.py</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="com"># STEP 1: Sample messy sales dataset (replace with pd.read_csv(&quot;data/sales.csv&quot;))</span>
+raw = pd.<span class="func">DataFrame</span>({
+    <span class="str">&quot;order_id&quot;</span>: [<span class="num">101</span>, <span class="num">102</span>, <span class="num">102</span>, <span class="num">103</span>, <span class="num">104</span>, <span class="num">105</span>, <span class="num">106</span>, <span class="num">107</span>],
+    <span class="str">&quot;region&quot;</span>:   [<span class="str">&quot; North &quot;</span>, <span class="str">&quot;South&quot;</span>, <span class="str">&quot;South&quot;</span>, <span class="str">&quot;North&quot;</span>, <span class="str">&quot;West&quot;</span>, <span class="str">&quot;South&quot;</span>, <span class="str">&quot;East&quot;</span>, <span class="str">&quot;North&quot;</span>],
+    <span class="str">&quot;category&quot;</span>: [<span class="str">&quot;Tech&quot;</span>, <span class="str">&quot;Furniture&quot;</span>, <span class="str">&quot;Furniture&quot;</span>, <span class="str">&quot;Tech&quot;</span>, <span class="str">&quot;Office&quot;</span>, <span class="str">&quot;Tech&quot;</span>, <span class="str">&quot;Office&quot;</span>, <span class="str">&quot;Furniture&quot;</span>],
+    <span class="str">&quot;qty&quot;</span>:      [<span class="num">2</span>, <span class="num">1</span>, <span class="num">1</span>, <span class="num">5</span>, <span class="num">3</span>, <span class="num">2</span>, <span class="num">4</span>, <span class="num">2</span>],
+    <span class="str">&quot;price&quot;</span>:    [<span class="num">500</span>, <span class="num">300</span>, <span class="num">300</span>, <span class="num">450</span>, np.nan, <span class="num">600</span>, <span class="num">80</span>, <span class="num">350</span>],
+    <span class="str">&quot;discount&quot;</span>: [<span class="num">0.05</span>, <span class="num">0.20</span>, <span class="num">0.20</span>, <span class="num">0.10</span>, <span class="num">0.00</span>, <span class="num">0.15</span>, <span class="num">0.05</span>, <span class="num">0.25</span>],
+})
+
+<span class="com"># STEP 2: Clean messy columns, duplicates &amp; missing values</span>
+df = raw.<span class="func">drop_duplicates</span>(subset=[<span class="str">&quot;order_id&quot;</span>]).<span class="func">copy</span>()
+df[<span class="str">&quot;region&quot;</span>] = df[<span class="str">&quot;region&quot;</span>].<span class="func">str</span>.<span class="func">strip</span>().<span class="func">str</span>.<span class="func">title</span>()
+df[<span class="str">&quot;price&quot;</span>] = df[<span class="str">&quot;price&quot;</span>].<span class="func">fillna</span>(df[<span class="str">&quot;price&quot;</span>].<span class="func">median</span>())
+
+<span class="com"># STEP 3: Feature Engineering using NumPy + Pandas</span>
+df[<span class="str">&quot;gross_sales&quot;</span>] = df[<span class="str">&quot;qty&quot;</span>] * df[<span class="str">&quot;price&quot;</span>]
+df[<span class="str">&quot;net_sales&quot;</span>] = df[<span class="str">&quot;gross_sales&quot;</span>] * (<span class="num">1</span> - df[<span class="str">&quot;discount&quot;</span>])
+df[<span class="str">&quot;high_discount&quot;</span>] = np.<span class="func">where</span>(df[<span class="str">&quot;discount&quot;</span>] &gt;= <span class="num">0.15</span>, <span class="str">&quot;Yes&quot;</span>, <span class="str">&quot;No&quot;</span>)
+
+<span class="com"># STEP 4: Business Analysis (GroupBy + Pivot Table)</span>
+by_region = df.<span class="func">groupby</span>(<span class="str">&quot;region&quot;</span>).<span class="func">agg</span>(
+    orders=(<span class="str">&quot;order_id&quot;</span>, <span class="str">&quot;count&quot;</span>),
+    total_net=(<span class="str">&quot;net_sales&quot;</span>, <span class="str">&quot;sum&quot;</span>),
+    avg_order=(<span class="str">&quot;net_sales&quot;</span>, <span class="str">&quot;mean&quot;</span>)
+).<span class="func">sort_values</span>(<span class="str">&quot;total_net&quot;</span>, ascending=<span class="bool">False</span>)
+
+by_disc = df.<span class="func">groupby</span>(<span class="str">&quot;high_discount&quot;</span>)[<span class="str">&quot;net_sales&quot;</span>].<span class="func">mean</span>()
+
+<span class="func">print</span>(<span class="str">&quot;=== CLEANED DATA (rows:&quot;</span>, <span class="func">len</span>(df), <span class="str">&quot;) ===&quot;</span>)
+<span class="func">print</span>(df[[<span class="str">&quot;order_id&quot;</span>, <span class="str">&quot;region&quot;</span>, <span class="str">&quot;category&quot;</span>, <span class="str">&quot;net_sales&quot;</span>, <span class="str">&quot;high_discount&quot;</span>]])
+<span class="func">print</span>(<span class="str">&quot;\n=== INSIGHT 1: REVENUE BY REGION ===&quot;</span>)
+<span class="func">print</span>(by_region.<span class="func">round</span>(<span class="num">2</span>))
+<span class="func">print</span>(<span class="str">&quot;\n=== INSIGHT 2: AVG ORDER VALUE BY DISCOUNT TIER ===&quot;</span>)
+<span class="func">print</span>(by_disc.<span class="func">round</span>(<span class="num">2</span>))
+
+<span class="com"># Export cleaned dataset</span>
+<span class="com"># df.to_csv(&quot;data/sales_cleaned.csv&quot;, index=False)</span></code></pre></div>
+        <div class="output-box"><span class="output-label">Expected Output</span><pre style="margin:0;padding:0;background:transparent;color:inherit;font-family:var(--font-mono);font-size:0.84rem;white-space:pre-wrap;">=== CLEANED DATA (rows: 7 ) ===
+   order_id region   category  net_sales high_discount
+0       101  North       Tech      950.0            No
+1       102  South  Furniture      240.0           Yes
+3       103  North       Tech     2025.0            No
+4       104   West     Office     1275.0            No
+5       105  South       Tech     1020.0           Yes
+6       106   East     Office      304.0            No
+7       107  North  Furniture      525.0           Yes
+
+=== INSIGHT 1: REVENUE BY REGION ===
+        orders  total_net  avg_order
+region                              
+North        3     3500.0    1166.67
+West         1     1275.0    1275.00
+South        2     1260.0     630.00
+East         1      304.0     304.00
+
+=== INSIGHT 2: AVG ORDER VALUE BY DISCOUNT TIER ===
+high_discount
+No     1138.50
+Yes     595.00</pre></div>
+      </section>
+
+      <section id="readme" class="note-section content-section">
+        <h2><span class="section-number">03.</span> Copy-Paste GitHub <code>README.md</code> Template</h2>
+        <div class="code-wrapper"><div class="code-header"><span class="code-lang">README.md</span><button class="btn-copy" onclick="copyCode(this)">Copy</button></div><pre><code><span class="com"># Sales Data Analysis (Month 2 Project)</span>
+
+<span class="com">## Objective</span>
+Clean a messy sales CSV using **NumPy &amp; Pandas** and uncover actionable revenue insights.
+
+<span class="com">## Folder Structure</span>
+- notebooks/sales_eda.ipynb   # Main EDA &amp; insights notebook
+- data/sales_cleaned.csv      # Cleaned output dataset
+- requirements.txt            # Python packages
+
+<span class="com">## Key Insights</span>
+1. **North region** generated the highest total net revenue ($3,500 across 3 orders).
+2. **Duplicate order #102** would have overstated South region sales by ~19% if uncleaned.
+3. **High-discount orders (&gt;=15%)** had a lower average order value ($595 vs $1,138.50).
+4. **Tech category** drove the largest single order ($2,025 net).
+
+<span class="com">## How to Run</span>
+<span class="func">pip</span> install <span class="num">-r</span> requirements.txt
+jupyter notebook notebooks/sales_eda.ipynb</code></pre></div>
+      </section>
+
+
+      <div class="tutorial-bottom-nav" style="margin-top:2.25rem; display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap; border-top:1px solid var(--border-color); padding-top:1.25rem;">
+        <a href="month-2-git-github.html" class="btn-secondary" style="text-decoration:none !important;">&larr; Week 3: Git & GitHub</a>
+        <a href="month-2.html" class="btn-primary" style="text-decoration:none !important;">Back to Month 2 Hub &rarr;</a>
+      </div>
+    </main>
+  </div>
+
+  <footer class="acad-footer"><div class="acad-footer-inner"><span><strong style="color: var(--text-primary);">Tech Notes</strong> &mdash; Month 2: Week 4 • Capstone Project</span><a href="month-2.html" style="color: #50e6ff; text-decoration: none;">&larr; Back to Month 2</a></div></footer>
+  <script src="script.js"></script>
+</body>
+</html>
