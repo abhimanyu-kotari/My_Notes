@@ -64,323 +64,106 @@
       </div>
     </div>
 
-    <!-- Technologies Grid (DevCollab-Style Modern Cards) -->
-    <div class="tech-select-grid">
+    <!-- Technologies Grid (Compact Minimal Cards) -->
+    <div class="tech-select-grid" style="grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1.15rem; margin-top: 1.25rem;">
 
-      <!-- CARD 1: MONTH 1 FOUNDATIONS -->
-      <a href="month-1.html" class="tech-select-card" id="month-1-card" title="Explore Month 1 Foundation Modules">
-        <div class="card-banner-wrapper">
-          <img src="assets/card-banner-m1.jpg" alt="Month 1 Math and Programming Foundations" class="card-banner-img">
-          <span class="card-banner-badge-left">Foundations</span>
-          <span class="card-banner-badge-right">
-            <span class="badge-dot-green"></span> Available
-          </span>
-        </div>
-        <div class="card-body-content">
-          <h3 class="card-heading">Month 1: Math, Programming &amp; Excel</h3>
-          <p class="card-summary">
-            Core quantitative and computational foundations: Python programming from syntax to OOP, Descriptive &amp; Inferential Statistics, Probability for Machine Learning, and financial modeling in Microsoft Excel.
-          </p>
-          <div class="card-focus-bar">
-            <span class="card-focus-label">Core Modules</span>
-            <span class="card-focus-val">Python &bull; Stats &bull; Prob &bull; Excel</span>
-          </div>
-          <div class="card-tags-row">
-            <span class="card-tag-pill">Python 3.11</span>
-            <span class="card-tag-pill">Statistics</span>
-            <span class="card-tag-pill">Probability</span>
-            <span class="card-tag-pill">MS Excel</span>
-          </div>
-          <div class="card-bottom-row">
-            <span class="card-meta-text">4 Foundation Subjects</span>
-            <span class="card-action-btn">
-              Explore Month 1 &rarr;
-            </span>
-          </div>
+      <!-- CARD 1: MONTH 1 -->
+      <a href="month-1.html" class="tech-select-card" id="month-1-card" style="padding: 1.25rem 1.35rem; gap: 0.7rem;" title="Open Month 1">
+        <h3 class="card-heading" style="margin: 0; font-size: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+          <span>Month 1</span><span style="color: var(--text-secondary); font-size: 1rem;">&rarr;</span>
+        </h3>
+        <div class="card-focus-bar" style="margin: 0;">
+          <span class="card-focus-label">Core Modules</span>
+          <span class="card-focus-val">Python &bull; Stats &bull; Prob &bull; Excel</span>
         </div>
       </a>
 
-      <!-- CARD: MONTH 2 DATA ANALYSIS & GIT/GITHUB -->
-      <a href="month-2.html" class="tech-select-card" id="month-2-card" title="Explore Month 2: NumPy, Pandas & Git/GitHub">
-        <div class="card-banner-wrapper" style="background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0ea5e9 100%); display: flex; align-items: center; justify-content: center;">
-          <div style="text-align: center; padding: 1.5rem; color: #ffffff;">
-            <div style="font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; margin-bottom: 0.4rem;">Data Analysis &amp; Git</div>
-            <div style="font-size: 1.55rem; font-weight: 800; line-height: 1.2;">NumPy &bull; Pandas<br>Git &amp; GitHub</div>
-          </div>
-          <span class="card-banner-badge-left">Month 2</span>
-          <span class="card-banner-badge-right">
-            <span class="badge-dot-green"></span> 4 Modules
-          </span>
-        </div>
-        <div class="card-body-content">
-          <h3 class="card-heading">Month 2: NumPy, Pandas &amp; Git/GitHub</h3>
-          <p class="card-summary">
-            Move from plain Python to fast vectorized arrays (NumPy), full table wrangling (Pandas), Git branches/commits/PRs + Jupyter workflow, and a step-by-step real dataset capstone project.
-          </p>
-          <div class="card-focus-bar">
-            <span class="card-focus-label">Core Modules</span>
-            <span class="card-focus-val">NumPy &bull; Pandas &bull; Git &bull; Project</span>
-          </div>
-          <div class="card-tags-row">
-            <span class="card-tag-pill">NumPy</span>
-            <span class="card-tag-pill">Pandas</span>
-            <span class="card-tag-pill">Git &amp; GitHub</span>
-            <span class="card-tag-pill">EDA Project</span>
-          </div>
-          <div class="card-bottom-row">
-            <span class="card-meta-text">4 Modules + Screenshots</span>
-            <span class="card-action-btn">
-              Explore Month 2 &rarr;
-            </span>
-          </div>
+      <!-- CARD 2: MONTH 2 -->
+      <a href="month-2.html" class="tech-select-card" id="month-2-card" style="padding: 1.25rem 1.35rem; gap: 0.7rem;" title="Open Month 2">
+        <h3 class="card-heading" style="margin: 0; font-size: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+          <span>Month 2</span><span style="color: var(--text-secondary); font-size: 1rem;">&rarr;</span>
+        </h3>
+        <div class="card-focus-bar" style="margin: 0;">
+          <span class="card-focus-label">Core Modules</span>
+          <span class="card-focus-val">NumPy &bull; Pandas &bull; Git &bull; Project</span>
         </div>
       </a>
 
-      <!-- CARD: MONTH 3 EDA, VISUALIZATION & FEATURE ENGINEERING -->
-      <a href="month-3.html" class="tech-select-card" id="month-3-card" title="Explore Month 3: EDA, Visualization & Feature Engineering">
-        <div class="card-banner-wrapper" style="background: linear-gradient(135deg, #134e4a 0%, #0f766e 55%, #14b8a6 100%); display: flex; align-items: center; justify-content: center;">
-          <div style="text-align: center; padding: 1.5rem; color: #ffffff;">
-            <div style="font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; margin-bottom: 0.4rem;">Visualization &amp; EDA</div>
-            <div style="font-size: 1.5rem; font-weight: 800; line-height: 1.2;">Matplotlib &bull; Seaborn<br>EDA &amp; Feature Eng</div>
-          </div>
-          <span class="card-banner-badge-left">Month 3</span>
-          <span class="card-banner-badge-right">
-            <span class="badge-dot-green"></span> 4 Modules
-          </span>
-        </div>
-        <div class="card-body-content">
-          <h3 class="card-heading">Month 3: EDA, Visualization &amp; Feature Eng</h3>
-          <p class="card-summary">
-            Understand data before modeling: Matplotlib &amp; Seaborn plots, the complete EDA workflow, CampusX&rsquo;s 23-video Feature Engineering roadmap, and your first GitHub portfolio project guide.
-          </p>
-          <div class="card-focus-bar">
-            <span class="card-focus-label">Core Modules</span>
-            <span class="card-focus-val">Plots &bull; EDA &bull; FE &bull; Portfolio #1</span>
-          </div>
-          <div class="card-tags-row">
-            <span class="card-tag-pill">Matplotlib</span>
-            <span class="card-tag-pill">Seaborn</span>
-            <span class="card-tag-pill">EDA</span>
-            <span class="card-tag-pill">Feature Eng</span>
-          </div>
-          <div class="card-bottom-row">
-            <span class="card-meta-text">4 Modules + Timestamps</span>
-            <span class="card-action-btn">
-              Explore Month 3 &rarr;
-            </span>
-          </div>
+      <!-- CARD 3: MONTH 3 -->
+      <a href="month-3.html" class="tech-select-card" id="month-3-card" style="padding: 1.25rem 1.35rem; gap: 0.7rem;" title="Open Month 3">
+        <h3 class="card-heading" style="margin: 0; font-size: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+          <span>Month 3</span><span style="color: var(--text-secondary); font-size: 1rem;">&rarr;</span>
+        </h3>
+        <div class="card-focus-bar" style="margin: 0;">
+          <span class="card-focus-label">Core Modules</span>
+          <span class="card-focus-val">Plots &bull; EDA &bull; FE &bull; Portfolio #1</span>
         </div>
       </a>
 
-      <!-- CARD: MONTH 4 SQL & BI TOOLS (POWER BI) -->
-      <a href="month-4.html" class="tech-select-card" id="month-4-card" title="Explore Month 4: SQL & BI Tools (Power BI)">
-        <div class="card-banner-wrapper" style="background: linear-gradient(135deg, #451a03 0%, #b45309 55%, #f59e0b 100%); display: flex; align-items: center; justify-content: center;">
-          <div style="text-align: center; padding: 1.5rem; color: #ffffff;">
-            <div style="font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; margin-bottom: 0.4rem;">Databases &amp; Dashboards</div>
-            <div style="font-size: 1.55rem; font-weight: 800; line-height: 1.2;">SQL &bull; Joins<br>Power BI &amp; DAX</div>
-          </div>
-          <span class="card-banner-badge-left">Month 4</span>
-          <span class="card-banner-badge-right">
-            <span class="badge-dot-green"></span> 4 Modules
-          </span>
-        </div>
-        <div class="card-body-content">
-          <h3 class="card-heading">Month 4: SQL &amp; BI Tools (Power BI)</h3>
-          <p class="card-summary">
-            Query databases directly with SQL (DDL, DML, GROUP BY, Joins, Subqueries, CTEs &amp; Window Functions), build Power BI dashboards with Power Query, Star Schema &amp; DAX, plus Portfolio Piece #2.
-          </p>
-          <div class="card-focus-bar">
-            <span class="card-focus-label">Core Modules</span>
-            <span class="card-focus-val">SQL &bull; Window Fn &bull; Power BI &bull; Project</span>
-          </div>
-          <div class="card-tags-row">
-            <span class="card-tag-pill">SQL</span>
-            <span class="card-tag-pill">Window Functions</span>
-            <span class="card-tag-pill">Power BI</span>
-            <span class="card-tag-pill">DAX</span>
-          </div>
-          <div class="card-bottom-row">
-            <span class="card-meta-text">4 Modules + Screenshots</span>
-            <span class="card-action-btn">
-              Explore Month 4 &rarr;
-            </span>
-          </div>
+      <!-- CARD 4: MONTH 4 -->
+      <a href="month-4.html" class="tech-select-card" id="month-4-card" style="padding: 1.25rem 1.35rem; gap: 0.7rem;" title="Open Month 4">
+        <h3 class="card-heading" style="margin: 0; font-size: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+          <span>Month 4</span><span style="color: var(--text-secondary); font-size: 1rem;">&rarr;</span>
+        </h3>
+        <div class="card-focus-bar" style="margin: 0;">
+          <span class="card-focus-label">Core Modules</span>
+          <span class="card-focus-val">SQL &bull; Power BI &bull; DAX &bull; Project #2</span>
         </div>
       </a>
 
-      <!-- CARD: MONTH 5 MACHINE LEARNING FOUNDATIONS -->
-      <a href="month-5.html" class="tech-select-card" id="month-5-card" title="Explore Month 5: Machine Learning Foundations">
-        <div class="card-banner-wrapper" style="background: linear-gradient(135deg, #1e1b4b 0%, #4f46e5 55%, #818cf8 100%); display: flex; align-items: center; justify-content: center;">
-          <div style="text-align: center; padding: 1.5rem; color: #ffffff;">
-            <div style="font-family: var(--font-mono); font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.85; margin-bottom: 0.4rem;">ML Foundations</div>
-            <div style="font-size: 1.5rem; font-weight: 800; line-height: 1.2;">Regression &bull; KNN<br>Trees &bull; K-Means &bull; PCA</div>
-          </div>
-          <span class="card-banner-badge-left">Month 5</span>
-          <span class="card-banner-badge-right">
-            <span class="badge-dot-green"></span> 4 Modules
-          </span>
-        </div>
-        <div class="card-body-content">
-          <h3 class="card-heading">Month 5: Machine Learning Foundations</h3>
-          <p class="card-summary">
-            Scoped strictly to core CampusX 100 Days of ML algorithms: Linear &amp; Logistic Regression, Gradient Descent, KNN, Decision Trees, Naive Bayes, K-Means, PCA, metrics &amp; Portfolio Piece #3.
-          </p>
-          <div class="card-focus-bar">
-            <span class="card-focus-label">Core Modules</span>
-            <span class="card-focus-val">Reg &bull; Classifiers &bull; PCA &bull; Project #3</span>
-          </div>
-          <div class="card-tags-row">
-            <span class="card-tag-pill">Linear/Logistic</span>
-            <span class="card-tag-pill">KNN &amp; Trees</span>
-            <span class="card-tag-pill">K-Means &amp; PCA</span>
-            <span class="card-tag-pill">Churn Project</span>
-          </div>
-          <div class="card-bottom-row">
-            <span class="card-meta-text">4 Modules + Screenshots</span>
-            <span class="card-action-btn">
-              Explore Month 5 &rarr;
-            </span>
-          </div>
+      <!-- CARD 5: MONTH 5 -->
+      <a href="month-5.html" class="tech-select-card" id="month-5-card" style="padding: 1.25rem 1.35rem; gap: 0.7rem;" title="Open Month 5">
+        <h3 class="card-heading" style="margin: 0; font-size: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+          <span>Month 5</span><span style="color: var(--text-secondary); font-size: 1rem;">&rarr;</span>
+        </h3>
+        <div class="card-focus-bar" style="margin: 0;">
+          <span class="card-focus-label">Core Modules</span>
+          <span class="card-focus-val">ML Foundations &bull; PCA &bull; Project #3</span>
         </div>
       </a>
 
-      <!-- CARD 2: DEEP LEARNING (CAMPUSX 84-VIDEO MASTERCLASS) -->
-      <a href="deep-learning.html" class="tech-select-card" id="dl-card" title="Open Deep Learning 84-Video Masterclass Notes">
-        <div class="card-banner-wrapper">
-          <img src="assets/card-banner-dl.jpg" alt="Deep Learning Architecture and Tensors" class="card-banner-img">
-          <span class="card-banner-badge-left">AI / Deep Learning</span>
-          <span class="card-banner-badge-right">
-            <span class="badge-dot-green"></span> 84 Video Notes
-          </span>
-        </div>
-        <div class="card-body-content">
-          <h3 class="card-heading">Deep Learning (100 Days Course)</h3>
-          <p class="card-summary">
-            Complete 100 Days of Deep Learning masterclass by CampusX (Nitish Singh): 84 video lectures with first-principles mathematical derivations, geometric intuition, neural network drawings, and NumPy/Keras code.
-          </p>
-          <div class="card-focus-bar">
-            <span class="card-focus-label">Curriculum</span>
-            <span class="card-focus-val">84 Videos &bull; 16 Structured Phases</span>
-          </div>
-          <div class="card-tags-row">
-            <span class="card-tag-pill">Perceptron</span>
-            <span class="card-tag-pill">Backpropagation</span>
-            <span class="card-tag-pill">CNNs &amp; Vision</span>
-            <span class="card-tag-pill">RNNs &amp; LSTMs</span>
-            <span class="card-tag-pill">Transformers</span>
-          </div>
-          <div class="card-bottom-row">
-            <span class="card-meta-text">CampusX 84-Video Hub</span>
-            <span class="card-action-btn">
-              Explore 84 Video Notes &rarr;
-            </span>
-          </div>
+      <!-- CARD 6: DEEP LEARNING -->
+      <a href="deep-learning.html" class="tech-select-card" id="dl-card" style="padding: 1.25rem 1.35rem; gap: 0.7rem;" title="Open Deep Learning">
+        <h3 class="card-heading" style="margin: 0; font-size: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+          <span>Deep Learning</span><span style="color: var(--text-secondary); font-size: 1rem;">&rarr;</span>
+        </h3>
+        <div class="card-focus-bar" style="margin: 0;">
+          <span class="card-focus-label">Core Modules</span>
+          <span class="card-focus-val">84 Videos &bull; 16 Phases</span>
         </div>
       </a>
 
-      <!-- CARD 3: DSA IN PYTHON -->
-      <div class="tech-select-card" id="dsa-card" title="DSA in Python">
-        <div class="card-banner-wrapper">
-          <img src="assets/card-banner-dsa.jpg" alt="Data Structures and Algorithms" class="card-banner-img">
-          <span class="card-banner-badge-left">Algorithms</span>
-          <span class="card-banner-badge-right">
-            <span class="badge-dot-green"></span> Curated
-          </span>
-        </div>
-        <div class="card-body-content">
-          <h3 class="card-heading">
-            <a href="https://learnwith.campusx.in/s/courses/69527ab734c0815fe15a08d9/take" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">DSA in Python</a>
-          </h3>
-          <p class="card-summary">
-            Master Data Structures and Algorithms with Python: Arrays, Linked Lists, Stacks, Queues, Binary Search Trees, Graph Traversals, Recursion, Dynamic Programming, and high-frequency interview patterns.
-          </p>
-          <div class="card-focus-bar">
-            <span class="card-focus-label">Course Track</span>
-            <span class="card-focus-val">CampusX Masterclass + Colab</span>
-          </div>
-          <div class="card-tags-row">
-            <span class="card-tag-pill">LeetCode</span>
-            <span class="card-tag-pill">Trees &amp; Graphs</span>
-            <span class="card-tag-pill">Recursion</span>
-            <span class="card-tag-pill">Dynamic Prog</span>
-          </div>
-          <div class="card-bottom-row">
-            <span class="card-meta-text">Curated Course</span>
-            <div style="display: flex; gap: 0.5rem; align-items: center;">
-              <a href="https://colab.research.google.com/drive/1olA26PBNKcdovX9J1HMFJwe4l5EGd-gc#scrollTo=Ke3MGBgGUhnq" target="_blank" rel="noopener" class="card-action-btn-secondary">
-                Colab &nearr;
-              </a>
-              <a href="https://learnwith.campusx.in/s/courses/69527ab734c0815fe15a08d9/take" target="_blank" rel="noopener" class="card-action-btn">
-                Course &nearr;
-              </a>
-            </div>
-          </div>
+      <!-- CARD 7: DSA IN PYTHON -->
+      <div class="tech-select-card" id="dsa-card" style="padding: 1.25rem 1.35rem; gap: 0.7rem;" title="DSA in Python">
+        <h3 class="card-heading" style="margin: 0; font-size: 1.25rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;">
+          <a href="https://learnwith.campusx.in/s/courses/69527ab734c0815fe15a08d9/take" target="_blank" rel="noopener" style="color: inherit; text-decoration: none;">DSA in Python</a>
+          <a href="https://colab.research.google.com/drive/1olA26PBNKcdovX9J1HMFJwe4l5EGd-gc#scrollTo=Ke3MGBgGUhnq" target="_blank" rel="noopener" style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); text-decoration: none;">Colab &nearr;</a>
+        </h3>
+        <div class="card-focus-bar" style="margin: 0;">
+          <span class="card-focus-label">Core Modules</span>
+          <span class="card-focus-val">Arrays &bull; Trees &bull; Graphs &bull; DP</span>
         </div>
       </div>
 
-      <!-- CARD 4: MONTH 8 AZURE CLOUD + FASTAPI -->
-      <a href="month-8.html" class="tech-select-card" id="month-8-card" title="Explore Month 8 Azure Cloud & FastAPI Deployment Modules">
-        <div class="card-banner-wrapper">
-          <img src="assets/card-banner-m8.jpg" alt="Microsoft Azure Cloud and FastAPI Deployment" class="card-banner-img">
-          <span class="card-banner-badge-left">Azure &bull; FastAPI</span>
-          <span class="card-banner-badge-right">
-            <span class="badge-dot-green"></span> Active
-          </span>
-        </div>
-        <div class="card-body-content">
-          <h3 class="card-heading">Month 8: Azure Cloud + FastAPI</h3>
-          <p class="card-summary">
-            Microsoft Azure Zero to Hero tailored for AI Engineers (9 modules with real YouTube screenshots, VNet, Docker, ACA, Blob, RBAC, Cost &amp; TLS), interview Q&amp;As, and FastAPI deployment coming next.
-          </p>
-          <div class="card-focus-bar">
-            <span class="card-focus-label">Track</span>
-            <span class="card-focus-val">Azure Zero to Hero &bull; FastAPI (Next)</span>
-          </div>
-          <div class="card-tags-row">
-            <span class="card-tag-pill">Azure Zero-Hero</span>
-            <span class="card-tag-pill">Docker &amp; ACA</span>
-            <span class="card-tag-pill">AI Interviews</span>
-            <span class="card-tag-pill">FastAPI (Soon)</span>
-          </div>
-          <div class="card-bottom-row">
-            <span class="card-meta-text">9 Modules &bull; Q&amp;As</span>
-            <span class="card-action-btn">
-              Explore Month 8 &rarr;
-            </span>
-          </div>
+      <!-- CARD 8: MONTH 8 -->
+      <a href="month-8.html" class="tech-select-card" id="month-8-card" style="padding: 1.25rem 1.35rem; gap: 0.7rem;" title="Open Month 8">
+        <h3 class="card-heading" style="margin: 0; font-size: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+          <span>Month 8</span><span style="color: var(--text-secondary); font-size: 1rem;">&rarr;</span>
+        </h3>
+        <div class="card-focus-bar" style="margin: 0;">
+          <span class="card-focus-label">Core Modules</span>
+          <span class="card-focus-val">Azure Zero-Hero &bull; FastAPI</span>
         </div>
       </a>
 
-      <!-- CARD 5: SPOKEN ENGLISH MASTERCLASS -->
-      <a href="spoken-english.html" class="tech-select-card" id="spoken-english-card" title="Explore Complete Spoken English 30-Day Masterclass">
-        <div class="card-banner-wrapper">
-          <img src="assets/card-banner-english.jpg" alt="Complete Spoken English in 30 Days" class="card-banner-img">
-          <span class="card-banner-badge-left">Communication &amp; Fluency</span>
-          <span class="card-banner-badge-right">
-            <span class="badge-dot-green"></span> 30 Days
-          </span>
-        </div>
-        <div class="card-body-content">
-          <h3 class="card-heading">Complete Spoken English (30 Days)</h3>
-          <p class="card-summary">
-            Transform from hesitating and forgetting words into a confident, natural English speaker. Step-by-step notes covering daily vocabulary, visual grammar (SVO formula, Tenses, Prepositions), conversation dialogues, and pronunciation drills by Udisha Mishra.
-          </p>
-          <div class="card-focus-bar">
-            <span class="card-focus-label">Curriculum</span>
-            <span class="card-focus-val">30 Days &bull; Daily Dialogues &bull; Visual Grammar</span>
-          </div>
-          <div class="card-tags-row">
-            <span class="card-tag-pill">Zero to Hero</span>
-            <span class="card-tag-pill">Daily Vocabulary</span>
-            <span class="card-tag-pill">Sentence Drills</span>
-            <span class="card-tag-pill">Grammar &amp; Tenses</span>
-          </div>
-          <div class="card-bottom-row">
-            <span class="card-meta-text">Udisha Mishra &bull; SkillENG</span>
-            <span class="card-action-btn">
-              Start Speaking English &rarr;
-            </span>
-          </div>
+      <!-- CARD 9: SPOKEN ENGLISH -->
+      <a href="spoken-english.html" class="tech-select-card" id="spoken-english-card" style="padding: 1.25rem 1.35rem; gap: 0.7rem;" title="Open Spoken English">
+        <h3 class="card-heading" style="margin: 0; font-size: 1.25rem; display: flex; justify-content: space-between; align-items: center;">
+          <span>Spoken English</span><span style="color: var(--text-secondary); font-size: 1rem;">&rarr;</span>
+        </h3>
+        <div class="card-focus-bar" style="margin: 0;">
+          <span class="card-focus-label">Core Modules</span>
+          <span class="card-focus-val">30 Days &bull; Dialogues &bull; Grammar</span>
         </div>
       </a>
 
