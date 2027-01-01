@@ -40,10 +40,10 @@
   <main class="main-container" style="padding-top: 0.5rem;">
     <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border-color); padding-bottom:0.65rem; margin-bottom:1.15rem;">
       <h2 style="margin:0; border:none; font-size:1.25rem;">Month 1 Skill Cards</h2>
-      <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">1 Active &bull; More Coming</span>
+      <span style="font-size:0.85rem; color:var(--text-muted); font-weight:600;">1 Card</span>
     </div>
 
-    <div class="clean-cards-grid cols-2">
+    <div class="clean-cards-grid" style="grid-template-columns: minmax(min(100%, 460px), 1fr); max-width: 560px; margin: 0 auto;">
 
       <!-- PYTHON FOUNDATIONS (FROM CLASSICAL DS ROADMAP) -->
       <article class="min-card accent-green">
@@ -56,43 +56,6 @@
         <div class="min-footer">
           <a href="python.html" class="btn-primary min-open-btn">Open Python Notes &rarr;</a>
         </div>
-      </article>
-
-      <!-- PLACEHOLDER: WEEK 2 FASTAPI -->
-      <article class="min-card" style="opacity: 0.85; border-style: dashed;">
-        <div class="min-card-top">
-          <div class="min-icon">02</div>
-          <span class="min-pill">Week 2 &bull; Coming Next</span>
-        </div>
-        <h3 class="min-title">FastAPI (Async REST APIs)</h3>
-        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
-          <a href="https://youtube.com/playlist?list=PLKnIA16_RmvZ41tjbKB2ZnwchfniNsMuQ" target="_blank" rel="noopener" class="min-yt-pill">&#9654; CampusX FastAPI Playlist &#8599;</a>
-        </div>
-        <div style="font-size:0.84rem; color:var(--text-secondary);">Share your videos/resources when ready to generate full step-by-step notes.</div>
-      </article>
-
-      <!-- PLACEHOLDER: WEEK 3 POSTGRES + PGVECTOR + GIT -->
-      <article class="min-card" style="opacity: 0.85; border-style: dashed;">
-        <div class="min-card-top">
-          <div class="min-icon">03</div>
-          <span class="min-pill">Week 3 &bull; Coming Next</span>
-        </div>
-        <h3 class="min-title">PostgreSQL (<code>pgvector</code>) &amp; Git/GitHub</h3>
-        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
-          <a href="month-4-sql-basics.html" class="min-pill">Existing: SQL Basics</a>
-          <a href="month-2-git-github.html" class="min-pill">Existing: Git &amp; GitHub</a>
-        </div>
-        <div style="font-size:0.84rem; color:var(--text-secondary);">Send Postgres / <code>pgvector</code> resources when ready to add dedicated notes.</div>
-      </article>
-
-      <!-- PLACEHOLDER: WEEK 4 LINUX + DOCKER -->
-      <article class="min-card" style="opacity: 0.85; border-style: dashed;">
-        <div class="min-card-top">
-          <div class="min-icon">04</div>
-          <span class="min-pill">Week 4 &bull; Coming Next</span>
-        </div>
-        <h3 class="min-title">Linux &amp; Docker (Dockerfile + Compose)</h3>
-        <div style="font-size:0.84rem; color:var(--text-secondary);">Containerize your FastAPI + Postgres (<code>pgvector</code>) backend with <code>pytest</code> &mdash; Milestone Project #1.</div>
       </article>
 
     </div>

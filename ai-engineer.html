@@ -32,70 +32,12 @@
   </header>
 
   <main class="main-container" style="padding-top: 0.5rem;">
-    <div class="clean-cards-grid cols-2">
+    <div class="clean-cards-grid" style="grid-template-columns: minmax(min(100%, 460px), 1fr); max-width: 560px; margin: 0 auto;">
 
       <article class="min-card accent-green">
         <div class="min-card-top"><div class="min-icon">01</div><span class="min-pill">14&ndash;16 hrs/wk &bull; Backend</span></div>
-        <h3 class="min-title"><a href="ai-eng-month-1.html">Month 1: Production Python, FastAPI, Postgres (<code>pgvector</code>) &amp; Docker</a></h3>
-        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
-          <a href="https://youtube.com/playlist?list=PLKnIA16_RmvZ41tjbKB2ZnwchfniNsMuQ" target="_blank" rel="noopener" class="min-yt-pill">&#9654; FastAPI (CampusX) &#8599;</a>
-          <a href="python.html" class="min-pill">Python (11 Modules)</a>
-          <a href="month-4-sql-basics.html" class="min-pill">Reuse: SQL</a>
-          <a href="month-2-git-github.html" class="min-pill">Reuse: Git</a>
-        </div>
-        <div style="font-size:0.86rem; color:var(--text-secondary);"><strong>Milestone #1:</strong> Containerized async FastAPI + Postgres (<code>pgvector</code>) API w/ Pydantic v2 &amp; <code>pytest</code>.</div>
+        <h3 class="min-title"><a href="ai-eng-month-1.html">Month 1</a></h3>
         <div class="min-footer"><a href="ai-eng-month-1.html" class="btn-primary min-open-btn">Open Month 1 &rarr;</a></div>
-      </article>
-
-      <article class="min-card accent-indigo">
-        <div class="min-card-top"><div class="min-icon">02</div><span class="min-pill">14&ndash;18 hrs/wk &bull; RAG</span></div>
-        <h3 class="min-title">LLM Internals, Context Engineering &amp; Production Hybrid-RAG</h3>
-        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
-          <a href="https://youtube.com/playlist?list=PLKnIA16_RmvaTbihpo4MtzVm4XOQa0ER0" target="_blank" rel="noopener" class="min-yt-pill">&#9654; LangChain (CampusX) &#8599;</a>
-          <a href="https://youtube.com/playlist?list=PLZoTAELRMXVM8Pf4U67L4UuDRgV4TNX9D" target="_blank" rel="noopener" class="min-yt-pill">&#9654; RAG (Krish Naik) &#8599;</a>
-          <a href="month-7-rnns-lstms.html#rnn-trans" class="min-pill">Reuse: Attention</a>
-        </div>
-        <div style="font-size:0.86rem; color:var(--text-secondary);"><strong>Flagship #1:</strong> Hybrid-RAG Assistant (BM25 + Vector + reranking + inline citations) + Ollama.</div>
-      </article>
-
-      <article class="min-card accent-blue">
-        <div class="min-card-top"><div class="min-icon">03</div><span class="min-pill">14&ndash;18 hrs/wk &bull; Agents</span></div>
-        <h3 class="min-title">Autonomous AI Agents &amp; LangGraph Orchestration</h3>
-        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
-          <a href="https://youtube.com/playlist?list=PLKnIA16_RmvYsvB8qkUQuJmJNuiCUJFPL" target="_blank" rel="noopener" class="min-yt-pill">&#9654; LangGraph (CampusX) &#8599;</a>
-        </div>
-        <div style="font-size:0.86rem; color:var(--text-secondary);"><strong>Milestone #3:</strong> Pure-Python tool loop &rarr; stateful LangGraph agent w/ memory, retries &amp; HITL approval.</div>
-      </article>
-
-      <article class="min-card accent-indigo">
-        <div class="min-card-top"><div class="min-icon">04</div><span class="min-pill">14&ndash;18 hrs/wk &bull; MCP</span></div>
-        <h3 class="min-title">MCP (Model Context Protocol) &amp; AI Coding Workflows</h3>
-        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
-          <a href="https://youtube.com/playlist?list=PLKnIA16_Rmva_oZ9F4ayUu9qcWgF7Fyc0" target="_blank" rel="noopener" class="min-yt-pill">&#9654; MCP (CampusX) &#8599;</a>
-          <a href="https://www.youtube.com/watch?v=05aY2LRIC3s" target="_blank" rel="noopener" class="min-yt-pill">&#9654; Claude Code (12h) &#8599;</a>
-        </div>
-        <div style="font-size:0.86rem; color:var(--text-secondary);"><strong>Flagship #2:</strong> Custom MCP server (Postgres/GitHub/files) + action agent w/ sandboxing &amp; audit logs.</div>
-      </article>
-
-      <article class="min-card">
-        <div class="min-card-top"><div class="min-icon">05</div><span class="min-pill">14&ndash;16 hrs/wk &bull; LLMOps</span></div>
-        <h3 class="min-title">Evals, Observability, Guardrails &amp; Fine-Tuning Basics</h3>
-        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
-          <a href="month-5-unsupervised-metrics.html#metrics" class="min-pill">Reuse: P/R/F1</a>
-          <a href="month-6-tuning-cv.html" class="min-pill">Reuse: Overfitting</a>
-        </div>
-        <div style="font-size:0.86rem; color:var(--text-secondary);"><strong>Milestone #5:</strong> Golden dataset + RAGAS/DeepEval in GitHub CI + LangSmith + PII guardrails + LoRA/QLoRA.</div>
-      </article>
-
-      <article class="min-card accent-green">
-        <div class="min-card-top"><div class="min-icon">06</div><span class="min-pill">12&ndash;16 hrs/wk &bull; Cloud</span></div>
-        <h3 class="min-title">Cloud Deployment, Flagship Capstone &amp; Job Hunt</h3>
-        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
-          <a href="azure.html" class="min-pill" style="border-color:#10b981; color:#10b981;">Reuse: Azure Zero-Hero &rarr;</a>
-          <a href="https://www.youtube.com/watch?v=GkKNxyLp_V0" target="_blank" rel="noopener" class="min-yt-pill">&#9654; AWS &#8599;</a>
-          <a href="https://www.youtube.com/watch?v=N5rXROueKhw" target="_blank" rel="noopener" class="min-yt-pill">&#9654; GCP &#8599;</a>
-        </div>
-        <div style="font-size:0.86rem; color:var(--text-secondary);"><strong>Flagship #3:</strong> Live cloud-deployed AI system w/ auth, rate/spend caps, eval scorecard &amp; 2-min demo video.</div>
       </article>
 
     </div>
