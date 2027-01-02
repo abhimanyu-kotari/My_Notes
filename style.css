@@ -4202,3 +4202,40 @@ body {
 .min-card.accent-indigo { border-left: 3px solid #6366f1; }
 .min-card.accent-green { border-left: 3px solid #10b981; }
 .min-card.accent-blue { border-left: 3px solid #0078d4; }
+
+/* Hub pages using strict monochrome theme (data-page="notes") */
+[data-page="notes"] .hero {
+  background: var(--bg-secondary);
+}
+[data-page="notes"] .hero-badge a {
+  color: inherit;
+}
+[data-page="notes"] .nav-link {
+  color: var(--text-secondary);
+}
+[data-page="notes"] .nav-link:hover {
+  color: var(--text-primary);
+}
+[data-page="notes"] .min-card {
+  box-shadow: var(--shadow-sm);
+}
+[data-page="notes"] .min-card:hover {
+  border-color: var(--border-color-hover);
+  box-shadow: var(--shadow-md);
+}
+[data-page="notes"] .min-title a {
+  color: var(--text-primary);
+}
+[data-page="notes"] .min-title a:hover {
+  color: var(--text-primary);
+  opacity: 0.72;
+}
+[data-page="notes"] .min-card.accent-indigo,
+[data-page="notes"] .min-card.accent-green,
+[data-page="notes"] .min-card.accent-blue {
+  border-left: 1px solid var(--border-color);
+}
+[data-page="notes"][data-theme="dark"] .btn-primary:hover {
+  background: #333333 !important;
+  border-color: rgba(255, 255, 255, 0.28);
+}
