@@ -1346,16 +1346,16 @@ Found 2 errors in 1 file (checked 1 source file)</code></pre>
   </div>
   <pre><code><span class="com"># pyproject.toml — friendly starter config for real projects</span>
 <span class="cls">[tool.mypy]</span>
-<span class="kw">python_version </span>= <span class=<span class="str">"str"</span>>&quot;3.12&quot;</span>
-<span class="kw">warn_return_any </span>= <span class=<span class="str">"bool"</span>>true</span>
-<span class="kw">warn_unused_ignores </span>= <span class=<span class="str">"bool"</span>>true</span>
-<span class="kw">disallow_untyped_defs </span>= <span class=<span class="str">"bool"</span>>true</span>   # require hints on function signatures
-<span class="kw">check_untyped_defs </span>= <span class=<span class="str">"bool"</span>>true</span>      # still check bodies of older functions
+<span class="kw">python_version </span>= <span class="str">&quot;3.12&quot;</span>
+<span class="kw">warn_return_any </span>= <span class="bool">true</span>
+<span class="kw">warn_unused_ignores </span>= <span class="bool">true</span>
+<span class="kw">disallow_untyped_defs </span>= <span class="bool">true</span>   # require hints on function signatures
+<span class="kw">check_untyped_defs </span>= <span class="bool">true</span>      # still check bodies of older functions
 
 <span class="com"># Ignore a noisy third-party library that ships no type stubs</span>
 <span class="cls">[[tool.mypy.overrides]]</span>
-<span class="kw">module </span>= <span class=<span class="str">"str"</span>>&quot;some_untyped_lib.*&quot;</span>
-<span class="kw">ignore_missing_imports </span>= <span class=<span class="str">"bool"</span>>true</span></code></pre>
+<span class="kw">module </span>= <span class="str">&quot;some_untyped_lib.*&quot;</span>
+<span class="kw">ignore_missing_imports </span>= <span class="bool">true</span></code></pre>
 </div>
 
         <h3>3. Gradual Adoption Playbook (Real-World Best Practices)</h3>

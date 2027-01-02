@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>uv Package Manager: Complete Study Notes | AI Engineer Month 1</title>
+  <meta name="description" content="Complete, beginner-friendly uv study notes: replacing pip, venv, pipx, and pyenv with uv init, uv add, uv sync, uv.lock, uv run, PEP 723 scripts, uvx, and Docker.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
+        <span>Tech Notes</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="ai-eng-month-1.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 1</a>
+        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Table of Contents (Hide/Show)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+          <span class="sidebar-btn-text">Hide Contents</span>
+        </button>
+
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Backdrop Overlay for Drawer -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <!-- Docs Layout: Sticky Sidebar + Main Content -->
+  <div class="docs-layout">
+
+    <!-- Sticky Table of Contents -->
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          uv Contents
+        </div>
+        <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#intro" class="sidebar-link">1. What Is uv &amp; Why Use It?</a></li>
+        <li><a href="#install" class="sidebar-link">2. Installing &amp; Updating uv</a></li>
+        <li><a href="#python-versions" class="sidebar-link">3. Managing Python Versions</a></li>
+        <li><a href="#uv-init" class="sidebar-link">4. Initializing Projects (uv init)</a></li>
+        <li><a href="#dependencies" class="sidebar-link">5. Dependencies &amp; Groups (uv add)</a></li>
+        <li><a href="#lock-sync" class="sidebar-link">6. Lockfiles &amp; Sync (uv.lock)</a></li>
+        <li><a href="#uv-run" class="sidebar-link">7. Running Code (uv run)</a></li>
+        <li><a href="#scripts" class="sidebar-link">8. Inline Scripts (PEP 723)</a></li>
+        <li><a href="#tools" class="sidebar-link">9. Global CLI Tools (uvx / uv tool)</a></li>
+        <li><a href="#uv-pip" class="sidebar-link">10. Drop-In pip &amp; Migration</a></li>
+        <li><a href="#cache-docker" class="sidebar-link">11. Cache &amp; Docker Tips</a></li>
+        <li><a href="#tasks" class="sidebar-link">12. Practice Tasks &amp; Solutions</a></li>
+        <li><a href="#cheat-sheet" class="sidebar-link">13. Old vs uv Cheat Sheet</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Notes Content -->
+    <main class="docs-content">
+
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Month 1 &bull; Week 1</span>
+          <span class="tag">Corey Schafer Companion</span>
+          <span class="tag">Astral Toolchain</span>
+          <span class="tag">4 Solved Tasks</span>
+        </div>
+        <h1 class="lecture-main-title">uv Package &amp; Project Manager</h1>
+        <p class="lecture-lead">
+          <strong>What is this topic?</strong> <code>uv</code> is a single, ultra-fast Python tool (written in Rust by Astral, the creators of <code>ruff</code>) that manages Python versions, virtual environments, packages, lockfiles, scripts, and CLI tools all in one place.<br>
+          <strong>Why do we use it?</strong> Instead of juggling 5&ndash;6 separate slow tools (<code>pip</code>, <code>venv</code>, <code>pyenv</code>, <code>pip-tools</code>, <code>pipx</code>) and forgetting to activate environments, <code>uv</code> runs 10&ndash;100&times; faster and guarantees every teammate, CI runner, and Docker container installs the <em>exact</em> same packages.
+        </p>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.75rem; margin-bottom: 0;">
+          Companion video: <a href="https://www.youtube.com/watch?v=AMdG7IjgSPM" target="_blank" rel="noopener" style="color: var(--accent-blue); font-weight: 600;">Corey Schafer &mdash; Python Tutorial: UV (A Faster, All-in-One Package Manager to Replace Pip and Venv) &#8599;</a>.
+          <br><em>Note: YouTube blocked automated chapter/transcript access for this video, and <code>uv</code> is not installed in this environment &mdash; so exact minute timestamps, screenshots, and captured CLI outputs were intentionally omitted instead of fabricated. Commands follow the official Astral <code>uv</code> docs.</em>
+        </p>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 1: WHAT IS UV -->
+      <!-- ============================================================ -->
+      <section id="intro" class="note-section">
+        <h2><span class="section-number">01.</span> What Is <code>uv</code> &amp; Why Replace <code>pip</code> + <code>venv</code>?</h2>
+
+        <div class="concept-box">
+          <div class="concept-title">Definition: uv</div>
+          <p>
+            <strong><code>uv</code></strong> is an all-in-one Python package, project, and Python-version manager built in <strong>Rust</strong> by <strong>Astral</strong> (the team behind <code>ruff</code>). It replaces the fragmented legacy Python setup with one consistent, super-fast CLI.
+          </p>
+        </div>
+
+        <h3>1. The Toolbox Analogy</h3>
+        <p>
+          Previously, setting up one Python AI project felt like carrying six separate tools in a backpack: one installer to get Python, another command to create a <code>.venv</code>, another to activate it differently on Windows vs. Mac, another to run <code>pip install</code>, another to lock exact versions, and another (<code>pipx</code>) for global CLI tools. <strong><code>uv</code> replaces the entire bag with one fast Swiss-Army knife.</strong>
+        </p>
+
+        <h3>2. One Tool Replaces Many</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Job</th>
+                <th>Old Tool(s)</th>
+                <th>Modern <code>uv</code> Command</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Install/switch Python versions</strong></td>
+                <td><code>pyenv</code>, python.org installers</td>
+                <td><code>uv python install 3.12</code> / <code>uv python pin 3.12</code></td>
+              </tr>
+              <tr>
+                <td><strong>Create virtual environments</strong></td>
+                <td><code>python -m venv .venv</code>, <code>virtualenv</code></td>
+                <td>Auto-created by <code>uv add</code> / <code>uv sync</code> (or <code>uv venv</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Install/remove packages</strong></td>
+                <td><code>pip install</code>, <code>pip uninstall</code></td>
+                <td><code>uv add</code> / <code>uv remove</code> (or <code>uv pip install</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Pin &amp; lock exact versions</strong></td>
+                <td><code>pip freeze</code>, <code>pip-tools</code>, <code>poetry</code></td>
+                <td>Automatic cross-platform <code>uv.lock</code> + <code>uv sync</code></td>
+              </tr>
+              <tr>
+                <td><strong>Run code inside environment</strong></td>
+                <td>Activate <code>.venv</code>, then <code>python main.py</code></td>
+                <td><code>uv run main.py</code> (no activation needed!)</td>
+              </tr>
+              <tr>
+                <td><strong>Run/install global CLI tools</strong></td>
+                <td><code>pipx run</code>, <code>pipx install</code></td>
+                <td><code>uvx ruff check .</code> / <code>uv tool install ruff</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1rem; margin: 1.25rem 0;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.15rem;">
+            <h4 style="margin-top: 0; color: var(--accent-blue);">10&ndash;100&times; Faster</h4>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">Written in Rust with parallel downloads and a global cache &mdash; installs finish in seconds instead of minutes.</p>
+          </div>
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.15rem;">
+            <h4 style="margin-top: 0; color: var(--accent-blue);">Zero Activation Friction</h4>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">Forget <code>.venv\Scripts\activate</code> vs <code>source .venv/bin/activate</code>. Just prefix commands with <code>uv run</code>.</p>
+          </div>
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.15rem;">
+            <h4 style="margin-top: 0; color: var(--accent-blue);">Reproducible Builds</h4>
+            <p style="font-size: 0.9rem; margin-bottom: 0;"><code>uv.lock</code> pins exact versions and SHA-256 hashes across Windows, macOS, and Linux Docker images.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 2: INSTALLING UV -->
+      <!-- ============================================================ -->
+      <section id="install" class="note-section">
+        <h2><span class="section-number">02.</span> Installing &amp; Updating <code>uv</code></h2>
+
+        <p>
+          Install <code>uv</code> <strong>once on your machine</strong> using the standalone installer &mdash; you do not need to install it inside every project.
+        </p>
+
+        <h3>1. Windows (PowerShell)</h3>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">powershell (windows)</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># Windows (PowerShell) — official standalone installer (recommended)</span>
+<span class="func">powershell</span> <span class="num">-ExecutionPolicy</span> ByPass <span class="num">-c</span> <span class="str">&quot;irm https://astral.sh/uv/install.ps1 | iex&quot;</span>
+
+<span class="com"># Or via winget</span>
+<span class="func">winget</span> install <span class="num">--id</span>=astral-sh.uv <span class="num">-e</span>
+
+<span class="com"># Verify installation (restart terminal if command is not found)</span>
+<span class="func">uv</span> <span class="num">--version</span>
+
+<span class="com"># Update uv later in one command</span>
+<span class="func">uv</span> self update</code></pre>
+</div>
+
+        <h3>2. macOS &amp; Linux</h3>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">bash (macos / linux)</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># macOS &amp; Linux — official standalone installer</span>
+<span class="func">curl</span> <span class="num">-LsSf</span> https://astral.sh/uv/install.sh | sh
+
+<span class="com"># Or via Homebrew (macOS / Linux)</span>
+<span class="func">brew</span> install uv
+
+<span class="com"># Verify &amp; update</span>
+<span class="func">uv</span> <span class="num">--version</span>
+<span class="func">uv</span> self update</code></pre>
+</div>
+
+        <div class="callout callout-warning">
+          <div class="callout-icon">&#9888;&#65039;</div>
+          <div class="callout-content">
+            <div class="callout-title">Don&rsquo;t Install <code>uv</code> With <code>pip install uv</code> Inside Every Project!</div>
+            <p>
+              Use the standalone installer (or <code>winget</code> / <code>brew</code>) so <code>uv</code> lives globally, manages multiple Python versions cleanly, and can upgrade itself with <code>uv self update</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 3: MANAGING PYTHON VERSIONS -->
+      <!-- ============================================================ -->
+      <section id="python-versions" class="note-section">
+        <h2><span class="section-number">03.</span> Managing Python Versions (<code>uv python</code>)</h2>
+
+        <p>
+          In AI engineering, one repo might require <strong>Python 3.11</strong> (because of an older ML wheel), while your new FastAPI service uses <strong>Python 3.12</strong> or <strong>3.13</strong>. Previously you needed separate installers or <code>pyenv</code>. Now <code>uv</code> downloads and switches them automatically!
+        </p>
+
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">bash</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># See which Python versions are installed and available to download</span>
+<span class="func">uv</span> python list
+
+<span class="com"># Install specific Python versions (no separate installer needed!)</span>
+<span class="func">uv</span> python install 3.12
+<span class="func">uv</span> python install 3.11 3.13
+
+<span class="com"># Pin a Python version for the current project (creates .python-version)</span>
+<span class="func">uv</span> python pin 3.12
+
+<span class="com"># Locate the exact path to a managed Python interpreter</span>
+<span class="func">uv</span> python find 3.12</code></pre>
+</div>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">&#128161;</div>
+          <div class="callout-content">
+            <div class="callout-title">What Does <code>.python-version</code> Do?</div>
+            <p>
+              It is a tiny text file containing just the version (e.g., <code>3.12</code>). Whenever you or a teammate run <code>uv sync</code> or <code>uv run</code> inside that folder, <code>uv</code> reads <code>.python-version</code> and automatically uses (or downloads!) Python 3.12. <strong>Commit it to Git!</strong>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 4: INITIALIZING PROJECTS -->
+      <!-- ============================================================ -->
+      <section id="uv-init" class="note-section">
+        <h2><span class="section-number">04.</span> Initializing Projects (<code>uv init</code>)</h2>
+
+        <p>
+          Start every new project with <code>uv init</code> instead of manually creating folders, <code>requirements.txt</code>, and <code>venv</code>:
+        </p>
+
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">bash</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># Create a brand-new project folder</span>
+<span class="func">uv</span> init my-ai-app
+<span class="func">cd</span> my-ai-app
+
+<span class="com"># Or initialize inside an existing folder</span>
+<span class="func">uv</span> init
+
+<span class="com"># Useful variants</span>
+<span class="func">uv</span> init <span class="num">--python</span> 3.12 my-api      <span class="com"># pick Python version up front</span>
+<span class="func">uv</span> init <span class="num">--lib</span> my-package          <span class="com"># src/ layout for reusable library</span>
+<span class="func">uv</span> init <span class="num">--bare</span> minimal-app        <span class="com"># only creates pyproject.toml</span></code></pre>
+</div>
+
+        <h3>What Files Does <code>uv init</code> Create?</h3>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">project tree</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code>my-ai-app/
+├── .git/               # git repository initialized automatically
+├── .gitignore          # ignores .venv/, __pycache__/, etc.
+├── .python-version     # e.g., &quot;3.12&quot; (COMMIT THIS)
+├── README.md           # starter project description
+├── main.py             # starter script (&quot;Hello from my-ai-app!&quot;)
+├── pyproject.toml      # your project metadata &amp; deps (COMMIT THIS)
+├── uv.lock             # created on first add/sync/run (COMMIT THIS)
+└── .venv/              # auto-managed virtual env (NEVER COMMIT)</code></pre>
+</div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>File / Folder</th>
+                <th>Purpose</th>
+                <th>Commit to Git?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>pyproject.toml</code></td>
+                <td>Standard Python config listing project name, Python requirement, and direct dependencies.</td>
+                <td><strong>YES</strong></td>
+              </tr>
+              <tr>
+                <td><code>uv.lock</code></td>
+                <td>Exact locked version + hash of <em>every</em> direct and indirect package across OSes.</td>
+                <td><strong>YES</strong></td>
+              </tr>
+              <tr>
+                <td><code>.python-version</code></td>
+                <td>Default Python version used by <code>uv</code> inside this project.</td>
+                <td><strong>YES</strong></td>
+              </tr>
+              <tr>
+                <td><code>.venv/</code></td>
+                <td>Local installed packages for your machine only (rebuilt instantly with <code>uv sync</code>).</td>
+                <td><strong>NO (ignored)</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 5: ADDING DEPENDENCIES -->
+      <!-- ============================================================ -->
+      <section id="dependencies" class="note-section">
+        <h2><span class="section-number">05.</span> Adding, Grouping &amp; Removing Dependencies (<code>uv add</code>)</h2>
+
+        <p>
+          When you run <code>uv add</code>, three things happen in one shot: (1) if <code>.venv/</code> doesn&rsquo;t exist yet, <code>uv</code> creates it, (2) it records the package in <code>pyproject.toml</code>, and (3) it resolves, updates <code>uv.lock</code>, and installs everything into <code>.venv/</code>.
+        </p>
+
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">bash</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># Add runtime dependencies (auto-creates .venv, updates pyproject.toml &amp; uv.lock!)</span>
+<span class="func">uv</span> add fastapi pydantic httpx
+
+<span class="com"># Add with extras (quotes needed for brackets in some shells)</span>
+<span class="func">uv</span> add <span class="str">&quot;fastapi[standard]&quot;</span>
+
+<span class="com"># Add with version constraint</span>
+<span class="func">uv</span> add <span class="str">&quot;httpx&gt;=0.27,&lt;1.0&quot;</span>
+
+<span class="com"># Add development-only tools (kept separate from production!)</span>
+<span class="func">uv</span> add <span class="num">--dev</span> pytest mypy ruff
+
+<span class="com"># Add a custom dependency group (e.g., docs or notebooks)</span>
+<span class="func">uv</span> add <span class="num">--group</span> notebooks jupyter ipykernel
+
+<span class="com"># Remove a dependency cleanly (also removes unused sub-dependencies!)</span>
+<span class="func">uv</span> remove httpx
+
+<span class="com"># Inspect the full dependency tree</span>
+<span class="func">uv</span> tree</code></pre>
+</div>
+
+        <h3>What <code>pyproject.toml</code> Looks Like Afterward</h3>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">pyproject.toml</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="cls">[project]</span>
+<span class="kw">name </span>= <span class="str">&quot;my-ai-app&quot;</span>
+<span class="kw">version </span>= <span class="str">&quot;0.1.0&quot;</span>
+<span class="kw">description </span>= <span class="str">&quot;FastAPI + LLM backend&quot;</span>
+<span class="kw">readme </span>= <span class="str">&quot;README.md&quot;</span>
+<span class="kw">requires-python </span>= &quot;&gt;=3.12&quot;
+<span class="kw">dependencies </span>= [
+<span class="kw">    &quot;fastapi[standard]&gt;</span>=0.115.0&quot;,
+<span class="kw">    &quot;httpx&gt;</span>=0.27,&lt;1.0&quot;,
+<span class="kw">    &quot;pydantic&gt;</span>=2.10.0&quot;,
+]
+
+<span class="cls">[dependency-groups]</span>
+<span class="kw">dev </span>= [
+<span class="kw">    &quot;mypy&gt;</span>=1.13.0&quot;,
+<span class="kw">    &quot;pytest&gt;</span>=8.3.0&quot;,
+<span class="kw">    &quot;ruff&gt;</span>=0.8.0&quot;,
+]</code></pre>
+</div>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">&#128161;</div>
+          <div class="callout-content">
+            <div class="callout-title">Always Separate Runtime vs. Dev Dependencies!</div>
+            <p>
+              Put libraries your app <em>actually needs to run</em> (like <code>fastapi</code>, <code>pydantic</code>, <code>httpx</code>) under <code>uv add</code>. Put tools you only need while coding/testing (<code>pytest</code>, <code>mypy</code>, <code>ruff</code>) under <code>uv add --dev</code> so your production Docker image stays lean and secure.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 6: LOCKFILES & SYNC -->
+      <!-- ============================================================ -->
+      <section id="lock-sync" class="note-section">
+        <h2><span class="section-number">06.</span> Lockfiles &amp; Reproducibility (<code>uv.lock</code> &amp; <code>uv sync</code>)</h2>
+
+        <div class="concept-box">
+          <div class="concept-title">The Shopping List vs. Exact Receipt Analogy</div>
+          <p>
+            <strong><code>pyproject.toml</code></strong> is your <em>shopping list</em>: &ldquo;I need <code>fastapi</code> and <code>pydantic&gt;=2.10</code>.&rdquo;<br>
+            <strong><code>uv.lock</code></strong> is the <em>exact store receipt</em>: &ldquo;You bought <code>pydantic 2.13.4</code> plus exact SHA-256 checksums for every sub-dependency.&rdquo;<br>
+            <strong><code>uv sync</code></strong> makes your local <code>.venv/</code> match that exact receipt &mdash; adding missing packages and removing leftovers!
+          </p>
+        </div>
+
+        <h3>Key Sync &amp; Lock Commands</h3>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">bash</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># Recreate the exact .venv after cloning a repo</span>
+<span class="func">uv</span> sync
+
+<span class="com"># Production install: skip dev tools (smaller Docker image!)</span>
+<span class="func">uv</span> sync <span class="num">--no-dev</span>
+
+<span class="com"># CI safety check: FAIL instead of silently updating uv.lock</span>
+<span class="func">uv</span> sync <span class="num">--locked</span>
+
+<span class="com"># Check if uv.lock still matches pyproject.toml (does not install)</span>
+<span class="func">uv</span> lock <span class="num">--check</span>
+
+<span class="com"># Upgrade ALL packages to latest allowed versions</span>
+<span class="func">uv</span> lock <span class="num">--upgrade</span>
+
+<span class="com"># Upgrade ONE specific package safely</span>
+<span class="func">uv</span> lock <span class="num">--upgrade-package</span> pydantic</code></pre>
+</div>
+
+        <div class="callout callout-warning">
+          <div class="callout-icon">&#9888;&#65039;</div>
+          <div class="callout-content">
+            <div class="callout-title">Never Edit <code>uv.lock</code> by Hand &mdash; and Don&rsquo;t Ignore It!</div>
+            <p>
+              Always commit <code>uv.lock</code> to Git so your laptop, your teammate&rsquo;s Mac, and your Linux CI/Docker builds get identical dependencies. In CI and Docker, pass <strong><code>--locked</code></strong> so a forgotten lock update fails loudly instead of installing random newer versions.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 7: UV RUN -->
+      <!-- ============================================================ -->
+      <section id="uv-run" class="note-section">
+        <h2><span class="section-number">07.</span> Running Code Without Activating <code>.venv</code> (<code>uv run</code>)</h2>
+
+        <p>
+          In the old workflow, forgetting to run <code>source .venv/bin/activate</code> (or <code>.venv\Scripts\Activate.ps1</code> on Windows) caused endless <code>ModuleNotFoundError</code> errors. With <code>uv run</code>, <code>uv</code> verifies the lockfile, syncs <code>.venv</code> if needed, and executes your command inside the project environment automatically:
+        </p>
+
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">bash</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># Run a Python script inside .venv (no manual activate needed!)</span>
+<span class="func">uv</span> run main.py
+
+<span class="com"># Run Python module or interactive REPL</span>
+<span class="func">uv</span> run python <span class="num">-m</span> http.server 8000
+<span class="func">uv</span> run python
+
+<span class="com"># Run installed dev tools directly from the project environment</span>
+<span class="func">uv</span> run pytest
+<span class="func">uv</span> run mypy src/
+<span class="func">uv</span> run ruff check .
+
+<span class="com"># Run with a temporary one-off package (does NOT edit pyproject.toml!)</span>
+<span class="func">uv</span> run <span class="num">--with</span> rich python demo.py
+
+<span class="com"># Run using a different Python version on the fly</span>
+<span class="func">uv</span> run <span class="num">--python</span> 3.11 main.py</code></pre>
+</div>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">&#128161;</div>
+          <div class="callout-content">
+            <div class="callout-title">Handy Trick: <code>uv run --with</code></div>
+            <p>
+              Need to quickly test a library (like <code>rich</code> or <code>polars</code>) without permanently adding it to <code>pyproject.toml</code>? Run <code>uv run --with rich python test.py</code>. It grabs <code>rich</code> from cache for that one run and leaves your project spotless!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 8: INLINE SCRIPTS (PEP 723) -->
+      <!-- ============================================================ -->
+      <section id="scripts" class="note-section">
+        <h2><span class="section-number">08.</span> Single-File Scripts With Inline Metadata (PEP 723)</h2>
+
+        <p>
+          Sometimes you just want to share <strong>one single <code>.py</code> file</strong> (a data-cleanup script, a quick API check, or a cron job) that depends on <code>httpx</code> or <code>pandas</code> &mdash; without creating an entire project folder and <code>pyproject.toml</code>. <strong>PEP 723</strong> lets you declare dependencies inside a comment block at the top of the file!
+        </p>
+
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">bash</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># 1. Create a standalone script with a Python version header</span>
+<span class="func">uv</span> init <span class="num">--script</span> fetch_quote.py <span class="num">--python</span> 3.12
+
+<span class="com"># 2. Declare its dependencies right inside the file header</span>
+<span class="func">uv</span> add <span class="num">--script</span> fetch_quote.py httpx
+
+<span class="com"># 3. Run it anywhere — uv installs httpx in an isolated cache env!</span>
+<span class="func">uv</span> run fetch_quote.py</code></pre>
+</div>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">fetch_quote.py (PEP 723)</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># /// script</span>
+<span class="com"># requires-python = &quot;&gt;=3.12&quot;</span>
+<span class="com"># dependencies = [</span>
+<span class="com">#     &quot;httpx&gt;=0.27.0&quot;,</span>
+<span class="com"># ]</span>
+<span class="com"># ///</span>
+
+<span class="kw">import</span> httpx
+
+resp = httpx.<span class="func">get</span>(<span class="str">&quot;https://api.github.com/zen&quot;</span>, timeout=<span class="num">10.0</span>)
+<span class="func">print</span>(<span class="str">&quot;Status:&quot;</span>, resp.status_code)
+<span class="func">print</span>(<span class="str">&quot;Message:&quot;</span>, resp.text)</code></pre>
+</div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 9: GLOBAL CLI TOOLS (UVX / UV TOOL) -->
+      <!-- ============================================================ -->
+      <section id="tools" class="note-section">
+        <h2><span class="section-number">09.</span> Global CLI Tools (<code>uvx</code> &amp; <code>uv tool</code>)</h2>
+
+        <p>
+          Command-line Python apps like <code>ruff</code>, <code>httpie</code>, or <code>black</code> shouldn&rsquo;t be dumped into your system Python (where their dependencies clash). <code>uv tool</code> replaces <strong><code>pipx</code></strong> by giving each CLI tool its own tiny isolated environment &mdash; and <strong><code>uvx</code></strong> is a shorthand for <code>uv tool run</code> (just like Node&rsquo;s <code>npx</code>!).
+        </p>
+
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">bash</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># Run a CLI tool ONCE without permanently installing it (uvx = uv tool run)</span>
+<span class="func">uvx</span> ruff check .
+<span class="func">uvx</span> ruff format .
+<span class="func">uvx</span> cowsay <span class="num">-t</span> <span class="str">&quot;Hello from uv!&quot;</span>
+
+<span class="com"># Run a specific tool version ephemerally</span>
+<span class="func">uvx</span> ruff@0.8.0 <span class="num">--version</span>
+
+<span class="com"># Permanently install a CLI tool globally in its own isolated env</span>
+<span class="func">uv</span> tool install ruff
+<span class="func">uv</span> tool install httpie
+
+<span class="com"># Manage installed global tools</span>
+<span class="func">uv</span> tool list
+<span class="func">uv</span> tool upgrade <span class="num">--all</span>
+<span class="func">uv</span> tool uninstall httpie</code></pre>
+</div>
+
+        <h3>Which Command Should I Pick?</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Command</th>
+                <th>Where It Lives</th>
+                <th>Best For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>uv add --dev ruff</code></td>
+                <td>Inside this project&rsquo;s <code>pyproject.toml</code> + <code>uv.lock</code></td>
+                <td>Team repos where everyone must use the <strong>exact same version</strong> of <code>ruff</code>/<code>mypy</code>/<code>pytest</code>.</td>
+              </tr>
+              <tr>
+                <td><code>uvx ruff check .</code></td>
+                <td>Temporary isolated cache env</td>
+                <td>Trying a CLI tool once or running it quickly without polluting anything.</td>
+              </tr>
+              <tr>
+                <td><code>uv tool install ruff</code></td>
+                <td>Global isolated env on your <code>PATH</code></td>
+                <td>Everyday CLI utilities you use across <em>all</em> folders on your laptop.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 10: UV PIP & MIGRATION -->
+      <!-- ============================================================ -->
+      <section id="uv-pip" class="note-section">
+        <h2><span class="section-number">10.</span> Drop-In <code>pip</code> Interface (<code>uv pip</code>) &amp; Migrating Old Projects</h2>
+
+        <p>
+          Working on a legacy repo, Colab notebook, or tutorial that only uses <code>requirements.txt</code>? You can still get <code>uv</code>&rsquo;s blazing speed using its <code>pip</code>-compatible interface:
+        </p>
+
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">bash</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># Manual virtual environment + fast pip replacement</span>
+<span class="func">uv</span> venv                        <span class="com"># creates .venv in milliseconds</span>
+<span class="func">uv</span> venv <span class="num">--python</span> 3.12 .venv    <span class="com"># specify Python version</span>
+
+<span class="com"># Install packages into .venv (drop-in replacement for pip)</span>
+<span class="func">uv</span> pip install fastapi uvicorn
+<span class="func">uv</span> pip install <span class="num">-r</span> requirements.txt
+
+<span class="com"># Inspect or lock using traditional requirements files</span>
+<span class="func">uv</span> pip list
+<span class="func">uv</span> pip freeze &gt; requirements.txt
+<span class="func">uv</span> pip compile requirements.in <span class="num">-o</span> requirements.txt
+<span class="func">uv</span> pip sync requirements.txt</code></pre>
+</div>
+
+        <h3>Migrating an Existing <code>requirements.txt</code> Project to Modern <code>uv</code></h3>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">bash</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># Step 1: Go to your existing requirements.txt project</span>
+<span class="func">cd</span> old-project
+
+<span class="com"># Step 2: Create pyproject.toml and .python-version</span>
+<span class="func">uv</span> init <span class="num">--bare</span>
+<span class="func">uv</span> python pin 3.12
+
+<span class="com"># Step 3: Import existing dependencies into pyproject.toml + uv.lock</span>
+<span class="func">uv</span> add <span class="num">-r</span> requirements.txt
+
+<span class="com"># Step 4: Verify everything runs cleanly</span>
+<span class="func">uv</span> run pytest
+
+<span class="com"># Step 5: Export back to requirements.txt only if a legacy host needs it</span>
+<span class="func">uv</span> export <span class="num">--format</span> requirements-txt <span class="num">--no-hashes</span> <span class="num">-o</span> requirements.txt</code></pre>
+</div>
+
+        <div class="callout callout-warning">
+          <div class="callout-icon">&#9888;&#65039;</div>
+          <div class="callout-content">
+            <div class="callout-title">Don&rsquo;t Mix <code>uv pip install</code> Into a <code>uv.lock</code> Project</div>
+            <p>
+              <code>uv pip install</code> modifies <code>.venv</code> directly <em>without</em> updating <code>pyproject.toml</code> or <code>uv.lock</code> &mdash; so the next <code>uv sync</code> will uninstall it! Use <code>uv add</code> in modern projects, and reserve <code>uv pip</code> for legacy <code>requirements.txt</code> setups.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 11: CACHE & DOCKER -->
+      <!-- ============================================================ -->
+      <section id="cache-docker" class="note-section">
+        <h2><span class="section-number">11.</span> Global Cache &amp; Production Dockerfile Preview</h2>
+
+        <h3>1. How <code>uv</code> Saves Both Time &amp; Disk Space</h3>
+        <p>
+          Instead of re-downloading and duplicating <code>numpy</code> or <code>pydantic</code> 10 times across 10 projects, <code>uv</code> stores one shared cache and links files into each <code>.venv</code> (using hardlinks/copy-on-write when supported by your OS).
+        </p>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">bash</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># Check where uv stores its shared package cache</span>
+<span class="func">uv</span> cache dir
+
+<span class="com"># Remove unused cached packages or wipe the cache completely</span>
+<span class="func">uv</span> cache prune
+<span class="func">uv</span> cache clean</code></pre>
+</div>
+
+        <h3>2. Starter Production <code>Dockerfile</code> (Your Week 4 Preview!)</h3>
+        <p>
+          Notice the clever Docker layer caching trick below: copying <strong>only</strong> <code>pyproject.toml</code> and <code>uv.lock</code> first means editing your Python code doesn&rsquo;t force Docker to reinstall packages!
+        </p>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">Dockerfile</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">FROM</span> python:3.12-slim
+
+<span class="com"># Copy only the uv binary from Astral&#x27;s official image</span>
+<span class="kw">COPY</span> <span class="num">--from=ghcr.io/astral-sh/uv:latest</span> /uv /uvx /bin/
+
+<span class="kw">WORKDIR</span> /app
+
+<span class="com"># Copy lockfiles FIRST so Docker caches installed packages!</span>
+<span class="kw">COPY</span> pyproject.toml uv.lock ./
+<span class="kw">RUN</span> uv sync <span class="num">--locked</span> <span class="num">--no-dev</span> <span class="num">--no-install-project</span>
+
+<span class="com"># Now copy your source code and run your API</span>
+<span class="kw">COPY</span> . .
+<span class="kw">EXPOSE</span> 8000
+<span class="kw">CMD</span> [&quot;uv&quot;, &quot;run&quot;, &quot;--no-dev&quot;, &quot;uvicorn&quot;, &quot;main:app&quot;, &quot;--host&quot;, &quot;0.0.0.0&quot;, &quot;--port&quot;, &quot;8000&quot;]</code></pre>
+</div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 12: PRACTICE TASKS & SOLUTIONS -->
+      <!-- ============================================================ -->
+      <section id="tasks" class="note-section">
+        <h2><span class="section-number">12.</span> Practice Tasks &amp; Complete Solutions</h2>
+        <p>
+          Write the exact <code>uv</code> commands yourself first, then expand each solution to double-check flags and best practices.
+        </p>
+
+        <div class="task-card">
+          <div class="task-card-header">
+            <span class="task-number">Task 01</span>
+            <span class="tag">Project Bootstrap</span>
+          </div>
+          <div class="task-problem">
+            Initialize a new project named <code>ai-api</code> pinned to Python <code>3.12</code>, add runtime packages <code>fastapi[standard]</code>, <code>pydantic</code>, and <code>httpx</code>, add dev tools <code>pytest</code>, <code>mypy</code>, and <code>ruff</code>, then start the FastAPI dev server without manually activating <code>.venv</code>.
+          </div>
+          <details class="solution-details">
+            <summary class="solution-summary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              View Commands
+            </summary>
+            <div class="solution-body">
+              <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">bash</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="func">uv</span> init ai-api <span class="num">--python</span> 3.12
+<span class="func">cd</span> ai-api
+<span class="func">uv</span> add <span class="str">&quot;fastapi[standard]&quot;</span> pydantic httpx
+<span class="func">uv</span> add <span class="num">--dev</span> pytest mypy ruff
+<span class="func">uv</span> run fastapi dev main.py</code></pre>
+</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="task-card">
+          <div class="task-card-header">
+            <span class="task-number">Task 02</span>
+            <span class="tag">Team Reproducibility</span>
+          </div>
+          <div class="task-problem">
+            You just cloned a teammate&rsquo;s repo containing <code>pyproject.toml</code> and <code>uv.lock</code> (no <code>.venv/</code>). Recreate the exact environment safely so it fails if the lockfile is stale, then run the test suite.
+          </div>
+          <details class="solution-details">
+            <summary class="solution-summary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              View Commands
+            </summary>
+            <div class="solution-body">
+              <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">bash</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="func">git</span> clone https://github.com/team/ai-api.git
+<span class="func">cd</span> ai-api
+<span class="func">uv</span> sync <span class="num">--locked</span>      <span class="com"># installs exact versions from uv.lock into .venv</span>
+<span class="func">uv</span> run pytest         <span class="com"># runs tests without manually activating .venv</span></code></pre>
+</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="task-card">
+          <div class="task-card-header">
+            <span class="task-number">Task 03</span>
+            <span class="tag">PEP 723 Script</span>
+          </div>
+          <div class="task-problem">
+            Turn an existing standalone script <code>check_api.py</code> (which imports <code>requests</code>) into a self-contained single-file script with inline metadata, then run it.
+          </div>
+          <details class="solution-details">
+            <summary class="solution-summary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              View Commands
+            </summary>
+            <div class="solution-body">
+              <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">bash</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="func">uv</span> add <span class="num">--script</span> check_api.py requests
+<span class="func">uv</span> run check_api.py</code></pre>
+</div>
+<div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">check_api.py header</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># check_api.py now begins with this PEP 723 header automatically:</span>
+<span class="com"># /// script</span>
+<span class="com"># requires-python = &quot;&gt;=3.12&quot;</span>
+<span class="com"># dependencies = [</span>
+<span class="com">#     &quot;requests&quot;,</span>
+<span class="com"># ]</span>
+<span class="com"># ///</span></code></pre>
+</div>
+            </div>
+          </details>
+        </div>
+
+        <div class="task-card">
+          <div class="task-card-header">
+            <span class="task-number">Task 04</span>
+            <span class="tag">Legacy Migration</span>
+          </div>
+          <div class="task-problem">
+            Migrate an older folder <code>legacy-app</code> containing <code>requirements.txt</code> to a modern <code>uv</code> project using Python <code>3.12</code>, verify tests run, and export a hash-free <code>requirements.txt</code> for a legacy host.
+          </div>
+          <details class="solution-details">
+            <summary class="solution-summary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              View Commands
+            </summary>
+            <div class="solution-body">
+              <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">bash</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="func">cd</span> legacy-app
+<span class="func">uv</span> init <span class="num">--bare</span>
+<span class="func">uv</span> python pin 3.12
+<span class="func">uv</span> add <span class="num">-r</span> requirements.txt
+<span class="func">uv</span> run python <span class="num">-m</span> pytest
+<span class="func">uv</span> export <span class="num">--format</span> requirements-txt <span class="num">--no-hashes</span> <span class="num">-o</span> requirements.txt</code></pre>
+</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 13: SUMMARY & CHEAT SHEET -->
+      <!-- ============================================================ -->
+      <section id="cheat-sheet" class="note-section">
+        <h2><span class="section-number">13.</span> Summary: Old Way vs. <code>uv</code> Cheat Sheet</h2>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Task</th>
+                <th>Old Way</th>
+                <th>Modern <code>uv</code> Command</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Install Python 3.12</strong></td><td>Download installer / <code>pyenv install</code></td><td><code>uv python install 3.12</code></td></tr>
+              <tr><td><strong>Pin Python version</strong></td><td><code>pyenv local 3.12</code></td><td><code>uv python pin 3.12</code></td></tr>
+              <tr><td><strong>Start new project</strong></td><td><code>mkdir</code> + <code>venv</code> + manual files</td><td><code>uv init my-app</code></td></tr>
+              <tr><td><strong>Create virtual env</strong></td><td><code>python -m venv .venv</code></td><td>Automatic (or <code>uv venv</code>)</td></tr>
+              <tr><td><strong>Add package</strong></td><td><code>pip install httpx</code></td><td><code>uv add httpx</code></td></tr>
+              <tr><td><strong>Add dev tool</strong></td><td><code>pip install pytest</code> + separate file</td><td><code>uv add --dev pytest</code></td></tr>
+              <tr><td><strong>Remove package</strong></td><td><code>pip uninstall httpx</code></td><td><code>uv remove httpx</code></td></tr>
+              <tr><td><strong>Inspect dep tree</strong></td><td><code>pipdeptree</code></td><td><code>uv tree</code></td></tr>
+              <tr><td><strong>Lock versions</strong></td><td><code>pip-compile</code> / <code>poetry lock</code></td><td><code>uv lock</code> (or automatic)</td></tr>
+              <tr><td><strong>Check lock freshness</strong></td><td>Manual diff</td><td><code>uv lock --check</code></td></tr>
+              <tr><td><strong>Reproduce repo env</strong></td><td>Activate + <code>pip install -r ...</code></td><td><code>uv sync --locked</code></td></tr>
+              <tr><td><strong>Prod-only install</strong></td><td>Separate <code>requirements-prod.txt</code></td><td><code>uv sync --locked --no-dev</code></td></tr>
+              <tr><td><strong>Upgrade one package</strong></td><td><code>pip install -U pydantic</code></td><td><code>uv lock --upgrade-package pydantic</code></td></tr>
+              <tr><td><strong>Run script/tests</strong></td><td>Activate <code>.venv</code> + <code>pytest</code></td><td><code>uv run pytest</code></td></tr>
+              <tr><td><strong>Single-file script deps</strong></td><td>Create throwaway venv</td><td><code>uv add --script f.py pkg</code> + <code>uv run f.py</code></td></tr>
+              <tr><td><strong>Run CLI tool once</strong></td><td><code>pipx run ruff check .</code></td><td><code>uvx ruff check .</code></td></tr>
+              <tr><td><strong>Install global CLI tool</strong></td><td><code>pipx install ruff</code></td><td><code>uv tool install ruff</code></td></tr>
+              <tr><td><strong>Export requirements</strong></td><td><code>pip freeze &gt; requirements.txt</code></td><td><code>uv export --format requirements-txt --no-hashes -o requirements.txt</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div>
+        <strong>Tech Notes</strong> &mdash; uv Package Manager (AI Engineer Month 1)
+      </div>
+      <div>
+        <a href="ai-eng-month-1.html" style="color: var(--accent-blue); margin-right: 1rem;">&larr; Back to Month 1</a>
+        <a href="#intro" style="color: var(--accent-blue);">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
