@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-page="notes">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Type Hints: Basic Annotations to Advanced Generics | AI Engineer Month 1</title>
+  <meta name="description" content="Complete, beginner-friendly Python Type Hints study notes covering basic annotations, generics, Optional/Union, TypedDict, dataclasses, Pydantic, Protocol, TypeVar, and mypy.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="nav-brand">
+        <div class="nav-brand-logo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg></div>
+        <span>Tech Notes</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="ai-eng-month-1.html" class="nav-link" style="font-size: 0.9rem; white-space: nowrap;">&larr; Month 1</a>
+        <button id="sidebarToggleBtn" class="btn-toggle-sidebar" aria-label="Toggle Sidebar" title="Toggle Table of Contents (Hide/Show)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
+          <span class="sidebar-btn-text">Hide Contents</span>
+        </button>
+
+        <button id="themeToggleBtn" class="btn-icon" aria-label="Toggle Theme" title="Toggle Dark/Light Mode">
+          <span class="theme-toggle-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          </span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Mobile Backdrop Overlay for Drawer -->
+  <div id="sidebarBackdrop" class="sidebar-backdrop"></div>
+
+  <!-- Docs Layout: Sticky Sidebar + Main Content -->
+  <div class="docs-layout">
+
+    <!-- Sticky Table of Contents -->
+    <aside class="sidebar" id="sidebarNav">
+      <div class="sidebar-header">
+        <div class="sidebar-title">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+          Type Hints Contents
+        </div>
+        <button id="sidebarCloseBtn" class="btn-close-sidebar" aria-label="Close Sidebar" title="Hide Sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <ul class="sidebar-nav">
+        <li><a href="#intro" class="sidebar-link">1. What Are Type Hints?</a></li>
+        <li><a href="#basic-annotations" class="sidebar-link">2. Basic Annotations</a></li>
+        <li><a href="#collections" class="sidebar-link">3. Collections &amp; Built-In Generics</a></li>
+        <li><a href="#generic-inputs" class="sidebar-link">4. Generic Inputs vs Specific Outputs</a></li>
+        <li><a href="#union-optional" class="sidebar-link">5. Union, Optional &amp; | Syntax</a></li>
+        <li><a href="#special-types" class="sidebar-link">6. Any, Literal, Final &amp; Callable</a></li>
+        <li><a href="#type-aliases" class="sidebar-link">7. Type Aliases &amp; type Statement</a></li>
+        <li><a href="#structured-data" class="sidebar-link">8. TypedDict, Dataclasses &amp; Pydantic</a></li>
+        <li><a href="#generics" class="sidebar-link">9. Generics &amp; TypeVar</a></li>
+        <li><a href="#protocols" class="sidebar-link">10. Protocol, Self &amp; Forward Refs</a></li>
+        <li><a href="#static-checkers" class="sidebar-link">11. Static Checkers (mypy / pyright)</a></li>
+        <li><a href="#tasks" class="sidebar-link">12. Practice Tasks &amp; Solutions</a></li>
+        <li><a href="#cheat-sheet" class="sidebar-link">13. Summary &amp; Cheat Sheet</a></li>
+      </ul>
+    </aside>
+
+    <!-- Main Notes Content -->
+    <main class="docs-content">
+
+      <div class="lecture-header">
+        <div class="lecture-badge-row">
+          <span class="card-badge badge-active">Month 1 &bull; Week 1</span>
+          <span class="tag">Corey Schafer Companion</span>
+          <span class="tag">Python 3.9&ndash;3.14</span>
+          <span class="tag">4 Solved Tasks</span>
+        </div>
+        <h1 class="lecture-main-title">Python Type Hints</h1>
+        <p class="lecture-lead">
+          <strong>What is this topic?</strong> Type hints are optional labels you add to variables, function inputs, and return values to state what kind of data is expected&mdash;like writing <em>&ldquo;Books&rdquo;</em> or <em>&ldquo;Glass&rdquo;</em> on the outside of a moving box.<br>
+          <strong>Why do we use it?</strong> They catch bugs <em>before</em> you run your code, unlock sharp IDE autocomplete, act as always-accurate documentation, and power modern AI tools like <strong>FastAPI</strong> and <strong>Pydantic v2</strong>.
+        </p>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.75rem; margin-bottom: 0;">
+          Companion video: <a href="https://www.youtube.com/watch?v=RwH2UzC2rIo" target="_blank" rel="noopener" style="color: var(--accent-blue); font-weight: 600;">Corey Schafer &mdash; Python Tutorial: Type Hints (From Basic Annotations to Advanced Generics) &#8599;</a>.
+          <br>All code outputs below were executed live on <strong>Python 3.14.0</strong> (with <strong>Pydantic 2.13.4</strong>). <em>Note: YouTube blocked automated chapter/transcript access for this video, so exact minute timestamps and screenshots were intentionally omitted instead of guessed.</em>
+        </p>
+      </div>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 1: WHAT ARE TYPE HINTS -->
+      <!-- ============================================================ -->
+      <section id="intro" class="note-section">
+        <h2><span class="section-number">01.</span> What Are Type Hints &amp; Why Use Them?</h2>
+
+        <div class="concept-box">
+          <div class="concept-title">Definition: Type Hints (Type Annotations)</div>
+          <p>
+            Introduced in <strong>PEP 484</strong>, <strong>type hints</strong> are optional notes written right inside your Python code telling humans, editors (like VS Code), and static checker tools (like <code>mypy</code> or <code>pyright</code>) what data type a variable holds, what types a function accepts, and what type it returns.
+          </p>
+        </div>
+
+        <h3>1. The Moving-Box Analogy</h3>
+        <p>
+          Think of variables as cardboard boxes during a house move:
+        </p>
+        <ul>
+          <li><strong>Without type hints:</strong> Every box is blank. To know if it holds plates (<code>list[str]</code>) or power tools (<code>dict[str, float]</code>), you have to stop, cut open the tape, and inspect what is inside (read the whole function body).</li>
+          <li><strong>With type hints:</strong> Every box has a clear marker label on the outside. Anyone walking past&mdash;you in 3 months, a teammate, or VS Code&mdash;knows immediately what belongs inside without unpacking everything.</li>
+        </ul>
+
+        <h3>2. Dynamic vs. Static vs. Gradual Typing</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Style</th>
+                <th>Example Languages</th>
+                <th>When Types Are Checked</th>
+                <th>Feel</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Dynamic Typing</strong></td>
+                <td>Plain Python, JavaScript</td>
+                <td>Only at <strong>runtime</strong> (when the line actually executes).</td>
+                <td>Fast to prototype, but typos/wrong types crash late in production.</td>
+              </tr>
+              <tr>
+                <td><strong>Static Typing</strong></td>
+                <td>Java, C++, Go, Rust</td>
+                <td>At <strong>compile time</strong> (before the program can even run).</td>
+                <td>Very safe and fast, but you must type everything up front.</td>
+              </tr>
+              <tr>
+                <td><strong>Gradual Typing</strong></td>
+                <td><strong>Python + Type Hints</strong>, TypeScript</td>
+                <td>Optional <strong>static check</strong> via <code>mypy</code>/<code>pyright</code> while staying dynamic at runtime.</td>
+                <td>Best of both worlds: add hints where safety matters, skip them in quick scripts!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. Proof That Python Does NOT Enforce Hints at Runtime</h3>
+        <div class="callout callout-warning">
+          <div class="callout-icon">&#9888;&#65039;</div>
+          <div class="callout-content">
+            <div class="callout-title">Biggest Beginner Misconception</div>
+            <p>
+              Adding <code>a: int, b: int</code> will <strong>NOT</strong> stop Python from running <code>add("hi ", "there")</code>! Type hints are metadata stored for tools, not runtime locks. Watch what Python actually prints below:
+            </p>
+          </div>
+        </div>
+
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">def</span> <span class="func">add</span>(a: <span class="func">int</span>, b: <span class="func">int</span>) -&gt; <span class="func">int</span>:
+    <span class="kw">return</span> a + b
+
+<span class="func">print</span>(<span class="str">&quot;Valid call:&quot;</span>, <span class="func">add</span>(<span class="num">3</span>, <span class="num">5</span>))
+<span class="com"># Python ignores type hints at runtime — it happily runs this!</span>
+<span class="func">print</span>(<span class="str">&quot;Wrong type at runtime:&quot;</span>, <span class="func">add</span>(<span class="str">&quot;hi &quot;</span>, <span class="str">&quot;there&quot;</span>))</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>Valid call: 8
+Wrong type at runtime: hi there</code></pre>
+</div>
+
+        <h3>4. Hinting vs. Checking vs. Validation (Know the Difference!)</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1rem; margin: 1.25rem 0;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.15rem;">
+            <h4 style="margin-top: 0; color: var(--accent-blue);">1. Type Hinting</h4>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">Writing the label (<code>x: int</code>) inside Python code. Zero runtime cost. Helps humans and IDEs read your intent.</p>
+          </div>
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.15rem;">
+            <h4 style="margin-top: 0; color: var(--accent-blue);">2. Static Type Checking</h4>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">Running <strong><code>mypy</code></strong> or <strong><code>pyright</code></strong> (or VS Code Pylance) <em>before</em> running your app to catch mismatches like passing <code>str</code> into an <code>int</code> slot.</p>
+          </div>
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.15rem;">
+            <h4 style="margin-top: 0; color: var(--accent-blue);">3. Runtime Validation</h4>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">Using <strong><code>isinstance()</code></strong> or <strong>Pydantic</strong> to actually reject bad external JSON coming from users, APIs, or LLMs while the app is live.</p>
+          </div>
+        </div>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">&#128161;</div>
+          <div class="callout-content">
+            <div class="callout-title">Why AI Engineers Learn Type Hints First</div>
+            <p>
+              In Month 1 Week 2, <strong>FastAPI</strong> reads your Python type hints to auto-validate HTTP requests, generate Swagger API docs, and serialize JSON responses. <strong>Pydantic</strong> reads those exact same hints to force LLMs to return structured, trustworthy JSON instead of messy text!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 2: BASIC ANNOTATIONS -->
+      <!-- ============================================================ -->
+      <section id="basic-annotations" class="note-section">
+        <h2><span class="section-number">02.</span> Basic Annotations (Variables, Params &amp; Returns)</h2>
+
+        <div class="concept-box">
+          <div class="concept-title">The Core Syntax Pattern</div>
+          <p>
+            Variables use a colon: <code>variable_name: type = value</code><br>
+            Functions use colons on parameters and an arrow on the return: <code>def func(param: type = default) -&gt; return_type:</code>
+          </p>
+        </div>
+
+        <h3>1. Side-by-Side: Untyped vs. Typed</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>What You Annotate</th>
+                <th>Without Hint</th>
+                <th>With Type Hint</th>
+                <th>What Tools Learn</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Simple variable</strong></td>
+                <td><code>age = 24</code></td>
+                <td><code>age: int = 24</code></td>
+                <td><code>age</code> must stay an integer.</td>
+              </tr>
+              <tr>
+                <td><strong>Declared early</strong></td>
+                <td><em>(impossible)</em></td>
+                <td><code>token_count: int</code></td>
+                <td>Reserves the label before assigning a value later.</td>
+              </tr>
+              <tr>
+                <td><strong>Function parameter</strong></td>
+                <td><code>def greet(name):</code></td>
+                <td><code>def greet(name: str):</code></td>
+                <td>Caller must pass text, so IDE suggests <code>.upper()</code>, <code>.strip()</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Default parameter</strong></td>
+                <td><code>def f(n=5):</code></td>
+                <td><code>def f(n: int = 5):</code></td>
+                <td>Space around <code>=</code> when a type hint is present (PEP 8!).</td>
+              </tr>
+              <tr>
+                <td><strong>Return value</strong></td>
+                <td><code>def add(a, b):</code></td>
+                <td><code>def add(a: int, b: int) -&gt; int:</code></td>
+                <td>Guarantees an <code>int</code> comes back.</td>
+              </tr>
+              <tr>
+                <td><strong>No return value</strong></td>
+                <td><code>def log(msg):</code></td>
+                <td><code>def log(msg: str) -&gt; None:</code></td>
+                <td>Signals the function only prints/mutates and returns <code>None</code>.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Live Example: Variables, Defaults, <code>-&gt; None</code> &amp; <code>__annotations__</code></h3>
+        <p>
+          Notice how Python stores every annotation inside a special dictionary called <code>__annotations__</code> (evaluated lazily via <code>__annotate__</code> on Python 3.14+). That is the exact mechanism frameworks like FastAPI inspect behind the scenes!
+        </p>
+
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">import</span> sys
+
+<span class="com"># 1. Variable annotations</span>
+model_name: <span class="func">str</span> = <span class="str">&quot;gpt-4o-mini&quot;</span>
+max_tokens: <span class="func">int</span> = <span class="num">512</span>
+temperature: <span class="func">float</span> = <span class="num">0.2</span>
+stream: <span class="func">bool</span> = <span class="bool">True</span>
+raw_payload: <span class="func">bytes</span> = b<span class="str">&quot;hello&quot;</span>
+
+<span class="com"># Declare now, assign later (no value yet)</span>
+token_count: <span class="func">int</span>
+token_count = <span class="num">128</span>
+
+<span class="com"># 2. Function parameters, defaults, and return types</span>
+<span class="kw">def</span> <span class="func">format_prompt</span>(user_text: <span class="func">str</span>, system: <span class="func">str</span> = <span class="str">&quot;You are helpful.&quot;</span>) -&gt; <span class="func">str</span>:
+    <span class="kw">return</span> <span class="str">f&quot;[{system}] User: {user_text}&quot;</span>
+
+<span class="kw">def</span> <span class="func">log_event</span>(message: <span class="func">str</span>) -&gt; <span class="bool">None</span>:
+    <span class="func">print</span>(<span class="str">&quot;LOG:&quot;</span>, message)
+
+<span class="func">print</span>(<span class="func">format_prompt</span>(<span class="str">&quot;Explain type hints&quot;</span>))
+result = <span class="func">log_event</span>(<span class="str">&quot;Request finished&quot;</span>)
+<span class="func">print</span>(<span class="str">&quot;log_event returned:&quot;</span>, result)
+<span class="func">print</span>(<span class="str">&quot;Module annotations:&quot;</span>, sys.modules[__name__].__annotations__)
+<span class="func">print</span>(<span class="str">&quot;Function annotations:&quot;</span>, format_prompt.__annotations__)</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>[You are helpful.] User: Explain type hints
+LOG: Request finished
+log_event returned: None
+Module annotations: {&#x27;model_name&#x27;: &lt;class &#x27;str&#x27;&gt;, &#x27;max_tokens&#x27;: &lt;class &#x27;int&#x27;&gt;, &#x27;temperature&#x27;: &lt;class &#x27;float&#x27;&gt;, &#x27;stream&#x27;: &lt;class &#x27;bool&#x27;&gt;, &#x27;raw_payload&#x27;: &lt;class &#x27;bytes&#x27;&gt;, &#x27;token_count&#x27;: &lt;class &#x27;int&#x27;&gt;}
+Function annotations: {&#x27;user_text&#x27;: &lt;class &#x27;str&#x27;&gt;, &#x27;system&#x27;: &lt;class &#x27;str&#x27;&gt;, &#x27;return&#x27;: &lt;class &#x27;str&#x27;&gt;}</code></pre>
+</div>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">&#128161;</div>
+          <div class="callout-content">
+            <div class="callout-title">Two Handy Beginner Rules</div>
+            <ul style="margin-bottom: 0; padding-left: 1.2rem;">
+              <li><strong><code>int</code> is accepted where <code>float</code> is expected:</strong> In Python typing, if a function asks for <code>price: float</code>, passing <code>10</code> (an <code>int</code>) passes <code>mypy</code>/<code>pyright</code> cleanly. The reverse (passing <code>10.5</code> where <code>int</code> is expected) is flagged as an error.</li>
+              <li><strong>Don&rsquo;t over-annotate obvious locals:</strong> Inside a function, <code>count: int = 0</code> is redundant because editors already infer <code>int</code> from <code>0</code>. Focus your hints on <strong>function signatures</strong>, <strong>class attributes</strong>, and <strong>empty containers</strong> (like <code>items: list[str] = []</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 3: COLLECTIONS & BUILT-IN GENERICS -->
+      <!-- ============================================================ -->
+      <section id="collections" class="note-section">
+        <h2><span class="section-number">03.</span> Collections &amp; Built-In Generics</h2>
+
+        <p>
+          Writing <code>names: list</code> only says &ldquo;it&rsquo;s a list of <em>who knows what</em>.&rdquo; Putting square brackets <code>[...]</code> specifies what is <strong>inside</strong> the container:
+        </p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Container</th>
+                <th>Modern Syntax (Python 3.9+)</th>
+                <th>Meaning</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>List</strong></td>
+                <td><code>list[int]</code></td>
+                <td>A list where every element is an <code>int</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Dictionary</strong></td>
+                <td><code>dict[str, float]</code></td>
+                <td>A dict with <code>str</code> keys and <code>float</code> values.</td>
+              </tr>
+              <tr>
+                <td><strong>Set</strong></td>
+                <td><code>set[str]</code></td>
+                <td>A set of unique <code>str</code> items.</td>
+              </tr>
+              <tr>
+                <td><strong>Fixed-length Tuple</strong></td>
+                <td><code>tuple[int, str, float]</code></td>
+                <td>Exactly 3 items: an <code>int</code>, then a <code>str</code>, then a <code>float</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Variable-length Tuple</strong></td>
+                <td><code>tuple[int, ...]</code></td>
+                <td>Any number (0, 1, 100&hellip;) of <code>int</code> items. The <code>...</code> means &ldquo;repeat this type.&rdquo;</td>
+              </tr>
+              <tr>
+                <td><strong>Empty Tuple</strong></td>
+                <td><code>tuple[()]</code></td>
+                <td>Always has 0 elements.</td>
+              </tr>
+              <tr>
+                <td><strong>Nested</strong></td>
+                <td><code>list[dict[str, str]]</code></td>
+                <td>A list of string-to-string dicts (like LLM chat messages!).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>1. Legacy <code>typing.List</code> vs. Modern Built-In <code>list[...]</code> (PEP 585)</h3>
+        <p>
+          Older tutorials and Stack Overflow answers import capitalized names from <code>typing</code>. Since Python 3.9, you should simply use the lowercase built-in names you already know:
+        </p>
+
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># Old Python 3.8 style (legacy — avoid in new code)</span>
+<span class="kw">from</span> typing <span class="kw">import</span> Dict, List, Set, Tuple
+
+names: List[<span class="func">str</span>] = [<span class="str">&quot;Asha&quot;</span>, <span class="str">&quot;Rohan&quot;</span>]
+scores: Dict[<span class="func">str</span>, <span class="func">int</span>] = {<span class="str">&quot;Asha&quot;</span>: <span class="num">95</span>}
+coords: Tuple[<span class="func">float</span>, <span class="func">float</span>] = (<span class="num">12.9</span>, <span class="num">77.6</span>)
+tags: Set[<span class="func">str</span>] = {<span class="str">&quot;python&quot;</span>, <span class="str">&quot;ai&quot;</span>}
+
+<span class="com"># Modern Python 3.9+ style (clean, built-in — use this!)</span>
+names: <span class="func">list</span>[<span class="func">str</span>] = [<span class="str">&quot;Asha&quot;</span>, <span class="str">&quot;Rohan&quot;</span>]
+scores: <span class="func">dict</span>[<span class="func">str</span>, <span class="func">int</span>] = {<span class="str">&quot;Asha&quot;</span>: <span class="num">95</span>}
+coords: <span class="func">tuple</span>[<span class="func">float</span>, <span class="func">float</span>] = (<span class="num">12.9</span>, <span class="num">77.6</span>)
+tags: <span class="func">set</span>[<span class="func">str</span>] = {<span class="str">&quot;python&quot;</span>, <span class="str">&quot;ai&quot;</span>}</code></pre>
+</div>
+
+        <h3>2. Live Example: Annotating Real Collections</h3>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># Modern Python 3.9+ built-in generics (no typing.List / typing.Dict needed!)</span>
+scores: <span class="func">list</span>[<span class="func">float</span>] = [<span class="num">0.91</span>, <span class="num">0.84</span>, <span class="num">0.97</span>]
+usage: <span class="func">dict</span>[<span class="func">str</span>, <span class="func">int</span>] = {<span class="str">&quot;prompt_tokens&quot;</span>: <span class="num">120</span>, <span class="str">&quot;completion_tokens&quot;</span>: <span class="num">45</span>}
+allowed_roles: <span class="func">set</span>[<span class="func">str</span>] = {<span class="str">&quot;system&quot;</span>, <span class="str">&quot;user&quot;</span>, <span class="str">&quot;assistant&quot;</span>}
+
+<span class="com"># Fixed-length tuple: exact position &amp; type for each item</span>
+point: <span class="func">tuple</span>[<span class="func">int</span>, <span class="func">str</span>, <span class="func">float</span>] = (<span class="num">1</span>, <span class="str">&quot;Paris&quot;</span>, <span class="num">48.85</span>)
+
+<span class="com"># Variable-length tuple: any number of ints (notice the ... ellipsis)</span>
+token_ids: <span class="func">tuple</span>[<span class="func">int</span>, ...] = (<span class="num">101</span>, <span class="num">2054</span>, <span class="num">2003</span>, <span class="num">102</span>)
+
+<span class="com"># Nested collection: a real chat history payload</span>
+messages: <span class="func">list</span>[<span class="func">dict</span>[<span class="func">str</span>, <span class="func">str</span>]] = [
+    {<span class="str">&quot;role&quot;</span>: <span class="str">&quot;system&quot;</span>, <span class="str">&quot;content&quot;</span>: <span class="str">&quot;Be concise.&quot;</span>},
+    {<span class="str">&quot;role&quot;</span>: <span class="str">&quot;user&quot;</span>, <span class="str">&quot;content&quot;</span>: <span class="str">&quot;What is a tuple?&quot;</span>},
+]
+
+<span class="com"># Empty collection — ALWAYS annotate, otherwise the type is unknown!</span>
+pending_ids: <span class="func">list</span>[<span class="func">int</span>] = []
+pending_ids.<span class="func">append</span>(<span class="num">42</span>)
+
+<span class="func">print</span>(<span class="str">&quot;scores:&quot;</span>, scores)
+<span class="func">print</span>(<span class="str">&quot;usage total:&quot;</span>, <span class="func">sum</span>(usage.<span class="func">values</span>()))
+<span class="func">print</span>(<span class="str">&quot;point:&quot;</span>, point, <span class="str">&quot;| token_ids:&quot;</span>, token_ids)
+<span class="func">print</span>(<span class="str">&quot;first message role:&quot;</span>, messages[<span class="num">0</span>][<span class="str">&quot;role&quot;</span>])
+<span class="func">print</span>(<span class="str">&quot;pending_ids:&quot;</span>, pending_ids)</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>scores: [0.91, 0.84, 0.97]
+usage total: 165
+point: (1, &#x27;Paris&#x27;, 48.85) | token_ids: (101, 2054, 2003, 102)
+first message role: system
+pending_ids: [42]</code></pre>
+</div>
+
+        <div class="callout callout-warning">
+          <div class="callout-icon">&#9888;&#65039;</div>
+          <div class="callout-content">
+            <div class="callout-title">Tuple Trap: <code>tuple[int]</code> vs <code>tuple[int, ...]</code></div>
+            <p>
+              <code>tuple[int]</code> means a tuple containing <strong>literally one integer</strong> (like <code>(5,)</code>), NOT &ldquo;a tuple of integers.&rdquo; If the length can vary, always add the ellipsis: <code>tuple[int, ...]</code>!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 4: GENERIC INPUTS VS SPECIFIC OUTPUTS -->
+      <!-- ============================================================ -->
+      <section id="generic-inputs" class="note-section">
+        <h2><span class="section-number">04.</span> Generic Inputs vs. Specific Outputs</h2>
+
+        <div class="concept-box">
+          <div class="concept-title">Golden Best Practice (Postel&rsquo;s Law)</div>
+          <p>
+            <strong>Be broad in what your function accepts, and specific in what it returns.</strong><br>
+            If your function only loops over items, ask for <code>Iterable[int]</code> instead of <code>list[int]</code>&mdash;now callers can pass a <code>list</code>, <code>tuple</code>, <code>set</code>, or generator! When returning a value you constructed as a list, return <code>list[str]</code> (not a vague <code>Sequence[str]</code>) so callers know they can safely call <code>.append()</code> or <code>.sort()</code>.
+          </p>
+        </div>
+
+        <h3>1. Choosing the Right Abstract Container (from <code>collections.abc</code>)</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Import from <code>collections.abc</code></th>
+                <th>What Your Function Can Do With It</th>
+                <th>Accepts Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Iterable[T]</code></td>
+                <td>Only loop over it (<code>for x in items:</code>). No <code>len()</code>, no indexing.</td>
+                <td><code>list</code>, <code>tuple</code>, <code>set</code>, <code>dict</code> keys, generators, <code>range</code></td>
+              </tr>
+              <tr>
+                <td><code>Collection[T]</code></td>
+                <td>Loop + <code>len()</code> + membership test (<code>x in items</code>). No indexing.</td>
+                <td><code>list</code>, <code>tuple</code>, <code>set</code>, <code>dict</code></td>
+              </tr>
+              <tr>
+                <td><code>Sequence[T]</code></td>
+                <td>Loop + <code>len()</code> + indexing/slicing (<code>items[0]</code>, <code>items[-1]</code>). Read-only.</td>
+                <td><code>list</code>, <code>tuple</code>, <code>str</code>, <code>bytes</code>, <code>range</code></td>
+              </tr>
+              <tr>
+                <td><code>Mapping[K, V]</code></td>
+                <td>Read-only key lookups (<code>d[k]</code>, <code>d.get(k)</code>, <code>d.items()</code>).</td>
+                <td><code>dict</code>, <code>MappingProxyType</code>, <code>ChainMap</code></td>
+              </tr>
+              <tr>
+                <td><code>MutableMapping[K, V]</code></td>
+                <td>Key lookups <em>plus</em> assigning/deleting keys (<code>d[k] = v</code>).</td>
+                <td><code>dict</code>, <code>defaultdict</code>, <code>OrderedDict</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="font-size: 0.92rem; color: var(--text-secondary);">
+          <strong>Import tip:</strong> In Python 3.9+, import <code>Iterable</code>, <code>Sequence</code>, and <code>Mapping</code> from <strong><code>collections.abc</code></strong> rather than <code>typing</code> (the <code>typing</code> versions are soft-deprecated).
+        </p>
+
+        <h3>2. Live Example: One Function, Four Different Input Types</h3>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">from</span> collections.abc <span class="kw">import</span> <span class="cls">Iterable</span>, <span class="cls">Mapping</span>, <span class="cls">Sequence</span>
+
+<span class="com"># Accept BROAD inputs: any Iterable works (list, tuple, set, generator!)</span>
+<span class="kw">def</span> <span class="func">total_tokens</span>(counts: <span class="cls">Iterable</span>[<span class="func">int</span>]) -&gt; <span class="func">int</span>:
+    <span class="kw">return</span> <span class="func">sum</span>(counts)
+
+<span class="com"># Need indexing or len()? Ask for Sequence instead of list</span>
+<span class="kw">def</span> <span class="func">first_and_last</span>(items: <span class="cls">Sequence</span>[<span class="func">str</span>]) -&gt; <span class="func">tuple</span>[<span class="func">str</span>, <span class="func">str</span>]:
+    <span class="kw">return</span> items[<span class="num">0</span>], items[-<span class="num">1</span>]
+
+<span class="com"># Read-only dict lookup? Mapping works with dict &amp; custom read-only dicts</span>
+<span class="com"># Return SPECIFIC type (list[str]) so callers know they can .append()</span>
+<span class="kw">def</span> <span class="func">get_long_keys</span>(data: <span class="cls">Mapping</span>[<span class="func">str</span>, <span class="func">int</span>], min_len: <span class="func">int</span> = <span class="num">3</span>) -&gt; <span class="func">list</span>[<span class="func">str</span>]:
+    <span class="kw">return</span> [k <span class="kw">for</span> k <span class="kw">in</span> data <span class="kw">if</span> <span class="func">len</span>(k) &gt;= min_len]
+
+<span class="func">print</span>(<span class="str">&quot;from list:     &quot;</span>, <span class="func">total_tokens</span>([<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>]))
+<span class="func">print</span>(<span class="str">&quot;from tuple:    &quot;</span>, <span class="func">total_tokens</span>((<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>)))
+<span class="func">print</span>(<span class="str">&quot;from set:      &quot;</span>, <span class="func">total_tokens</span>({<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>}))
+<span class="func">print</span>(<span class="str">&quot;from generator:&quot;</span>, <span class="func">total_tokens</span>(x * <span class="num">10</span> <span class="kw">for</span> x <span class="kw">in</span> <span class="func">range</span>(<span class="num">1</span>, <span class="num">4</span>)))
+<span class="func">print</span>(<span class="str">&quot;first &amp; last:  &quot;</span>, <span class="func">first_and_last</span>((<span class="str">&quot;a&quot;</span>, <span class="str">&quot;b&quot;</span>, <span class="str">&quot;c&quot;</span>)))
+<span class="func">print</span>(<span class="str">&quot;long keys:     &quot;</span>, <span class="func">get_long_keys</span>({<span class="str">&quot;id&quot;</span>: <span class="num">1</span>, <span class="str">&quot;model&quot;</span>: <span class="num">2</span>, <span class="str">&quot;cost&quot;</span>: <span class="num">3</span>}))</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>from list:      60
+from tuple:     60
+from set:       60
+from generator: 60
+first &amp; last:   (&#x27;a&#x27;, &#x27;c&#x27;)
+long keys:      [&#x27;model&#x27;, &#x27;cost&#x27;]</code></pre>
+</div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 5: UNION, OPTIONAL & | SYNTAX -->
+      <!-- ============================================================ -->
+      <section id="union-optional" class="note-section">
+        <h2><span class="section-number">05.</span> <code>Union</code>, <code>Optional</code> &amp; Modern <code>|</code> Syntax</h2>
+
+        <p>
+          Real-world data is rarely just one rigid type. A price might be an <code>int</code> or a <code>float</code>. A database lookup might find a user (<code>str</code>) or find nothing (<code>None</code>).
+        </p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Meaning</th>
+                <th>Old Style (Python &le; 3.9)</th>
+                <th>Modern Style (Python 3.10+, PEP 604)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Either <code>int</code> OR <code>float</code></td>
+                <td><code>Union[int, float]</code></td>
+                <td><code>int | float</code></td>
+              </tr>
+              <tr>
+                <td>Either <code>str</code> OR <code>None</code></td>
+                <td><code>Optional[str]</code></td>
+                <td><code>str | None</code></td>
+              </tr>
+              <tr>
+                <td>One of three types</td>
+                <td><code>Union[int, float, str]</code></td>
+                <td><code>int | float | str</code></td>
+              </tr>
+              <tr>
+                <td>Runtime <code>isinstance()</code> check</td>
+                <td><code>isinstance(x, (int, float))</code></td>
+                <td><code>isinstance(x, int | float)</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>1. Type Narrowing: Guarding Against <code>None</code></h3>
+        <p>
+          When a variable has type <code>str | None</code>, calling <code>name.upper()</code> directly will be flagged by <code>mypy</code>/<code>pyright</code> because <code>None</code> has no <code>.upper()</code> method! Wrapping it inside <code>if name is not None:</code> <strong>narrows</strong> the type down to guaranteed <code>str</code> inside that branch:
+        </p>
+
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># Union using modern Python 3.10+ pipe syntax (|)</span>
+<span class="kw">def</span> <span class="func">format_price</span>(amount: <span class="func">int</span> | <span class="func">float</span>) -&gt; <span class="func">str</span>:
+    <span class="kw">return</span> <span class="str">f&quot;${amount:.2f}&quot;</span>
+
+<span class="com"># Optional = &quot;str OR None&quot; (NOT &quot;argument can be omitted&quot;!)</span>
+<span class="kw">def</span> <span class="func">find_user</span>(user_id: <span class="func">int</span>) -&gt; <span class="func">str</span> | <span class="bool">None</span>:
+    users: <span class="func">dict</span>[<span class="func">int</span>, <span class="func">str</span>] = {<span class="num">1</span>: <span class="str">&quot;Asha&quot;</span>, <span class="num">2</span>: <span class="str">&quot;Rohan&quot;</span>}
+    <span class="kw">return</span> users.<span class="func">get</span>(user_id)
+
+<span class="com"># Type narrowing with `is not None`</span>
+<span class="kw">def</span> <span class="func">greet_user</span>(user_id: <span class="func">int</span>) -&gt; <span class="func">str</span>:
+    name: <span class="func">str</span> | <span class="bool">None</span> = <span class="func">find_user</span>(user_id)
+    <span class="kw">if</span> name <span class="kw">is</span> <span class="kw">not</span> <span class="bool">None</span>:
+        <span class="kw">return</span> <span class="str">f&quot;Welcome back, {name.upper()}!&quot;</span>  <span class="com"># Checker knows name is `str`</span>
+    <span class="kw">return</span> <span class="str">&quot;Welcome, guest!&quot;</span>
+
+<span class="func">print</span>(<span class="func">format_price</span>(<span class="num">10</span>))
+<span class="func">print</span>(<span class="func">format_price</span>(<span class="num">10.5</span>))
+<span class="func">print</span>(<span class="func">greet_user</span>(<span class="num">1</span>))
+<span class="func">print</span>(<span class="func">greet_user</span>(<span class="num">99</span>))</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>$10.00
+$10.50
+Welcome back, ASHA!
+Welcome, guest!</code></pre>
+</div>
+
+        <h3>2. The #1 <code>Optional</code> Trap</h3>
+        <div class="callout callout-warning">
+          <div class="callout-icon">&#9888;&#65039;</div>
+          <div class="callout-content">
+            <div class="callout-title"><code>Optional[str]</code> Does NOT Mean &ldquo;You Can Skip Passing It&rdquo;!</div>
+            <p>
+              <code>name: Optional[str]</code> (or <code>name: str | None</code>) only means <em>&ldquo;the value may be a string or <code>None</code>.&rdquo;</em> The caller is <strong>still required</strong> to pass an argument unless you also write <code>= None</code>!
+            </p>
+          </div>
+        </div>
+
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">def</span> <span class="func">greet</span>(name: <span class="func">str</span> | <span class="bool">None</span>) -&gt; <span class="func">str</span>:
+    <span class="kw">return</span> <span class="str">f&quot;Hello, {name or &#x27;friend&#x27;}&quot;</span>
+
+<span class="kw">try</span>:
+    <span class="func">greet</span>()  <span class="com"># Missing default `= None`!</span>
+<span class="kw">except</span> <span class="cls">TypeError</span> <span class="kw">as</span> exc:
+    <span class="func">print</span>(<span class="str">&quot;TypeError:&quot;</span>, exc)
+
+<span class="com"># Fixed: give it a real default value `= None`</span>
+<span class="kw">def</span> <span class="func">greet_fixed</span>(name: <span class="func">str</span> | <span class="bool">None</span> = <span class="bool">None</span>) -&gt; <span class="func">str</span>:
+    <span class="kw">return</span> <span class="str">f&quot;Hello, {name or &#x27;friend&#x27;}&quot;</span>
+
+<span class="func">print</span>(<span class="str">&quot;With default:&quot;</span>, <span class="func">greet_fixed</span>())
+<span class="func">print</span>(<span class="str">&quot;With value:  &quot;</span>, <span class="func">greet_fixed</span>(<span class="str">&quot;Abhi&quot;</span>))</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>TypeError: greet() missing 1 required positional argument: &#x27;name&#x27;
+With default: Hello, friend
+With value:   Hello, Abhi</code></pre>
+</div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 6: SPECIAL TYPES -->
+      <!-- ============================================================ -->
+      <section id="special-types" class="note-section">
+        <h2><span class="section-number">06.</span> Special Types: <code>Any</code>, <code>Literal</code>, <code>Final</code>, <code>Callable</code> &amp; <code>NoReturn</code></h2>
+
+        <p>
+          Beyond numbers, strings, and containers, the standard <code>typing</code> module gives you sharp tools for expressing intent precisely:
+        </p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>When to Use It</th>
+                <th>Watch Out For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>Any</code></td>
+                <td>Temporary escape hatch for messy dynamic data (e.g., unknown JSON) or gradual migration.</td>
+                <td>Turns type checking <strong>completely OFF</strong> for that value! Prefer <code>object</code> if you just mean &ldquo;accept anything, check with <code>isinstance</code> first.&rdquo;</td>
+              </tr>
+              <tr>
+                <td><code>Literal["a", "b"]</code></td>
+                <td>When a parameter must be one of a tiny fixed set of exact values (modes, roles, HTTP verbs).</td>
+                <td>Great alternative to creating a whole <code>Enum</code> for 2&ndash;3 strings.</td>
+              </tr>
+              <tr>
+                <td><code>Final</code> / <code>Final[int]</code></td>
+                <td>Constants or class attributes that must never be reassigned or overridden.</td>
+                <td>Only enforced by static checkers (<code>mypy</code>/<code>pyright</code>), not by Python at runtime.</td>
+              </tr>
+              <tr>
+                <td><code>Callable[[Args], Ret]</code></td>
+                <td>Passing a function/callback as a parameter, or returning a function.</td>
+                <td>Use <code>Callable[..., R]</code> only when the argument list truly cannot be specified. Import from <code>collections.abc</code> in 3.9+.</td>
+              </tr>
+              <tr>
+                <td><code>NoReturn</code></td>
+                <td>Helper functions that <strong>always</strong> raise an exception or call <code>sys.exit()</code>.</td>
+                <td>Distinct from <code>-&gt; None</code> (which returns normally with no value).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Live Example: Putting All 5 Special Types Together</h3>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">from</span> collections.abc <span class="kw">import</span> <span class="cls">Callable</span>
+<span class="kw">from</span> typing <span class="kw">import</span> <span class="cls">Any</span>, <span class="cls">Final</span>, <span class="cls">Literal</span>, <span class="cls">NoReturn</span>
+
+<span class="com"># 1. Final: constant that should not be reassigned</span>
+MAX_RETRIES: <span class="cls">Final</span>[<span class="func">int</span>] = <span class="num">3</span>
+
+<span class="com"># 2. Literal: only these exact string values are valid</span>
+<span class="kw">def</span> <span class="func">call_llm</span>(prompt: <span class="func">str</span>, mode: <span class="cls">Literal</span>[<span class="str">&quot;fast&quot;</span>, <span class="str">&quot;accurate&quot;</span>] = <span class="str">&quot;fast&quot;</span>) -&gt; <span class="func">str</span>:
+    <span class="kw">return</span> <span class="str">f&quot;[{mode}] Response to: {prompt}&quot;</span>
+
+<span class="com"># 3. Callable[[arg_types], return_type]: passing a function as an argument</span>
+<span class="kw">def</span> <span class="func">apply_to_texts</span>(texts: <span class="func">list</span>[<span class="func">str</span>], transform: <span class="cls">Callable</span>[[<span class="func">str</span>], <span class="func">str</span>]) -&gt; <span class="func">list</span>[<span class="func">str</span>]:
+    <span class="kw">return</span> [<span class="func">transform</span>(t) <span class="kw">for</span> t <span class="kw">in</span> texts]
+
+<span class="com"># 4. Any vs object</span>
+<span class="kw">def</span> <span class="func">debug_any</span>(value: <span class="cls">Any</span>) -&gt; <span class="func">str</span>:
+    <span class="kw">return</span> <span class="func">str</span>(value)
+
+<span class="com"># 5. NoReturn: function always raises (never returns normally)</span>
+<span class="kw">def</span> <span class="func">fail</span>(message: <span class="func">str</span>) -&gt; <span class="cls">NoReturn</span>:
+    <span class="kw">raise</span> <span class="func">RuntimeError</span>(message)
+
+<span class="func">print</span>(<span class="str">&quot;MAX_RETRIES:&quot;</span>, MAX_RETRIES)
+<span class="func">print</span>(<span class="func">call_llm</span>(<span class="str">&quot;Hi!&quot;</span>, mode=<span class="str">&quot;accurate&quot;</span>))
+<span class="func">print</span>(<span class="func">apply_to_texts</span>([<span class="str">&quot;  rag &quot;</span>, <span class="str">&quot;  mcp &quot;</span>], <span class="kw">lambda</span> s: s.<span class="func">strip</span>().<span class="func">upper</span>()))
+<span class="func">print</span>(<span class="str">&quot;debug_any:&quot;</span>, <span class="func">debug_any</span>({<span class="str">&quot;ok&quot;</span>: <span class="bool">True</span>}))
+<span class="kw">try</span>:
+    <span class="func">fail</span>(<span class="str">&quot;API key missing&quot;</span>)
+<span class="kw">except</span> RuntimeError <span class="kw">as</span> exc:
+    <span class="func">print</span>(<span class="str">&quot;Caught NoReturn error:&quot;</span>, exc)</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>MAX_RETRIES: 3
+[accurate] Response to: Hi!
+[&#x27;RAG&#x27;, &#x27;MCP&#x27;]
+debug_any: {&#x27;ok&#x27;: True}
+Caught NoReturn error: API key missing</code></pre>
+</div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 7: TYPE ALIASES -->
+      <!-- ============================================================ -->
+      <section id="type-aliases" class="note-section">
+        <h2><span class="section-number">07.</span> Type Aliases &amp; the Python 3.12 <code>type</code> Statement</h2>
+
+        <div class="concept-box">
+          <div class="concept-title">Definition: Type Alias</div>
+          <p>
+            A <strong>type alias</strong> gives a short, readable nickname to a long or repeated type expression. Instead of typing <code>list[dict[str, str | int]]</code> in 12 functions, name it once (like <code>type Payload = ...</code>) and reuse it everywhere!
+          </p>
+        </div>
+
+        <h3>The 3 Ways to Define a Type Alias</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Python Version</th>
+                <th>Syntax</th>
+                <th>Strengths / Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>3.9+</strong></td>
+                <td><code>Embedding = list[float]</code></td>
+                <td>Simple assignment. Works everywhere, though checkers may confuse it with a regular variable in tricky cases.</td>
+              </tr>
+              <tr>
+                <td><strong>3.10+</strong></td>
+                <td><code>Headers: TypeAlias = dict[str, str]</code></td>
+                <td>Explicitly marks the name as an alias (needs <code>from typing import TypeAlias</code>).</td>
+              </tr>
+              <tr>
+                <td><strong>3.12+ (Recommended)</strong></td>
+                <td><code>type JSONValue = ...</code></td>
+                <td>Soft keyword built into Python! Supports <strong>lazy evaluation</strong>, <strong>recursive types</strong> (no quotes needed), and <strong>generic aliases</strong> (<code>type Pair[T] = tuple[T, T]</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Live Example: All 3 Styles &amp; a Recursive JSON Type</h3>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">from</span> typing <span class="kw">import</span> <span class="cls">TypeAlias</span>
+
+<span class="com"># Way 1 (Python 3.9+): plain assignment</span>
+Embedding = <span class="func">list</span>[<span class="func">float</span>]
+
+<span class="com"># Way 2 (Python 3.10+): explicit TypeAlias</span>
+Headers: <span class="cls">TypeAlias</span> = <span class="func">dict</span>[<span class="func">str</span>, <span class="func">str</span>]
+
+<span class="com"># Way 3 (Python 3.12+): `type` statement — lazy &amp; supports recursion natively!</span>
+<span class="kw">type</span> JSONPrimitive = <span class="func">str</span> | <span class="func">int</span> | <span class="func">float</span> | <span class="func">bool</span> | <span class="bool">None</span>
+<span class="kw">type</span> <span class="cls">JSONValue</span> = JSONPrimitive | <span class="func">list</span>[<span class="cls">JSONValue</span>] | <span class="func">dict</span>[<span class="func">str</span>, <span class="cls">JSONValue</span>]
+
+<span class="kw">def</span> <span class="func">cosine_dim</span>(vec: Embedding) -&gt; <span class="func">int</span>:
+    <span class="kw">return</span> <span class="func">len</span>(vec)
+
+<span class="kw">def</span> <span class="func">summarize_json</span>(payload: <span class="cls">JSONValue</span>) -&gt; <span class="func">str</span>:
+    <span class="kw">return</span> <span class="str">f&quot;type={type(payload).__name__}, value={payload}&quot;</span>
+
+<span class="func">print</span>(<span class="str">&quot;Embedding len:&quot;</span>, <span class="func">cosine_dim</span>([<span class="num">0.12</span>, -<span class="num">0.44</span>, <span class="num">0.87</span>]))
+<span class="func">print</span>(<span class="str">&quot;JSONValue alias object:&quot;</span>, <span class="func">type</span>(<span class="cls">JSONValue</span>).__name__, <span class="str">&quot;-&gt;&quot;</span>, <span class="cls">JSONValue</span>)
+<span class="func">print</span>(<span class="func">summarize_json</span>({<span class="str">&quot;model&quot;</span>: <span class="str">&quot;gpt-4o&quot;</span>, <span class="str">&quot;tags&quot;</span>: [<span class="str">&quot;rag&quot;</span>, <span class="str">&quot;ai&quot;</span>], <span class="str">&quot;ok&quot;</span>: <span class="bool">True</span>}))</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>Embedding len: 3
+JSONValue alias object: TypeAliasType -&gt; JSONValue
+type=dict, value={&#x27;model&#x27;: &#x27;gpt-4o&#x27;, &#x27;tags&#x27;: [&#x27;rag&#x27;, &#x27;ai&#x27;], &#x27;ok&#x27;: True}</code></pre>
+</div>
+
+        <div class="callout callout-info">
+          <div class="callout-icon">&#128161;</div>
+          <div class="callout-content">
+            <div class="callout-title">Note on Python 3.12&rsquo;s <code>type</code> Keyword</div>
+            <p>
+              <code>type</code> is a <em>soft keyword</em>: using <code>type(x)</code> to check an object&rsquo;s class still works identically, and using <code>type Name = ...</code> at the start of a statement creates a <code>TypeAliasType</code> object!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 8: STRUCTURED DATA -->
+      <!-- ============================================================ -->
+      <section id="structured-data" class="note-section">
+        <h2><span class="section-number">08.</span> Structured Data: <code>TypedDict</code> vs. <code>@dataclass</code> vs. <code>Pydantic</code></h2>
+
+        <p>
+          Suppose you receive a user profile or an LLM response. Using <code>dict[str, Any]</code> loses every safety net&mdash;typing <code>msg["contnet"]</code> silently slips past editors until it crashes with a <code>KeyError</code>. Python gives you three clean upgrades depending on what you need:
+        </p>
+
+        <h3>1. <code>TypedDict</code> &mdash; Typing Plain Dictionaries (Zero Runtime Overhead)</h3>
+        <p>
+          A <code>TypedDict</code> stays a <strong>normal Python <code>dict</code></strong> at runtime, so it is ideal for typing JSON payloads from APIs, OpenAI/Anthropic message dicts, or legacy dictionary-heavy code. Use <code>NotRequired[...]</code> (Python 3.11+) for optional keys, or <code>total=False</code> if <em>all</em> keys are optional.
+        </p>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">from</span> typing <span class="kw">import</span> <span class="cls">NotRequired</span>, <span class="cls">TypedDict</span>
+
+<span class="kw">class</span> <span class="cls">ChatMessage</span>(<span class="cls">TypedDict</span>):
+    role: <span class="func">str</span>
+    content: <span class="func">str</span>
+    name: <span class="cls">NotRequired</span>[<span class="func">str</span>]  <span class="com"># Optional key (may be missing from dict)</span>
+
+msg1: <span class="cls">ChatMessage</span> = {<span class="str">&quot;role&quot;</span>: <span class="str">&quot;user&quot;</span>, <span class="str">&quot;content&quot;</span>: <span class="str">&quot;Hello!&quot;</span>}
+msg2: <span class="cls">ChatMessage</span> = {<span class="str">&quot;role&quot;</span>: <span class="str">&quot;assistant&quot;</span>, <span class="str">&quot;content&quot;</span>: <span class="str">&quot;Hi!&quot;</span>, <span class="str">&quot;name&quot;</span>: <span class="str">&quot;helper&quot;</span>}
+
+<span class="kw">def</span> <span class="func">format_msg</span>(msg: <span class="cls">ChatMessage</span>) -&gt; <span class="func">str</span>:
+    speaker = msg.<span class="func">get</span>(<span class="str">&quot;name&quot;</span>, msg[<span class="str">&quot;role&quot;</span>])
+    <span class="kw">return</span> <span class="str">f&quot;{speaker}: {msg[&#x27;content&#x27;]}&quot;</span>
+
+<span class="func">print</span>(<span class="str">&quot;Runtime type is STILL dict:&quot;</span>, <span class="func">type</span>(msg1).__name__)
+<span class="func">print</span>(<span class="func">format_msg</span>(msg1))
+<span class="func">print</span>(<span class="func">format_msg</span>(msg2))</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>Runtime type is STILL dict: dict
+user: Hello!
+helper: Hi!</code></pre>
+</div>
+
+        <h3>2. <code>@dataclass</code> &mdash; Clean Python Objects With Attribute Access</h3>
+        <p>
+          When you want dot access (<code>cfg.model</code>), default values, automatic <code>__init__</code> / <code>__repr__</code> / <code>__eq__</code>, and optional immutability (<code>frozen=True</code>), use <code>@dataclass</code>. Never write mutable defaults like <code>stop_words: list[str] = []</code>&mdash;use <code>field(default_factory=list)</code>!
+        </p>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">from</span> dataclasses <span class="kw">import</span> <span class="cls">dataclass</span>, <span class="cls">field</span>
+
+<span class="func">@dataclass</span>(frozen=<span class="bool">True</span>)  <span class="com"># frozen=True makes instances immutable</span>
+<span class="kw">class</span> <span class="cls">LLMConfig</span>:
+    model: <span class="func">str</span>
+    temperature: <span class="func">float</span> = <span class="num">0.2</span>
+    max_tokens: <span class="func">int</span> = <span class="num">512</span>
+    stop_words: <span class="func">list</span>[<span class="func">str</span>] = <span class="cls">field</span>(default_factory=<span class="func">list</span>)
+
+cfg = <span class="cls">LLMConfig</span>(model=<span class="str">&quot;gpt-4o-mini&quot;</span>, temperature=<span class="num">0.0</span>, stop_words=[<span class="str">&quot;END&quot;</span>])
+<span class="func">print</span>(cfg)
+<span class="func">print</span>(<span class="str">&quot;Model:&quot;</span>, cfg.model)
+<span class="func">print</span>(<span class="str">&quot;Equality works automatically:&quot;</span>, cfg == <span class="cls">LLMConfig</span>(<span class="str">&quot;gpt-4o-mini&quot;</span>, <span class="num">0.0</span>, <span class="num">512</span>, [<span class="str">&quot;END&quot;</span>]))</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>LLMConfig(model=&#x27;gpt-4o-mini&#x27;, temperature=0.0, max_tokens=512, stop_words=[&#x27;END&#x27;])
+Model: gpt-4o-mini
+Equality works automatically: True</code></pre>
+</div>
+
+        <h3>3. <code>Pydantic BaseModel</code> &mdash; Runtime Validation (Your Week 2 FastAPI Bridge!)</h3>
+        <p>
+          Neither <code>TypedDict</code> nor <code>@dataclass</code> stops bad data arriving over the internet at runtime. <strong>Pydantic</strong> uses the <em>exact same type hints</em> to parse, coerce, and reject invalid JSON automatically:
+        </p>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">from</span> pydantic <span class="kw">import</span> <span class="cls">BaseModel</span>, <span class="cls">ValidationError</span>
+
+<span class="kw">class</span> <span class="cls">APIUser</span>(<span class="cls">BaseModel</span>):
+    id: <span class="func">int</span>
+    name: <span class="func">str</span>
+    email: <span class="func">str</span>
+
+<span class="com"># Valid JSON string &quot;42&quot; is automatically coerced to int 42!</span>
+user = <span class="cls">APIUser</span>(id=<span class="str">&quot;42&quot;</span>, name=<span class="str">&quot;Abhi&quot;</span>, email=<span class="str">&quot;abhi@example.com&quot;</span>)
+<span class="func">print</span>(<span class="str">&quot;Validated:&quot;</span>, user, <span class="str">&quot;| type(id):&quot;</span>, <span class="func">type</span>(user.id).__name__)
+
+<span class="com"># Invalid data is caught IMMEDIATELY at runtime!</span>
+<span class="kw">try</span>:
+    <span class="cls">APIUser</span>(id=<span class="str">&quot;not-a-number&quot;</span>, name=<span class="str">&quot;Abhi&quot;</span>, email=<span class="str">&quot;abhi@example.com&quot;</span>)
+<span class="kw">except</span> <span class="cls">ValidationError</span> <span class="kw">as</span> err:
+    first = err.<span class="func">errors</span>()[<span class="num">0</span>]
+    <span class="func">print</span>(<span class="str">&quot;Rejected at runtime:&quot;</span>, first[<span class="str">&quot;loc&quot;</span>], <span class="str">&quot;-&gt;&quot;</span>, first[<span class="str">&quot;msg&quot;</span>])</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>Validated: id=42 name=&#x27;Abhi&#x27; email=&#x27;abhi@example.com&#x27; | type(id): int
+Rejected at runtime: (&#x27;id&#x27;,) -&gt; Input should be a valid integer, unable to parse string as an integer</code></pre>
+</div>
+
+        <h3>4. Quick Decision Table: Which One Should I Pick?</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th><code>TypedDict</code></th>
+                <th><code>@dataclass</code></th>
+                <th><code>Pydantic BaseModel</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Runtime type</strong></td>
+                <td>Plain <code>dict</code> (<code>d["key"]</code>)</td>
+                <td>Custom class instance (<code>obj.key</code>)</td>
+                <td>Validated model instance (<code>obj.key</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Static checking (mypy/pyright)</strong></td>
+                <td>Yes (exact key types)</td>
+                <td>Yes (exact field types)</td>
+                <td>Yes (exact field types)</td>
+              </tr>
+              <tr>
+                <td><strong>Runtime validation</strong></td>
+                <td>No</td>
+                <td>No</td>
+                <td><strong>Yes (raises <code>ValidationError</code>)</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Built into stdlib?</strong></td>
+                <td>Yes (<code>typing</code>)</td>
+                <td>Yes (<code>dataclasses</code>)</td>
+                <td>Third-party (<code>pip install pydantic</code>)</td>
+              </tr>
+              <tr>
+                <td><strong>Best use case</strong></td>
+                <td>JSON/API dicts you don&rsquo;t want to convert</td>
+                <td>Internal configs &amp; clean domain objects</td>
+                <td>FastAPI request/response bodies, LLM structured outputs, env configs</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 9: GENERICS & TYPEVAR -->
+      <!-- ============================================================ -->
+      <section id="generics" class="note-section">
+        <h2><span class="section-number">09.</span> Generics &amp; <code>TypeVar</code> (Preserving Types)</h2>
+
+        <div class="concept-box">
+          <div class="concept-title">Definition: Generics</div>
+          <p>
+            <strong>Generics</strong> let a single function or class work on <em>any</em> type while <strong>remembering</strong> which specific type the caller passed in. Think of <code>T</code> as a fill-in-the-blank sticker: if a caller puts <code>list[str]</code> in, <code>T</code> temporarily becomes <code>str</code> so the return value is guaranteed to be <code>str</code> (not <code>Any</code>!).
+          </p>
+        </div>
+
+        <h3>1. Legacy <code>TypeVar</code> vs. Modern Python 3.12+ <code>[T]</code> Syntax (PEP 695)</h3>
+        <p>
+          You will see the older <code>TypeVar</code> + <code>Generic</code> style in existing codebases (and earlier Python versions):
+        </p>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># Legacy Python 3.8–3.11 style (TypeVar + Generic)</span>
+<span class="kw">from</span> typing <span class="kw">import</span> <span class="cls">Generic</span>, <span class="cls">Sequence</span>, <span class="cls">TypeVar</span>
+
+<span class="cls">T</span> = <span class="cls">TypeVar</span>(<span class="str">&quot;T&quot;</span>)
+<span class="cls">K</span> = <span class="cls">TypeVar</span>(<span class="str">&quot;K&quot;</span>)
+<span class="cls">V</span> = <span class="cls">TypeVar</span>(<span class="str">&quot;V&quot;</span>)
+
+<span class="kw">def</span> <span class="func">first</span>(items: <span class="cls">Sequence</span>[<span class="cls">T</span>]) -&gt; <span class="cls">T</span>:
+    <span class="kw">return</span> items[<span class="num">0</span>]
+
+<span class="kw">class</span> <span class="cls">Cache</span>(<span class="cls">Generic</span>[<span class="cls">K</span>, <span class="cls">V</span>]):
+    <span class="kw">def</span> <span class="func">__init__</span>(self) -&gt; <span class="bool">None</span>:
+        self._store: <span class="func">dict</span>[<span class="cls">K</span>, <span class="cls">V</span>] = {}</code></pre>
+</div>
+
+        <p>
+          In <strong>Python 3.12+</strong>, you no longer need to import <code>TypeVar</code> or <code>Generic</code>&mdash;put <code>[T]</code> right after the function or class name:
+        </p>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">from</span> collections.abc <span class="kw">import</span> <span class="cls">Callable</span>, <span class="cls">Sequence</span>
+
+<span class="com"># Modern Python 3.12+ generic function syntax: [T] right after the name!</span>
+<span class="kw">def</span> first[<span class="cls">T</span>](items: <span class="cls">Sequence</span>[<span class="cls">T</span>]) -&gt; <span class="cls">T</span>:
+    <span class="kw">return</span> items[<span class="num">0</span>]
+
+<span class="com"># Two type variables: transforms list of T into list of U</span>
+<span class="kw">def</span> map_items[<span class="cls">T</span>, <span class="cls">U</span>](items: <span class="cls">Sequence</span>[<span class="cls">T</span>], fn: <span class="cls">Callable</span>[[<span class="cls">T</span>], <span class="cls">U</span>]) -&gt; <span class="func">list</span>[<span class="cls">U</span>]:
+    <span class="kw">return</span> [<span class="func">fn</span>(item) <span class="kw">for</span> item <span class="kw">in</span> items]
+
+<span class="com"># Generic class: reusable Cache keeping exact key &amp; value types</span>
+<span class="kw">class</span> <span class="cls">Cache</span>[<span class="cls">K</span>, <span class="cls">V</span>]:
+    <span class="kw">def</span> <span class="func">__init__</span>(self) -&gt; <span class="bool">None</span>:
+        self._store: <span class="func">dict</span>[<span class="cls">K</span>, <span class="cls">V</span>] = {}
+
+    <span class="kw">def</span> <span class="func">set</span>(self, key: <span class="cls">K</span>, value: <span class="cls">V</span>) -&gt; <span class="bool">None</span>:
+        self._store[key] = value
+
+    <span class="kw">def</span> <span class="func">get</span>(self, key: <span class="cls">K</span>) -&gt; <span class="cls">V</span> | <span class="bool">None</span>:
+        <span class="kw">return</span> self._store.<span class="func">get</span>(key)
+
+<span class="func">print</span>(<span class="str">&quot;first int:&quot;</span>, <span class="func">first</span>([<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>]))       <span class="com"># checker infers: int</span>
+<span class="func">print</span>(<span class="str">&quot;first str:&quot;</span>, <span class="func">first</span>([<span class="str">&quot;a&quot;</span>, <span class="str">&quot;b&quot;</span>, <span class="str">&quot;c&quot;</span>]))    <span class="com"># checker infers: str</span>
+<span class="func">print</span>(<span class="str">&quot;mapped:   &quot;</span>, <span class="func">map_items</span>([<span class="str">&quot;ai&quot;</span>, <span class="str">&quot;ml&quot;</span>], <span class="func">len</span>))  <span class="com"># checker infers: list[int]</span>
+
+cache: <span class="cls">Cache</span>[<span class="func">str</span>, <span class="func">int</span>] = <span class="cls">Cache</span>()
+cache.<span class="func">set</span>(<span class="str">&quot;hits&quot;</span>, <span class="num">7</span>)
+<span class="func">print</span>(<span class="str">&quot;cache hit:&quot;</span>, cache.<span class="func">get</span>(<span class="str">&quot;hits&quot;</span>), <span class="str">&quot;| miss:&quot;</span>, cache.<span class="func">get</span>(<span class="str">&quot;misses&quot;</span>))</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>first int: 10
+first str: a
+mapped:    [2, 2]
+cache hit: 7 | miss: None</code></pre>
+</div>
+
+        <h3>2. Constrained &amp; Bounded Generics</h3>
+        <p>
+          Sometimes <em>every</em> type is too broad&mdash;for instance, you can&rsquo;t multiply arbitrary objects or read <code>.id</code> on an integer. Add a constraint (exact allowed list) or a bound (must satisfy a base class or <code>Protocol</code>):
+        </p>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">from</span> typing <span class="kw">import</span> <span class="cls">Protocol</span>
+
+<span class="com"># Constrained generic: N can only be int OR float</span>
+<span class="kw">def</span> double[<span class="cls">N</span>: (<span class="func">int</span>, <span class="func">float</span>)](value: <span class="cls">N</span>) -&gt; <span class="cls">N</span>:
+    <span class="kw">return</span> value * <span class="num">2</span>
+
+<span class="com"># Bounded generic: T must be any object that has an `.id: str` attribute</span>
+<span class="kw">class</span> <span class="cls">HasID</span>(<span class="cls">Protocol</span>):
+    id: <span class="func">str</span>
+
+<span class="kw">def</span> extract_ids[<span class="cls">T</span>: <span class="cls">HasID</span>](records: <span class="func">list</span>[<span class="cls">T</span>]) -&gt; <span class="func">list</span>[<span class="func">str</span>]:
+    <span class="kw">return</span> [r.id <span class="kw">for</span> r <span class="kw">in</span> records]
+
+<span class="kw">class</span> <span class="cls">Document</span>:
+    <span class="kw">def</span> <span class="func">__init__</span>(self, id: <span class="func">str</span>, text: <span class="func">str</span>) -&gt; <span class="bool">None</span>:
+        self.id = id
+        self.text = text
+
+<span class="func">print</span>(<span class="str">&quot;double int:  &quot;</span>, <span class="func">double</span>(<span class="num">5</span>))
+<span class="func">print</span>(<span class="str">&quot;double float:&quot;</span>, <span class="func">double</span>(<span class="num">2.5</span>))
+docs = [<span class="cls">Document</span>(<span class="str">&quot;doc-1&quot;</span>, <span class="str">&quot;RAG&quot;</span>), <span class="cls">Document</span>(<span class="str">&quot;doc-2&quot;</span>, <span class="str">&quot;Agents&quot;</span>)]
+<span class="func">print</span>(<span class="str">&quot;extracted IDs:&quot;</span>, <span class="func">extract_ids</span>(docs))</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>double int:   10
+double float: 5.0
+extracted IDs: [&#x27;doc-1&#x27;, &#x27;doc-2&#x27;]</code></pre>
+</div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 10: PROTOCOL, SELF & FORWARD REFS -->
+      <!-- ============================================================ -->
+      <section id="protocols" class="note-section">
+        <h2><span class="section-number">10.</span> <code>Protocol</code>, <code>Self</code>, Forward References &amp; <code>TYPE_CHECKING</code></h2>
+
+        <h3>1. <code>Protocol</code> (Duck Typing With Type Safety) &amp; <code>Self</code></h3>
+        <p>
+          In traditional inheritance (Nominal Typing), a class must explicitly inherit from a base class like <code>class MyModel(BaseModel):</code>. With <strong><code>Protocol</code> (Structural Typing)</strong>, <em>any</em> class that simply has the right methods/attributes matches automatically&mdash;even third-party classes you didn&rsquo;t write! That makes swapping OpenAI, Anthropic, or local Ollama clients in AI pipelines effortless.
+        </p>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">from</span> typing <span class="kw">import</span> <span class="cls">Protocol</span>, <span class="cls">Self</span>, <span class="cls">runtime_checkable</span>
+
+<span class="com"># Structural typing (duck typing with types) — NO inheritance required!</span>
+<span class="func">@runtime_checkable</span>
+<span class="kw">class</span> <span class="cls">Predictor</span>(<span class="cls">Protocol</span>):
+    <span class="kw">def</span> <span class="func">predict</span>(self, text: <span class="func">str</span>) -&gt; <span class="func">str</span>: ...
+
+<span class="kw">class</span> <span class="cls">KeywordPredictor</span>:
+    <span class="kw">def</span> <span class="func">predict</span>(self, text: <span class="func">str</span>) -&gt; <span class="func">str</span>:
+        <span class="kw">return</span> <span class="str">&quot;spam&quot;</span> <span class="kw">if</span> <span class="str">&quot;free&quot;</span> <span class="kw">in</span> text.<span class="func">lower</span>() <span class="kw">else</span> <span class="str">&quot;ham&quot;</span>
+
+<span class="kw">class</span> <span class="cls">MockLLM</span>:
+    <span class="kw">def</span> <span class="func">predict</span>(self, text: <span class="func">str</span>) -&gt; <span class="func">str</span>:
+        <span class="kw">return</span> <span class="str">f&quot;Mock reply to &#x27;{text}&#x27;&quot;</span>
+
+<span class="kw">def</span> <span class="func">run_check</span>(model: <span class="cls">Predictor</span>, text: <span class="func">str</span>) -&gt; <span class="func">str</span>:
+    <span class="kw">return</span> model.<span class="func">predict</span>(text)
+
+<span class="com"># Self (Python 3.11+): method chaining keeps the exact subclass type!</span>
+<span class="kw">class</span> <span class="cls">PromptBuilder</span>:
+    <span class="kw">def</span> <span class="func">__init__</span>(self) -&gt; <span class="bool">None</span>:
+        self.parts: <span class="func">list</span>[<span class="func">str</span>] = []
+
+    <span class="kw">def</span> <span class="func">add</span>(self, text: <span class="func">str</span>) -&gt; <span class="cls">Self</span>:
+        self.parts.<span class="func">append</span>(text)
+        <span class="kw">return</span> self
+
+    <span class="kw">def</span> <span class="func">build</span>(self) -&gt; <span class="func">str</span>:
+        <span class="kw">return</span> <span class="str">&quot; | &quot;</span>.<span class="func">join</span>(self.parts)
+
+kw = <span class="cls">KeywordPredictor</span>()
+<span class="func">print</span>(<span class="str">&quot;isinstance(kw, Predictor):&quot;</span>, <span class="func">isinstance</span>(kw, <span class="cls">Predictor</span>))
+<span class="func">print</span>(<span class="str">&quot;KeywordPredictor:&quot;</span>, <span class="func">run_check</span>(kw, <span class="str">&quot;Claim FREE prize&quot;</span>))
+<span class="func">print</span>(<span class="str">&quot;MockLLM:         &quot;</span>, <span class="func">run_check</span>(<span class="cls">MockLLM</span>(), <span class="str">&quot;Hello&quot;</span>))
+<span class="func">print</span>(<span class="str">&quot;Chained prompt:  &quot;</span>, <span class="cls">PromptBuilder</span>().<span class="func">add</span>(<span class="str">&quot;System&quot;</span>).<span class="func">add</span>(<span class="str">&quot;User&quot;</span>).<span class="func">build</span>())</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>isinstance(kw, Predictor): True
+KeywordPredictor: spam
+MockLLM:          Mock reply to &#x27;Hello&#x27;
+Chained prompt:   System | User</code></pre>
+</div>
+
+        <h3>2. Forward References in Python 3.14 (PEP 649)</h3>
+        <p>
+          Historically, writing <code>next_node: Node | None</code> inside <code>class Node</code> crashed with <code>NameError</code> because Python hadn&rsquo;t finished creating <code>Node</code> yet&mdash;forcing people to write string quotes (<code>"Node | None"</code>) or <code>from __future__ import annotations</code>. Starting in <strong>Python 3.14</strong>, annotations are evaluated <strong>lazily</strong> by default, so forward references just work!
+        </p>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># In Python 3.14, annotations are evaluated lazily by default (PEP 649)!</span>
+<span class="com"># That means a class can reference itself or a class defined later without quotes!</span>
+<span class="kw">class</span> <span class="cls">Node</span>:
+    <span class="kw">def</span> <span class="func">__init__</span>(self, value: <span class="func">int</span>, next_node: <span class="cls">Node</span> | <span class="bool">None</span> = <span class="bool">None</span>) -&gt; <span class="bool">None</span>:
+        self.value = value
+        self.next_node = next_node
+
+head = <span class="cls">Node</span>(<span class="num">1</span>, <span class="cls">Node</span>(<span class="num">2</span>, <span class="cls">Node</span>(<span class="num">3</span>)))
+curr: <span class="cls">Node</span> | <span class="bool">None</span> = head
+values: <span class="func">list</span>[<span class="func">int</span>] = []
+<span class="kw">while</span> curr <span class="kw">is</span> <span class="kw">not</span> <span class="bool">None</span>:
+    values.<span class="func">append</span>(curr.value)
+    curr = curr.next_node
+
+<span class="func">print</span>(<span class="str">&quot;Linked list:&quot;</span>, values)
+<span class="func">print</span>(<span class="str">&quot;Node.__init__ annotations:&quot;</span>, <span class="cls">Node</span>.__init__.__annotations__)</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>Linked list: [1, 2, 3]
+Node.__init__ annotations: {&#x27;value&#x27;: &lt;class &#x27;int&#x27;&gt;, &#x27;next_node&#x27;: __main__.Node | None, &#x27;return&#x27;: None}</code></pre>
+</div>
+
+        <h3>3. <code>TYPE_CHECKING</code> (Avoiding Heavy or Circular Imports)</h3>
+        <p>
+          Suppose a file only mentions <code>pd.DataFrame</code> inside a type hint. Importing <code>pandas</code> just for a label slows down startup or triggers circular imports. Wrap type-only imports inside <code>if TYPE_CHECKING:</code> (which is <code>False</code> at runtime, <code>True</code> for checkers!):
+        </p>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">from</span> typing <span class="kw">import</span> <span class="cls">TYPE_CHECKING</span>
+
+<span class="kw">if</span> <span class="cls">TYPE_CHECKING</span>:
+    <span class="com"># Only imported by mypy / pyright / Pylance — zero runtime cost,</span>
+    <span class="com"># zero circular import crashes!</span>
+    <span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="kw">def</span> <span class="func">summarize</span>(df: <span class="str">&quot;pd.DataFrame&quot;</span>) -&gt; <span class="func">int</span>:
+    <span class="kw">return</span> <span class="func">len</span>(df)</code></pre>
+</div>
+
+        <h3>4. <code>cast()</code> &mdash; Last-Resort Override</h3>
+        <p>
+          When <em>you</em> know an object&rsquo;s real type (after inspecting JSON, for example) but the checker still sees <code>Any</code> or a wide union, <code>cast()</code> narrows the static type for the checker&mdash;remember, it performs <strong>zero</strong> runtime conversion!
+        </p>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">from</span> typing <span class="kw">import</span> <span class="cls">Any</span>, <span class="cls">cast</span>
+
+raw: <span class="cls">Any</span> = <span class="func">get_json_response</span>()
+<span class="com"># Tells mypy/pyright to treat `raw` as dict[str, str].</span>
+<span class="com"># IMPORTANT: Does NOT check or convert anything at runtime!</span>
+payload = <span class="cls">cast</span>(<span class="func">dict</span>[<span class="func">str</span>, <span class="func">str</span>], raw)</code></pre>
+</div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 11: STATIC TYPE CHECKERS -->
+      <!-- ============================================================ -->
+      <section id="static-checkers" class="note-section">
+        <h2><span class="section-number">11.</span> Static Type Checkers (<code>mypy</code>, <code>pyright</code>) &amp; Best Practices</h2>
+
+        <p>
+          Because Python ignores hints at runtime, you pair your hints with a <strong>static type checker</strong> in your editor and CI pipeline:
+        </p>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Tool</th>
+                <th>Role</th>
+                <th>Best For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><code>mypy</code></strong></td>
+                <td>Original standard Python type checker (CLI + CI).</td>
+                <td>Strict CI checks, broad plugin ecosystem (Pydantic, SQLAlchemy, Django).</td>
+              </tr>
+              <tr>
+                <td><strong><code>pyright</code> / Pylance</strong></td>
+                <td>Fast TypeScript-written checker powering VS Code&rsquo;s built-in Python extension.</td>
+                <td>Instant red squiggles &amp; autocomplete while you type in VS Code.</td>
+              </tr>
+              <tr>
+                <td><strong><code>ruff</code></strong></td>
+                <td>Ultra-fast linter &amp; formatter (checks style/imports, e.g. flagging old <code>typing.List</code>).</td>
+                <td>Keeping annotations modern automatically (rule <code>UP006</code>/<code>UP007</code>).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>1. Running <code>mypy</code> / <code>pyright</code></h3>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">bash</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># Install mypy (or use uv: `uv add --dev mypy`)</span>
+<span class="func">pip</span> install mypy
+
+<span class="com"># Check a file or your whole src/ folder</span>
+<span class="func">mypy</span> app.py
+<span class="func">mypy</span> src/
+
+<span class="com"># Strict mode — catches missing annotations too</span>
+<span class="func">mypy</span> <span class="num">--strict</span> src/
+
+<span class="com"># Alternative: Pyright (same engine behind VS Code Pylance)</span>
+<span class="func">pip</span> install pyright
+<span class="func">pyright</span> src/</code></pre>
+</div>
+        <div class="output-box">
+  <span class="output-label">Illustrative mypy Diagnostic (mypy is not installed in this environment):</span>
+  <pre><code>app.py:4: error: Argument 1 to &quot;add&quot; has incompatible type &quot;str&quot;; expected &quot;int&quot;  [arg-type]
+app.py:4: error: Argument 2 to &quot;add&quot; has incompatible type &quot;str&quot;; expected &quot;int&quot;  [arg-type]
+Found 2 errors in 1 file (checked 1 source file)</code></pre>
+</div>
+
+        <h3>2. Starter Configuration (<code>pyproject.toml</code>)</h3>
+        <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">toml</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="com"># pyproject.toml — friendly starter config for real projects</span>
+<span class="cls">[tool.mypy]</span>
+<span class="kw">python_version </span>= <span class=<span class="str">"str"</span>>&quot;3.12&quot;</span>
+<span class="kw">warn_return_any </span>= <span class=<span class="str">"bool"</span>>true</span>
+<span class="kw">warn_unused_ignores </span>= <span class=<span class="str">"bool"</span>>true</span>
+<span class="kw">disallow_untyped_defs </span>= <span class=<span class="str">"bool"</span>>true</span>   # require hints on function signatures
+<span class="kw">check_untyped_defs </span>= <span class=<span class="str">"bool"</span>>true</span>      # still check bodies of older functions
+
+<span class="com"># Ignore a noisy third-party library that ships no type stubs</span>
+<span class="cls">[[tool.mypy.overrides]]</span>
+<span class="kw">module </span>= <span class=<span class="str">"str"</span>>&quot;some_untyped_lib.*&quot;</span>
+<span class="kw">ignore_missing_imports </span>= <span class=<span class="str">"bool"</span>>true</span></code></pre>
+</div>
+
+        <h3>3. Gradual Adoption Playbook (Real-World Best Practices)</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; margin: 1.25rem 0;">
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.15rem;">
+            <h4 style="margin-top: 0; color: var(--accent-blue);">1. Start at Boundaries</h4>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">Annotate public functions, API routes, and new modules first&mdash;don&rsquo;t try to rewrite a 10,000-line repo in one afternoon.</p>
+          </div>
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.15rem;">
+            <h4 style="margin-top: 0; color: var(--accent-blue);">2. Accept Broad, Return Narrow</h4>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">Take <code>Iterable</code>/<code>Sequence</code>/<code>Mapping</code> as inputs when you only read them; return concrete <code>list</code>/<code>dict</code>/<code>set</code>.</p>
+          </div>
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.15rem;">
+            <h4 style="margin-top: 0; color: var(--accent-blue);">3. Avoid Blind <code>Any</code></h4>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">Every <code>Any</code> creates a blind spot. Use <code>object</code> + <code>isinstance()</code>, a <code>Protocol</code>, or a generic <code>[T]</code> instead.</p>
+          </div>
+          <div style="background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.15rem;">
+            <h4 style="margin-top: 0; color: var(--accent-blue);">4. Specific <code># type: ignore</code></h4>
+            <p style="font-size: 0.9rem; margin-bottom: 0;">If you must suppress one line, include the error code: <code># type: ignore[arg-type]</code> so real bugs nearby aren&rsquo;t hidden.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 12: PRACTICE TASKS & SOLUTIONS -->
+      <!-- ============================================================ -->
+      <section id="tasks" class="note-section">
+        <h2><span class="section-number">12.</span> Practice Tasks &amp; Complete Solutions</h2>
+        <p>
+          Try writing each annotation on your own first, then expand the solution to check your types and live Python 3.14 output.
+        </p>
+
+        <!-- TASK 1 -->
+        <div class="task-card">
+          <div class="task-card-header">
+            <span class="task-number">Task 01</span>
+            <span class="tag">Basics + Literal</span>
+          </div>
+          <div class="task-problem">
+            Annotate <code>estimate_cost(tokens, model="gpt-4o-mini")</code> so <code>tokens</code> is an integer, <code>model</code> only allows <code>"gpt-4o-mini"</code> or <code>"gpt-4o"</code>, and the function returns a <code>float</code>.
+          </div>
+          <details class="solution-details">
+            <summary class="solution-summary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              View Solution &amp; Output
+            </summary>
+            <div class="solution-body">
+              <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">from</span> typing <span class="kw">import</span> <span class="cls">Literal</span>
+
+<span class="kw">def</span> <span class="func">estimate_cost</span>(
+    tokens: <span class="func">int</span>,
+    model: <span class="cls">Literal</span>[<span class="str">&quot;gpt-4o-mini&quot;</span>, <span class="str">&quot;gpt-4o&quot;</span>] = <span class="str">&quot;gpt-4o-mini&quot;</span>,
+) -&gt; <span class="func">float</span>:
+    rates: <span class="func">dict</span>[<span class="func">str</span>, <span class="func">float</span>] = {
+        <span class="str">&quot;gpt-4o-mini&quot;</span>: <span class="num">0.15</span>,  <span class="com"># $ per 1M input tokens</span>
+        <span class="str">&quot;gpt-4o&quot;</span>: <span class="num">2.50</span>,
+    }
+    <span class="kw">return</span> <span class="func">round</span>((tokens / 1_000_000) * rates[model], <span class="num">6</span>)
+
+<span class="func">print</span>(<span class="str">&quot;mini (10k):&quot;</span>, <span class="func">estimate_cost</span>(10_000))
+<span class="func">print</span>(<span class="str">&quot;4o   (10k):&quot;</span>, <span class="func">estimate_cost</span>(10_000, model=<span class="str">&quot;gpt-4o&quot;</span>))</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>mini (10k): 0.0015
+4o   (10k): 0.025</code></pre>
+</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- TASK 2 -->
+        <div class="task-card">
+          <div class="task-card-header">
+            <span class="task-number">Task 02</span>
+            <span class="tag">Optional + Narrowing</span>
+          </div>
+          <div class="task-problem">
+            Fix <code>clean_api_key(raw_key)</code> so the argument can be omitted (defaults to <code>None</code>), accepts <code>str | None</code>, returns <code>"MISSING_KEY"</code> if empty or <code>None</code>, and safely returns the trimmed uppercase key otherwise.
+          </div>
+          <details class="solution-details">
+            <summary class="solution-summary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              View Solution &amp; Output
+            </summary>
+            <div class="solution-body">
+              <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">def</span> <span class="func">clean_api_key</span>(raw_key: <span class="func">str</span> | <span class="bool">None</span> = <span class="bool">None</span>) -&gt; <span class="func">str</span>:
+    <span class="kw">if</span> raw_key <span class="kw">is</span> <span class="bool">None</span> <span class="kw">or</span> raw_key.<span class="func">strip</span>() == <span class="str">&quot;&quot;</span>:
+        <span class="kw">return</span> <span class="str">&quot;MISSING_KEY&quot;</span>
+    <span class="kw">return</span> raw_key.<span class="func">strip</span>().<span class="func">upper</span>()
+
+<span class="func">print</span>(<span class="str">&quot;None:   &quot;</span>, <span class="func">clean_api_key</span>())
+<span class="func">print</span>(<span class="str">&quot;Spaces: &quot;</span>, <span class="func">clean_api_key</span>(<span class="str">&quot;   &quot;</span>))
+<span class="func">print</span>(<span class="str">&quot;Valid:  &quot;</span>, <span class="func">clean_api_key</span>(<span class="str">&quot;  sk-demo123  &quot;</span>))</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>None:    MISSING_KEY
+Spaces:  MISSING_KEY
+Valid:   SK-DEMO123</code></pre>
+</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- TASK 3 -->
+        <div class="task-card">
+          <div class="task-card-header">
+            <span class="task-number">Task 03</span>
+            <span class="tag">TypedDict + Dataclass</span>
+          </div>
+          <div class="task-problem">
+            Model a JSON user dict with required <code>id: int</code>, <code>name: str</code>, and optional <code>role: str</code> using <code>TypedDict</code> + <code>NotRequired</code>. Then model an <code>Order</code> with <code>item</code>, <code>qty</code>, <code>price</code>, and a <code>total() -&gt; float</code> method using <code>@dataclass</code>.
+          </div>
+          <details class="solution-details">
+            <summary class="solution-summary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              View Solution &amp; Output
+            </summary>
+            <div class="solution-body">
+              <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">from</span> dataclasses <span class="kw">import</span> <span class="cls">dataclass</span>
+<span class="kw">from</span> typing <span class="kw">import</span> <span class="cls">NotRequired</span>, <span class="cls">TypedDict</span>
+
+<span class="kw">class</span> <span class="cls">UserRecord</span>(<span class="cls">TypedDict</span>):
+    id: <span class="func">int</span>
+    name: <span class="func">str</span>
+    role: <span class="cls">NotRequired</span>[<span class="func">str</span>]
+
+<span class="func">@dataclass</span>
+<span class="kw">class</span> <span class="cls">Order</span>:
+    item: <span class="func">str</span>
+    qty: <span class="func">int</span>
+    price: <span class="func">float</span>
+
+    <span class="kw">def</span> <span class="func">total</span>(self) -&gt; <span class="func">float</span>:
+        <span class="kw">return</span> self.qty * self.price
+
+user: <span class="cls">UserRecord</span> = {<span class="str">&quot;id&quot;</span>: <span class="num">7</span>, <span class="str">&quot;name&quot;</span>: <span class="str">&quot;Priya&quot;</span>}
+order = <span class="cls">Order</span>(item=<span class="str">&quot;GPU Credits&quot;</span>, qty=<span class="num">2</span>, price=<span class="num">25.0</span>)
+<span class="func">print</span>(<span class="str">&quot;user:&quot;</span>, user, <span class="str">&quot;| role:&quot;</span>, user.<span class="func">get</span>(<span class="str">&quot;role&quot;</span>, <span class="str">&quot;member&quot;</span>))
+<span class="func">print</span>(<span class="str">&quot;order total:&quot;</span>, order.<span class="func">total</span>())</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>user: {&#x27;id&#x27;: 7, &#x27;name&#x27;: &#x27;Priya&#x27;} | role: member
+order total: 50.0</code></pre>
+</div>
+            </div>
+          </details>
+        </div>
+
+        <!-- TASK 4 -->
+        <div class="task-card">
+          <div class="task-card-header">
+            <span class="task-number">Task 04</span>
+            <span class="tag">Generics + Sequence</span>
+          </div>
+          <div class="task-problem">
+            Write a generic function <code>last_or_default[T](items, default)</code> that accepts any indexable sequence of <code>T</code> (lists, tuples, strings&hellip;) and returns the last element or <code>default</code> while preserving the caller&rsquo;s type <code>T</code>.
+          </div>
+          <details class="solution-details">
+            <summary class="solution-summary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              View Solution &amp; Output
+            </summary>
+            <div class="solution-body">
+              <div class="code-wrapper">
+  <div class="code-header">
+    <span class="code-lang">python</span>
+    <button class="btn-copy" onclick="copyCode(this)">Copy</button>
+  </div>
+  <pre><code><span class="kw">from</span> collections.abc <span class="kw">import</span> <span class="cls">Sequence</span>
+
+<span class="kw">def</span> last_or_default[<span class="cls">T</span>](items: <span class="cls">Sequence</span>[<span class="cls">T</span>], default: <span class="cls">T</span>) -&gt; <span class="cls">T</span>:
+    <span class="kw">if</span> <span class="kw">not</span> items:
+        <span class="kw">return</span> default
+    <span class="kw">return</span> items[-<span class="num">1</span>]
+
+<span class="func">print</span>(<span class="str">&quot;non-empty ints:&quot;</span>, <span class="func">last_or_default</span>([<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>], default=-<span class="num">1</span>))
+<span class="func">print</span>(<span class="str">&quot;empty ints:    &quot;</span>, <span class="func">last_or_default</span>([], default=-<span class="num">1</span>))
+<span class="func">print</span>(<span class="str">&quot;non-empty strs:&quot;</span>, <span class="func">last_or_default</span>((<span class="str">&quot;a&quot;</span>, <span class="str">&quot;b&quot;</span>), default=<span class="str">&quot;none&quot;</span>))</code></pre>
+</div>
+<div class="output-box">
+  <span class="output-label">Terminal Output (Python 3.14.0):</span>
+  <pre><code>non-empty ints: 30
+empty ints:     -1
+non-empty strs: b</code></pre>
+</div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ============================================================ -->
+      <!-- SECTION 13: SUMMARY & CHEAT SHEET -->
+      <!-- ============================================================ -->
+      <section id="cheat-sheet" class="note-section">
+        <h2><span class="section-number">13.</span> Summary &amp; Quick Reference Cheat Sheet</h2>
+
+        <h3>1. Python Typing Syntax Evolution</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Version</th>
+                <th>Key Upgrade</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>3.8</strong></td>
+                <td>Capitalized <code>typing</code> imports, <code>TypeVar</code>, <code>TypedDict</code>, <code>Protocol</code></td>
+                <td><code>List[int]</code>, <code>Optional[str]</code>, <code>Union[int, float]</code></td>
+              </tr>
+              <tr>
+                <td><strong>3.9+</strong></td>
+                <td>Built-in generics (PEP 585) + <code>collections.abc</code></td>
+                <td><code>list[int]</code>, <code>dict[str, float]</code>, <code>Sequence[str]</code></td>
+              </tr>
+              <tr>
+                <td><strong>3.10+</strong></td>
+                <td>Pipe union operator (PEP 604) + explicit <code>TypeAlias</code></td>
+                <td><code>int | float</code>, <code>str | None</code>, <code>X: TypeAlias = ...</code></td>
+              </tr>
+              <tr>
+                <td><strong>3.11+</strong></td>
+                <td><code>Self</code>, <code>NotRequired</code>, <code>Required</code>, <code>Never</code></td>
+                <td><code>def add(self) -&gt; Self:</code></td>
+              </tr>
+              <tr>
+                <td><strong>3.12+</strong></td>
+                <td><code>type</code> alias statement &amp; inline generics (PEP 695)</td>
+                <td><code>type Vec = list[float]</code>, <code>def first[T](xs: Sequence[T]) -&gt; T:</code></td>
+              </tr>
+              <tr>
+                <td><strong>3.14+</strong></td>
+                <td>Deferred annotation evaluation (PEP 649)</td>
+                <td><code>next_node: Node | None</code> works with zero quotes!</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2. Complete Cheat Sheet</h3>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Concept</th>
+                <th>Syntax</th>
+                <th>Key Takeaway</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Variable hint</strong></td><td><code>age: int = 24</code></td><td>Label only; Python does NOT enforce at runtime.</td></tr>
+              <tr><td><strong>No return</strong></td><td><code>def log(s: str) -&gt; None:</code></td><td>Returns <code>None</code> normally.</td></tr>
+              <tr><td><strong>List / Dict / Set</strong></td><td><code>list[int]</code>, <code>dict[str, float]</code>, <code>set[str]</code></td><td>Always annotate empty containers (<code>ids: list[int] = []</code>).</td></tr>
+              <tr><td><strong>Tuple (fixed)</strong></td><td><code>tuple[int, str]</code></td><td>Exact length and position types.</td></tr>
+              <tr><td><strong>Tuple (variable)</strong></td><td><code>tuple[int, ...]</code></td><td>Any number of <code>int</code> items.</td></tr>
+              <tr><td><strong>Broad input</strong></td><td><code>Iterable[T]</code>, <code>Sequence[T]</code>, <code>Mapping[K, V]</code></td><td>Import from <code>collections.abc</code>; accept broad, return narrow.</td></tr>
+              <tr><td><strong>Union</strong></td><td><code>int | float</code></td><td>Accepts either type.</td></tr>
+              <tr><td><strong>Optional</strong></td><td><code>str | None = None</code></td><td>Add <code>= None</code> if callers should be allowed to omit it!</td></tr>
+              <tr><td><strong>Type narrowing</strong></td><td><code>if x is not None:</code></td><td>Proves to <code>mypy</code>/<code>pyright</code> that <code>x</code> is safe to use.</td></tr>
+              <tr><td><strong>Escape hatch</strong></td><td><code>Any</code> vs <code>object</code></td><td><code>Any</code> disables checking; <code>object</code> forces safe checks.</td></tr>
+              <tr><td><strong>Fixed choices</strong></td><td><code>Literal["fast", "accurate"]</code></td><td>Lightweight alternative to <code>Enum</code>.</td></tr>
+              <tr><td><strong>Constant</strong></td><td><code>MAX_RETRIES: Final = 3</code></td><td>Static checker forbids reassignment.</td></tr>
+              <tr><td><strong>Callback</strong></td><td><code>Callable[[str], int]</code></td><td><code>[[arg_types], return_type]</code>.</td></tr>
+              <tr><td><strong>Always raises</strong></td><td><code>-&gt; NoReturn</code></td><td>Never returns normally.</td></tr>
+              <tr><td><strong>Alias</strong></td><td><code>type JSONValue = ...</code></td><td>Python 3.12+ lazy &amp; recursive alias.</td></tr>
+              <tr><td><strong>Structured dict</strong></td><td><code>class Msg(TypedDict):</code></td><td>Plain <code>dict</code> at runtime, typed keys for checkers.</td></tr>
+              <tr><td><strong>Structured object</strong></td><td><code>@dataclass</code> / <code>BaseModel</code></td><td>Use Pydantic when you need <strong>runtime</strong> validation.</td></tr>
+              <tr><td><strong>Generic / Duck</strong></td><td><code>def f[T](x: T) -&gt; T:</code> / <code>Protocol</code></td><td>Preserve caller types; structural typing without inheritance.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div>
+        <strong>Tech Notes</strong> &mdash; Python Type Hints (AI Engineer Month 1)
+      </div>
+      <div>
+        <a href="ai-eng-month-1.html" style="color: var(--accent-blue); margin-right: 1rem;">&larr; Back to Month 1</a>
+        <a href="#intro" style="color: var(--accent-blue);">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
